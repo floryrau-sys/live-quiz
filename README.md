@@ -15,3 +15,9 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 ```
 `ok` zählt ab 0. Bei `order` stehen die Antworten in der richtigen Reihenfolge (werden beim Spielen gemischt). `tol` = ab dieser Abweichung 0 Punkte.
 2. Eintrag in `quizze/liste.json` ergänzen.
+
+## Spielmodi und Extras (Lehrer stellt vor dem Start ein)
+- **Jeder für sich** oder **Team** mit 2, 3 oder 4 Crews (Crews werden automatisch gleich groß verteilt, Crew-Wertung = Durchschnitt).
+- **Joker** (je einmal pro Spiel): 50:50 (nur bei Auswahlfragen), Doppelt oder nichts, Freeze (alle anderen 3 s gesperrt).
+- **Wettrunden**: vor 1 Frage (ab 14 Fragen: 2) setzen alle 0, 25, 50 oder 100 % ihrer Punkte.
+- **Avatare**: 36 Bilder in img/av/0.jpg bis 35.jpg (Google Flow). Mehr Avatare: Dateien ergänzen und `AVN` in index.html erhöhen.
