@@ -98,7 +98,7 @@ const send=(c,t,m)=>c&&c.connected&&c.publish(t,JSON.stringify(m),{qos:0});
 
 /* ============ LEHRER ============ */
 function host(){
-  const H={c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
+  const H={cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
   app.classList.add('host');
   const site=location.href.split('#')[0];
   function setup(msg){
@@ -110,6 +110,7 @@ function host(){
     <div class="opts">${L.length?L.map(x=>`<button type="button" class="ghost" data-qz="${esc(x.id)}" aria-pressed="${x.id===H.qid}" style="text-align:left"><b>${esc(x.titel)}</b><br><span class="small dim">${esc(x.fach||'')}</span></button>`).join(''):'<p class="dim">Quizze werden geladen …</p>'}</div>
     ${H.qid?`<p class="dim small">${Q.length} Fragen</p>`:''}
     <div class="opts">${[10,20,30].map(n=>`<button type="button" class="ghost" data-tt="${n}" aria-pressed="${n===H.t}">${n} Sekunden</button>`).join('')}<button type="button" class="ghost" data-mx aria-pressed="${H.mix}">Fragen mischen</button></div>
+    <div class="opts">${[10,15,20,0].map(n=>`<button type="button" class="ghost" data-cn="${n}" aria-pressed="${n===H.cnt}">${n?n+' Fragen':'Alle Fragen'}</button>`).join('')}</div>
     <p class="err">${msg?esc(msg):''}</p>
     <button type="button" class="btn" data-open ${H.qid?'':'disabled'}>Spiel eröffnen</button></div></div>`;
   }
@@ -155,6 +156,7 @@ function host(){
     if(q.t==='multi')return Array.isArray(a)&&a.length<=n&&a.every(isI)&&new Set(a).size===a.length;
     if(q.t==='order')return Array.isArray(a)&&a.length===n&&a.every(isI)&&new Set(a).size===n;
     if(q.t==='num')return typeof a==='number'&&isFinite(a)&&a>=q.min&&a<=q.max;
+    if(q.t==='text')return typeof a==='string'&&a.trim().length>0&&a.length<=40;
     return false;
   }
   function view(q){
@@ -170,15 +172,19 @@ function host(){
     if(q.t==='mc'||q.t==='tf')return L[v.ok]+' · '+v.a[v.ok];
     if(q.t==='multi')return v.ok.map(k=>L[k]+' '+v.a[k]).join(', ');
     if(q.t==='order')return v.ok.map(k=>v.a[k]).join(' → ');
+    if(q.t==='text')return q.ok[0];
     return de(q.ok)+' '+(q.unit||'');
   }
-  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
+  const nz=x=>String(x).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/₂/g,'2').replace(/[^a-z0-9]/g,'');
+  function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
+  function match(a,oks){const x=nz(a);return oks.some(o=>{const y=nz(o);if(!y)return false;if(x===y)return true;const tol=y.length>=9?2:y.length>=5?1:0;return lev(x,y)<=tol})}
+  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',text:'Tippe deine Antwort am iPad ein.',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
   function ranking(){return Object.entries(H.players).sort((a,b)=>b[1].s-a[1].s)}
   function state(){
     const s={ph:H.ph,title:TITLE,pl:Object.entries(H.players).map(([id,p])=>[id,p.n])};
-    if(H.ph==='q'){const q=cur();Object.assign(s,{i:H.i,tot:Q.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.t-(Date.now()-H.start)/1000))});if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''})}
+    if(H.ph==='q'){const q=cur();Object.assign(s,{i:H.i,tot:H.order.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.t-(Date.now()-H.start)/1000))});if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''})}
     if(H.ph==='rev'||H.ph==='end'){
-      const r=ranking();s.i=H.i;s.tot=Q.length;s.sol=sol();
+      const r=ranking();s.i=H.i;s.tot=H.order.length;s.sol=sol();
       s.res={};r.forEach(([id,p],k)=>{s.res[id]=[p.last,p.s,k+1,p.st]});
       s.n=r.length;
     }
@@ -197,16 +203,17 @@ function host(){
       <div class="sp"></div><p class="small dim">Unpassenden Namen antippen = entfernen.</p>
       <button type="button" class="btn" data-go ${ps.length?'':'disabled'}>Los geht's</button></div></div>`;
   }
-  function begin(){H.order=H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);H.i=0;Object.values(H.players).forEach(p=>{p.s=0;p.last=0});ask()}
+  function begin(){H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;Object.values(H.players).forEach(p=>{p.s=0;p.last=0});ask()}
   function tiles(q,rev,cnt){
     const v=H.v;
+    if(q.t==='text')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(q.ok[0])}</div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(40px,6vw,80px)">✎ Antwort eintippen</div>`}</div></div>`;
     if(q.t==='num')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin">${esc(de(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(de(q.min))} … ${esc(de(q.max))}</div><div class="dim">${esc(q.unit||'')}</div>`}</div></div>`;
     const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
     return `<div class="ans ${rev?'rev':''}" id="st" style="${q.t==='tf'?'grid-template-columns:1fr 1fr':''}">${v.a.map((t,k)=>`<div class="a c${k} ${isOk(k)?'yes':'no'}"><span class="k">${rev&&q.t==='order'?v.ok.indexOf(k)+1:L[k]}</span><span>${esc(t)}</span><span class="n">${rev&&q.t!=='order'?cnt[k]:''}</span></div>`).join('')}</div>`;
   }
   function ask(){
     H.ph='q';H.ans={};H.start=Date.now();const q=cur();H.v=view(q);
-    app.innerHTML=`<div class="top"><span class="chip">Frage <b>${H.i+1}</b> / ${Q.length}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="sp"></span><button type="button" class="ghost" data-skip>Auflösen</button></div>
+    app.innerHTML=`<div class="top"><span class="chip">Frage <b>${H.i+1}</b> / ${H.order.length}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="sp"></span><button type="button" class="ghost" data-skip>Auflösen</button></div>
     <div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
     <div class="row"><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>
     <div id="tl" style="flex:1;display:flex;flex-direction:column">${tiles(q,false)}</div>`;
@@ -223,24 +230,26 @@ function host(){
       if(q.t==='mc'||q.t==='tf'){cnt[a]++;if(a===v.ok){p.last=base;p.st=2}else p.st=0}
       else if(q.t==='multi'){a.forEach(k=>cnt[k]++);const ok=a.slice().sort().join()===v.ok.join();p.last=ok?base:0;p.st=ok?2:0}
       else if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
+      else if(q.t==='text'){const ok=match(a,q.ok);p.last=ok?base:0;p.st=ok?2:0;nums.push([a,ok])}
       else{nums.push([p.n,a]);const d=Math.abs(a-q.ok);p.last=Math.round(1000*Math.max(0,1-d/q.tol));p.st=d<1e-9?2:p.last?1:0}
       p.s+=p.last;
     }
     let extra=cnt;
+    if(q.t==='text'){const r=nums.filter(x=>x[1]).length,wr=[...new Set(nums.filter(x=>!x[1]).map(x=>x[0].trim()))].slice(0,6);extra=`${r} von ${nums.length} richtig`+(wr.length?' · Auch getippt: '+wr.map(esc).join(', '):'')}
     if(q.t==='num'){nums.sort((x,y)=>Math.abs(x[1]-q.ok)-Math.abs(y[1]-q.ok));extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,a])=>esc(n)+' ('+esc(de(a))+')').join(', '):'Keine Antworten'}
     document.getElementById('tl').innerHTML=tiles(q,true,extra);
-    const last=H.i===Q.length-1;
+    const last=H.i===H.order.length-1;
     document.querySelector('.row').innerHTML=`<span class="dim">Lösung: <b>${esc(sol())}</b></span><span class="sp"></span><button type="button" class="ghost" data-board>Rangliste</button><button type="button" class="btn" data-next>${last?'Siegerehrung':'Nächste Frage'}</button>`;
     bcast();
   }
   function board(){
     const r=ranking().slice(0,5);
-    app.innerHTML=`<div class="top"><span class="chip">Nach Frage <b>${H.i+1}</b> / ${Q.length}</span></div>
+    app.innerHTML=`<div class="top"><span class="chip">Nach Frage <b>${H.i+1}</b> / ${H.order.length}</span></div>
     <div class="center"><div style="width:100%"><h1 style="font-size:clamp(40px,6vw,72px)">Zwischen<em>stand</em></h1>
     <div class="rank">${r.map(([,p],k)=>`<div><span>${k+1}. ${esc(p.n)}</span><span>${p.s}</span></div>`).join('')}</div>
-    <button type="button" class="btn" data-next>${H.i===Q.length-1?'Siegerehrung':'Nächste Frage'}</button></div></div>`;
+    <button type="button" class="btn" data-next>${H.i===H.order.length-1?'Siegerehrung':'Nächste Frage'}</button></div></div>`;
   }
-  function next(){if(H.i<Q.length-1){H.i++;ask()}else end()}
+  function next(){if(H.i<H.order.length-1){H.i++;ask()}else end()}
   function end(){
     H.ph='end';clearInterval(H.timer);const r=ranking();
     app.innerHTML=`<div class="center"><div style="width:100%"><h1 style="font-size:clamp(44px,7vw,90px)">Sieger<em>ehrung</em></h1>
@@ -250,7 +259,7 @@ function host(){
   }
   app.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if('qz' in d){pick(d.qz)}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
+    if('qz' in d){pick(d.qz)}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
     else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('next' in d)next();
@@ -296,6 +305,8 @@ function player(){
       const head=`<div class="top"><span class="chip">Frage <b>${(s.i|0)+1}</b> / ${s.tot|0}</span><span class="sp"></span><span class="chip">${esc(name)}</span></div>
       <p style="font-weight:800;font-size:20px;margin:0 0 6px">${esc(s.q||'')}</p>`;
       const hints={multi:'Alle richtigen antippen, dann abschicken.',order:'Tippe in der richtigen Reihenfolge.'};
+      if(s.t==='text'){app.innerHTML=head+`<form class="card" id="tf" style="margin-top:10px" autocomplete="off"><input class="f" id="ti" maxlength="40" placeholder="Deine Antwort" aria-label="Antwort" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
+        document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('ti').value.trim();if(v&&P.picked===null)submit(v)});return;}
       if(s.t==='num'){const mn=+s.min||0,mx=+s.max||10,st=+s.step||1;
         app.innerHTML=head+`<div class="card" style="text-align:center;margin-top:10px"><div class="big" id="nv">${esc(String(mn).replace('.',','))}</div><div class="dim">${esc(s.unit||'')}</div>
         <input type="range" id="nr" min="${mn}" max="${mx}" step="${st}" value="${mn}" style="width:100%;margin:22px 0;accent-color:#ff8a1f;height:40px" aria-label="Schätzung">

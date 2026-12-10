@@ -35,9 +35,27 @@
    "ok": 2
   },
   {
+   "t": "order",
+   "q": "Sortiere den Weg der Energie im Elektroauto!",
+   "a": [
+    "Steckdose / Ladesäule",
+    "Akku",
+    "Elektromotor",
+    "Räder"
+   ]
+  },
+  {
    "t": "tf",
    "q": "Beim Viertakt-Motor zündet im 2. Takt die Zündkerze.",
    "ok": false
+  },
+  {
+   "t": "text",
+   "q": "Welches Bauteil zündet im Motor das Gemisch?",
+   "ok": [
+    "Zündkerze",
+    "Zündkerzen"
+   ]
   },
   {
    "t": "mc",
@@ -60,6 +78,15 @@
     "Kohlenstoffdioxid (CO₂)"
    ],
    "ok": 3
+  },
+  {
+   "t": "text",
+   "q": "Welches Treibhausgas entsteht beim Verbrennen von Benzin? (Name oder Formel)",
+   "ok": [
+    "CO2",
+    "Kohlenstoffdioxid",
+    "Kohlendioxid"
+   ]
   },
   {
    "t": "mc",
@@ -98,6 +125,15 @@
    ]
   },
   {
+   "t": "order",
+   "q": "Sortiere die Sparautos nach dem Baujahr (das älteste zuerst)!",
+   "a": [
+    "VW Lupo 3L (1999)",
+    "Audi A2 3L (2001)",
+    "VW XL1 (2013)"
+   ]
+  },
+  {
    "t": "mc",
    "q": "Warum kauften nur wenige Leute die Sparautos?",
    "a": [
@@ -109,6 +145,15 @@
    "ok": 1
   },
   {
+   "t": "order",
+   "q": "Sortiere nach Verbrauch auf 100 km (am wenigsten zuerst)!",
+   "a": [
+    "VW XL1",
+    "VW Lupo 3L",
+    "Normales Auto"
+   ]
+  },
+  {
    "t": "mc",
    "q": "Was bedeutet „hybrid“?",
    "a": [
@@ -118,6 +163,21 @@
     "schnell"
    ],
    "ok": 0
+  },
+  {
+   "t": "multi",
+   "q": "Woraus baut man leichte Sparautos? (mehrere richtig)",
+   "a": [
+    "Aluminium",
+    "Magnesium",
+    "Kohlefaser",
+    "Gusseisen"
+   ],
+   "ok": [
+    0,
+    1,
+    2
+   ]
   },
   {
    "t": "mc",
@@ -164,6 +224,16 @@
    "ok": 1
   },
   {
+   "t": "text",
+   "q": "Wie heißt ein Auto mit Verbrennungsmotor UND Elektromotor?",
+   "ok": [
+    "Hybrid",
+    "Hybridauto",
+    "Hybridfahrzeug",
+    "Hybridantrieb"
+   ]
+  },
+  {
    "t": "tf",
    "q": "Ein Elektroauto stößt beim Fahren keine Abgase aus.",
    "ok": true
@@ -180,17 +250,6 @@
    "ok": 2
   },
   {
-   "t": "mc",
-   "q": "Welcher Rohstoff wird für Akkus gebraucht?",
-   "a": [
-    "Lithium",
-    "Gold",
-    "Erdöl",
-    "Holz"
-   ],
-   "ok": 0
-  },
-  {
    "t": "num",
    "q": "Wie viele Liter braucht ein normales Auto etwa auf 100 km?",
    "ok": 7,
@@ -201,15 +260,19 @@
    "tol": 5
   },
   {
-   "t": "mc",
-   "q": "Was kommt beim Brennstoffzellen-Auto aus dem Auspuff?",
+   "t": "multi",
+   "q": "Welche Autos haben einen Elektromotor? (mehrere richtig)",
    "a": [
-    "CO₂",
-    "Ruß",
-    "Nur Wasser(dampf)",
-    "Benzin"
+    "Hybridauto",
+    "Elektroauto",
+    "Brennstoffzellen-Auto",
+    "Reiner Benziner"
    ],
-   "ok": 2
+   "ok": [
+    0,
+    1,
+    2
+   ]
   },
   {
    "t": "mc",
@@ -235,6 +298,21 @@
   },
   {
    "t": "multi",
+   "q": "Was sind Vorteile des Elektroautos? (mehrere richtig)",
+   "a": [
+    "Keine Abgase beim Fahren",
+    "Leise",
+    "Wenig Wartung",
+    "Laden geht schneller als Tanken"
+   ],
+   "ok": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "t": "multi",
    "q": "Was sind Nachteile des Wasserstoffautos? (mehrere richtig)",
    "a": [
     "Kaum Tankstellen",
@@ -249,6 +327,13 @@
    ]
   },
   {
+   "t": "text",
+   "q": "Welcher Rohstoff steckt in vielen Akkus? (Tipp: fängt mit L an)",
+   "ok": [
+    "Lithium"
+   ]
+  },
+  {
    "t": "mc",
    "q": "Welcher Antrieb stößt beim Fahren am meisten CO₂ aus?",
    "a": [
@@ -258,6 +343,15 @@
     "Verbrenner"
    ],
    "ok": 3
+  },
+  {
+   "t": "text",
+   "q": "Was kommt beim Brennstoffzellen-Auto aus dem Auspuff?",
+   "ok": [
+    "Wasser",
+    "Wasserdampf",
+    "H2O"
+   ]
   }
  ]
 }
