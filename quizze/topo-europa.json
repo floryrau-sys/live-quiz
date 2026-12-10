@@ -1,0 +1,190 @@
+{
+ "titel": "Topographie Europa",
+ "fach": "Geographie · Klasse 10",
+ "fragen": [
+  {
+   "t": "map",
+   "q": "Zeige den Rhein!",
+   "karte": "europa",
+   "fluss": "Rhine",
+   "name": "Rhein",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Donau!",
+   "karte": "europa",
+   "fluss": "Danube",
+   "name": "Donau",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Elbe!",
+   "karte": "europa",
+   "fluss": "Elbe",
+   "name": "Elbe",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Oder!",
+   "karte": "europa",
+   "fluss": "Oder",
+   "name": "Oder",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Weichsel!",
+   "karte": "europa",
+   "fluss": "Vistula",
+   "name": "Weichsel",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Seine!",
+   "karte": "europa",
+   "fluss": "Seine",
+   "name": "Seine",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Loire!",
+   "karte": "europa",
+   "fluss": "Loire",
+   "name": "Loire",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Rhône!",
+   "karte": "europa",
+   "fluss": "Rhône",
+   "name": "Rhône",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Po!",
+   "karte": "europa",
+   "fluss": "Po",
+   "name": "Po",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Themse!",
+   "karte": "europa",
+   "fluss": "Thames",
+   "name": "Themse",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Wolga!",
+   "karte": "europa",
+   "fluss": "Volga",
+   "name": "Wolga",
+   "tol": 500
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Ebro!",
+   "karte": "europa",
+   "fluss": "Ebro",
+   "name": "Ebro",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Tajo!",
+   "karte": "europa",
+   "fluss": "Tajo",
+   "name": "Tajo",
+   "tol": 400
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Paris?",
+   "karte": "europa",
+   "punkt": [
+    48.86,
+    2.35
+   ],
+   "name": "Paris"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Rom?",
+   "karte": "europa",
+   "punkt": [
+    41.9,
+    12.5
+   ],
+   "name": "Rom"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Madrid?",
+   "karte": "europa",
+   "punkt": [
+    40.42,
+    -3.7
+   ],
+   "name": "Madrid"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Warschau?",
+   "karte": "europa",
+   "punkt": [
+    52.23,
+    21.01
+   ],
+   "name": "Warschau"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Oslo?",
+   "karte": "europa",
+   "punkt": [
+    59.91,
+    10.75
+   ],
+   "name": "Oslo"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Athen?",
+   "karte": "europa",
+   "punkt": [
+    37.98,
+    23.73
+   ],
+   "name": "Athen"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt der Mont Blanc, der höchste Berg der Alpen?",
+   "karte": "europa",
+   "punkt": [
+    45.83,
+    6.86
+   ],
+   "name": "Mont Blanc"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt der Vulkan Ätna?",
+   "karte": "europa",
+   "punkt": [
+    37.75,
+    14.99
+   ],
+   "name": "Ätna"
+  }
+ ]
+}

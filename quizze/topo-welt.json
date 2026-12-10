@@ -1,0 +1,139 @@
+{
+ "titel": "Topographie Welt",
+ "fach": "Geographie · Klasse 10",
+ "fragen": [
+  {
+   "t": "map",
+   "q": "Zeige den Nil!",
+   "karte": "welt",
+   "fluss": "Nile",
+   "name": "Nil"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Amazonas!",
+   "karte": "welt",
+   "fluss": "Amazonas",
+   "name": "Amazonas"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Mississippi!",
+   "karte": "welt",
+   "fluss": "Mississippi",
+   "name": "Mississippi"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Jangtsekiang!",
+   "karte": "welt",
+   "fluss": "Yangtze",
+   "name": "Jangtsekiang"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Ganges!",
+   "karte": "welt",
+   "fluss": "Ganges",
+   "name": "Ganges"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Kongo!",
+   "karte": "welt",
+   "fluss": "Congo",
+   "name": "Kongo"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Niger!",
+   "karte": "welt",
+   "fluss": "Niger",
+   "name": "Niger"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Mekong!",
+   "karte": "welt",
+   "fluss": "Mekong",
+   "name": "Mekong"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Wolga!",
+   "karte": "welt",
+   "fluss": "Volga",
+   "name": "Wolga"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt der Mount Everest?",
+   "karte": "welt",
+   "punkt": [
+    27.99,
+    86.93
+   ],
+   "name": "Mount Everest"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt der Kilimandscharo?",
+   "karte": "welt",
+   "punkt": [
+    -3.07,
+    37.35
+   ],
+   "name": "Kilimandscharo"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Tokio?",
+   "karte": "welt",
+   "punkt": [
+    35.68,
+    139.69
+   ],
+   "name": "Tokio"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt New York?",
+   "karte": "welt",
+   "punkt": [
+    40.71,
+    -74.0
+   ],
+   "name": "New York"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Kapstadt?",
+   "karte": "welt",
+   "punkt": [
+    -33.92,
+    18.42
+   ],
+   "name": "Kapstadt"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Sydney?",
+   "karte": "welt",
+   "punkt": [
+    -33.87,
+    151.21
+   ],
+   "name": "Sydney"
+  },
+  {
+   "t": "map",
+   "q": "Wo liegt Rio de Janeiro?",
+   "karte": "welt",
+   "punkt": [
+    -22.9,
+    -43.2
+   ],
+   "name": "Rio de Janeiro"
+  }
+ ]
+}

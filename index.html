@@ -83,6 +83,9 @@ input.f{width:100%;background:var(--p2);border:2px solid var(--line);border-radi
 .pod .col.up .who{opacity:1;transform:none}.pod .col.up .blk{transform:scaleY(1)}
 .rest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.rest span{background:rgba(16,21,42,.85);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:800}
 @media(prefers-reduced-motion:reduce){.pod .who,.pod .blk{transition:none}}
+.lmap{width:100%;border-radius:14px;background:#5aa9d6;border:2px solid var(--line)}.leaflet-container{background:#5aa9d6;font:inherit}
+.tt-ok{background:#3fd28a;color:#04211e;border:2px solid #000;font-weight:800;font-size:16px}.tt-pl{background:#ff8a1f;color:#1b0f02;border:2px solid #000;font-weight:800}
+.leaflet-tooltip.tt-ok:before,.leaflet-tooltip.tt-pl:before{display:none}
 #snd{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:50%;background:rgba(16,21,42,.85);border:1px solid var(--line);font-size:22px}
 .rk{position:relative;max-width:680px;margin:18px auto;width:100%}
 .rk .it{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:rgba(16,21,42,.85);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800;font-size:clamp(20px,2.4vw,30px);transition:transform .8s cubic-bezier(.2,.9,.2,1.1),opacity .5s;opacity:0;transform:translateX(110%)}
@@ -108,6 +111,8 @@ body.scene.title{--img:url(img/titel.jpg);background-position:center 35%}body.sc
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
 <script src="lib/qrcode.js"></script>
+<link rel="stylesheet" href="lib/leaflet.css">
+<script src="lib/leaflet.js"></script>
 <script>
 {
 let Q=[];
@@ -129,6 +134,19 @@ function connect(i){
   return mqtt.connect(url,Object.assign({clientId:'nq'+rid(),clean:true,connectTimeout:6000,reconnectPeriod:2000,keepalive:30},o));
 }
 const scene=(on,t)=>{document.body.classList.toggle('scene',on);document.body.classList.toggle('title',!!t)};
+const LF=window.L;
+const VIEWS={europa:[[35,-12],[70,42]],welt:[[-55,-165],[75,185]],deutschland:[[47.2,5.8],[55.1,15.1]],afrika:[[-35,-19],[37,52]],asien:[[-10,25],[75,150]],amerika:[[-56,-165],[72,-30]]};
+let GEO=null;const geo=async()=>{if(!GEO){const r=await fetch('lib/karte.json');GEO=await r.json()}return GEO};
+async function mkMap(el,view,opt={}){const g=await geo();if(!document.body.contains(el))return null;
+  const m=LF.map(el,{attributionControl:false,zoomSnap:.25,minZoom:1,maxZoom:10,worldCopyJump:false,zoomControl:!!opt.zoom,tap:true});
+  LF.geoJSON(g.land,{style:{color:'#8c7a52',weight:.7,fillColor:'#e9dcb2',fillOpacity:1},interactive:false}).addTo(m);
+  LF.geoJSON(g.lakes,{style:{color:'#3f8fd0',weight:.5,fillColor:'#7cc0ea',fillOpacity:1},interactive:false}).addTo(m);
+  LF.geoJSON(g.rivers,{style:{color:'#2f86d6',weight:1.6,opacity:.95},interactive:false}).addTo(m);
+  m.fitBounds(VIEWS[view]||VIEWS.europa);setTimeout(()=>m.invalidateSize(),60);return m}
+function kmDist(a,b){const R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
+function segDist(p,a,b){const k=Math.cos(p[0]*Math.PI/180),P=[p[1]*k*111.32,p[0]*110.57],A=[a[1]*k*111.32,a[0]*110.57],B=[b[1]*k*111.32,b[0]*110.57],dx=B[0]-A[0],dy=B[1]-A[1],l=dx*dx+dy*dy;let u=l?((P[0]-A[0])*dx+(P[1]-A[1])*dy)/l:0;u=Math.max(0,Math.min(1,u));return Math.hypot(P[0]-A[0]-u*dx,P[1]-A[1]-u*dy)}
+function riverLines(names){const n=[].concat(names);const out=[];for(const f of GEO.rivers.features){if(!n.includes(f.properties.name))continue;const g=f.geometry,cs=g.type==='LineString'?[g.coordinates]:g.coordinates;cs.forEach(c=>out.push(c.map(([x,y])=>[y,x])))}return out}
+function targetDist(q,pt){if(q.punkt)return kmDist(pt,q.punkt);let d=1e9;for(const ln of riverLines(q.fluss))for(let i=1;i<ln.length;i++)d=Math.min(d,segDist(pt,ln[i-1],ln[i]));return d}
 const APP=['ZACK','!'];const LOGO=APP[0]+'<em>'+APP[1]+'</em>';document.title=APP.join('');
 const SFX=(()=>{let ac=null,on=(ss.get('nq-snd')!=='0');
   const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac};
@@ -222,6 +240,7 @@ function host(){
     if(q.t==='order')return Array.isArray(a)&&a.length===n&&a.every(isI)&&new Set(a).size===n;
     if(q.t==='num')return typeof a==='number'&&isFinite(a)&&a>=q.min&&a<=q.max;
     if(q.t==='text')return typeof a==='string'&&a.trim().length>0&&a.length<=40;
+    if(q.t==='map')return Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(a[0])<=90&&Math.abs(a[1])<=200;
     return false;
   }
   function view(q){
@@ -238,19 +257,20 @@ function host(){
     if(q.t==='multi')return v.ok.map(k=>L[k]+' '+v.a[k]).join(', ');
     if(q.t==='order')return v.ok.map(k=>v.a[k]).join(' → ');
     if(q.t==='text')return q.ok[0];
+    if(q.t==='map')return q.name||'';
     return de(q.ok)+' '+(q.unit||'');
   }
   const nz=x=>String(x).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/₂/g,'2').replace(/[^a-z0-9]/g,'');
   function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
   function match(a,oks){const x=nz(a);return oks.some(o=>{const y=nz(o);if(!y)return false;if(x===y)return true;const tol=y.length>=9?2:y.length>=5?1:0;return lev(x,y)<=tol})}
-  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',text:'Tippe deine Antwort am iPad ein.',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
+  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
   function ranking(){return Object.entries(H.players).sort((a,b)=>b[1].s-a[1].s)}
   function state(){
     const s={ph:H.ph,title:TITLE,pl:Object.entries(H.players).map(([id,p])=>[id,p.n])};
-    if(H.ph==='q'){const q=cur();Object.assign(s,{m:H.m,i:H.i,tot:H.order.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.t-(Date.now()-H.start)/1000))});if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''})}
+    if(H.ph==='q'){const q=cur();Object.assign(s,{m:H.m,i:H.i,tot:H.order.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.t-(Date.now()-H.start)/1000))});if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''});if(q.t==='map')s.karte=q.karte||'europa'}
     if(H.ph==='rev'||H.ph==='end'){
-      const r=ranking();s.i=H.i;s.tot=H.order.length;s.sol=sol();
-      s.res={};r.forEach(([id,p],k)=>{s.res[id]=[p.last,p.s,k+1,p.st]});
+      const r=ranking(),q2=cur();s.i=H.i;s.tot=H.order.length;s.sol=sol();
+      s.res={};r.forEach(([id,p],k)=>{s.res[id]=[p.last,p.s,k+1,p.st,q2.t==='map'?p.d:null]});
       s.n=r.length;
     }
     return s;
@@ -271,6 +291,7 @@ function host(){
   function begin(){H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;H.bonus=new Set();const nb=H.order.length>=12?2:1;while(H.bonus.size<nb&&H.order.length>3)H.bonus.add(2+Math.floor(Math.random()*(H.order.length-2)));Object.values(H.players).forEach(p=>{p.s=0;p.last=0;p.pr=0});ask()}
   function tiles(q,rev,cnt){
     const v=H.v;
+    if(q.t==='map')return `<div class="card" style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px"><div id="hm" class="lmap" style="flex:1;min-height:52vh"></div>${rev?`<div style="font-weight:800">${cnt}</div>`:''}</div>`;
     if(q.t==='text')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(q.ok[0])}</div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(40px,6vw,80px)">✎ Antwort eintippen</div>`}</div></div>`;
     if(q.t==='num')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin">${esc(de(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(de(q.min))} … ${esc(de(q.max))}</div><div class="dim">${esc(q.unit||'')}</div>`}</div></div>`;
     const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
@@ -289,6 +310,7 @@ function host(){
     <div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
     <div class="row"><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>
     <div id="tl" style="flex:1;display:flex;flex-direction:column">${tiles(q,false)}</div>`;
+    if(q.t==='map')mkMap(document.getElementById('hm'),q.karte||'europa',{zoom:true});
     bcast();clearInterval(H.timer);
     H.timer=setInterval(()=>{const left=H.t-(Date.now()-H.start)/1000;const fb=document.getElementById('fb'),tm=document.getElementById('tm');if(fb)fb.style.transform=`scaleX(${Math.max(0,left/H.t)})`;const sec=Math.max(0,Math.ceil(left));if(tm&&tm.textContent!=String(sec)){tm.textContent=sec;if(sec<=5&&sec>0)SFX(sec<=3?'tickHi':'tick')}if(left<=0)reveal()},250);
   }
@@ -304,33 +326,55 @@ function host(){
       else if(q.t==='multi'){a.forEach(k=>cnt[k]++);const ok=a.slice().sort().join()===v.ok.join();p.last=ok?base:0;p.st=ok?2:0}
       else if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
       else if(q.t==='text'){const ok=match(a,q.ok);p.last=ok?base:0;p.st=ok?2:0;nums.push([a,ok])}
+      else if(q.t==='map'){const d=targetDist(q,a),tol=q.tol||(q.karte==='welt'?2500:q.karte==='deutschland'?150:600);p.d=Math.round(d);p.last=Math.round(1000*Math.max(0,1-d/tol));p.st=d<=tol*.08?2:p.last?1:0;nums.push([p.n,a,d])}
       else{nums.push([p.n,a]);const d=Math.abs(a-q.ok);p.last=Math.round(1000*Math.max(0,1-d/q.tol));p.st=d<1e-9?2:p.last?1:0}
       p.last*=H.m||1;p.s+=p.last;
     }
     let extra=cnt;
     if(q.t==='text'){const r=nums.filter(x=>x[1]).length,wr=[...new Set(nums.filter(x=>!x[1]).map(x=>x[0].trim()))].slice(0,6);extra=`${r} von ${nums.length} richtig`+(wr.length?' · Auch getippt: '+wr.map(esc).join(', '):'')}
     if(q.t==='num'){nums.sort((x,y)=>Math.abs(x[1]-q.ok)-Math.abs(y[1]-q.ok));extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,a])=>esc(n)+' ('+esc(de(a))+')').join(', '):'Keine Antworten'}
+    if(q.t==='map'){nums.sort((x,y)=>x[2]-y[2]);extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,,d])=>esc(n)+' ('+Math.round(d)+' km)').join(', '):'Keine Antworten';
+      if(nums.length&&q.bonusNah!==false){const best=Object.values(H.players).find(p=>p.n===nums[0][0]);if(best){best.st=2}}}
     document.getElementById('tl').innerHTML=tiles(q,true,extra);
+    if(q.t==='map'){const el=document.getElementById('hm');mkMap(el,q.karte||'europa',{zoom:true}).then(m=>{if(!m)return;
+      if(q.punkt)LF.circleMarker(q.punkt,{radius:11,color:'#0a5',weight:4,fillColor:'#3fd28a',fillOpacity:1}).addTo(m).bindTooltip(esc(q.name||'Ziel'),{permanent:true,direction:'top',className:'tt-ok'});
+      else riverLines(q.fluss).forEach(ln=>LF.polyline(ln,{color:'#00c46a',weight:7,opacity:.95}).addTo(m));
+      if(q.fluss){const ln=riverLines(q.fluss)[0];if(ln)LF.marker(ln[Math.floor(ln.length/2)],{opacity:0}).addTo(m).bindTooltip(esc(q.name||''),{permanent:true,direction:'top',className:'tt-ok'})}
+      nums.forEach(([n,a],k)=>{const c=LF.circleMarker(a,{radius:k<3?8:6,color:'#000',weight:2,fillColor:k===0?'#ffd34d':'#ff8a1f',fillOpacity:1}).addTo(m);if(k<3)c.bindTooltip(esc(n),{permanent:true,direction:'right',className:'tt-pl'})});
+    })}
     const last=H.i===H.order.length-1;
     document.querySelector('.row').innerHTML=`<span class="dim">Lösung: <b>${esc(sol())}</b></span><span class="sp"></span><button type="button" class="btn" data-board>Rangliste <span id="ac">(8)</span></button>`;
     bcast();clearInterval(H.auto);let ac=8;H.auto=setInterval(()=>{ac--;const e=document.getElementById('ac');if(e)e.textContent='('+ac+')';if(ac<=0){clearInterval(H.auto);if(H.ph==='rev'&&document.querySelector('[data-board]'))board()}},1000);
   }
   function board(){clearInterval(H.auto);scene(true);
-    const all=ranking(),r=all.slice(0,5),last=H.i===H.order.length-1,RH=68;
+    const all=ranking(),last=H.i===H.order.length-1,RH=68,TOP=5;
+    const first=H.i===0||!all.some(([,p])=>p.s-p.last>0);
+    const newRank=new Map(all.map(([id],k)=>[id,k+1]));
+    const show=all.filter(([id,p])=>newRank.get(id)<=TOP||(!first&&p.pr&&p.pr<=TOP));
     app.innerHTML=`<div class="top"><span class="chip">Nach Frage <b>${H.i+1}</b> / ${H.order.length}</span></div>
-    <div class="center"><div style="width:100%"><h1 style="font-size:clamp(40px,6vw,72px)">Zwischen<em>stand</em></h1>
-    <div class="rk" id="rk" style="height:${r.length*RH}px">${r.map(([,p],k)=>{const mv=p.pr?p.pr-(k+1):0;
-      return `<div class="it p${k+1}" style="top:${k*RH}px"><span class="pl">${k+1}.</span><span>${esc(p.n)}</span><span class="mv ${mv>0?'up':mv<0?'dn':''}">${mv>0?'▲'+mv:mv<0?'▼'+(-mv):''}</span><span class="sc">${p.last?`<small style="color:var(--ok);font-size:.6em;margin-right:10px">+${p.last}</small>`:''}<span class="cnt-up" data-to="${p.s}" data-from="${p.s-p.last}">${p.s-p.last}</span></span></div>`}).join('')}</div>
-    ${all.length>5?`<p class="dim">Deinen eigenen Platz siehst du auf dem iPad.</p>`:''}
+    <div class="center"><div style="width:100%"><h1 style="font-size:clamp(40px,6vw,72px)">Zwischen<em>stand</em></h1><div id="lead" style="height:34px;font-weight:800;color:#ffd34d;font-size:22px"></div>
+    <div class="rk" id="rk" style="height:${Math.min(TOP,all.length)*RH}px;overflow:hidden">${show.map(([id,p])=>{
+      const st=first?newRank.get(id):(p.pr||TOP+1);
+      return `<div class="it" data-id="${esc(id)}" style="top:${(Math.min(st,TOP+1)-1)*RH}px;${first?'':'opacity:'+(st<=TOP?1:0)+';transform:none'}"><span class="pl">${st<=TOP?st+'.':''}</span><span>${esc(p.n)}</span><span class="mv"></span><span class="sc"><small class="gain" style="color:var(--ok);font-size:.6em;margin-right:10px;opacity:0;transition:opacity .4s">+${p.last}</small><span class="cnt-up">${p.s-p.last}</span></span></div>`}).join('')}</div>
+    ${all.length>TOP?`<p class="dim">Deinen eigenen Platz siehst du auf dem iPad.</p>`:''}
     <button type="button" class="btn" data-next>${last?'Siegerehrung':'Nächste Frage'}</button></div></div>`;
-    const its=[...document.querySelectorAll('#rk .it')];
-    if(its.length>2)SFX('drum');
-    its.slice().reverse().forEach((el,j)=>setTimeout(()=>{
-      el.classList.add('in');el.style.transform='translateX(0)';
-      const k=its.length-1-j;SFX(k===0?'fanfare':k<3?'rankUp':'whoosh');
-      const c=el.querySelector('.cnt-up'),a=+c.dataset.from,b=+c.dataset.to,t0=performance.now();
-      const run=t=>{const f=Math.min(1,(t-t0)/700);c.textContent=Math.round(a+(b-a)*f);if(f<1)requestAnimationFrame(run)};requestAnimationFrame(run);
-    },400+j*(j>=its.length-3?900:450)));
+    const el=id=>document.querySelector(`#rk .it[data-id="${CSS.escape(id)}"]`);
+    const count=()=>show.forEach(([id,p])=>{const e=el(id);if(!e)return;const c=e.querySelector('.cnt-up'),a=p.s-p.last,b=p.s,t0=performance.now();if(p.last)e.querySelector('.gain').style.opacity=1;
+      const run=t=>{const f=Math.min(1,(t-t0)/800);c.textContent=Math.round(a+(b-a)*f);if(f<1)requestAnimationFrame(run)};requestAnimationFrame(run)});
+    if(first){
+      const its=show.map(([id])=>el(id));if(its.length>2)SFX('drum');
+      its.forEach((e,k)=>{if(k<3)e.classList.add('p'+(k+1))});its.slice().reverse().forEach((e,j)=>setTimeout(()=>{e.classList.add('in');e.style.transform='translateX(0)';const k=its.length-1-j;SFX(k===0?'fanfare':k<3?'rankUp':'whoosh')},400+j*(j>=its.length-3?800:400)));
+      setTimeout(count,400+its.length*700);return;
+    }
+    setTimeout(count,700);
+    setTimeout(()=>{let up=false;
+      show.forEach(([id,p])=>{const e=el(id);if(!e)return;const nr=newRank.get(id),mv=(p.pr||TOP+1)-nr;
+        e.style.top=(Math.min(nr,TOP+1)-1)*RH+'px';e.style.opacity=nr<=TOP?1:0;e.style.transition='top .9s cubic-bezier(.3,1.3,.5,1),opacity .6s';
+        e.querySelector('.pl').textContent=nr<=TOP?nr+'.':'';const m=e.querySelector('.mv');m.className='mv '+(mv>0?'up':mv<0?'dn':'');m.textContent=mv>0?'▲'+mv:mv<0?'▼'+(-mv):'';
+        e.classList.toggle('p1',nr===1);e.classList.toggle('p2',nr===2);e.classList.toggle('p3',nr===3);if(mv>0)up=true});
+      SFX(up?'rankUp':'whoosh');
+      const leader=all[0];if(leader&&leader[1].pr&&leader[1].pr!==1){document.getElementById('lead').textContent='Neue Führung: '+leader[1].n+'!';setTimeout(()=>SFX('fanfare'),500)}
+    },1900);
   }
   function next(){if(H.i<H.order.length-1){H.i++;ask()}else end()}
   function end(){
@@ -483,6 +527,8 @@ function player(){
       const head=`<div class="top"><span class="chip">Frage <b>${(s.i|0)+1}</b> / ${s.tot|0}</span>${s.m>1?'<span class="chip x3c">3× PUNKTE</span>':''}<span class="sp"></span><span class="chip">${esc(name)}</span></div>
       <p style="font-weight:800;font-size:20px;margin:0 0 6px">${esc(s.q||'')}</p>`;
       const hints={multi:'Alle richtigen antippen, dann abschicken.',order:'Tippe in der richtigen Reihenfolge.'};
+      if(s.t==='map'){app.innerHTML=head+`<p class="dim small" style="margin:0 0 8px">Tippe auf die Karte, um deinen Punkt zu setzen. Du kannst ihn verschieben und zoomen.</p><div id="pm" class="lmap" style="height:58vh"></div><button type="button" class="btn" data-send style="width:100%;margin-top:10px" disabled>Abschicken</button>`;
+        P.mp=null;mkMap(document.getElementById('pm'),s.karte,{zoom:true}).then(m=>{if(!m)return;let mk=null;m.on('click',e=>{if(P.picked!==null)return;P.mp=[+e.latlng.lat.toFixed(3),+e.latlng.lng.toFixed(3)];if(mk)mk.setLatLng(e.latlng);else mk=LF.circleMarker(e.latlng,{radius:10,color:'#000',weight:3,fillColor:'#ff8a1f',fillOpacity:1}).addTo(m);SFX('tap');const b=app.querySelector('[data-send]');if(b)b.disabled=false})});return;}
       if(s.t==='text'){app.innerHTML=head+`<form class="card" id="tf" style="margin-top:10px" autocomplete="off"><input class="f" id="ti" maxlength="40" placeholder="Deine Antwort" aria-label="Antwort" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
         document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('ti').value.trim();if(v&&P.picked===null)submit(v)});return;}
       if(s.t==='num'){const mn=+s.min||0,mx=+s.max||10,st=+s.step||1;
@@ -495,11 +541,12 @@ function player(){
       return;}
     if(s.ph==='rev'||s.ph==='end'){
       const r=s.res&&s.res[P.id];if(!r)return wait('Runde vorbei','Nächste Frage abwarten.');
-      const [pts,sum,rank,st]=r;
+      const [pts,sum,rank,st,km]=r;
       if(s.ph==='end'){if((rank|0)<=3)SFX('fanfare');return wait(`Platz ${rank|0}`,`von ${s.n|0} · ${sum|0} Punkte. Super gespielt, ${esc(name)}!`)}
       SFX(st>0?'right':'wrong');const lab={'2':['good','Richtig!'],'1':['good','Fast!'],'0':['badc','Falsch'],'-1':['badc','Zu spät']}[String(st)]||['badc','Falsch'];
+      if(km!=null&&st>=0)lab[1]=['Daneben','Nah dran!','Volltreffer!'][st];
       scene(true);app.innerHTML=`<div class="center"><div class="card"><div class="big ${lab[0]}">${lab[1]}</div>
-      <p style="font-size:22px;font-weight:800">+${pts|0} Punkte</p><p>Lösung: <b>${esc(s.sol||'')}</b></p>
+      <p style="font-size:22px;font-weight:800">+${pts|0} Punkte</p><p>Lösung: <b>${esc(s.sol||'')}</b>${km!=null?` · Du warst <b>${km|0} km</b> entfernt`:''}</p>
       <p class="dim">Gesamt ${sum|0} Punkte · Platz ${rank|0} von ${s.n|0}</p></div></div>`;
     }
   }
@@ -512,6 +559,7 @@ function player(){
     if(P.picked!==null)return;
     if(e.target.closest('[data-send]')){
       if(P.t==='num')return submit(+document.getElementById('nr').value);
+      if(P.t==='map'&&P.mp)return submit(P.mp);
       if(P.t==='multi'&&P.sel.length)return submit(P.sel.slice());return;}
     if(e.target.closest('[data-reset]')){P.sel=[];app.querySelectorAll('[data-a]').forEach(x=>{x.classList.remove('pick');x.querySelector('.k').textContent=L[+x.dataset.a]});return}
     const b=e.target.closest('[data-a]');if(!b)return;const k=+b.dataset.a;
