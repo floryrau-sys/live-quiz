@@ -149,7 +149,7 @@ function connect(i){
 }
 const scene=(on,t)=>{document.body.classList.toggle('scene',on);document.body.classList.toggle('title',!!t)};
 const LF=window.L;
-const VIEWS={europa:[[35,-12],[70,42]],welt:[[-55,-165],[75,185]],deutschland:[[47.2,5.8],[55.1,15.1]],afrika:[[-35,-19],[37,52]],asien:[[-10,25],[75,150]],amerika:[[-56,-165],[72,-30]]};
+const VIEWS={europa:[[34,-25],[71,50]],welt:[[-58,-180],[83,180]],deutschland:[[47.2,5.8],[55.1,15.1]],afrika:[[-36,-26],[38,58]],asien:[[-10,25],[75,150]],amerika:[[-56,-170],[80,-20]]};
 let GEO=null;const geo=async()=>{if(!GEO){const r=await fetch('lib/karte.json');GEO=await r.json()}return GEO};
 async function mkMap(el,view,opt={}){const g=await geo();if(!document.body.contains(el))return null;
   const m=LF.map(el,{attributionControl:false,zoomSnap:.25,minZoom:1,maxZoom:10,worldCopyJump:false,zoomControl:!!opt.zoom,tap:true});
@@ -160,7 +160,9 @@ async function mkMap(el,view,opt={}){const g=await geo();if(!document.body.conta
 function kmDist(a,b){const R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
 function segDist(p,a,b){const k=Math.cos(p[0]*Math.PI/180),P=[p[1]*k*111.32,p[0]*110.57],A=[a[1]*k*111.32,a[0]*110.57],B=[b[1]*k*111.32,b[0]*110.57],dx=B[0]-A[0],dy=B[1]-A[1],l=dx*dx+dy*dy;let u=l?((P[0]-A[0])*dx+(P[1]-A[1])*dy)/l:0;u=Math.max(0,Math.min(1,u));return Math.hypot(P[0]-A[0]-u*dx,P[1]-A[1]-u*dy)}
 function riverLines(names){const n=[].concat(names);const out=[];for(const f of GEO.rivers.features){if(!n.includes(f.properties.name))continue;const g=f.geometry,cs=g.type==='LineString'?[g.coordinates]:g.coordinates;cs.forEach(c=>out.push(c.map(([x,y])=>[y,x])))}return out}
-function targetDist(q,pt){if(q.punkt)return kmDist(pt,q.punkt);let d=1e9;for(const ln of riverLines(q.fluss))for(let i=1;i<ln.length;i++)d=Math.min(d,segDist(pt,ln[i-1],ln[i]));return d}
+function tPts(q){return q.punkte||(q.punkt?[q.punkt]:null)}
+function tLines(q){if(q.linie)return typeof q.linie[0][0]==='number'?[q.linie]:q.linie;return riverLines(q.fluss)}
+function targetDist(q,pt){let d=1e9;const ps=tPts(q);if(ps)for(const x of ps)d=Math.min(d,kmDist(pt,x));else for(const ln of tLines(q))for(let i=1;i<ln.length;i++)d=Math.min(d,segDist(pt,ln[i-1],ln[i]));return Math.max(0,d-(q.r||0))}
 const CREWS=[['Crew Orange','#ff8a1f'],['Crew Türkis','#16b3a4'],['Crew Pink','#e83d6b'],['Crew Blau','#3b78e7']];
 const AVN=36;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
 const APP=['ZACK','!'];const LOGO=APP[0]+'<em>'+APP[1]+'</em>';document.title=APP.join('');
@@ -390,12 +392,12 @@ function host(){
     if(q.t==='text'){const r=nums.filter(x=>x[1]).length,wr=[...new Set(nums.filter(x=>!x[1]).map(x=>x[0].trim()))].slice(0,6);extra=`${r} von ${nums.length} richtig`+(wr.length?' · Auch getippt: '+wr.map(esc).join(', '):'')}
     if(q.t==='num'){nums.sort((x,y)=>Math.abs(x[1]-q.ok)-Math.abs(y[1]-q.ok));extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,a])=>esc(n)+' ('+esc(de(a))+')').join(', '):'Keine Antworten'}
     if(q.t==='map'){nums.sort((x,y)=>x[2]-y[2]);extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,,d])=>esc(n)+' ('+Math.round(d)+' km)').join(', '):'Keine Antworten';
-      if(nums.length&&q.bonusNah!==false){const best=Object.values(H.players).find(p=>p.n===nums[0][0]);if(best){best.st=2}}}
+      if(nums.length&&q.bonusNah!==false){const best=Object.values(H.players).find(p=>p.n===nums[0][0]);if(best&&best.last>0){best.st=2}}}
     document.getElementById('tl').innerHTML=tiles(q,true,extra);
     if(q.t==='map'){const el=document.getElementById('hm');mkMap(el,q.karte||'europa',{zoom:true}).then(m=>{if(!m)return;
-      if(q.punkt)LF.circleMarker(q.punkt,{radius:11,color:'#0a5',weight:4,fillColor:'#3fd28a',fillOpacity:1}).addTo(m).bindTooltip(esc(q.name||'Ziel'),{permanent:true,direction:'top',className:'tt-ok'});
-      else riverLines(q.fluss).forEach(ln=>LF.polyline(ln,{color:'#00c46a',weight:7,opacity:.95}).addTo(m));
-      if(q.fluss){const ln=riverLines(q.fluss)[0];if(ln)LF.marker(ln[Math.floor(ln.length/2)],{opacity:0}).addTo(m).bindTooltip(esc(q.name||''),{permanent:true,direction:'top',className:'tt-ok'})}
+      const tp=tPts(q);
+      if(tp)tp.forEach((x,k)=>{const c=q.r?LF.circle(x,{radius:q.r*1000,color:'#0a5',weight:2,fillColor:'#3fd28a',fillOpacity:.45}).addTo(m):LF.circleMarker(x,{radius:11,color:'#0a5',weight:4,fillColor:'#3fd28a',fillOpacity:1}).addTo(m);if(!k)c.bindTooltip(esc(q.name||'Ziel'),{permanent:true,direction:'top',className:'tt-ok'})});
+      else{const ls=tLines(q);ls.forEach(ln=>LF.polyline(ln,{color:'#00c46a',weight:7,opacity:.95}).addTo(m));const ln=ls[0];if(ln)LF.marker(ln[Math.floor(ln.length/2)],{opacity:0}).addTo(m).bindTooltip(esc(q.name||''),{permanent:true,direction:'top',className:'tt-ok'})}
       nums.forEach(([n,a],k)=>{const c=LF.circleMarker(a,{radius:k<3?8:6,color:'#000',weight:2,fillColor:k===0?'#ffd34d':'#ff8a1f',fillOpacity:1}).addTo(m);if(k<3)c.bindTooltip(esc(n),{permanent:true,direction:'right',className:'tt-pl'})});
     })}
     const last=H.i===H.order.length-1;

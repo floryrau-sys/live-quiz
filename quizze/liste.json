@@ -11,7 +11,22 @@
  },
  {
   "id": "topo-welt",
-  "titel": "Topographie Welt",
+  "titel": "Topographie Welt (alle Begriffe)",
+  "fach": "Geographie · Klasse 10"
+ },
+ {
+  "id": "topo-welt-meere",
+  "titel": "Topographie Welt: Ozeane, Meere, Meerengen",
+  "fach": "Geographie · Klasse 10"
+ },
+ {
+  "id": "topo-welt-inseln",
+  "titel": "Topographie Welt: Halbinseln und Inseln",
+  "fach": "Geographie · Klasse 10"
+ },
+ {
+  "id": "topo-welt-gebirge",
+  "titel": "Topographie Welt: Gebirge und Flüsse",
   "fach": "Geographie · Klasse 10"
  }
 ]

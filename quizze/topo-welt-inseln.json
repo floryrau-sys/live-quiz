@@ -1,0 +1,743 @@
+{
+ "titel": "Topographie Welt: Halbinseln und Inseln",
+ "fach": "Geographie · Klasse 10",
+ "fragen": [
+  {
+   "t": "map",
+   "q": "Zeige die Skandinavische Halbinsel!",
+   "karte": "europa",
+   "name": "Skandinavische Halbinsel",
+   "tol": 600,
+   "thema": "Halbinseln",
+   "r": 250,
+   "punkte": [
+    [
+     61,
+     10
+    ],
+    [
+     64.5,
+     15.5
+    ],
+    [
+     68,
+     20
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Kola!",
+   "karte": "europa",
+   "name": "Kola",
+   "tol": 500,
+   "thema": "Halbinseln",
+   "r": 150,
+   "punkt": [
+    67.8,
+    36
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Jütland!",
+   "karte": "europa",
+   "name": "Jütland",
+   "tol": 400,
+   "thema": "Halbinseln",
+   "r": 80,
+   "punkt": [
+    56,
+    9.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Iberische Halbinsel!",
+   "karte": "europa",
+   "name": "Iberische Halbinsel",
+   "tol": 600,
+   "thema": "Halbinseln",
+   "r": 380,
+   "punkt": [
+    40,
+    -4
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Apenninenhalbinsel!",
+   "karte": "europa",
+   "name": "Apenninenhalbinsel",
+   "tol": 500,
+   "thema": "Halbinseln",
+   "r": 120,
+   "punkte": [
+    [
+     44,
+     11
+    ],
+    [
+     42,
+     13
+    ],
+    [
+     40,
+     16
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Balkanhalbinsel!",
+   "karte": "europa",
+   "name": "Balkanhalbinsel",
+   "tol": 600,
+   "thema": "Halbinseln",
+   "r": 250,
+   "punkte": [
+    [
+     42.5,
+     21.5
+    ],
+    [
+     39.5,
+     22
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Bretagne!",
+   "karte": "europa",
+   "name": "Bretagne",
+   "tol": 400,
+   "thema": "Halbinseln",
+   "r": 90,
+   "punkt": [
+    48.2,
+    -3.1
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Krim!",
+   "karte": "europa",
+   "name": "Krim",
+   "tol": 400,
+   "thema": "Halbinseln",
+   "r": 90,
+   "punkt": [
+    45.2,
+    34.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Alaska!",
+   "karte": "amerika",
+   "name": "Alaska",
+   "tol": 1200,
+   "thema": "Halbinseln",
+   "r": 500,
+   "punkt": [
+    64,
+    -152
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Niederkalifornien!",
+   "karte": "amerika",
+   "name": "Niederkalifornien",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 120,
+   "punkte": [
+    [
+     30,
+     -115.5
+    ],
+    [
+     26,
+     -112
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Florida!",
+   "karte": "amerika",
+   "name": "Florida",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    28,
+    -81.6
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Labrador!",
+   "karte": "amerika",
+   "name": "Labrador",
+   "tol": 1000,
+   "thema": "Halbinseln",
+   "r": 450,
+   "punkt": [
+    54,
+    -65
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Neuschottland!",
+   "karte": "amerika",
+   "name": "Neuschottland",
+   "tol": 800,
+   "thema": "Halbinseln",
+   "r": 120,
+   "punkt": [
+    45,
+    -63.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Yucatán!",
+   "karte": "amerika",
+   "name": "Yucatán",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    19.5,
+    -89
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Somali-Halbinsel!",
+   "karte": "afrika",
+   "name": "Somalia",
+   "tol": 1000,
+   "thema": "Halbinseln",
+   "r": 350,
+   "punkt": [
+    8,
+    47
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Arabische Halbinsel!",
+   "karte": "asien",
+   "name": "Arabische Halbinsel",
+   "tol": 1200,
+   "thema": "Halbinseln",
+   "r": 800,
+   "punkt": [
+    23,
+    46
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Vorderindien!",
+   "karte": "asien",
+   "name": "Vorderindien",
+   "tol": 1200,
+   "thema": "Halbinseln",
+   "r": 700,
+   "punkt": [
+    18,
+    78
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Hinterindien!",
+   "karte": "asien",
+   "name": "Hinterindien",
+   "tol": 1100,
+   "thema": "Halbinseln",
+   "r": 500,
+   "punkt": [
+    15,
+    102
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Malakka!",
+   "karte": "asien",
+   "name": "Malakka",
+   "tol": 800,
+   "thema": "Halbinseln",
+   "r": 180,
+   "punkt": [
+    4,
+    101.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Sinai!",
+   "karte": "asien",
+   "name": "Sinai",
+   "tol": 700,
+   "thema": "Halbinseln",
+   "r": 100,
+   "punkt": [
+    29.5,
+    33.8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kamtschatka!",
+   "karte": "welt",
+   "name": "Kamtschatka",
+   "tol": 1800,
+   "thema": "Halbinseln",
+   "r": 250,
+   "punkt": [
+    56,
+    159
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Korea!",
+   "karte": "asien",
+   "name": "Korea",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    37,
+    127.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Island!",
+   "karte": "europa",
+   "name": "Island",
+   "tol": 500,
+   "thema": "Inseln",
+   "r": 170,
+   "punkt": [
+    65,
+    -18.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Irland!",
+   "karte": "europa",
+   "name": "Irland",
+   "tol": 500,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    53.3,
+    -8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Großbritannien!",
+   "karte": "europa",
+   "name": "Großbritannien",
+   "tol": 500,
+   "thema": "Inseln",
+   "r": 150,
+   "punkte": [
+    [
+     52.5,
+     -1.5
+    ],
+    [
+     55.5,
+     -3.5
+    ],
+    [
+     57.5,
+     -4.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Balearen!",
+   "karte": "europa",
+   "name": "Balearen",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 90,
+   "punkt": [
+    39.6,
+    2.9
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Korsika!",
+   "karte": "europa",
+   "name": "Korsika",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 50,
+   "punkt": [
+    42.15,
+    9.1
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sardinien!",
+   "karte": "europa",
+   "name": "Sardinien",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 90,
+   "punkt": [
+    40.05,
+    9.05
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sizilien!",
+   "karte": "europa",
+   "name": "Sizilien",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 90,
+   "punkt": [
+    37.55,
+    14.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Malta!",
+   "karte": "europa",
+   "name": "Malta",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 15,
+   "punkt": [
+    35.9,
+    14.4
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Zypern!",
+   "karte": "europa",
+   "name": "Zypern",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 70,
+   "punkt": [
+    35.0,
+    33.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kreta!",
+   "karte": "europa",
+   "name": "Kreta",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 80,
+   "punkt": [
+    35.25,
+    24.9
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Kapverden!",
+   "karte": "afrika",
+   "name": "Kapverden",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    15.5,
+    -23.8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Madagaskar!",
+   "karte": "afrika",
+   "name": "Madagaskar",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 350,
+   "punkt": [
+    -19,
+    46.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sansibar!",
+   "karte": "afrika",
+   "name": "Sansibar",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 40,
+   "punkt": [
+    -6.1,
+    39.35
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Seychellen!",
+   "karte": "afrika",
+   "name": "Seychellen",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 80,
+   "punkt": [
+    -4.6,
+    55.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Japanischen Inseln!",
+   "karte": "asien",
+   "name": "Japanische Inseln",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 200,
+   "punkte": [
+    [
+     36,
+     138.5
+    ],
+    [
+     43.5,
+     142.8
+    ],
+    [
+     33,
+     131
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sachalin!",
+   "karte": "asien",
+   "name": "Sachalin",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 200,
+   "punkt": [
+    50,
+    142.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Taiwan!",
+   "karte": "asien",
+   "name": "Taiwan",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 100,
+   "punkt": [
+    23.7,
+    121
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Philippinen!",
+   "karte": "asien",
+   "name": "Philippinen",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 450,
+   "punkt": [
+    12,
+    122.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sri Lanka!",
+   "karte": "asien",
+   "name": "Sri Lanka",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 110,
+   "punkt": [
+    7.8,
+    80.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Borneo!",
+   "karte": "asien",
+   "name": "Borneo",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 500,
+   "punkt": [
+    0.8,
+    114
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sumatra!",
+   "karte": "asien",
+   "name": "Sumatra",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 250,
+   "punkte": [
+    [
+     2,
+     99
+    ],
+    [
+     -2,
+     102.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Java!",
+   "karte": "asien",
+   "name": "Java",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 180,
+   "punkt": [
+    -7.3,
+    110
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Grönland!",
+   "karte": "amerika",
+   "name": "Grönland",
+   "tol": 1200,
+   "thema": "Inseln",
+   "r": 500,
+   "punkte": [
+    [
+     74,
+     -40
+    ],
+    [
+     66,
+     -45
+    ],
+    [
+     80,
+     -45
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Baffininsel!",
+   "karte": "amerika",
+   "name": "Baffininsel",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 350,
+   "punkt": [
+    69,
+    -72
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Neufundland!",
+   "karte": "amerika",
+   "name": "Neufundland",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 170,
+   "punkt": [
+    48.8,
+    -56
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kuba!",
+   "karte": "amerika",
+   "name": "Kuba",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 120,
+   "punkte": [
+    [
+     22.4,
+     -81
+    ],
+    [
+     21.2,
+     -77
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Jamaika!",
+   "karte": "amerika",
+   "name": "Jamaika",
+   "tol": 700,
+   "thema": "Inseln",
+   "r": 60,
+   "punkt": [
+    18.1,
+    -77.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Hispaniola!",
+   "karte": "amerika",
+   "name": "Hispaniola",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    19,
+    -71
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Hawaii!",
+   "karte": "welt",
+   "name": "Hawaii",
+   "tol": 2000,
+   "thema": "Inseln",
+   "r": 250,
+   "punkt": [
+    20.5,
+    -157
+   ]
+  }
+ ]
+}

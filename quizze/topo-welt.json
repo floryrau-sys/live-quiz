@@ -4,136 +4,2004 @@
  "fragen": [
   {
    "t": "map",
-   "q": "Zeige den Nil!",
+   "q": "Zeige den Atlantischen Ozean!",
    "karte": "welt",
-   "fluss": "Nile",
-   "name": "Nil"
+   "name": "Atlantischer Ozean",
+   "tol": 2500,
+   "thema": "Ozeane",
+   "r": 1300,
+   "punkte": [
+    [
+     30,
+     -40
+    ],
+    [
+     0,
+     -25
+    ],
+    [
+     -30,
+     -15
+    ],
+    [
+     45,
+     -30
+    ]
+   ]
   },
   {
    "t": "map",
-   "q": "Zeige den Amazonas!",
+   "q": "Zeige den Pazifischen Ozean!",
    "karte": "welt",
-   "fluss": "Amazonas",
-   "name": "Amazonas"
+   "name": "Pazifischer Ozean",
+   "tol": 2500,
+   "thema": "Ozeane",
+   "r": 1800,
+   "punkte": [
+    [
+     20,
+     -150
+    ],
+    [
+     -20,
+     -130
+    ],
+    [
+     10,
+     165
+    ],
+    [
+     -30,
+     -100
+    ],
+    [
+     35,
+     170
+    ]
+   ]
   },
   {
    "t": "map",
-   "q": "Zeige den Mississippi!",
+   "q": "Zeige den Indischen Ozean!",
    "karte": "welt",
-   "fluss": "Mississippi",
-   "name": "Mississippi"
+   "name": "Indischer Ozean",
+   "tol": 2500,
+   "thema": "Ozeane",
+   "r": 1400,
+   "punkte": [
+    [
+     -15,
+     75
+    ],
+    [
+     -35,
+     90
+    ],
+    [
+     -5,
+     65
+    ]
+   ]
   },
   {
    "t": "map",
-   "q": "Zeige den Jangtsekiang!",
+   "q": "Zeige den Arktischen Ozean (Nordpolarmeer)!",
    "karte": "welt",
-   "fluss": "Yangtze",
-   "name": "Jangtsekiang"
+   "name": "Arktischer Ozean",
+   "tol": 2000,
+   "thema": "Ozeane",
+   "r": 700,
+   "punkte": [
+    [
+     80,
+     30
+    ],
+    [
+     78,
+     140
+    ],
+    [
+     77,
+     -160
+    ],
+    [
+     85,
+     -90
+    ]
+   ]
   },
   {
    "t": "map",
-   "q": "Zeige den Ganges!",
-   "karte": "welt",
-   "fluss": "Ganges",
-   "name": "Ganges"
+   "q": "Zeige die Nordsee!",
+   "karte": "europa",
+   "name": "Nordsee",
+   "tol": 500,
+   "thema": "Meere",
+   "r": 250,
+   "punkt": [
+    56,
+    3
+   ]
   },
   {
    "t": "map",
-   "q": "Zeige den Kongo!",
-   "karte": "welt",
-   "fluss": "Congo",
-   "name": "Kongo"
+   "q": "Zeige die Ostsee!",
+   "karte": "europa",
+   "name": "Ostsee",
+   "tol": 500,
+   "thema": "Meere",
+   "r": 150,
+   "punkte": [
+    [
+     55.5,
+     17
+    ],
+    [
+     59.5,
+     20
+    ],
+    [
+     63,
+     20
+    ]
+   ]
   },
   {
    "t": "map",
-   "q": "Zeige den Niger!",
-   "karte": "welt",
-   "fluss": "Niger",
-   "name": "Niger"
+   "q": "Zeige das Mittelmeer!",
+   "karte": "europa",
+   "name": "Mittelmeer",
+   "tol": 600,
+   "thema": "Meere",
+   "r": 350,
+   "punkte": [
+    [
+     38,
+     5
+    ],
+    [
+     35,
+     18
+    ],
+    [
+     34,
+     28
+    ]
+   ]
   },
   {
    "t": "map",
-   "q": "Zeige den Mekong!",
+   "q": "Zeige das Schwarze Meer!",
+   "karte": "europa",
+   "name": "Schwarzes Meer",
+   "tol": 500,
+   "thema": "Meere",
+   "r": 280,
+   "punkt": [
+    43.3,
+    34
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Adria!",
+   "karte": "europa",
+   "name": "Adria",
+   "tol": 400,
+   "thema": "Meere",
+   "r": 120,
+   "punkt": [
+    43,
+    15.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Ägäische Meer!",
+   "karte": "europa",
+   "name": "Ägäisches Meer",
+   "tol": 400,
+   "thema": "Meere",
+   "r": 130,
+   "punkt": [
+    38.5,
+    25
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Europäische Nordmeer!",
+   "karte": "europa",
+   "name": "Europäisches Nordmeer",
+   "tol": 700,
+   "thema": "Meere",
+   "r": 450,
+   "punkt": [
+    68,
+    0
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Karibische Meer!",
+   "karte": "amerika",
+   "name": "Karibisches Meer",
+   "tol": 1200,
+   "thema": "Meere",
+   "r": 600,
+   "punkt": [
+    15,
+    -75
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Golf von Mexiko!",
+   "karte": "amerika",
+   "name": "Golf von Mexiko",
+   "tol": 1000,
+   "thema": "Meere",
+   "r": 450,
+   "punkt": [
+    25,
+    -90
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Labradorsee!",
+   "karte": "amerika",
+   "name": "Labradorsee",
+   "tol": 1000,
+   "thema": "Meere",
+   "r": 400,
+   "punkt": [
+    58,
+    -55
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Hudson Bay!",
+   "karte": "amerika",
+   "name": "Hudson Bay",
+   "tol": 1000,
+   "thema": "Meere",
+   "r": 450,
+   "punkt": [
+    60,
+    -85
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Beringmeer!",
    "karte": "welt",
-   "fluss": "Mekong",
-   "name": "Mekong"
+   "name": "Beringmeer",
+   "tol": 2000,
+   "thema": "Meere",
+   "r": 550,
+   "punkte": [
+    [
+     58,
+     -175
+    ],
+    [
+     58,
+     177
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Rote Meer!",
+   "karte": "asien",
+   "name": "Rotes Meer",
+   "tol": 900,
+   "thema": "Meere",
+   "r": 300,
+   "punkt": [
+    21,
+    38
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Arabische Meer!",
+   "karte": "asien",
+   "name": "Arabisches Meer",
+   "tol": 1200,
+   "thema": "Meere",
+   "r": 550,
+   "punkt": [
+    15,
+    63
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Golf von Bengalen!",
+   "karte": "asien",
+   "name": "Golf von Bengalen",
+   "tol": 1100,
+   "thema": "Meere",
+   "r": 450,
+   "punkt": [
+    15,
+    88
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Ostchinesische Meer!",
+   "karte": "asien",
+   "name": "Ostchinesisches Meer",
+   "tol": 1000,
+   "thema": "Meere",
+   "r": 300,
+   "punkt": [
+    29,
+    125
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Südchinesische Meer!",
+   "karte": "asien",
+   "name": "Südchinesisches Meer",
+   "tol": 1100,
+   "thema": "Meere",
+   "r": 500,
+   "punkt": [
+    13,
+    114
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Japanische Meer!",
+   "karte": "asien",
+   "name": "Japanisches Meer",
+   "tol": 1000,
+   "thema": "Meere",
+   "r": 350,
+   "punkt": [
+    40,
+    135
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Ochotskische Meer!",
+   "karte": "welt",
+   "name": "Ochotskisches Meer",
+   "tol": 2000,
+   "thema": "Meere",
+   "r": 450,
+   "punkt": [
+    53,
+    149
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Straße von Dover!",
+   "karte": "europa",
+   "name": "Straße von Dover",
+   "tol": 300,
+   "thema": "Meerengen und Kanäle",
+   "r": 20,
+   "punkt": [
+    51.0,
+    1.45
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Straße von Gibraltar!",
+   "karte": "europa",
+   "name": "Straße von Gibraltar",
+   "tol": 300,
+   "thema": "Meerengen und Kanäle",
+   "r": 15,
+   "punkt": [
+    35.95,
+    -5.6
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Bosporus!",
+   "karte": "europa",
+   "name": "Bosporus",
+   "tol": 250,
+   "thema": "Meerengen und Kanäle",
+   "r": 15,
+   "punkt": [
+    41.12,
+    29.07
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Dardanellen!",
+   "karte": "europa",
+   "name": "Dardanellen",
+   "tol": 250,
+   "thema": "Meerengen und Kanäle",
+   "r": 25,
+   "punkt": [
+    40.2,
+    26.4
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Meerenge Bab al-Mandab!",
+   "karte": "asien",
+   "name": "Bab al-Mandab",
+   "tol": 700,
+   "thema": "Meerengen und Kanäle",
+   "r": 25,
+   "punkt": [
+    12.6,
+    43.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Straße von Hormus!",
+   "karte": "asien",
+   "name": "Straße von Hormus",
+   "tol": 700,
+   "thema": "Meerengen und Kanäle",
+   "r": 35,
+   "punkt": [
+    26.6,
+    56.4
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Beringstraße!",
+   "karte": "welt",
+   "name": "Beringstraße",
+   "tol": 1500,
+   "thema": "Meerengen und Kanäle",
+   "r": 50,
+   "punkt": [
+    65.8,
+    -168.9
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Nord-Ostsee-Kanal!",
+   "karte": "deutschland",
+   "name": "Nord-Ostsee-Kanal",
+   "linie": [
+    [
+     53.89,
+     9.14
+    ],
+    [
+     54.08,
+     9.4
+    ],
+    [
+     54.3,
+     9.66
+    ],
+    [
+     54.36,
+     10.14
+    ]
+   ],
+   "tol": 150,
+   "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Suezkanal!",
+   "karte": "asien",
+   "name": "Suezkanal",
+   "linie": [
+    [
+     31.27,
+     32.3
+    ],
+    [
+     30.6,
+     32.3
+    ],
+    [
+     30.0,
+     32.55
+    ]
+   ],
+   "tol": 700,
+   "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Panamakanal!",
+   "karte": "amerika",
+   "name": "Panamakanal",
+   "linie": [
+    [
+     9.35,
+     -79.92
+    ],
+    [
+     9.1,
+     -79.7
+    ],
+    [
+     8.9,
+     -79.55
+    ]
+   ],
+   "tol": 900,
+   "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Skandinavische Halbinsel!",
+   "karte": "europa",
+   "name": "Skandinavische Halbinsel",
+   "tol": 600,
+   "thema": "Halbinseln",
+   "r": 250,
+   "punkte": [
+    [
+     61,
+     10
+    ],
+    [
+     64.5,
+     15.5
+    ],
+    [
+     68,
+     20
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Kola!",
+   "karte": "europa",
+   "name": "Kola",
+   "tol": 500,
+   "thema": "Halbinseln",
+   "r": 150,
+   "punkt": [
+    67.8,
+    36
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Jütland!",
+   "karte": "europa",
+   "name": "Jütland",
+   "tol": 400,
+   "thema": "Halbinseln",
+   "r": 80,
+   "punkt": [
+    56,
+    9.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Iberische Halbinsel!",
+   "karte": "europa",
+   "name": "Iberische Halbinsel",
+   "tol": 600,
+   "thema": "Halbinseln",
+   "r": 380,
+   "punkt": [
+    40,
+    -4
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Apenninenhalbinsel!",
+   "karte": "europa",
+   "name": "Apenninenhalbinsel",
+   "tol": 500,
+   "thema": "Halbinseln",
+   "r": 120,
+   "punkte": [
+    [
+     44,
+     11
+    ],
+    [
+     42,
+     13
+    ],
+    [
+     40,
+     16
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Balkanhalbinsel!",
+   "karte": "europa",
+   "name": "Balkanhalbinsel",
+   "tol": 600,
+   "thema": "Halbinseln",
+   "r": 250,
+   "punkte": [
+    [
+     42.5,
+     21.5
+    ],
+    [
+     39.5,
+     22
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Bretagne!",
+   "karte": "europa",
+   "name": "Bretagne",
+   "tol": 400,
+   "thema": "Halbinseln",
+   "r": 90,
+   "punkt": [
+    48.2,
+    -3.1
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Krim!",
+   "karte": "europa",
+   "name": "Krim",
+   "tol": 400,
+   "thema": "Halbinseln",
+   "r": 90,
+   "punkt": [
+    45.2,
+    34.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Alaska!",
+   "karte": "amerika",
+   "name": "Alaska",
+   "tol": 1200,
+   "thema": "Halbinseln",
+   "r": 500,
+   "punkt": [
+    64,
+    -152
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Niederkalifornien!",
+   "karte": "amerika",
+   "name": "Niederkalifornien",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 120,
+   "punkte": [
+    [
+     30,
+     -115.5
+    ],
+    [
+     26,
+     -112
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Florida!",
+   "karte": "amerika",
+   "name": "Florida",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    28,
+    -81.6
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Labrador!",
+   "karte": "amerika",
+   "name": "Labrador",
+   "tol": 1000,
+   "thema": "Halbinseln",
+   "r": 450,
+   "punkt": [
+    54,
+    -65
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Neuschottland!",
+   "karte": "amerika",
+   "name": "Neuschottland",
+   "tol": 800,
+   "thema": "Halbinseln",
+   "r": 120,
+   "punkt": [
+    45,
+    -63.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Yucatán!",
+   "karte": "amerika",
+   "name": "Yucatán",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    19.5,
+    -89
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Somali-Halbinsel!",
+   "karte": "afrika",
+   "name": "Somalia",
+   "tol": 1000,
+   "thema": "Halbinseln",
+   "r": 350,
+   "punkt": [
+    8,
+    47
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Arabische Halbinsel!",
+   "karte": "asien",
+   "name": "Arabische Halbinsel",
+   "tol": 1200,
+   "thema": "Halbinseln",
+   "r": 800,
+   "punkt": [
+    23,
+    46
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Vorderindien!",
+   "karte": "asien",
+   "name": "Vorderindien",
+   "tol": 1200,
+   "thema": "Halbinseln",
+   "r": 700,
+   "punkt": [
+    18,
+    78
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Hinterindien!",
+   "karte": "asien",
+   "name": "Hinterindien",
+   "tol": 1100,
+   "thema": "Halbinseln",
+   "r": 500,
+   "punkt": [
+    15,
+    102
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Malakka!",
+   "karte": "asien",
+   "name": "Malakka",
+   "tol": 800,
+   "thema": "Halbinseln",
+   "r": 180,
+   "punkt": [
+    4,
+    101.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Sinai!",
+   "karte": "asien",
+   "name": "Sinai",
+   "tol": 700,
+   "thema": "Halbinseln",
+   "r": 100,
+   "punkt": [
+    29.5,
+    33.8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kamtschatka!",
+   "karte": "welt",
+   "name": "Kamtschatka",
+   "tol": 1800,
+   "thema": "Halbinseln",
+   "r": 250,
+   "punkt": [
+    56,
+    159
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Korea!",
+   "karte": "asien",
+   "name": "Korea",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    37,
+    127.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Island!",
+   "karte": "europa",
+   "name": "Island",
+   "tol": 500,
+   "thema": "Inseln",
+   "r": 170,
+   "punkt": [
+    65,
+    -18.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Irland!",
+   "karte": "europa",
+   "name": "Irland",
+   "tol": 500,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    53.3,
+    -8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Großbritannien!",
+   "karte": "europa",
+   "name": "Großbritannien",
+   "tol": 500,
+   "thema": "Inseln",
+   "r": 150,
+   "punkte": [
+    [
+     52.5,
+     -1.5
+    ],
+    [
+     55.5,
+     -3.5
+    ],
+    [
+     57.5,
+     -4.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Balearen!",
+   "karte": "europa",
+   "name": "Balearen",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 90,
+   "punkt": [
+    39.6,
+    2.9
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Korsika!",
+   "karte": "europa",
+   "name": "Korsika",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 50,
+   "punkt": [
+    42.15,
+    9.1
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sardinien!",
+   "karte": "europa",
+   "name": "Sardinien",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 90,
+   "punkt": [
+    40.05,
+    9.05
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sizilien!",
+   "karte": "europa",
+   "name": "Sizilien",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 90,
+   "punkt": [
+    37.55,
+    14.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Malta!",
+   "karte": "europa",
+   "name": "Malta",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 15,
+   "punkt": [
+    35.9,
+    14.4
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Zypern!",
+   "karte": "europa",
+   "name": "Zypern",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 70,
+   "punkt": [
+    35.0,
+    33.2
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kreta!",
+   "karte": "europa",
+   "name": "Kreta",
+   "tol": 400,
+   "thema": "Inseln",
+   "r": 80,
+   "punkt": [
+    35.25,
+    24.9
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Kapverden!",
+   "karte": "afrika",
+   "name": "Kapverden",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    15.5,
+    -23.8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Madagaskar!",
+   "karte": "afrika",
+   "name": "Madagaskar",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 350,
+   "punkt": [
+    -19,
+    46.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sansibar!",
+   "karte": "afrika",
+   "name": "Sansibar",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 40,
+   "punkt": [
+    -6.1,
+    39.35
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Seychellen!",
+   "karte": "afrika",
+   "name": "Seychellen",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 80,
+   "punkt": [
+    -4.6,
+    55.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Japanischen Inseln!",
+   "karte": "asien",
+   "name": "Japanische Inseln",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 200,
+   "punkte": [
+    [
+     36,
+     138.5
+    ],
+    [
+     43.5,
+     142.8
+    ],
+    [
+     33,
+     131
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sachalin!",
+   "karte": "asien",
+   "name": "Sachalin",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 200,
+   "punkt": [
+    50,
+    142.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Taiwan!",
+   "karte": "asien",
+   "name": "Taiwan",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 100,
+   "punkt": [
+    23.7,
+    121
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Philippinen!",
+   "karte": "asien",
+   "name": "Philippinen",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 450,
+   "punkt": [
+    12,
+    122.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sri Lanka!",
+   "karte": "asien",
+   "name": "Sri Lanka",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 110,
+   "punkt": [
+    7.8,
+    80.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Borneo!",
+   "karte": "asien",
+   "name": "Borneo",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 500,
+   "punkt": [
+    0.8,
+    114
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sumatra!",
+   "karte": "asien",
+   "name": "Sumatra",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 250,
+   "punkte": [
+    [
+     2,
+     99
+    ],
+    [
+     -2,
+     102.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Java!",
+   "karte": "asien",
+   "name": "Java",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 180,
+   "punkt": [
+    -7.3,
+    110
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Grönland!",
+   "karte": "amerika",
+   "name": "Grönland",
+   "tol": 1200,
+   "thema": "Inseln",
+   "r": 500,
+   "punkte": [
+    [
+     74,
+     -40
+    ],
+    [
+     66,
+     -45
+    ],
+    [
+     80,
+     -45
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Baffininsel!",
+   "karte": "amerika",
+   "name": "Baffininsel",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 350,
+   "punkt": [
+    69,
+    -72
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Neufundland!",
+   "karte": "amerika",
+   "name": "Neufundland",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 170,
+   "punkt": [
+    48.8,
+    -56
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kuba!",
+   "karte": "amerika",
+   "name": "Kuba",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 120,
+   "punkte": [
+    [
+     22.4,
+     -81
+    ],
+    [
+     21.2,
+     -77
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Jamaika!",
+   "karte": "amerika",
+   "name": "Jamaika",
+   "tol": 700,
+   "thema": "Inseln",
+   "r": 60,
+   "punkt": [
+    18.1,
+    -77.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Hispaniola!",
+   "karte": "amerika",
+   "name": "Hispaniola",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    19,
+    -71
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Hawaii!",
+   "karte": "welt",
+   "name": "Hawaii",
+   "tol": 2000,
+   "thema": "Inseln",
+   "r": 250,
+   "punkt": [
+    20.5,
+    -157
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Skandinavische Gebirge!",
+   "karte": "europa",
+   "name": "Skandinavisches Gebirge",
+   "tol": 500,
+   "thema": "Gebirge",
+   "r": 150,
+   "punkte": [
+    [
+     61.5,
+     8.5
+    ],
+    [
+     64.5,
+     13.5
+    ],
+    [
+     68,
+     17.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Ural!",
+   "karte": "asien",
+   "name": "Ural",
+   "tol": 1000,
+   "thema": "Gebirge",
+   "r": 150,
+   "punkte": [
+    [
+     52,
+     58
+    ],
+    [
+     58,
+     59
+    ],
+    [
+     64,
+     59.5
+    ],
+    [
+     67,
+     64
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Kaukasus!",
+   "karte": "europa",
+   "name": "Kaukasus",
+   "tol": 500,
+   "thema": "Gebirge",
+   "r": 120,
+   "punkte": [
+    [
+     43,
+     42.5
+    ],
+    [
+     42,
+     46
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Alpen!",
+   "karte": "europa",
+   "name": "Alpen",
+   "tol": 500,
+   "thema": "Gebirge",
+   "r": 110,
+   "punkte": [
+    [
+     46.5,
+     7.5
+    ],
+    [
+     47,
+     11
+    ],
+    [
+     47.3,
+     14
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Pyrenäen!",
+   "karte": "europa",
+   "name": "Pyrenäen",
+   "tol": 400,
+   "thema": "Gebirge",
+   "r": 90,
+   "punkt": [
+    42.7,
+    0.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Apennin!",
+   "karte": "europa",
+   "name": "Apennin",
+   "tol": 400,
+   "thema": "Gebirge",
+   "r": 70,
+   "punkte": [
+    [
+     44,
+     11
+    ],
+    [
+     42.3,
+     13.5
+    ],
+    [
+     40.5,
+     15.8
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Karpaten!",
+   "karte": "europa",
+   "name": "Karpaten",
+   "tol": 500,
+   "thema": "Gebirge",
+   "r": 120,
+   "punkte": [
+    [
+     49.2,
+     21
+    ],
+    [
+     48,
+     24.5
+    ],
+    [
+     45.5,
+     25
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Balkangebirge!",
+   "karte": "europa",
+   "name": "Balkan",
+   "tol": 400,
+   "thema": "Gebirge",
+   "r": 90,
+   "punkt": [
+    42.75,
+    25
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Sierra Nevada (Spanien)!",
+   "karte": "europa",
+   "name": "Sierra Nevada",
+   "tol": 400,
+   "thema": "Gebirge",
+   "r": 50,
+   "punkt": [
+    37.1,
+    -3.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Harz!",
+   "karte": "deutschland",
+   "name": "Harz",
+   "tol": 150,
+   "thema": "Gebirge",
+   "r": 30,
+   "punkt": [
+    51.75,
+    10.6
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Thüringer Wald!",
+   "karte": "deutschland",
+   "name": "Thüringer Wald",
+   "tol": 150,
+   "thema": "Gebirge",
+   "r": 30,
+   "punkt": [
+    50.65,
+    10.8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Rhön!",
+   "karte": "deutschland",
+   "name": "Rhön",
+   "tol": 150,
+   "thema": "Gebirge",
+   "r": 25,
+   "punkt": [
+    50.45,
+    9.95
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Erzgebirge!",
+   "karte": "deutschland",
+   "name": "Erzgebirge",
+   "tol": 150,
+   "thema": "Gebirge",
+   "r": 40,
+   "punkt": [
+    50.55,
+    13.0
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Eifel!",
+   "karte": "deutschland",
+   "name": "Eifel",
+   "tol": 150,
+   "thema": "Gebirge",
+   "r": 35,
+   "punkt": [
+    50.3,
+    6.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Taunus!",
+   "karte": "deutschland",
+   "name": "Taunus",
+   "tol": 150,
+   "thema": "Gebirge",
+   "r": 25,
+   "punkt": [
+    50.25,
+    8.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Schwarzwald!",
+   "karte": "deutschland",
+   "name": "Schwarzwald",
+   "tol": 150,
+   "thema": "Gebirge",
+   "r": 40,
+   "punkt": [
+    48.3,
+    8.15
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Himalaya!",
+   "karte": "asien",
+   "name": "Himalaya",
+   "tol": 1000,
+   "thema": "Gebirge",
+   "r": 180,
+   "punkte": [
+    [
+     28,
+     84
+    ],
+    [
+     30.5,
+     80
+    ],
+    [
+     27.8,
+     90
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Tian Shan!",
+   "karte": "asien",
+   "name": "Tian Shan",
+   "tol": 1000,
+   "thema": "Gebirge",
+   "r": 180,
+   "punkte": [
+    [
+     42,
+     78
+    ],
+    [
+     43,
+     85
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Altai!",
+   "karte": "asien",
+   "name": "Altai",
+   "tol": 1000,
+   "thema": "Gebirge",
+   "r": 200,
+   "punkt": [
+    49.5,
+    88
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Hindukusch!",
+   "karte": "asien",
+   "name": "Hindukusch",
+   "tol": 1000,
+   "thema": "Gebirge",
+   "r": 150,
+   "punkt": [
+    35.5,
+    70.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Zagrosgebirge!",
+   "karte": "asien",
+   "name": "Zagrosgebirge",
+   "tol": 900,
+   "thema": "Gebirge",
+   "r": 150,
+   "punkte": [
+    [
+     33,
+     48
+    ],
+    [
+     30,
+     52
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Westghats!",
+   "karte": "asien",
+   "name": "Westghats",
+   "tol": 800,
+   "thema": "Gebirge",
+   "r": 80,
+   "punkte": [
+    [
+     15,
+     74.3
+    ],
+    [
+     11,
+     76
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Ostghats!",
+   "karte": "asien",
+   "name": "Ostghats",
+   "tol": 800,
+   "thema": "Gebirge",
+   "r": 100,
+   "punkte": [
+    [
+     17.5,
+     82
+    ],
+    [
+     13.5,
+     79
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Atlasgebirge!",
+   "karte": "afrika",
+   "name": "Atlasgebirge",
+   "tol": 900,
+   "thema": "Gebirge",
+   "r": 180,
+   "punkte": [
+    [
+     31.5,
+     -6
+    ],
+    [
+     34,
+     1
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Hochland von Äthiopien!",
+   "karte": "afrika",
+   "name": "Hochland von Äthiopien",
+   "tol": 1000,
+   "thema": "Gebirge",
+   "r": 350,
+   "punkt": [
+    9,
+    39
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Drakensberge!",
+   "karte": "afrika",
+   "name": "Drakensberge",
+   "tol": 900,
+   "thema": "Gebirge",
+   "r": 150,
+   "punkt": [
+    -29.5,
+    29.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Rocky Mountains!",
+   "karte": "amerika",
+   "name": "Rocky Mountains",
+   "tol": 1100,
+   "thema": "Gebirge",
+   "r": 250,
+   "punkte": [
+    [
+     40,
+     -106
+    ],
+    [
+     45,
+     -111
+    ],
+    [
+     52,
+     -117
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Appalachen!",
+   "karte": "amerika",
+   "name": "Appalachen",
+   "tol": 900,
+   "thema": "Gebirge",
+   "r": 150,
+   "punkte": [
+    [
+     38,
+     -80
+    ],
+    [
+     35.5,
+     -83
+    ],
+    [
+     42,
+     -75
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Anden!",
+   "karte": "amerika",
+   "name": "Anden",
+   "tol": 1100,
+   "thema": "Gebirge",
+   "r": 250,
+   "punkte": [
+    [
+     -33,
+     -70
+    ],
+    [
+     -15,
+     -70
+    ],
+    [
+     2,
+     -77
+    ],
+    [
+     -45,
+     -72
+    ],
+    [
+     8,
+     -72
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Rhein!",
+   "karte": "europa",
+   "name": "Rhein",
+   "fluss": "Rhine",
+   "tol": 400,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Elbe!",
+   "karte": "europa",
+   "name": "Elbe",
+   "fluss": "Elbe",
+   "tol": 400,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Oder!",
+   "karte": "europa",
+   "name": "Oder",
+   "fluss": "Oder",
+   "tol": 400,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Donau!",
+   "karte": "europa",
+   "name": "Donau",
+   "fluss": [
+    "Danube",
+    "Donau"
+   ],
+   "tol": 400,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Weichsel!",
+   "karte": "europa",
+   "name": "Weichsel",
+   "fluss": "Vistula",
+   "tol": 400,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Dnjepr!",
+   "karte": "europa",
+   "name": "Dnjepr",
+   "fluss": "Dnipro",
+   "tol": 500,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Don!",
+   "karte": "europa",
+   "name": "Don",
+   "fluss": "Don",
+   "tol": 500,
+   "thema": "Flüsse"
   },
   {
    "t": "map",
    "q": "Zeige die Wolga!",
-   "karte": "welt",
+   "karte": "europa",
+   "name": "Wolga",
    "fluss": "Volga",
-   "name": "Wolga"
+   "tol": 600,
+   "thema": "Flüsse"
   },
   {
    "t": "map",
-   "q": "Wo liegt der Mount Everest?",
-   "karte": "welt",
-   "punkt": [
-    27.99,
-    86.93
+   "q": "Zeige die Saale!",
+   "karte": "deutschland",
+   "name": "Saale",
+   "linie": [
+    [
+     50.27,
+     11.85
+    ],
+    [
+     50.32,
+     11.92
+    ],
+    [
+     50.43,
+     11.8
+    ],
+    [
+     50.5,
+     11.72
+    ],
+    [
+     50.6,
+     11.64
+    ],
+    [
+     50.65,
+     11.37
+    ],
+    [
+     50.72,
+     11.33
+    ],
+    [
+     50.93,
+     11.59
+    ],
+    [
+     51.15,
+     11.81
+    ],
+    [
+     51.2,
+     11.97
+    ],
+    [
+     51.48,
+     11.97
+    ],
+    [
+     51.79,
+     11.74
+    ],
+    [
+     51.97,
+     11.88
+    ]
    ],
-   "name": "Mount Everest"
+   "tol": 120,
+   "thema": "Flüsse"
   },
   {
    "t": "map",
-   "q": "Wo liegt der Kilimandscharo?",
-   "karte": "welt",
-   "punkt": [
-    -3.07,
-    37.35
+   "q": "Zeige den Main!",
+   "karte": "deutschland",
+   "name": "Main",
+   "linie": [
+    [
+     50.0,
+     11.6
+    ],
+    [
+     50.09,
+     11.4
+    ],
+    [
+     50.15,
+     11.06
+    ],
+    [
+     49.97,
+     10.9
+    ],
+    [
+     50.04,
+     10.23
+    ],
+    [
+     49.74,
+     10.16
+    ],
+    [
+     49.79,
+     9.93
+    ],
+    [
+     50.05,
+     9.7
+    ],
+    [
+     49.99,
+     9.58
+    ],
+    [
+     49.76,
+     9.52
+    ],
+    [
+     49.7,
+     9.26
+    ],
+    [
+     49.97,
+     9.15
+    ],
+    [
+     50.13,
+     8.92
+    ],
+    [
+     50.11,
+     8.68
+    ],
+    [
+     50.0,
+     8.28
+    ]
    ],
-   "name": "Kilimandscharo"
-  },
-  {
-   "t": "map",
-   "q": "Wo liegt Tokio?",
-   "karte": "welt",
-   "punkt": [
-    35.68,
-    139.69
-   ],
-   "name": "Tokio"
-  },
-  {
-   "t": "map",
-   "q": "Wo liegt New York?",
-   "karte": "welt",
-   "punkt": [
-    40.71,
-    -74.0
-   ],
-   "name": "New York"
-  },
-  {
-   "t": "map",
-   "q": "Wo liegt Kapstadt?",
-   "karte": "welt",
-   "punkt": [
-    -33.92,
-    18.42
-   ],
-   "name": "Kapstadt"
-  },
-  {
-   "t": "map",
-   "q": "Wo liegt Sydney?",
-   "karte": "welt",
-   "punkt": [
-    -33.87,
-    151.21
-   ],
-   "name": "Sydney"
-  },
-  {
-   "t": "map",
-   "q": "Wo liegt Rio de Janeiro?",
-   "karte": "welt",
-   "punkt": [
-    -22.9,
-    -43.2
-   ],
-   "name": "Rio de Janeiro"
+   "tol": 120,
+   "thema": "Flüsse"
   }
  ]
 }
