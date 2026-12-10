@@ -172,7 +172,7 @@ function targetDist(q,pt){let d=1e9;const ps=tPts(q);if(ps)for(const x of ps)d=M
 const CREWS=[['Crew Orange','#ff8a1f'],['Crew Türkis','#16b3a4'],['Crew Pink','#e83d6b'],['Crew Blau','#3b78e7']];
 const AVN=36;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
 const APP=['GO','!','ETHE','!'];const LOGO=APP[0]+'<em>'+APP[1]+'</em>'+APP[2]+'<em>'+APP[3]+'</em>';document.title=APP.join('');
-const MUS=(()=>{let ac=null,master=null,on=ss.get('nq-mus')==='1',mood='lobby',timer=null,step=0,next=0,intro=false;
+const MUS=(()=>{let ac=null,master=null,on=ss.get('nq-mus')!=='0',mood='lobby',timer=null,step=0,next=0,intro=false;
   const BPM=112,S=60/BPM/4;
   const CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]];// Am F C G
   const BASS=[45,41,36,43];
@@ -202,7 +202,7 @@ const MUS=(()=>{let ac=null,master=null,on=ss.get('nq-mus')==='1',mood='lobby',t
     }}
   function tick(){if(!ac)return;while(next<ac.currentTime+.15){play(next,step);step++;next+=S}}
   function chant(){intro=true;try{const sy=window.speechSynthesis;if(!sy)return;sy.cancel();const vs=sy.getVoices();const v=vs.find(x=>/^de/i.test(x.lang))||null;
-    ['Go!','Go!','Go Goethe!'].forEach((w,k)=>setTimeout(()=>{const u=new SpeechSynthesisUtterance(w);if(v)u.voice=v;u.lang='de-DE';u.rate=1.15;u.pitch=.7;u.volume=1;sy.speak(u)},k*560))}catch(e){}
+    const say=w=>{const u=new SpeechSynthesisUtterance(w);if(v)u.voice=v;u.lang='de-DE';u.rate=1.15;u.pitch=.7;u.volume=1;sy.speak(u)};say('Go!');setTimeout(()=>say('Go!'),560);setTimeout(()=>say('Go Goethe!'),1120)}catch(e){}
     const t=ac.currentTime+.05;[0,.56,1.12,1.4].forEach(d=>{osc(t+d,150,.35,'sine',1,null,40);nz(t+d,.25,.4,1200)});nz(t+1.4,1.5,.2,3000);next=t+1.96;step=0}
   function start(){if(!init())return;if(ac.state==='suspended')ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.32,ac.currentTime,.3);next=ac.currentTime+.1;if(!intro&&mood==='lobby')chant();clearInterval(timer);timer=setInterval(tick,40)}
   function stop(){if(!ac)return;master.gain.setTargetAtTime(0,ac.currentTime,.2);clearInterval(timer);timer=null}
@@ -255,7 +255,7 @@ function host(){
   {const mb=document.createElement('button');mb.type='button';mb.id='mus';mb.title='Musik an/aus (Taste M)';mb.setAttribute('aria-label','Musik an oder aus');
    const upd=()=>{mb.textContent='🎵';mb.style.opacity=MUS.on()?1:.45};upd();const tg=()=>{MUS.toggle();upd()};mb.addEventListener('click',tg);
    document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!/INPUT|TEXTAREA/.test(e.target.tagName))tg()});document.body.appendChild(mb);
-   document.addEventListener('pointerdown',()=>MUS.resume(),{once:true});
+   {const go=e=>{if(e.target&&e.target.closest&&e.target.closest('#mus'))return;MUS.resume();document.removeEventListener('pointerdown',go);document.removeEventListener('keydown',go)};document.addEventListener('pointerdown',go);document.addEventListener('keydown',go)}
    setInterval(()=>{const ph=H.ph;MUS.mood(ph==='q'?'q':ph==='end'?'end':(ph==='rev'||ph==='board'||ph==='bet'||ph==='bonus')?'calm':'lobby')},400)}
   const H={mode:0,jkOn:true,betOn:true,x3On:true,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
   app.classList.add('host');document.body.classList.add('host');
