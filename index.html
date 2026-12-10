@@ -100,6 +100,8 @@ input.f{width:100%;background:var(--p2);border:2px solid var(--line);border-radi
 .jks{display:flex;gap:8px;margin:10px 0 0}.jks button{flex:1;min-height:48px;font-weight:800}.jks button:disabled{opacity:.3}
 .frz{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(150,210,255,.55);backdrop-filter:blur(3px);border-radius:16px;font-family:var(--h);font-weight:800;font-size:48px;color:#08304d;text-shadow:0 2px 0 #fff}
 .avs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0;max-height:min(300px,42vh);overflow-y:auto;padding:2px}.avs button{padding:2px;border-radius:50%;background:transparent;border:3px solid transparent;aspect-ratio:1}.avs button[aria-pressed=true]{border-color:var(--or)}.avs img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#fs{position:fixed;right:calc(max(12px,env(safe-area-inset-right)) + 58px);bottom:max(12px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:50%;background:rgba(16,21,42,.85);border:1px solid var(--line);font-size:22px;color:#fff}
+.mrow{margin-top:4px}.mrow .mq{font-family:var(--h);font-weight:800;font-size:clamp(28px,4vw,52px);text-transform:none;white-space:nowrap;margin-right:8px}.mrow .bar{flex:1}
 #snd{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:50%;background:rgba(16,21,42,.85);border:1px solid var(--line);font-size:22px}
 .rk{position:relative;max-width:680px;margin:18px auto;width:100%}
 .rk .it{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;background:rgba(16,21,42,.85);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800;font-size:clamp(20px,2.4vw,30px);transition:transform .8s cubic-bezier(.2,.9,.2,1.1),opacity .5s;opacity:0;transform:translateX(110%)}
@@ -202,6 +204,13 @@ const send=(c,t,m)=>c&&c.connected&&c.publish(t,JSON.stringify(m),{qos:0});
 
 /* ============ LEHRER ============ */
 function host(){
+  {const d=document,el=d.documentElement,isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+   const fb=d.createElement('button');fb.type='button';fb.id='fs';fb.title='Vollbild (Taste F)';fb.setAttribute('aria-label','Vollbild an oder aus');
+   const upd=()=>{fb.textContent=isFs()?'🗗':'⛶'};upd();
+   const tog=()=>{if(isFs())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)f.call(el)}};
+   fb.addEventListener('click',tog);d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+   d.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA/.test(e.target.tagName))tog()});
+   d.body.appendChild(fb)}
   const H={mode:0,jkOn:true,betOn:true,x3On:true,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
   app.classList.add('host');document.body.classList.add('host');
   const site=location.href.split('#')[0];
@@ -335,7 +344,7 @@ function host(){
     Object.values(H.players).forEach(p=>{p.s=0;p.last=0;p.pr=0;p.used='';p.bt=0});ask()}
   function tiles(q,rev,cnt){
     const v=H.v;
-    if(q.t==='map')return `<div class="card" style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px"><div id="hm" class="lmap" style="flex:1;min-height:52vh"></div>${rev?`<div style="font-weight:800">${cnt}</div>`:''}</div>`;
+    if(q.t==='map')return `<div class="card" style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px"><div id="hm" class="lmap" style="flex:1;min-height:calc(100vh - 255px)"></div>${rev?`<div style="font-weight:800">${cnt}</div>`:''}</div>`;
     if(q.t==='text')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(q.ok[0])}</div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(40px,6vw,80px)">✎ Antwort eintippen</div>`}</div></div>`;
     if(q.t==='num')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin">${esc(de(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(de(q.min))} … ${esc(de(q.max))}</div><div class="dim">${esc(q.unit||'')}</div>`}</div></div>`;
     const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
@@ -359,8 +368,8 @@ function host(){
   function ask2(){if(H.ph==='q')return;clearInterval(H.timer);scene(false);H.hide={};H.dbl={};H.frz=null;if(!(H.betQ&&H.betQ.has(H.i)))H.bets={};setTimeout(()=>SFX('go'),50);
     H.ph='q';H.ans={};H.start=Date.now();const q=cur();H.v=view(q);H.m=H.bonus&&H.bonus.has(H.i)?3:1;
     app.innerHTML=`<div class="top"><span class="chip">Frage <b>${H.i+1}</b> / ${H.order.length}</span>${H.m>1?'<span class="chip x3c">3× PUNKTE</span>':''}${H.betQ&&H.betQ.has(H.i)?'<span class="chip x3c">💰 Wettfrage</span>':''}<span class="chip">PIN <b>${H.pin}</b></span><span class="sp"></span><button type="button" class="ghost" data-skip>Auflösen</button></div>
-    <div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
-    <div class="row"><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>
+    ${q.t==='map'?`<div class="row mrow"><div class="mq">📍 ${esc(q.name||q.q)}</div><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>`:`<div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
+    <div class="row"><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>`}
     <div id="tl" style="flex:1;display:flex;flex-direction:column">${tiles(q,false)}</div>`;
     if(q.t==='map')mkMap(document.getElementById('hm'),q.karte||'europa',{zoom:true});
     bcast();clearInterval(H.timer);
