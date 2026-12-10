@@ -127,6 +127,37 @@ body.scene.title{--img:url(img/titel.jpg);background-position:center 35%}body.sc
 @media(max-width:800px){.lobby{grid-template-columns:1fr}}
 @media(max-width:560px){.host .ans{grid-template-columns:1fr}.pl .a{min-height:100px}}
 @media(prefers-reduced-motion:reduce){.bar i,.a{transition:none}}
+
+/* Startseite GO!ETHE! */
+body.scene.title.host{background:radial-gradient(ellipse 22% 26% at 50% 4%,rgba(255,220,90,.95) 0,rgba(255,150,60,.75) 45%,rgba(255,80,160,0) 100%),linear-gradient(180deg,rgba(255,60,170,.45) 0,rgba(150,40,200,.35) 45%,rgba(20,8,50,.55) 100%),url(img/titel.jpg) center 35%/cover no-repeat fixed,#1a0a33}
+.st-hero{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:4px 0 0;min-height:clamp(120px,19vh,190px);max-width:1100px;margin:0 auto}
+.st-logo{display:flex;flex-direction:column;align-items:center}
+.st-hero .logo{font-size:clamp(64px,9vw,130px)!important;color:#fff;-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #000,0 0 40px rgba(255,80,200,.6);transform:rotate(-4deg)}.st-hero .logo em{color:#ff4f2b}
+.st-sub{margin-top:-8px;transform:rotate(-4deg);background:linear-gradient(90deg,#ffb300,#ffd21f 60%,rgba(255,210,31,0));color:#1b0f02;font-family:var(--h);font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(18px,2.4vw,32px);padding:2px 46px 2px 22px;clip-path:polygon(3% 0,100% 0,96% 100%,0 100%);text-shadow:none}
+.st-fox{position:absolute;right:max(0px,calc(50% - 540px));bottom:-26px;height:clamp(150px,25vh,260px);filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));z-index:0;pointer-events:none}
+.card.neon{position:relative;z-index:1;max-width:1000px;width:100%;background:rgba(14,10,38,.88);border:3px solid #ff4fd8;box-shadow:0 0 18px #ff4fd8,0 0 50px rgba(255,79,216,.45),inset 0 0 22px rgba(255,79,216,.25)}
+.st-h{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.st-h .ln{flex:1;height:5px;border-radius:5px;background:linear-gradient(90deg,rgba(255,80,40,0),#ff7a1f)}.st-h .ln.r{background:linear-gradient(90deg,#ff7a1f,rgba(255,80,40,0))}
+.st-badge{display:flex;align-items:center;gap:10px}.st-badge .gl{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:3px solid #ff4fd8;box-shadow:0 0 12px #ff4fd8;color:#fff;background:#1c0f3a}
+.st-badge b{font-family:var(--h);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(24px,3vw,38px);color:#fff;-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #000;padding:2px 26px 2px 16px;border:3px solid #ff4fd8;box-shadow:0 0 12px #ff4fd8;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%);background:#1c0f3a}
+.setup .qz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.setup .qz button{display:flex;align-items:center;gap:12px;text-align:left;padding:7px 12px;line-height:1.2;background:rgba(20,26,60,.9);border:1px solid rgba(120,140,220,.35)}
+.setup .qz .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;color:#3fe0ff}.setup .qz button[aria-pressed=true] .ic{color:#1b0f02}.setup .qz button[aria-pressed=true] .dim{color:#3a2200}
+.st-sep{display:flex;align-items:center;gap:12px;margin:6px 0 2px;font-weight:800;font-size:20px}.st-sep::before,.st-sep::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(255,79,216,0),#ff4fd8)}.st-sep::after{background:linear-gradient(90deg,#ff4fd8,rgba(255,79,216,0))}
+.st-sep.big span{font-family:var(--h);font-style:italic;text-transform:uppercase;font-size:clamp(22px,2.6vw,32px);-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #000}
+.setup .opts button{border-radius:999px;min-width:120px;background:rgba(20,26,60,.9);border:1px solid rgba(120,140,220,.35)}
+.setup .ghost[aria-pressed=true]{background:linear-gradient(180deg,#ffb02e,#ff8a00);border-color:#ffb02e;color:#1b0f02;box-shadow:0 0 12px rgba(255,150,30,.55)}
+.st-go{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}.st-go .bolt.fl{transform:scaleX(-1)}
+.st-open{display:inline-flex;align-items:center;gap:12px;font-family:var(--h);font-style:italic;text-transform:uppercase;font-size:clamp(24px,2.8vw,36px);padding:8px 44px;border-radius:18px;background:linear-gradient(180deg,#ffb02e,#ff8a00);border:3px solid #ffd27a;box-shadow:0 6px 0 #a94e00,0 0 24px rgba(255,150,30,.6)}
+.st-open[disabled]{opacity:.55}
+
+.st-hero{width:100%}
+.setup.neon{padding:10px 18px 12px}
+.setup .opts{margin:4px 0}.setup .opts button{min-height:36px;padding:4px 14px;font-size:15px}
+.st-h{margin:4px 0 2px}.st-badge .gl{width:44px;height:44px}.st-badge .gl svg{width:30px;height:30px}.st-badge b{font-size:clamp(22px,2.6vw,32px)}
+.setup .qz button{padding:4px 10px}.setup .qz .ic{width:36px;height:36px}.setup .qz .ic svg{width:32px;height:32px}
+.st-sep{margin:2px 0;font-size:17px}.st-sep.big span{font-size:clamp(20px,2.2vw,28px)}
+.st-open{font-size:clamp(22px,2.4vw,32px);padding:4px 40px;min-height:0}
+.st-hero{min-height:clamp(110px,17vh,180px)}.st-hero .logo{font-size:clamp(60px,8vw,120px)!important}
+@media (max-width:900px){.setup .qz{grid-template-columns:1fr 1fr}.st-fox{display:none}}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -260,20 +291,30 @@ function host(){
   const H={mode:0,jkOn:true,betOn:true,x3On:true,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
   app.classList.add('host');document.body.classList.add('host');
   const site=location.href.split('#')[0];
+  function qIcon(x){const t=(x.titel+' '+(x.fach||'')).toLowerCase();
+    const sv=b=>`<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+    if(/meer|ozean/.test(t))return sv('<path d="M4 30c5-8 10-8 14-2s9 6 13-1 9-6 13 1"/><path d="M4 38c5-5 10-5 14-1s9 4 13 0 9-4 13 0"/><path d="M14 24c2-9 10-14 18-11-6 1-9 5-8 10"/>');
+    if(/insel/.test(t))return sv('<path d="M6 38c8-5 28-5 36 0"/><path d="M24 36V18"/><path d="M24 18c-4-5-10-5-14-2 5-1 9 0 14 2z"/><path d="M24 18c4-5 10-5 14-2-5-1-9 0-14 2z"/><path d="M24 18c-1-5 2-9 7-10-3 3-5 6-7 10z"/>');
+    if(/gebirge|fl(ü|u)ss/.test(t))return sv('<path d="M4 34l11-16 7 9 6-8 16 15"/><path d="M12 42c6-3 2-6 8-8s4-5 10-6"/>');
+    if(/welt/.test(t))return sv('<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-6 6-6 28 0 34M24 7c6 6 6 28 0 34M10 15h28M10 33h28"/>');
+    if(/europa|topo|geo/.test(t))return sv('<path d="M3 38l12-18 7 9 7-12 16 21z"/><path d="M12 25l3-5 3 4M26 22l3-5 3 4"/>');
+    return sv('<circle cx="24" cy="24" r="6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="12"/>')}
   function setup(msg){scene(true,true);
-    const L=H.list||[];
-    app.innerHTML=`<div class="hero sm"><h1 class="logo">${LOGO}</h1></div><div class="center" style="place-items:start center"><div class="card setup" style="max-width:900px;width:100%">
-    <p class="dim small" style="margin:0">Die Klasse spielt am iPad mit: QR-Code scannen, Spitzname eingeben, fertig. Kein Konto, nichts wird gespeichert.</p>
-    <h2 style="font-size:20px;margin:10px 0 0">Welches Quiz?</h2>
-    <div class="opts qz">${L.length?L.map(x=>`<button type="button" class="ghost" data-qz="${esc(x.id)}" aria-pressed="${x.id===H.qid}" style="text-align:left"><b>${esc(x.titel)}</b><br><span class="small dim">${esc(x.fach||'')}</span></button>`).join(''):'<p class="dim">Quizze werden geladen …</p>'}</div>
-    ${H.qid?`<p class="dim small">${Q.length} Fragen</p>`:''}
+    const L=H.list||[];const sel=L.find(x=>x.id===H.qid);const sub=sel&&sel.fach?sel.fach.split('·')[0].trim()+' Quiz':'Live-Quiz';
+    const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';
+    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">${esc(sub)}</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div>
+    <div class="center" style="place-items:start center"><div class="card setup neon">
+    <p class="small" style="margin:0;text-align:center;font-weight:700">Die Klasse spielt am iPad mit: QR-Code scannen, Spitzname eingeben, fertig. Kein Konto, nichts wird gespeichert.</p>
+    <div class="st-h"><span class="ln"></span><span class="st-badge"><span class="gl">${qIcon({titel:'welt'})}</span><b>Welches Quiz?</b></span><span class="ln r"></span></div>
+    <div class="opts qz">${L.length?L.map(x=>`<button type="button" class="ghost" data-qz="${esc(x.id)}" aria-pressed="${x.id===H.qid}"><span class="ic">${qIcon(x)}</span><span><b>${esc(x.titel)}</b><br><span class="small dim">${esc(x.fach||'')}</span></span></button>`).join(''):'<p class="dim">Quizze werden geladen …</p>'}</div>
+    ${H.qid?`<div class="st-sep"><span>${Q.length} Fragen</span></div>`:''}
     <div class="opts">${[10,20,30].map(n=>`<button type="button" class="ghost" data-tt="${n}" aria-pressed="${n===H.t}">${n} Sekunden</button>`).join('')}<button type="button" class="ghost" data-mx aria-pressed="${H.mix}">Fragen mischen</button></div>
     <div class="opts">${[10,15,20,0].map(n=>`<button type="button" class="ghost" data-cn="${n}" aria-pressed="${n===H.cnt}">${n?n+' Fragen':'Alle Fragen'}</button>`).join('')}</div>
-    <h2 style="font-size:20px;margin:6px 0 0">Spielmodus</h2>
+    <div class="st-sep big"><span>Spielmodus</span></div>
     <div class="opts">${[0,2,3,4].map(n=>`<button type="button" class="ghost" data-md="${n}" aria-pressed="${n===H.mode}">${n?n+' Crews (Team)':'Jeder für sich'}</button>`).join('')}</div>
     <div class="opts"><button type="button" class="ghost" data-tg="jkOn" aria-pressed="${H.jkOn}">Joker</button><button type="button" class="ghost" data-tg="betOn" aria-pressed="${H.betOn}">Wettrunden</button><button type="button" class="ghost" data-tg="x3On" aria-pressed="${H.x3On}">3× Bonus</button></div>
     <p class="err">${msg?esc(msg):''}</p>
-    <button type="button" class="btn" data-open ${H.qid?'':'disabled'}>Spiel eröffnen</button></div></div>`;
+    <div class="st-go">${bolt}<button type="button" class="btn st-open" data-open ${H.qid?'':'disabled'}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Spiel eröffnen</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div></div></div>`;
   }
   async function loadList(){try{const r=await fetch('quizze/liste.json',{cache:'no-store'});H.list=await r.json();setup()}catch(e){setup('Quiz-Liste konnte nicht geladen werden.')}}
   async function pick(id){try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});const d=await r.json();Q=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x);TITLE=d.titel;H.qid=id;setup()}catch(e){setup('Dieses Quiz konnte nicht geladen werden.')}}
