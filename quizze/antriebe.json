@@ -1,0 +1,263 @@
+{
+ "titel": "Antriebe der Zukunft",
+ "fach": "Natur und Technik · Klasse 7",
+ "fragen": [
+  {
+   "t": "mc",
+   "q": "Was wird im Zylinder eines Verbrennungsmotors verbrannt?",
+   "a": [
+    "Kraftstoff-Luft-Gemisch",
+    "Wasserstoff und Wasser",
+    "Kohle und Holz",
+    "Nur reiner Sauerstoff"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "order",
+   "q": "Bring die vier Takte des Motors in die richtige Reihenfolge!",
+   "a": [
+    "Ansaugen",
+    "Verdichten",
+    "Arbeiten",
+    "Ausstoßen"
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "In welchem Takt zündet die Zündkerze das Gemisch?",
+   "a": [
+    "Ansaugen",
+    "Ausstoßen",
+    "Arbeiten",
+    "Verdichten"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "tf",
+   "q": "Beim Viertakt-Motor zündet im 2. Takt die Zündkerze.",
+   "ok": false
+  },
+  {
+   "t": "mc",
+   "q": "Was macht die Kurbelwelle?",
+   "a": [
+    "Sie kühlt den Motor",
+    "Sie macht aus der Auf-und-ab-Bewegung eine Drehung",
+    "Sie zündet das Gemisch",
+    "Sie filtert die Abgase"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "q": "Welches Treibhausgas entsteht bei der Verbrennung von Benzin?",
+   "a": [
+    "Sauerstoff (O₂)",
+    "Wasserstoff (H₂)",
+    "Stickstoff (N₂)",
+    "Kohlenstoffdioxid (CO₂)"
+   ],
+   "ok": 3
+  },
+  {
+   "t": "mc",
+   "q": "Was bedeutet „3-Liter-Auto“?",
+   "a": [
+    "Der Tank fasst 3 Liter",
+    "3 Liter Kraftstoff auf 100 km",
+    "Der Motor hat 3 Zylinder",
+    "Es fährt 3 km mit einem Liter"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "num",
+   "q": "Wie viele Liter braucht der VW XL1 auf 100 km?",
+   "ok": 0.9,
+   "min": 0,
+   "max": 10,
+   "step": 0.1,
+   "unit": "Liter",
+   "tol": 3
+  },
+  {
+   "t": "multi",
+   "q": "Welche Tricks machen ein Auto sparsamer? (mehrere richtig)",
+   "a": [
+    "Leichte Bauweise",
+    "Windschnittige Form",
+    "Breite, schwere Reifen",
+    "Kleiner Motor"
+   ],
+   "ok": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "Warum kauften nur wenige Leute die Sparautos?",
+   "a": [
+    "Sie waren zu schnell",
+    "Teuer, klein, wenig Platz",
+    "Sie fuhren nur mit Strom",
+    "Sie waren verboten"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "q": "Was bedeutet „hybrid“?",
+   "a": [
+    "gemischt",
+    "elektrisch",
+    "sparsam",
+    "schnell"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Wann fährt ein Hybridauto meist elektrisch?",
+   "a": [
+    "Auf der Autobahn",
+    "Beim Anfahren in der Stadt",
+    "Nur bergauf",
+    "Nie"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "q": "Was passiert beim Bremsen im Hybridauto?",
+   "a": [
+    "Der Tank wird gefüllt",
+    "Die Batterie lädt sich auf",
+    "Der Motor geht kaputt",
+    "Es entsteht Wasser"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "q": "Was ist ein Plug-in-Hybrid?",
+   "a": [
+    "Ein Hybrid, den man an der Steckdose laden kann",
+    "Ein Auto ohne Batterie",
+    "Ein Auto mit zwei Tanks",
+    "Ein Wasserstoffauto"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Was ist ein Vorteil des Elektroautos?",
+   "a": [
+    "Laden geht schneller als Tanken",
+    "Keine Abgase beim Fahren",
+    "Sehr billiger Akku",
+    "Riesige Reichweite"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "tf",
+   "q": "Ein Elektroauto stößt beim Fahren keine Abgase aus.",
+   "ok": true
+  },
+  {
+   "t": "mc",
+   "q": "Wann ist ein E-Auto wirklich umweltfreundlich?",
+   "a": [
+    "Wenn es rot lackiert ist",
+    "Wenn es schnell fährt",
+    "Wenn der Strom aus Sonne, Wind oder Wasser kommt",
+    "Wenn es nachts lädt"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Rohstoff wird für Akkus gebraucht?",
+   "a": [
+    "Lithium",
+    "Gold",
+    "Erdöl",
+    "Holz"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "num",
+   "q": "Wie viele Liter braucht ein normales Auto etwa auf 100 km?",
+   "ok": 7,
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "unit": "Liter",
+   "tol": 5
+  },
+  {
+   "t": "mc",
+   "q": "Was kommt beim Brennstoffzellen-Auto aus dem Auspuff?",
+   "a": [
+    "CO₂",
+    "Ruß",
+    "Nur Wasser(dampf)",
+    "Benzin"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "q": "Welche zwei Stoffe reagieren in der Brennstoffzelle?",
+   "a": [
+    "Benzin und Luft",
+    "Wasserstoff und Sauerstoff",
+    "Strom und Wasser",
+    "Lithium und Öl"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "q": "Was ist der größte Nachteil des Wasserstoffautos?",
+   "a": [
+    "Tanken dauert Stunden",
+    "Es gibt kaum Wasserstoff-Tankstellen",
+    "Es ist sehr laut",
+    "Es stößt viel CO₂ aus"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "multi",
+   "q": "Was sind Nachteile des Wasserstoffautos? (mehrere richtig)",
+   "a": [
+    "Kaum Tankstellen",
+    "Herstellung braucht viel Strom",
+    "Stößt viel CO₂ aus",
+    "Die Autos sind teuer"
+   ],
+   "ok": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Antrieb stößt beim Fahren am meisten CO₂ aus?",
+   "a": [
+    "Elektroauto",
+    "Brennstoffzelle",
+    "Hybrid",
+    "Verbrenner"
+   ],
+   "ok": 3
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live-Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--p1:#141b33;--p2:#1b2442;--line:#273158;--txt:#eef1fb;--dim:#a3add0;--or:#ff8a1f;--mint:#16b3a4;--pink:#e83d6b;--blue:#3b78e7;--ok:#3fd28a;--bad:#ff5a6a;--h:"Saira Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1c3d 0,transparent 60%),radial-gradient(900px 500px at 0% 110%,#10324a 0,transparent 60%),var(--bg);color:var(--txt);font:18px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:var(--h);line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+h1 em,h2 em{font-style:normal;color:var(--or)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.app{min-height:100%;display:flex;flex-direction:column;max-width:1400px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+@media(min-width:900px){.app{padding:28px}}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--p1);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;color:var(--dim)}
+.chip b{color:var(--or)}
+.sp{flex:1}
+.btn{background:var(--or);color:#1b0f02;font-weight:800;border-radius:14px;padding:12px 24px;min-height:52px;font-size:20px;box-shadow:0 6px 0 #b45a08}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b45a08}
+.btn:disabled{opacity:.5}
+.ghost{background:var(--p2);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-height:44px;font-weight:700;font-size:16px}
+.ghost[aria-pressed=true]{background:var(--or);color:#1b0f02;border-color:var(--or)}
+.center{flex:1;display:grid;place-items:center;text-align:center}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px)}
+.dim{color:var(--dim)}
+.small{font-size:15px}
+/* lobby */
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;flex:1}
+.pin{font-family:var(--h);font-weight:800;font-size:clamp(64px,9vw,130px);letter-spacing:.08em;color:#fff;line-height:1}
+.qr{background:#fff;border-radius:16px;padding:12px;width:min(300px,70vw);aspect-ratio:1;margin:14px auto}
+.qr svg{width:100%;height:100%;display:block}
+.url{font-weight:800;word-break:break-all;color:var(--or)}
+.names{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.names button{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:800;font-size:20px}
+.names button:hover{border-color:var(--bad);text-decoration:line-through}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+/* question */
+.q{background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px);text-align:center;font-family:var(--h);font-weight:700;font-size:clamp(28px,4.2vw,56px);line-height:1.08;text-wrap:balance}
+.row{display:flex;align-items:center;gap:16px;margin:16px 0}
+.bar{height:16px;background:var(--p1);border-radius:99px;overflow:hidden;border:1px solid var(--line);flex:1}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--or));transform-origin:left;transition:transform .25s linear}
+.tm{font-family:var(--h);font-weight:800;font-size:clamp(40px,5vw,64px);color:var(--or);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.cnt{font-family:var(--h);font-weight:800;font-size:28px;text-align:center;line-height:1}
+.cnt small{display:block;font-family:Nunito;font-size:13px;color:var(--dim);font-weight:700}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;flex:1}
+.a{position:relative;display:flex;align-items:center;gap:14px;border-radius:18px;padding:clamp(14px,2vw,24px);font-weight:800;font-size:clamp(20px,2.4vw,32px);line-height:1.15;text-align:left;min-height:90px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:opacity .3s,transform .3s;overflow:hidden}
+.a .k{flex:none;width:1.8em;height:1.8em;border-radius:12px;background:rgba(0,0,0,.25);display:grid;place-items:center;font-family:var(--h);font-size:1.1em}
+.a .n{margin-left:auto;font-family:var(--h);font-size:1.2em;display:none}
+.c0{background:var(--or);color:#1b0f02}.c1{background:var(--mint);color:#04211e}.c2{background:var(--pink);color:#fff}.c3{background:var(--blue);color:#fff}
+.rev .a.no{opacity:.25;transform:scale(.97)}
+.rev .a.yes{outline:5px solid #fff;outline-offset:-5px}
+.rev .a .n{display:block}
+.rank{display:grid;gap:10px;max-width:640px;margin:16px auto;width:100%}
+.rank div{display:flex;justify-content:space-between;gap:12px;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800;font-size:clamp(20px,2.4vw,28px)}
+.rank div:first-child{border-color:var(--or)}
+.rank span:last-child{font-variant-numeric:tabular-nums;color:var(--or)}
+/* player */
+.pl .ans{grid-template-columns:1fr 1fr;align-content:stretch}
+.pl .a{font-size:clamp(17px,4.4vw,26px);min-height:120px;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.pl .a:disabled{opacity:.35}
+.pl .a.pick{opacity:1;outline:5px solid #fff;outline-offset:-5px}
+input.f{width:100%;background:var(--p2);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:24px;font-weight:800;text-align:center;margin:8px 0}
+.big{font-family:var(--h);font-size:clamp(44px,12vw,90px);font-weight:800;line-height:1}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.err{color:var(--bad);font-weight:800;min-height:1.4em}
+@media(max-width:800px){.lobby{grid-template-columns:1fr}}
+@media(max-width:560px){.host .ans{grid-template-columns:1fr}.pl .a{min-height:100px}}
+@media(prefers-reduced-motion:reduce){.bar i,.a{transition:none}}
+</style></head><body>
+<div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
+<script src="lib/mqtt.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script>
+{
+let Q=[];
+let TITLE='Live-Quiz';
+const LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1';
+const BROKERS=LOCAL?['ws://localhost:8888','ws://localhost:8888','ws://localhost:8888']:[
+ ['wss://public.cloud.shiftr.io',{username:'public',password:'public'}],
+ ['wss://broker.hivemq.com:8884/mqtt',{}],
+ ['wss://broker.emqx.io:8084/mqtt',{}]];
+const L=['A','B','C','D'];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=()=>Math.random().toString(36).slice(2,10);
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const topic=pin=>'nut7quiz/v1/'+pin;
+function connect(i){
+  const b=BROKERS[i];const [url,o]=Array.isArray(b)?b:[b,{}];
+  return mqtt.connect(url,Object.assign({clientId:'nq'+rid(),clean:true,connectTimeout:6000,reconnectPeriod:2000,keepalive:30},o));
+}
+const send=(c,t,m)=>c&&c.connected&&c.publish(t,JSON.stringify(m),{qos:0});
+
+/* ============ LEHRER ============ */
+function host(){
+  const H={c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
+  app.classList.add('host');
+  const site=location.href.split('#')[0];
+  function setup(msg){
+    const L=H.list||[];
+    app.innerHTML=`<div class="center"><div class="card" style="max-width:820px;width:100%">
+    <h1 style="font-size:clamp(40px,6vw,72px)">Live-<em>Quiz</em></h1>
+    <p class="dim">Die Klasse spielt am iPad mit: QR-Code scannen, Spitzname eingeben, fertig. Kein Konto, nichts wird gespeichert.</p>
+    <h2 style="font-size:26px;margin-top:18px">Welches Quiz?</h2>
+    <div class="opts">${L.length?L.map(x=>`<button type="button" class="ghost" data-qz="${esc(x.id)}" aria-pressed="${x.id===H.qid}" style="text-align:left"><b>${esc(x.titel)}</b><br><span class="small dim">${esc(x.fach||'')}</span></button>`).join(''):'<p class="dim">Quizze werden geladen …</p>'}</div>
+    ${H.qid?`<p class="dim small">${Q.length} Fragen</p>`:''}
+    <div class="opts">${[10,20,30].map(n=>`<button type="button" class="ghost" data-tt="${n}" aria-pressed="${n===H.t}">${n} Sekunden</button>`).join('')}<button type="button" class="ghost" data-mx aria-pressed="${H.mix}">Fragen mischen</button></div>
+    <p class="err">${msg?esc(msg):''}</p>
+    <button type="button" class="btn" data-open ${H.qid?'':'disabled'}>Spiel eröffnen</button></div></div>`;
+  }
+  async function loadList(){try{const r=await fetch('quizze/liste.json',{cache:'no-store'});H.list=await r.json();setup()}catch(e){setup('Quiz-Liste konnte nicht geladen werden.')}}
+  async function pick(id){try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});const d=await r.json();Q=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x);TITLE=d.titel;H.qid=id;setup()}catch(e){setup('Dieses Quiz konnte nicht geladen werden.')}}
+  async function open(){
+    app.innerHTML=`<div class="center"><p class="dim">Verbinde mit dem Quiz-Server …</p></div>`;
+    for(let i=0;i<BROKERS.length;i++){
+      const c=connect(i);
+      const ok=await new Promise(r=>{const to=setTimeout(()=>r(false),7000);c.once('connect',()=>{clearTimeout(to);r(true)});});
+      if(ok){
+        H.c=c;H.pin=String(i+1)+String(Math.floor(10000+Math.random()*89999));
+        c.subscribe(topic(H.pin)+'/p');
+        c.on('message',(t,m)=>{try{onMsg(JSON.parse(m.toString()))}catch(e){}});
+        c.on('connect',()=>c.subscribe(topic(H.pin)+'/p'));
+        H.ph='lobby';H.beat=setInterval(()=>bcast(),2000);lobby();return;
+      }
+      c.end(true);
+    }
+    setup('Keine Verbindung zum Quiz-Server. Ist das Internet da? Manche Schulnetze sperren so etwas, dann WLAN/Hotspot testen.');
+  }
+  function onMsg(m){
+    if(!m||typeof m.id!=='string'||m.id.length>20)return;
+    if(m.t==='join'){
+      if(H.kicked.has(m.id))return;
+      let n=String(m.n||'').replace(/\s+/g,' ').trim().slice(0,15);if(!n)return;
+      if(!H.players[m.id]){
+        const used=new Set(Object.values(H.players).map(p=>p.n.toLowerCase()));let base=n,k=2;while(used.has(n.toLowerCase()))n=base.slice(0,12)+' '+k++;
+        H.players[m.id]={n,s:0,last:0};
+        if(H.ph==='lobby')lobby();
+      }
+      bcast();
+    }else if(m.t==='ans'&&H.ph==='q'&&H.players[m.id]&&m.q===H.i&&!(m.id in H.ans)&&valid(m.a)){
+      H.ans[m.id]={a:m.a,ms:Date.now()-H.start};
+      const el=document.getElementById('cnt');if(el)el.firstChild.textContent=Object.keys(H.ans).length;
+      if(Object.keys(H.ans).length>=Object.keys(H.players).length)reveal();
+    }
+  }
+  function cur(){return Q[H.order[H.i]]}
+  function valid(a){
+    const q=cur(),n=H.v.a.length,isI=x=>Number.isInteger(x)&&x>=0&&x<n;
+    if(q.t==='mc'||q.t==='tf')return isI(a);
+    if(q.t==='multi')return Array.isArray(a)&&a.length<=n&&a.every(isI)&&new Set(a).size===a.length;
+    if(q.t==='order')return Array.isArray(a)&&a.length===n&&a.every(isI)&&new Set(a).size===n;
+    if(q.t==='num')return typeof a==='number'&&isFinite(a)&&a>=q.min&&a<=q.max;
+    return false;
+  }
+  function view(q){
+    const n=(q.a||[]).length,sh=shuffle([...Array(n).keys()]);
+    if(q.t==='mc')return{a:sh.map(o=>q.a[o]),ok:sh.indexOf(q.ok)};
+    if(q.t==='tf')return{a:['Richtig','Falsch'],ok:q.ok?0:1};
+    if(q.t==='multi')return{a:sh.map(o=>q.a[o]),ok:q.ok.map(o=>sh.indexOf(o)).sort()};
+    if(q.t==='order')return{a:sh.map(o=>q.a[o]),ok:[...Array(n).keys()].map(i=>sh.indexOf(i))};
+    return{a:[],ok:q.ok};
+  }
+  const de=x=>String(x).replace('.',',');
+  function sol(){const q=cur(),v=H.v;
+    if(q.t==='mc'||q.t==='tf')return L[v.ok]+' · '+v.a[v.ok];
+    if(q.t==='multi')return v.ok.map(k=>L[k]+' '+v.a[k]).join(', ');
+    if(q.t==='order')return v.ok.map(k=>v.a[k]).join(' → ');
+    return de(q.ok)+' '+(q.unit||'');
+  }
+  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
+  function ranking(){return Object.entries(H.players).sort((a,b)=>b[1].s-a[1].s)}
+  function state(){
+    const s={ph:H.ph,title:TITLE,pl:Object.entries(H.players).map(([id,p])=>[id,p.n])};
+    if(H.ph==='q'){const q=cur();Object.assign(s,{i:H.i,tot:Q.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.t-(Date.now()-H.start)/1000))});if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''})}
+    if(H.ph==='rev'||H.ph==='end'){
+      const r=ranking();s.i=H.i;s.tot=Q.length;s.sol=sol();
+      s.res={};r.forEach(([id,p],k)=>{s.res[id]=[p.last,p.s,k+1,p.st]});
+      s.n=r.length;
+    }
+    return s;
+  }
+  function bcast(){send(H.c,topic(H.pin)+'/h',state())}
+  function lobby(){
+    const url=site+'#'+H.pin;const qr=qrcode(0,'M');qr.addData(url);qr.make();
+    const ps=Object.entries(H.players);
+    app.innerHTML=`<div class="top"><span class="chip">${TITLE}</span><span class="sp"></span><span class="chip"><b>${ps.length}</b> Spieler</span></div>
+    <div class="lobby"><div class="card" style="text-align:center"><div class="dim">Spiel-PIN</div><div class="pin">${H.pin}</div>
+      <div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div>
+      <div class="small dim">oder im Browser öffnen:</div><div class="url small">${esc(site)}</div></div>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:36px">Wer ist <em>dabei?</em></h2>
+      <div class="names">${ps.length?ps.map(([id,p])=>`<button type="button" data-kick="${esc(id)}" title="Antippen zum Entfernen">${esc(p.n)}</button>`).join(''):'<p class="dim">Warte auf Spieler … Bitte nur Spitznamen, keine echten Namen.</p>'}</div>
+      <div class="sp"></div><p class="small dim">Unpassenden Namen antippen = entfernen.</p>
+      <button type="button" class="btn" data-go ${ps.length?'':'disabled'}>Los geht's</button></div></div>`;
+  }
+  function begin(){H.order=H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i);H.i=0;Object.values(H.players).forEach(p=>{p.s=0;p.last=0});ask()}
+  function tiles(q,rev,cnt){
+    const v=H.v;
+    if(q.t==='num')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin">${esc(de(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(de(q.min))} … ${esc(de(q.max))}</div><div class="dim">${esc(q.unit||'')}</div>`}</div></div>`;
+    const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
+    return `<div class="ans ${rev?'rev':''}" id="st" style="${q.t==='tf'?'grid-template-columns:1fr 1fr':''}">${v.a.map((t,k)=>`<div class="a c${k} ${isOk(k)?'yes':'no'}"><span class="k">${rev&&q.t==='order'?v.ok.indexOf(k)+1:L[k]}</span><span>${esc(t)}</span><span class="n">${rev&&q.t!=='order'?cnt[k]:''}</span></div>`).join('')}</div>`;
+  }
+  function ask(){
+    H.ph='q';H.ans={};H.start=Date.now();const q=cur();H.v=view(q);
+    app.innerHTML=`<div class="top"><span class="chip">Frage <b>${H.i+1}</b> / ${Q.length}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="sp"></span><button type="button" class="ghost" data-skip>Auflösen</button></div>
+    <div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
+    <div class="row"><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>
+    <div id="tl" style="flex:1;display:flex;flex-direction:column">${tiles(q,false)}</div>`;
+    bcast();clearInterval(H.timer);
+    H.timer=setInterval(()=>{const left=H.t-(Date.now()-H.start)/1000;const fb=document.getElementById('fb'),tm=document.getElementById('tm');if(fb)fb.style.transform=`scaleX(${Math.max(0,left/H.t)})`;if(tm)tm.textContent=Math.max(0,Math.ceil(left));if(left<=0)reveal()},250);
+  }
+  function reveal(){
+    if(H.ph!=='q')return;clearInterval(H.timer);H.ph='rev';
+    const q=cur(),v=H.v,T=H.t*1000,cnt=v.a.map(()=>0),sk=document.querySelector('[data-skip]');if(sk)sk.remove();
+    const nums=[];
+    for(const [id,p] of Object.entries(H.players)){
+      const an=H.ans[id];p.last=0;p.st=-1;if(!an)continue;
+      const a=an.a,base=Math.round(1000-500*Math.min(1,an.ms/T));
+      if(q.t==='mc'||q.t==='tf'){cnt[a]++;if(a===v.ok){p.last=base;p.st=2}else p.st=0}
+      else if(q.t==='multi'){a.forEach(k=>cnt[k]++);const ok=a.slice().sort().join()===v.ok.join();p.last=ok?base:0;p.st=ok?2:0}
+      else if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
+      else{nums.push([p.n,a]);const d=Math.abs(a-q.ok);p.last=Math.round(1000*Math.max(0,1-d/q.tol));p.st=d<1e-9?2:p.last?1:0}
+      p.s+=p.last;
+    }
+    let extra=cnt;
+    if(q.t==='num'){nums.sort((x,y)=>Math.abs(x[1]-q.ok)-Math.abs(y[1]-q.ok));extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,a])=>esc(n)+' ('+esc(de(a))+')').join(', '):'Keine Antworten'}
+    document.getElementById('tl').innerHTML=tiles(q,true,extra);
+    const last=H.i===Q.length-1;
+    document.querySelector('.row').innerHTML=`<span class="dim">Lösung: <b>${esc(sol())}</b></span><span class="sp"></span><button type="button" class="ghost" data-board>Rangliste</button><button type="button" class="btn" data-next>${last?'Siegerehrung':'Nächste Frage'}</button>`;
+    bcast();
+  }
+  function board(){
+    const r=ranking().slice(0,5);
+    app.innerHTML=`<div class="top"><span class="chip">Nach Frage <b>${H.i+1}</b> / ${Q.length}</span></div>
+    <div class="center"><div style="width:100%"><h1 style="font-size:clamp(40px,6vw,72px)">Zwischen<em>stand</em></h1>
+    <div class="rank">${r.map(([,p],k)=>`<div><span>${k+1}. ${esc(p.n)}</span><span>${p.s}</span></div>`).join('')}</div>
+    <button type="button" class="btn" data-next>${H.i===Q.length-1?'Siegerehrung':'Nächste Frage'}</button></div></div>`;
+  }
+  function next(){if(H.i<Q.length-1){H.i++;ask()}else end()}
+  function end(){
+    H.ph='end';clearInterval(H.timer);const r=ranking();
+    app.innerHTML=`<div class="center"><div style="width:100%"><h1 style="font-size:clamp(44px,7vw,90px)">Sieger<em>ehrung</em></h1>
+    <div class="rank">${r.slice(0,10).map(([,p],k)=>`<div><span>${['🥇','🥈','🥉'][k]||(k+1)+'.'} ${esc(p.n)}</span><span>${p.s}</span></div>`).join('')}</div>
+    <button type="button" class="ghost" data-again>Neues Spiel</button></div></div>`;
+    bcast();
+  }
+  app.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if('qz' in d){pick(d.qz)}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
+    else if('open' in d)open();
+    else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
+    else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('next' in d)next();
+    else if('again' in d){H.ph='lobby';lobby();bcast()}
+  });
+  document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight')return;if(H.ph==='q')reveal();else if(H.ph==='rev')next()});
+  setup();loadList();
+}
+
+/* ============ SCHUELER ============ */
+function player(){
+  const P={c:null,pin:'',id:ss.get('nq-id')||rid(),n:ss.get('nq-n')||'',joined:false,s:null,picked:null,key:''};
+  ss.set('nq-id',P.id);app.classList.add('pl');
+  const hp=(location.hash.match(/^#(\d{6})$/)||[])[1]||ss.get('nq-pin')||'';
+  function form(msg){
+    app.innerHTML=`<div class="center"><form class="card" id="jf" style="width:min(440px,100%)" autocomplete="off">
+    <h1 style="font-size:44px">Live-<em>Quiz</em></h1><p class="dim small">Bitte nur einen Spitznamen, keinen echten Namen.</p>
+    <input class="f" id="pin" inputmode="numeric" maxlength="6" placeholder="Spiel-PIN" value="${esc(hp)}" aria-label="Spiel-PIN">
+    <input class="f" id="nick" maxlength="15" placeholder="Spitzname" value="${esc(P.n)}" aria-label="Spitzname">
+    <p class="err">${msg?esc(msg):''}</p><button class="btn" style="width:100%">Mitspielen</button></form></div>`;
+    document.getElementById('jf').addEventListener('submit',e=>{e.preventDefault();join(document.getElementById('pin').value.trim(),document.getElementById('nick').value.trim())});
+  }
+  function wait(t,sub){app.innerHTML=`<div class="center"><div><div class="big">${t}</div><p class="dim">${sub||''}</p></div></div>`}
+  function join(pin,n){
+    if(!/^[1-3]\d{5}$/.test(pin))return form('Die PIN hat 6 Ziffern. Sie steht am Beamer.');
+    if(!n)return form('Gib einen Spitznamen ein.');
+    P.pin=pin;P.n=n.slice(0,15);ss.set('nq-n',P.n);ss.set('nq-pin',pin);
+    wait('Verbinde …');
+    if(P.c)P.c.end(true);
+    const c=connect(+pin[0]-1);P.c=c;let seen=false;
+    c.on('connect',()=>{c.subscribe(topic(pin)+'/h');send(c,topic(pin)+'/p',{t:'join',id:P.id,n:P.n})});
+    c.on('message',(t,m)=>{let s;try{s=JSON.parse(m.toString())}catch(e){return}seen=true;onState(s)});
+    setTimeout(()=>{if(!seen)form('Kein Spiel mit dieser PIN gefunden. PIN prüfen.')},9000);
+  }
+  function onState(s){
+    if(!s||typeof s.ph!=='string')return;
+    const me=Array.isArray(s.pl)&&s.pl.find(p=>p[0]===P.id);
+    if(!me&&s.ph!=='end'){ if(P.joined){P.joined=false;send(P.c,topic(P.pin)+'/p',{t:'join',id:P.id,n:P.n})} else send(P.c,topic(P.pin)+'/p',{t:'join',id:P.id,n:P.n}); return wait('Moment …','Du wirst angemeldet.') }
+    P.joined=true;const name=me?me[1]:P.n;
+    const key=s.ph+':'+(s.i??'');if(key===P.key&&s.ph!=='lobby')return;P.key=key;
+    if(s.ph==='lobby')return wait('Du bist dabei!',`Als <b>${esc(name)}</b>. Schau zum Beamer, gleich geht's los.`);
+    if(s.ph==='q'){P.picked=null;P.sel=[];P.t=s.t;const a=Array.isArray(s.a)?s.a:[];
+      const head=`<div class="top"><span class="chip">Frage <b>${(s.i|0)+1}</b> / ${s.tot|0}</span><span class="sp"></span><span class="chip">${esc(name)}</span></div>
+      <p style="font-weight:800;font-size:20px;margin:0 0 6px">${esc(s.q||'')}</p>`;
+      const hints={multi:'Alle richtigen antippen, dann abschicken.',order:'Tippe in der richtigen Reihenfolge.'};
+      if(s.t==='num'){const mn=+s.min||0,mx=+s.max||10,st=+s.step||1;
+        app.innerHTML=head+`<div class="card" style="text-align:center;margin-top:10px"><div class="big" id="nv">${esc(String(mn).replace('.',','))}</div><div class="dim">${esc(s.unit||'')}</div>
+        <input type="range" id="nr" min="${mn}" max="${mx}" step="${st}" value="${mn}" style="width:100%;margin:22px 0;accent-color:#ff8a1f;height:40px" aria-label="Schätzung">
+        <button type="button" class="btn" data-send style="width:100%">Abschicken</button></div>`;
+        const r=document.getElementById('nr');r.addEventListener('input',()=>{document.getElementById('nv').textContent=r.value.replace('.',',')});return;}
+      app.innerHTML=head+`<p class="dim small" style="margin:0 0 10px">${hints[s.t]||''}</p><div class="ans" style="${s.t==='tf'?'grid-template-columns:1fr 1fr':''}">${a.map((t,k)=>`<button type="button" class="a c${k}" data-a="${k}"><span class="k">${L[k]}</span><span>${esc(t)}</span></button>`).join('')}</div>
+      ${s.t==='multi'?'<button type="button" class="btn" data-send style="margin-top:14px">Abschicken</button>':''}${s.t==='order'?'<button type="button" class="ghost" data-reset style="margin-top:14px">Nochmal von vorn</button>':''}`;
+      return;}
+    if(s.ph==='rev'||s.ph==='end'){
+      const r=s.res&&s.res[P.id];if(!r)return wait('Runde vorbei','Nächste Frage abwarten.');
+      const [pts,sum,rank,st]=r;
+      if(s.ph==='end')return wait(`Platz ${rank|0}`,`von ${s.n|0} · ${sum|0} Punkte. Super gespielt, ${esc(name)}!`);
+      const lab={'2':['good','Richtig!'],'1':['good','Fast!'],'0':['badc','Falsch'],'-1':['badc','Zu spät']}[String(st)]||['badc','Falsch'];
+      app.innerHTML=`<div class="center"><div><div class="big ${lab[0]}">${lab[1]}</div>
+      <p style="font-size:22px;font-weight:800">+${pts|0} Punkte</p><p>Lösung: <b>${esc(s.sol||'')}</b></p>
+      <p class="dim">Gesamt ${sum|0} Punkte · Platz ${rank|0} von ${s.n|0}</p></div></div>`;
+    }
+  }
+  function submit(a){
+    P.picked=a;send(P.c,topic(P.pin)+'/p',{t:'ans',id:P.id,q:+(P.key.split(':')[1]),a});
+    app.querySelectorAll('button,input').forEach(x=>x.disabled=true);
+    const p=document.createElement('p');p.className='dim';p.style.textAlign='center';p.textContent='Antwort gesendet. Warte auf die Auflösung …';app.appendChild(p);
+  }
+  app.addEventListener('click',e=>{
+    if(P.picked!==null)return;
+    if(e.target.closest('[data-send]')){
+      if(P.t==='num')return submit(+document.getElementById('nr').value);
+      if(P.t==='multi'&&P.sel.length)return submit(P.sel.slice());return;}
+    if(e.target.closest('[data-reset]')){P.sel=[];app.querySelectorAll('[data-a]').forEach(x=>{x.classList.remove('pick');x.querySelector('.k').textContent=L[+x.dataset.a]});return}
+    const b=e.target.closest('[data-a]');if(!b)return;const k=+b.dataset.a;
+    if(P.t==='multi'){const i=P.sel.indexOf(k);if(i<0)P.sel.push(k);else P.sel.splice(i,1);b.classList.toggle('pick',i<0);return}
+    if(P.t==='order'){if(P.sel.includes(k))return;P.sel.push(k);b.classList.add('pick');b.querySelector('.k').textContent=P.sel.length;
+      if(P.sel.length===app.querySelectorAll('[data-a]').length)submit(P.sel.slice());return}
+    b.classList.add('pick');submit(k);
+  });
+  if(hp&&P.n)join(hp,P.n);else form();
+}
+(location.hash==='#lehrer'?host:player)();
+}
+</script></body></html>
