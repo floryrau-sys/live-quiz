@@ -67,6 +67,12 @@ input.f{width:100%;background:var(--p2);border:2px solid var(--line);border-radi
 .big{font-family:var(--h);font-size:clamp(44px,12vw,90px);font-weight:800;line-height:1}
 .good{color:var(--ok)}.badc{color:var(--bad)}
 .err{color:var(--bad);font-weight:800;min-height:1.4em}
+body.scene{background:linear-gradient(180deg,rgba(11,16,32,.25) 0,rgba(11,16,32,.55) 45%,rgba(11,16,32,.9) 100%),var(--img) center/cover no-repeat fixed,var(--bg)}
+body.host{--img:url(img/lobby.jpg)}body:not(.host){--img:url(img/lobby-klein.jpg)}
+.scene .card,.scene .rank div{background:rgba(16,21,42,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.scene h1{text-shadow:0 4px 0 #000,0 0 24px rgba(0,0,0,.6)}
+.logo{font-family:var(--h);font-weight:800;font-style:italic;text-transform:uppercase;line-height:.9;letter-spacing:.01em;color:#fff;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000,0 0 30px rgba(255,138,31,.45)}
+.logo em{color:var(--or);font-style:italic}
 @media(max-width:800px){.lobby{grid-template-columns:1fr}}
 @media(max-width:560px){.host .ans{grid-template-columns:1fr}.pl .a{min-height:100px}}
 @media(prefers-reduced-motion:reduce){.bar i,.a{transition:none}}
@@ -94,17 +100,18 @@ function connect(i){
   const b=BROKERS[i];const [url,o]=Array.isArray(b)?b:[b,{}];
   return mqtt.connect(url,Object.assign({clientId:'nq'+rid(),clean:true,connectTimeout:6000,reconnectPeriod:2000,keepalive:30},o));
 }
+const scene=on=>{document.body.classList.toggle('scene',on)};
 const send=(c,t,m)=>c&&c.connected&&c.publish(t,JSON.stringify(m),{qos:0});
 
 /* ============ LEHRER ============ */
 function host(){
   const H={cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
-  app.classList.add('host');
+  app.classList.add('host');document.body.classList.add('host');
   const site=location.href.split('#')[0];
-  function setup(msg){
+  function setup(msg){scene(true);
     const L=H.list||[];
     app.innerHTML=`<div class="center"><div class="card" style="max-width:820px;width:100%">
-    <h1 style="font-size:clamp(40px,6vw,72px)">Live-<em>Quiz</em></h1>
+    <h1 class="logo" style="font-size:clamp(52px,8vw,104px)">Live-<em>Quiz</em></h1>
     <p class="dim">Die Klasse spielt am iPad mit: QR-Code scannen, Spitzname eingeben, fertig. Kein Konto, nichts wird gespeichert.</p>
     <h2 style="font-size:26px;margin-top:18px">Welches Quiz?</h2>
     <div class="opts">${L.length?L.map(x=>`<button type="button" class="ghost" data-qz="${esc(x.id)}" aria-pressed="${x.id===H.qid}" style="text-align:left"><b>${esc(x.titel)}</b><br><span class="small dim">${esc(x.fach||'')}</span></button>`).join(''):'<p class="dim">Quizze werden geladen …</p>'}</div>
@@ -191,7 +198,7 @@ function host(){
     return s;
   }
   function bcast(){send(H.c,topic(H.pin)+'/h',state())}
-  function lobby(){
+  function lobby(){scene(true);
     const url=site+'#'+H.pin;const qr=qrcode(0,'M');qr.addData(url);qr.make();
     const ps=Object.entries(H.players);
     app.innerHTML=`<div class="top"><span class="chip">${TITLE}</span><span class="sp"></span><span class="chip"><b>${ps.length}</b> Spieler</span></div>
@@ -211,7 +218,7 @@ function host(){
     const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
     return `<div class="ans ${rev?'rev':''}" id="st" style="${q.t==='tf'?'grid-template-columns:1fr 1fr':''}">${v.a.map((t,k)=>`<div class="a c${k} ${isOk(k)?'yes':'no'}"><span class="k">${rev&&q.t==='order'?v.ok.indexOf(k)+1:L[k]}</span><span>${esc(t)}</span><span class="n">${rev&&q.t!=='order'?cnt[k]:''}</span></div>`).join('')}</div>`;
   }
-  function ask(){
+  function ask(){scene(false);
     H.ph='q';H.ans={};H.start=Date.now();const q=cur();H.v=view(q);
     app.innerHTML=`<div class="top"><span class="chip">Frage <b>${H.i+1}</b> / ${H.order.length}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="sp"></span><button type="button" class="ghost" data-skip>Auflösen</button></div>
     <div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
@@ -239,19 +246,20 @@ function host(){
     if(q.t==='num'){nums.sort((x,y)=>Math.abs(x[1]-q.ok)-Math.abs(y[1]-q.ok));extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,a])=>esc(n)+' ('+esc(de(a))+')').join(', '):'Keine Antworten'}
     document.getElementById('tl').innerHTML=tiles(q,true,extra);
     const last=H.i===H.order.length-1;
-    document.querySelector('.row').innerHTML=`<span class="dim">Lösung: <b>${esc(sol())}</b></span><span class="sp"></span><button type="button" class="ghost" data-board>Rangliste</button><button type="button" class="btn" data-next>${last?'Siegerehrung':'Nächste Frage'}</button>`;
-    bcast();
+    document.querySelector('.row').innerHTML=`<span class="dim">Lösung: <b>${esc(sol())}</b></span><span class="sp"></span><button type="button" class="btn" data-board>Rangliste <span id="ac">(8)</span></button>`;
+    bcast();clearInterval(H.auto);let ac=8;H.auto=setInterval(()=>{ac--;const e=document.getElementById('ac');if(e)e.textContent='('+ac+')';if(ac<=0){clearInterval(H.auto);if(H.ph==='rev'&&document.querySelector('[data-board]'))board()}},1000);
   }
-  function board(){
+  function board(){clearInterval(H.auto);scene(true);
     const r=ranking().slice(0,5);
     app.innerHTML=`<div class="top"><span class="chip">Nach Frage <b>${H.i+1}</b> / ${H.order.length}</span></div>
     <div class="center"><div style="width:100%"><h1 style="font-size:clamp(40px,6vw,72px)">Zwischen<em>stand</em></h1>
-    <div class="rank">${r.map(([,p],k)=>`<div><span>${k+1}. ${esc(p.n)}</span><span>${p.s}</span></div>`).join('')}</div>
+    <div class="rank">${r.map(([,p],k)=>`<div><span>${k+1}. ${esc(p.n)}</span><span>${p.last?`<small style="color:var(--ok);font-size:.6em;margin-right:10px">+${p.last}</small>`:''}${p.s}</span></div>`).join('')}</div>
+    ${Object.keys(H.players).length>5?`<p class="dim">Deinen eigenen Platz siehst du auf dem iPad.</p>`:''}
     <button type="button" class="btn" data-next>${H.i===H.order.length-1?'Siegerehrung':'Nächste Frage'}</button></div></div>`;
   }
   function next(){if(H.i<H.order.length-1){H.i++;ask()}else end()}
   function end(){
-    H.ph='end';clearInterval(H.timer);const r=ranking();
+    H.ph='end';clearInterval(H.timer);scene(true);const r=ranking();
     app.innerHTML=`<div class="center"><div style="width:100%"><h1 style="font-size:clamp(44px,7vw,90px)">Sieger<em>ehrung</em></h1>
     <div class="rank">${r.slice(0,10).map(([,p],k)=>`<div><span>${['🥇','🥈','🥉'][k]||(k+1)+'.'} ${esc(p.n)}</span><span>${p.s}</span></div>`).join('')}</div>
     <button type="button" class="ghost" data-again>Neues Spiel</button></div></div>`;
@@ -265,7 +273,7 @@ function host(){
     else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('next' in d)next();
     else if('again' in d){H.ph='lobby';lobby();bcast()}
   });
-  document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight')return;if(H.ph==='q')reveal();else if(H.ph==='rev')next()});
+  document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!==' ')return;if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();if(H.ph==='q')reveal();else if(H.ph==='rev'){if(document.querySelector('[data-board]'))board();else next()}});
   setup();loadList();
 }
 
@@ -274,15 +282,15 @@ function player(){
   const P={c:null,pin:'',id:ss.get('nq-id')||rid(),n:ss.get('nq-n')||'',joined:false,s:null,picked:null,key:''};
   ss.set('nq-id',P.id);app.classList.add('pl');
   const hp=(location.hash.match(/^#(\d{6})$/)||[])[1]||ss.get('nq-pin')||'';
-  function form(msg){
+  function form(msg){scene(true);
     app.innerHTML=`<div class="center"><form class="card" id="jf" style="width:min(440px,100%)" autocomplete="off">
-    <h1 style="font-size:44px">Live-<em>Quiz</em></h1><p class="dim small">Bitte nur einen Spitznamen, keinen echten Namen.</p>
+    <h1 class="logo" style="font-size:56px">Live-<em>Quiz</em></h1><p class="dim small">Bitte nur einen Spitznamen, keinen echten Namen.</p>
     <input class="f" id="pin" inputmode="numeric" maxlength="6" placeholder="Spiel-PIN" value="${esc(hp)}" aria-label="Spiel-PIN">
     <input class="f" id="nick" maxlength="15" placeholder="Spitzname" value="${esc(P.n)}" aria-label="Spitzname">
     <p class="err">${msg?esc(msg):''}</p><button class="btn" style="width:100%">Mitspielen</button></form></div>`;
     document.getElementById('jf').addEventListener('submit',e=>{e.preventDefault();join(document.getElementById('pin').value.trim(),document.getElementById('nick').value.trim())});
   }
-  function wait(t,sub){app.innerHTML=`<div class="center"><div><div class="big">${t}</div><p class="dim">${sub||''}</p></div></div>`}
+  function wait(t,sub){scene(true);app.innerHTML=`<div class="center"><div class="card"><div class="big">${t}</div><p class="dim">${sub||''}</p></div></div>`}
   function join(pin,n){
     if(!/^[1-3]\d{5}$/.test(pin))return form('Die PIN hat 6 Ziffern. Sie steht am Beamer.');
     if(!n)return form('Gib einen Spitznamen ein.');
@@ -301,7 +309,7 @@ function player(){
     P.joined=true;const name=me?me[1]:P.n;
     const key=s.ph+':'+(s.i??'');if(key===P.key&&s.ph!=='lobby')return;P.key=key;
     if(s.ph==='lobby')return wait('Du bist dabei!',`Als <b>${esc(name)}</b>. Schau zum Beamer, gleich geht's los.`);
-    if(s.ph==='q'){P.picked=null;P.sel=[];P.t=s.t;const a=Array.isArray(s.a)?s.a:[];
+    if(s.ph==='q'){scene(false);P.picked=null;P.sel=[];P.t=s.t;const a=Array.isArray(s.a)?s.a:[];
       const head=`<div class="top"><span class="chip">Frage <b>${(s.i|0)+1}</b> / ${s.tot|0}</span><span class="sp"></span><span class="chip">${esc(name)}</span></div>
       <p style="font-weight:800;font-size:20px;margin:0 0 6px">${esc(s.q||'')}</p>`;
       const hints={multi:'Alle richtigen antippen, dann abschicken.',order:'Tippe in der richtigen Reihenfolge.'};
@@ -320,7 +328,7 @@ function player(){
       const [pts,sum,rank,st]=r;
       if(s.ph==='end')return wait(`Platz ${rank|0}`,`von ${s.n|0} · ${sum|0} Punkte. Super gespielt, ${esc(name)}!`);
       const lab={'2':['good','Richtig!'],'1':['good','Fast!'],'0':['badc','Falsch'],'-1':['badc','Zu spät']}[String(st)]||['badc','Falsch'];
-      app.innerHTML=`<div class="center"><div><div class="big ${lab[0]}">${lab[1]}</div>
+      scene(true);app.innerHTML=`<div class="center"><div class="card"><div class="big ${lab[0]}">${lab[1]}</div>
       <p style="font-size:22px;font-weight:800">+${pts|0} Punkte</p><p>Lösung: <b>${esc(s.sol||'')}</b></p>
       <p class="dim">Gesamt ${sum|0} Punkte · Platz ${rank|0} von ${s.n|0}</p></div></div>`;
     }
