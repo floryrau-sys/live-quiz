@@ -83,7 +83,7 @@ input.f{width:100%;background:var(--p2);border:2px solid var(--line);border-radi
 .pod .col.up .who{opacity:1;transform:none}.pod .col.up .blk{transform:scaleY(1)}
 .rest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.rest span{background:rgba(16,21,42,.85);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:800}
 @media(prefers-reduced-motion:reduce){.pod .who,.pod .blk{transition:none}}
-.lmap{width:100%;border-radius:14px;background:#5aa9d6;border:2px solid var(--line)}.leaflet-container{background:#5aa9d6;font:inherit}
+.lmap{width:100%;border-radius:14px;background:#5aa9d6;border:2px solid var(--line)}.lmap.leaflet-container{background:#5aa9d6;font:inherit}
 .tt-ok{background:#3fd28a;color:#04211e;border:2px solid #000;font-weight:800;font-size:16px}.tt-pl{background:#ff8a1f;color:#1b0f02;border:2px solid #000;font-weight:800}
 .leaflet-tooltip.tt-ok:before,.leaflet-tooltip.tt-pl:before{display:none}
 #snd{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:50%;background:rgba(16,21,42,.85);border:1px solid var(--line);font-size:22px}
@@ -142,7 +142,7 @@ async function mkMap(el,view,opt={}){const g=await geo();if(!document.body.conta
   LF.geoJSON(g.land,{style:{color:'#8c7a52',weight:.7,fillColor:'#e9dcb2',fillOpacity:1},interactive:false}).addTo(m);
   LF.geoJSON(g.lakes,{style:{color:'#3f8fd0',weight:.5,fillColor:'#7cc0ea',fillOpacity:1},interactive:false}).addTo(m);
   LF.geoJSON(g.rivers,{style:{color:'#2f86d6',weight:1.6,opacity:.95},interactive:false}).addTo(m);
-  m.fitBounds(VIEWS[view]||VIEWS.europa);setTimeout(()=>m.invalidateSize(),60);return m}
+  const fb=()=>{m.invalidateSize();m.fitBounds(VIEWS[view]||VIEWS.europa)};fb();setTimeout(fb,80);setTimeout(fb,400);return m}
 function kmDist(a,b){const R=6371,t=Math.PI/180,dl=(b[0]-a[0])*t,dn=(b[1]-a[1])*t,x=Math.sin(dl/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(x)))}
 function segDist(p,a,b){const k=Math.cos(p[0]*Math.PI/180),P=[p[1]*k*111.32,p[0]*110.57],A=[a[1]*k*111.32,a[0]*110.57],B=[b[1]*k*111.32,b[0]*110.57],dx=B[0]-A[0],dy=B[1]-A[1],l=dx*dx+dy*dy;let u=l?((P[0]-A[0])*dx+(P[1]-A[1])*dy)/l:0;u=Math.max(0,Math.min(1,u));return Math.hypot(P[0]-A[0]-u*dx,P[1]-A[1]-u*dy)}
 function riverLines(names){const n=[].concat(names);const out=[];for(const f of GEO.rivers.features){if(!n.includes(f.properties.name))continue;const g=f.geometry,cs=g.type==='LineString'?[g.coordinates]:g.coordinates;cs.forEach(c=>out.push(c.map(([x,y])=>[y,x])))}return out}
