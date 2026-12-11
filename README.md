@@ -46,3 +46,12 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - **Boss-Finale** (Schalter beim Start): die letzten 2–3 Fragen spielt die Klasse gemeinsam gegen einen Drachen (Lebenspunkte = Spieler × Fragen × 450). Jede richtige Antwort macht Schaden; besiegt = +300 für alle.
 - Rangliste: Schalter „alle / Top 10“ (beim Start und auf der Rangliste). Karten-Auflösung animiert. Rangliste kommt nach 4 s.
 - Startseite: Auswahl in Schritten Fach → Klasse → Quiz. Fach und Klasse kommen aus `fach` in liste.json („Geographie · Klasse 10“). Einstellungen erscheinen erst, wenn ein Quiz gewählt ist.
+
+## Extras (Schalter auf der Startseite)
+- **Joker** (je 1× pro Spiel): 50:50 (Auswahl), Doppelt oder nichts, Enthalten, Zoom-Joker (Karte springt in die Region), Heiß/Kalt (nach dem Setzen des Punktes, man darf dann noch verschieben), Zweiter Versuch (Rechnen).
+- **⚔️ Angriffe + Schild** (je 1× pro Spiel): Freeze (alle 3 s), Nebel (5 s unscharf), Karte drehen (5 s auf dem Kopf), Herausfordern (wer bei der Frage mehr Punkte holt, bekommt bis zu 200 vom anderen). Angriffe treffen den Spieler direkt vor einem in der Rangliste (der Erste trifft den Zweiten). 🛡️ Schild: für 3 richtige in Folge oder vom Glücksrad; wehrt den nächsten Angriff ab.
+- **📻 Crew-Funk** (Team-Modus, 1× pro Spiel): kurzer Tipp an die eigene Crew (Norden!, A!, Größer! …).
+- **🎯 Klassen-Ziel**: haben mindestens 80 % Punkte geholt, gibt es +100 für alle.
+- **🎡 Glücksrad**: vor jeder 4. Frage dreht ein zufälliger Schüler (Schild, +300, +150, Joker zurück, −100, +100 für alle).
+- **💰 Kopfgeld**: wer 3 Fragen lang vorne ist, bekommt ein Kopfgeld; wer ihn überholt, bekommt +300.
+- **📊 Auswertung** (nach der Siegerehrung): alle Fragen sortiert nach Fehlerquote, mit Knopf „Die 5 schwersten nochmal“ (Wiederholungsrunde).
