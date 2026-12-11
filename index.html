@@ -208,7 +208,7 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .funkm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.funkm button{min-height:44px;font-weight:800}
 .tipbar{margin:10px auto 0;max-width:900px;text-align:center;font-weight:700;font-size:16px;line-height:1.35;padding:10px 14px;border-radius:12px;background:rgba(63,224,255,.08);border:1px solid rgba(63,224,255,.35);color:#cfeeff;min-height:3.2em}
 .mtabs{display:flex;gap:10px;justify-content:center;margin:10px 0 2px}.mtabs button{font-size:20px;font-weight:800;padding:10px 22px;min-width:200px}
-.bst{width:100%;font-size:22px;text-align:center;padding:14px;margin:6px 0}
+.bst{width:100%;font-size:22px;text-align:center;padding:14px;margin:6px 0;border:2px dashed #ffb000;background:#0b0f2a;color:#fff}.bst:focus{border-style:solid;outline:none;box-shadow:0 0 0 4px #ffb00055}.bst::placeholder{color:#8a93b8;font-weight:600}.bsl{display:block;text-align:center;font-weight:800;font-size:14px;color:#ffd27a;margin-top:4px}
 .bsg{display:grid;grid-template-columns:1fr 330px;gap:16px;flex:1;min-height:0;margin-top:8px}.bsmain{overflow:auto;max-height:calc(100vh - 100px)}.bstopic{font-family:var(--h);font-size:clamp(28px,3.4vw,48px);margin:0 0 12px;text-align:center;color:#ffd34d}
 .bsw{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.bsc{position:relative;min-width:160px;max-width:300px;flex:1 1 200px;padding:14px 14px 10px;border-radius:14px;color:#14101f;font-weight:800;font-size:clamp(17px,1.6vw,22px);box-shadow:0 6px 0 rgba(0,0,0,.25);animation:pinin .35s both}
 .bsc.c0{background:#ffd34d}.bsc.c1{background:#7fe3ff}.bsc.c2{background:#ff9ec4}.bsc.c3{background:#a6f0b0}.bsc.c4{background:#ffb877}.bsc.c5{background:#c9b5ff}
@@ -431,13 +431,13 @@ function host(){
     <p class="small" style="margin:0;text-align:center;font-weight:700">Die Klasse schreibt Ideen am iPad. Sie erscheinen erst an der Wand, wenn du sie freigibst.</p>
     <div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${H.area!=='bs'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${H.area==='bs'}">💡 Brainstorming</button></div>
     <div class="st-h"><span class="ln"></span><span class="st-badge"><span class="gl">💡</span><b>Welches Thema?</b></span><span class="ln r"></span></div>
-    <input class="f bst" id="bst" maxlength="120" placeholder="z. B. Sollen Autos aus der Innenstadt verbannt werden?" value="${esc(H.bsT||'')}">
+    <label class="bsl" for="bst">✏️ Hier Frage oder Thema eintippen</label><input class="f bst" id="bst" type="text" autocomplete="off" enterkeyhint="done" maxlength="120" placeholder="z. B. Sollen Autos aus der Innenstadt verbannt werden?" value="${esc(H.bsT||'')}">
     <div class="st-sep big"><span>Sortieren</span></div>
     <div class="opts">${Object.entries(BSM).map(([k,[l,t]])=>`<button type="button" class="ghost" data-bsm="${k}" data-tip="${esc(t)}" aria-pressed="${H.bsm===k}">${l}</button>`).join('')}<button type="button" class="ghost" data-bsn data-tip="Namen anzeigen: Unter jeder Idee steht der Spitzname. Aus = alles anonym." aria-pressed="${H.bsNames}">👤 Namen anzeigen</button></div>
     <p class="tipbar" id="tipbar">ℹ️ ${esc(H.tip||BSM[H.bsm][1])}</p>
     <p class="err">${msg?esc(msg):''}</p>
     <div class="st-go">${bolt}<button type="button" class="btn st-open" data-bsopen><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Brainstorming starten</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div></div></div>`;
-    const i=document.getElementById('bst');i.addEventListener('input',()=>H.bsT=i.value)}
+    const i=document.getElementById('bst');i.addEventListener('input',()=>H.bsT=i.value);if(!H.bsT)setTimeout(()=>i.focus(),100)}
   function bsSorted(list){return H.bs.ph==='write'&&H.bs.m!=='wichtig'?list:list.slice().sort((a,b)=>bsCnt(b.k)-bsCnt(a.k))}
   function bsCnt(k){let n=0;for(const v of Object.values(H.bs.votes))if(v.includes(k))n++;return n}
   function bsHost(){scene(true);const B=H.bs,url=site+'#'+H.pin,qr=qrcode(0,'M');qr.addData(url);qr.make();const showV=B.ph!=='write';
@@ -880,7 +880,7 @@ function host(){
     else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
     else if('again' in d){H.ph='lobby';lobby();bcast()}
   });
-  document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!==' ')return;if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();if(H.ph==='q')reveal();else if(H.ph==='rev'){if(document.querySelector('[data-board]'))board();else next()}});
+  document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!==' ')return;if(e.target.closest&&e.target.closest('button,input,textarea,select,[contenteditable]'))return;e.preventDefault();if(H.ph==='q')reveal();else if(H.ph==='rev'){if(document.querySelector('[data-board]'))board();else next()}});
   setup();loadList();
 }
 
