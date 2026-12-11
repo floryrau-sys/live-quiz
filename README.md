@@ -20,7 +20,7 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - **Jeder für sich** oder **Team** mit 2, 3 oder 4 Crews (Crews werden automatisch gleich groß verteilt, Crew-Wertung = Durchschnitt).
 - **Joker** (je einmal pro Spiel): 50:50 (nur bei Auswahlfragen), Doppelt oder nichts, Freeze (alle anderen 3 s gesperrt).
 - **Wettrunden**: vor 1 Frage (ab 14 Fragen: 2) setzen alle 0, 25, 50 oder 100 % ihrer Punkte.
-- **Avatare**: 36 Bilder in img/av/0.jpg bis 35.jpg (Google Flow). Mehr Avatare: Dateien ergänzen und `AVN` in index.html erhöhen.
+- **Avatare**: 48 Bilder in img/av/0.jpg bis 47.jpg (Google Flow). Mehr Avatare: Dateien ergänzen und `AVN` in index.html erhöhen.
 
 ## Kartenfragen: Flächen und Linien
 - `"punkt":[lat,lon]` oder `"punkte":[[lat,lon],...]` mit `"r":km` = Gebiet (Meer, Insel, Gebirge). Wer innerhalb des Kreises tippt, bekommt volle Punkte; `tol` = Abstand außerhalb, ab dem es 0 Punkte gibt.

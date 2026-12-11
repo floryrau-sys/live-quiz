@@ -129,7 +129,7 @@ body.scene.title{--img:url(img/titel.jpg);background-position:center 35%}body.sc
 @media(prefers-reduced-motion:reduce){.bar i,.a{transition:none}}
 
 /* Startseite GO!ETHE! */
-body.scene.title.host{background:radial-gradient(ellipse 22% 26% at 50% 4%,rgba(255,220,90,.95) 0,rgba(255,150,60,.75) 45%,rgba(255,80,160,0) 100%),linear-gradient(180deg,rgba(255,60,170,.45) 0,rgba(150,40,200,.35) 45%,rgba(20,8,50,.55) 100%),url(img/titel.jpg) center 35%/cover no-repeat fixed,#1a0a33}
+body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba(20,6,40,.25) 55%,rgba(10,6,30,.6) 100%),url(img/start.jpg) center 30%/cover no-repeat fixed,#1a0a33}
 .st-hero{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:4px 0 0;min-height:clamp(120px,19vh,190px);max-width:1100px;margin:0 auto}
 .st-logo{display:flex;flex-direction:column;align-items:center}
 .st-hero .logo{font-size:clamp(64px,9vw,130px)!important;color:#fff;-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #000,0 0 40px rgba(255,80,200,.6);transform:rotate(-4deg)}.st-hero .logo em{color:#ff4f2b}
@@ -255,7 +255,7 @@ function gErr(typ,a,ok,ax){const f=gFn(typ,a),g=gFn(typ,ok);let s=0;for(let i=0;
 const AXD=[-8,8,-8,8];
 function targetDist(q,pt){let d=1e9;const ps=tPts(q);if(ps)for(const x of ps)d=Math.min(d,kmDist(pt,x));else for(const ln of tLines(q))for(let i=1;i<ln.length;i++)d=Math.min(d,segDist(pt,ln[i-1],ln[i]));return Math.max(0,d-(q.r||0))}
 const CREWS=[['Crew Orange','#ff8a1f'],['Crew Türkis','#16b3a4'],['Crew Pink','#e83d6b'],['Crew Blau','#3b78e7']];
-const AVN=36;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
+const AVN=48;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
 const APP=['GO','!','ETHE','!'];const LOGO=APP[0]+'<em>'+APP[1]+'</em>'+APP[2]+'<em>'+APP[3]+'</em>';document.title=APP.join('');
 const MUS=(()=>{let ac=null,master=null,on=ss.get('nq-mus')!=='0',mood='lobby',timer=null,step=0,next=0,intro=false;
   const BPM=112,S=60/BPM/4;
