@@ -10,6 +10,11 @@
   "fach": "Mathematik · Klasse 10"
  },
  {
+  "id": "mathe-10-pruefung",
+  "titel": "Mathe 10: Prüfungstraining",
+  "fach": "Mathematik · Klasse 10 · 2–3 Min"
+ },
+ {
   "id": "topo-afrika",
   "titel": "Topographie Afrika",
   "fach": "Geographie · Klasse 7/8"

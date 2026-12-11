@@ -1,0 +1,473 @@
+{
+ "titel": "Mathe 10: Prüfungstraining",
+ "fach": "Mathematik · Klasse 10 · 2–3 Min pro Aufgabe",
+ "fragen": [
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Eine {l} m lange Leiter lehnt an einer Hauswand. Ihr Fuß steht {a} m von der Wand entfernt. In welcher Höhe berührt die Leiter die Wand? (auf zwei Stellen nach dem Komma)",
+   "ok": "=round(sqrt(l*l-a*a)*100)/100",
+   "unit": "m",
+   "tol": 0.02,
+   "zeit": 120,
+   "vars": {
+    "l": [
+     4,
+     8,
+     0.5
+    ],
+    "a": [
+     0.8,
+     2,
+     0.2
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Satteldach ist {b} m breit und {L} m lang. Der First liegt {h} m über dem Dachboden. Wie groß ist die gesamte Dachfläche (beide Seiten)? (auf ganze m² gerundet)",
+   "ok": "=round(2*L*sqrt(h*h+b*b/4))",
+   "unit": "m²",
+   "tol": 1,
+   "zeit": 180,
+   "vars": {
+    "b": [
+     8,
+     12,
+     1
+    ],
+    "L": [
+     10,
+     16,
+     1
+    ],
+    "h": [
+     2,
+     5,
+     0.5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Fernseher hat eine Bildschirmbreite von {b} cm und eine Höhe von {h} cm. Wie groß ist die Bildschirmdiagonale in Zoll? (1 Zoll = 2,54 cm; auf ganze Zoll gerundet)",
+   "ok": "=round(sqrt(b*b+h*h)/2.54)",
+   "unit": "Zoll",
+   "tol": 1,
+   "zeit": 120,
+   "vars": {
+    "b": [
+     90,
+     150,
+     10
+    ],
+    "h": "round(b*9/16)"
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Getreidesilo besteht aus einem Zylinder (Durchmesser {d} m, Höhe {h} m) mit einem kegelförmigen Dach (Höhe {k} m). Berechne das Volumen des ganzen Silos. (auf ganze m³ gerundet)",
+   "ok": "=round(PI*(d/2)*(d/2)*h+PI*(d/2)*(d/2)*k/3)",
+   "unit": "m³",
+   "tol": 2,
+   "zeit": 180,
+   "vars": {
+    "d": [
+     4,
+     8,
+     1
+    ],
+    "h": [
+     8,
+     15,
+     1
+    ],
+    "k": [
+     1,
+     3,
+     0.5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Eine Glaspyramide hat eine quadratische Grundfläche mit a = {a} m und ist {h} m hoch. Wie viel m² Glas braucht man für die vier Seitenflächen? (auf ganze m² gerundet)",
+   "ok": "=round(2*a*sqrt(h*h+a*a/4))",
+   "unit": "m²",
+   "tol": 1,
+   "zeit": 180,
+   "vars": {
+    "a": [
+     10,
+     30,
+     2
+    ],
+    "h": [
+     8,
+     20,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein kugelförmiger Wassertank hat einen Innendurchmesser von {d} m. Wie viele Liter Wasser passen hinein? (1 m³ = 1000 l; auf ganze 100 l gerundet)",
+   "ok": "=round(4/3*PI*pow(d/2,3)*10)*100",
+   "unit": "l",
+   "tol": 100,
+   "zeit": 150,
+   "vars": {
+    "d": [
+     1.2,
+     3,
+     0.2
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein kegelförmiger Sandhaufen ist {h} m hoch und hat einen Durchmesser von {d} m. 1 m³ Sand wiegt 1,6 t. Wie schwer ist der Haufen? (eine Stelle nach dem Komma)",
+   "ok": "=round(PI*(d/2)*(d/2)*h/3*1.6*10)/10",
+   "unit": "t",
+   "tol": 0.2,
+   "zeit": 180,
+   "vars": {
+    "d": [
+     3,
+     8,
+     1
+    ],
+    "h": [
+     1,
+     3,
+     0.5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein quaderförmiges Becken ist {l} m lang, {b} m breit und {t} m tief. Eine Pumpe füllt {q} Liter pro Minute. Wie viele Stunden dauert es, bis das Becken voll ist? (eine Stelle nach dem Komma)",
+   "ok": "=round(l*b*t*1000/q/60*10)/10",
+   "unit": "h",
+   "tol": 0.2,
+   "zeit": 180,
+   "vars": {
+    "l": [
+     8,
+     25,
+     1
+    ],
+    "b": [
+     4,
+     10,
+     1
+    ],
+    "t": [
+     1,
+     2,
+     0.5
+    ],
+    "q": [
+     200,
+     800,
+     100
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Eine Rampe überwindet einen Höhenunterschied von {h} cm auf einer waagerechten Länge von {l} m. Wie groß ist der Steigungswinkel? (eine Stelle nach dem Komma)",
+   "ok": "=round(atan(h/100/l)*180/PI*10)/10",
+   "unit": "°",
+   "tol": 0.2,
+   "zeit": 120,
+   "vars": {
+    "h": [
+     20,
+     80,
+     5
+    ],
+    "l": [
+     3,
+     10,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Du stehst {e} m von einem Turm entfernt und siehst seine Spitze unter einem Winkel von {w}°. Deine Augen sind 1,6 m über dem Boden. Wie hoch ist der Turm? (eine Stelle nach dem Komma)",
+   "ok": "=round((e*tan(w*PI/180)+1.6)*10)/10",
+   "unit": "m",
+   "tol": 0.2,
+   "zeit": 150,
+   "vars": {
+    "e": [
+     20,
+     80,
+     5
+    ],
+    "w": [
+     25,
+     60,
+     5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Im Dreieck ABC ist b = {b} cm, c = {c} cm und der Winkel α = {w}°. Berechne die Seite a mit dem Kosinussatz. (eine Stelle nach dem Komma)",
+   "ok": "=round(sqrt(b*b+c*c-2*b*c*cos(w*PI/180))*10)/10",
+   "unit": "cm",
+   "tol": 0.15,
+   "zeit": 180,
+   "vars": {
+    "b": [
+     4,
+     12,
+     1
+    ],
+    "c": [
+     4,
+     12,
+     1
+    ],
+    "w": [
+     35,
+     120,
+     5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Drachen hängt an einer {l} m langen, straff gespannten Schnur. Die Schnur bildet mit dem Boden einen Winkel von {w}°. Wie hoch fliegt der Drachen? (Hand in 1 m Höhe; eine Stelle nach dem Komma)",
+   "ok": "=round((l*sin(w*PI/180)+1)*10)/10",
+   "unit": "m",
+   "tol": 0.2,
+   "zeit": 120,
+   "vars": {
+    "l": [
+     20,
+     80,
+     5
+    ],
+    "w": [
+     30,
+     70,
+     5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Herr K. legt {k} € zu einem Zinssatz von {p} % für {n} Jahre an. Die Zinsen werden mitverzinst. Wie viel Geld hat er am Ende? (auf ganze Euro gerundet)",
+   "ok": "=round(k*pow(1+p/100,n))",
+   "unit": "€",
+   "tol": 1,
+   "zeit": 150,
+   "vars": {
+    "k": [
+     1000,
+     8000,
+     500
+    ],
+    "p": [
+     1.5,
+     4.5,
+     0.5
+    ],
+    "n": [
+     3,
+     10,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Auto kostet neu {w} €. Es verliert jedes Jahr {p} % seines Wertes. Was ist es nach {n} Jahren noch wert? (auf ganze Euro gerundet)",
+   "ok": "=round(w*pow(1-p/100,n))",
+   "unit": "€",
+   "tol": 1,
+   "zeit": 150,
+   "vars": {
+    "w": [
+     15000,
+     40000,
+     1000
+    ],
+    "p": [
+     10,
+     20,
+     2
+    ],
+    "n": [
+     3,
+     6,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Eine Stadt hat {a} Einwohner und wächst jedes Jahr um {p} %. Nach wie vielen ganzen Jahren hat sie zum ersten Mal mehr als doppelt so viele Einwohner?",
+   "ok": "=ceil(log(2)/log(1+p/100))",
+   "unit": "Jahren",
+   "tol": 0,
+   "zeit": 180,
+   "vars": {
+    "a": [
+     12000,
+     60000,
+     2000
+    ],
+    "p": [
+     2,
+     8,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Fahrrad kostet mit 19 % Mehrwertsteuer {x} €. Wie viel kostet es ohne Mehrwertsteuer?",
+   "ok": "=x/1.19",
+   "unit": "€",
+   "tol": 0.5,
+   "zeit": 120,
+   "vars": {
+    "k": [
+     3,
+     12,
+     1
+    ],
+    "x": "k*119"
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Eine Jacke kostet {g} €. Sie wird erst um {p} % reduziert, an der Kasse gibt es auf den neuen Preis noch einmal {r} % Rabatt. Was zahlst du? (auf Cent genau)",
+   "ok": "=round(g*(1-p/100)*(1-r/100)*100)/100",
+   "unit": "€",
+   "tol": 0.02,
+   "zeit": 150,
+   "vars": {
+    "g": [
+     40,
+     160,
+     10
+    ],
+    "p": [
+     10,
+     30,
+     5
+    ],
+    "r": [
+     5,
+     15,
+     5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein rechteckiges Beet ist {d} m länger als breit. Seine Fläche beträgt {A} m². Wie breit ist das Beet?",
+   "ok": "=b",
+   "unit": "m",
+   "tol": 0.05,
+   "zeit": 180,
+   "vars": {
+    "b": [
+     2,
+     12,
+     1
+    ],
+    "d": [
+     1,
+     6,
+     1
+    ],
+    "A": "b*(b+d)"
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Im Kino zahlen 2 Erwachsene und 3 Kinder zusammen {s1} €. 1 Erwachsener und 4 Kinder zahlen {s2} €. Wie viel kostet eine Kinderkarte?",
+   "ok": "=y",
+   "unit": "€",
+   "tol": 0.05,
+   "zeit": 180,
+   "vars": {
+    "x": [
+     8,
+     14,
+     0.5
+    ],
+    "y": [
+     4,
+     7,
+     0.5
+    ],
+    "s1": "2*x+3*y",
+    "s2": "x+4*y"
+   },
+   "bed": "x>y+2"
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! In einer Urne liegen {r} rote und {b} blaue Kugeln. Du ziehst zweimal OHNE Zurücklegen. Wie groß ist die Wahrscheinlichkeit für zwei rote Kugeln? (in %, eine Stelle nach dem Komma)",
+   "ok": "=round(r/(r+b)*(r-1)/(r+b-1)*1000)/10",
+   "unit": "%",
+   "tol": 0.2,
+   "zeit": 150,
+   "vars": {
+    "r": [
+     3,
+     8,
+     1
+    ],
+    "b": [
+     2,
+     8,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Glücksrad hat {n} gleich große Felder, davon {g} Gewinnfelder. Es wird zweimal gedreht. Wie groß ist die Wahrscheinlichkeit, MINDESTENS EINMAL zu gewinnen? (in %, eine Stelle nach dem Komma)",
+   "ok": "=round((1-pow(1-g/n,2))*1000)/10",
+   "unit": "%",
+   "tol": 0.2,
+   "zeit": 150,
+   "vars": {
+    "n": [
+     5,
+     10,
+     1
+    ],
+    "g": [
+     1,
+     3,
+     1
+    ]
+   },
+   "bed": "g<n"
+  },
+  {
+   "t": "calc",
+   "q": "✏️ Zettel und Stift nehmen! Ein Würfel wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit, dass KEINE {z} fällt? (in %, eine Stelle nach dem Komma)",
+   "ok": "=round(pow(5/6,3)*1000)/10",
+   "unit": "%",
+   "tol": 0.2,
+   "zeit": 120,
+   "vars": {
+    "z": [
+     1,
+     6,
+     1
+    ]
+   }
+  }
+ ]
+}
