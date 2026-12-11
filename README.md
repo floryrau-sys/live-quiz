@@ -55,3 +55,15 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - **🎡 Glücksrad**: vor jeder 4. Frage dreht ein zufälliger Schüler (Schild, +300, +150, Joker zurück, −100, +100 für alle).
 - **💰 Kopfgeld**: wer 3 Fragen lang vorne ist, bekommt ein Kopfgeld; wer ihn überholt, bekommt +300.
 - **📊 Auswertung** (nach der Siegerehrung): alle Fragen sortiert nach Fehlerquote, mit Knopf „Die 5 schwersten nochmal“ (Wiederholungsrunde).
+
+## 💡 Brainstorming (eigener Bereich)
+
+Auf der Startseite oben den Reiter **💡 Brainstorming** wählen, Frage oder Thema eintippen und die Sortierart wählen:
+
+- **🧩 Frei sammeln**: Alle Ideen landen auf einer Wand.
+- **⚖️ Pro / Contra**: Schüler wählen beim Senden Pro oder Contra. Mit ⇄ schiebst du eine Karte auf die andere Seite.
+- **🏆 Nach Wichtigkeit**: Erst sammeln, dann vergibt jeder Schüler 3 Punkte. Die Wand sortiert sich nach Stimmen.
+
+Schüler treten wie beim Quiz per QR-Code oder PIN mit Spitznamen bei (max. 10 Ideen, je 100 Zeichen). Jede Idee landet zuerst rechts in **Warten auf Freigabe**. Erst mit ✓ erscheint sie an der Wand, ✕ verwirft sie. „Alle freigeben“ geht auch. Freigegebene Karten lassen sich mit 🗑 wieder entfernen.
+
+**🗳️ Abstimmen starten** geht in jedem Modus: Jeder Schüler hat 3 Punkte (antippen = Punkt setzen, nochmal antippen = zurücknehmen). **📋 Text kopieren** legt das Ergebnis als Liste in die Zwischenablage, z. B. für ein Tafelbild oder Arbeitsblatt. Gespeichert wird nichts.
