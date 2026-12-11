@@ -71,3 +71,12 @@ Schüler treten wie beim Quiz per QR-Code oder PIN mit Spitznamen bei (max. 10 I
 ## ✋ Melden & Fragen an den Lehrer
 
 Schüler haben unten links auf dem iPad den Knopf **✋ Frage**. Damit können sie sich melden (die Hand bleibt oben, bis du sie runternimmst oder antwortest) oder dir eine kurze Frage schreiben (max. 200 Zeichen). Am Beamer erscheint nur „✋ Mia meldet sich“ bzw. „💬 Neue Frage von Mia“, der Text nicht. Unten rechts öffnet **💬 Fragen** dein Postfach: Dort liest du die Fragen und antwortest privat an den jeweiligen Schüler. Im Brainstorming ist das immer an, im Quiz per Knopf **✋ Melden & Fragen** (auch im Postfach ein-/ausschaltbar). Gespeichert wird nichts.
+
+## 📱 Fernbedienung (bei AirPlay)
+
+Wenn dein iPad per AirPlay am Beamer hängt, sieht die Klasse alles, was du siehst. Dann so: Das **Beamer-Gerät** (z. B. ein zweites Schul-iPad oder der Beamer-PC) öffnet die Lehrer-Seite und startet Quiz oder Brainstorming. Unten rechts auf **📱 Fernbedienung** tippen und den Code mit **deinem eigenen** iPad oder Handy scannen (AirPlay solange kurz pausieren). Ab dann:
+
+- Freigeben/Ablehnen der Ideen, Abstimmung starten, Meldungen und Fragen samt Antworten laufen nur noch auf deinem Gerät.
+- Der Beamer zeigt nur die Wand bzw. das Quiz, ohne Warteschlange und ohne Fragen-Postfach.
+- Im Quiz steuerst du mit **▶ Weiter** von deinem Gerät aus.
+- Der Code gilt nur für ein Gerät. „📱 Fernbedienung aktiv · trennen“ hebt die Kopplung auf.
