@@ -1,0 +1,892 @@
+{
+ "titel": "Topographie Amerika",
+ "fach": "Geographie · Klasse 9",
+ "fragen": [
+  {
+   "t": "map",
+   "q": "Zeige die Beaufortsee!",
+   "karte": "amerika",
+   "name": "Beaufortsee",
+   "tol": 1200,
+   "thema": "Meere und Meeresstraßen",
+   "r": 300,
+   "punkt": [
+    72,
+    -142
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Nordwestpassage!",
+   "karte": "amerika",
+   "name": "Nordwestpassage",
+   "linie": [
+    [
+     70.5,
+     -128
+    ],
+    [
+     71,
+     -120
+    ],
+    [
+     74.2,
+     -105
+    ],
+    [
+     74.3,
+     -95
+    ],
+    [
+     74,
+     -85
+    ],
+    [
+     74,
+     -80
+    ]
+   ],
+   "tol": 1200,
+   "thema": "Meere und Meeresstraßen",
+   "r": 60
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Hudson Bay!",
+   "karte": "amerika",
+   "name": "Hudson Bay",
+   "tol": 1100,
+   "thema": "Meere und Meeresstraßen",
+   "r": 450,
+   "punkt": [
+    60,
+    -85
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Golf von Mexiko!",
+   "karte": "amerika",
+   "name": "Golf von Mexiko",
+   "tol": 1000,
+   "thema": "Meere und Meeresstraßen",
+   "r": 450,
+   "punkt": [
+    25,
+    -90
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Atlantischen Ozean!",
+   "karte": "amerika",
+   "name": "Atlantischer Ozean",
+   "tol": 1500,
+   "thema": "Meere und Meeresstraßen",
+   "r": 900,
+   "punkte": [
+    [
+     30,
+     -50
+    ],
+    [
+     10,
+     -35
+    ],
+    [
+     -20,
+     -25
+    ],
+    [
+     45,
+     -40
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Panamakanal!",
+   "karte": "amerika",
+   "name": "Panamakanal",
+   "linie": [
+    [
+     9.35,
+     -79.92
+    ],
+    [
+     9.1,
+     -79.7
+    ],
+    [
+     8.9,
+     -79.55
+    ]
+   ],
+   "tol": 900,
+   "thema": "Meere und Meeresstraßen",
+   "r": 10
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Karibische Meer!",
+   "karte": "amerika",
+   "name": "Karibisches Meer",
+   "tol": 1100,
+   "thema": "Meere und Meeresstraßen",
+   "r": 600,
+   "punkt": [
+    15,
+    -75
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Pazifischen Ozean!",
+   "karte": "amerika",
+   "name": "Pazifischer Ozean",
+   "tol": 1500,
+   "thema": "Meere und Meeresstraßen",
+   "r": 900,
+   "punkte": [
+    [
+     10,
+     -110
+    ],
+    [
+     -20,
+     -95
+    ],
+    [
+     35,
+     -135
+    ],
+    [
+     -40,
+     -90
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Missouri!",
+   "karte": "amerika",
+   "name": "Missouri",
+   "linie": [
+    [
+     45.9,
+     -111.5
+    ],
+    [
+     47.5,
+     -111.3
+    ],
+    [
+     47.8,
+     -106
+    ],
+    [
+     48.0,
+     -104
+    ],
+    [
+     47.3,
+     -101.3
+    ],
+    [
+     46.8,
+     -100.8
+    ],
+    [
+     44.4,
+     -100.4
+    ],
+    [
+     42.8,
+     -97.4
+    ],
+    [
+     41.3,
+     -96
+    ],
+    [
+     39.1,
+     -94.6
+    ],
+    [
+     38.6,
+     -92.2
+    ],
+    [
+     38.8,
+     -90.1
+    ]
+   ],
+   "tol": 800,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Großen Seen!",
+   "karte": "amerika",
+   "name": "Große Seen",
+   "tol": 800,
+   "thema": "Flüsse und Seen",
+   "r": 120,
+   "punkte": [
+    [
+     47.7,
+     -87.5
+    ],
+    [
+     44,
+     -87
+    ],
+    [
+     44.8,
+     -82.4
+    ],
+    [
+     42.2,
+     -81.2
+    ],
+    [
+     43.7,
+     -77.9
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Sankt-Lorenz-Strom!",
+   "karte": "amerika",
+   "name": "Sankt-Lorenz-Strom",
+   "linie": [
+    [
+     44.2,
+     -76.5
+    ],
+    [
+     45.0,
+     -74.7
+    ],
+    [
+     45.5,
+     -73.5
+    ],
+    [
+     46.8,
+     -71.2
+    ],
+    [
+     47.8,
+     -69.8
+    ],
+    [
+     49.2,
+     -67.3
+    ]
+   ],
+   "tol": 800,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Colorado!",
+   "karte": "amerika",
+   "name": "Colorado",
+   "linie": [
+    [
+     40.5,
+     -105.8
+    ],
+    [
+     39.1,
+     -108.6
+    ],
+    [
+     38.5,
+     -109.6
+    ],
+    [
+     37.2,
+     -110.8
+    ],
+    [
+     36.9,
+     -111.6
+    ],
+    [
+     36.1,
+     -112.1
+    ],
+    [
+     36.0,
+     -113.8
+    ],
+    [
+     35.2,
+     -114.6
+    ],
+    [
+     33.6,
+     -114.5
+    ],
+    [
+     32.7,
+     -114.7
+    ],
+    [
+     31.8,
+     -114.8
+    ]
+   ],
+   "tol": 800,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Columbia!",
+   "karte": "amerika",
+   "name": "Columbia",
+   "fluss": "Columbia",
+   "tol": 700,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Mississippi!",
+   "karte": "amerika",
+   "name": "Mississippi",
+   "fluss": "Mississippi",
+   "tol": 700,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Rio Grande!",
+   "karte": "amerika",
+   "name": "Rio Grande",
+   "fluss": "Rio Grande",
+   "tol": 700,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Amazonas!",
+   "karte": "amerika",
+   "name": "Amazonas",
+   "fluss": "Amazonas",
+   "tol": 900,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Titicacasee!",
+   "karte": "amerika",
+   "name": "Titicacasee",
+   "tol": 900,
+   "thema": "Flüsse und Seen",
+   "r": 50,
+   "punkt": [
+    -15.8,
+    -69.4
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Paraná!",
+   "karte": "amerika",
+   "name": "Paraná",
+   "fluss": "Paraná",
+   "tol": 900,
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige Alaska!",
+   "karte": "amerika",
+   "name": "Alaska",
+   "tol": 1200,
+   "thema": "Halbinseln",
+   "r": 500,
+   "punkt": [
+    64,
+    -152
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Labrador!",
+   "karte": "amerika",
+   "name": "Labrador",
+   "tol": 1000,
+   "thema": "Halbinseln",
+   "r": 450,
+   "punkt": [
+    54,
+    -65
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Niederkalifornien!",
+   "karte": "amerika",
+   "name": "Niederkalifornien",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 120,
+   "punkte": [
+    [
+     30,
+     -115.5
+    ],
+    [
+     26,
+     -112
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Florida!",
+   "karte": "amerika",
+   "name": "Florida",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    28,
+    -81.6
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Halbinsel Yucatán!",
+   "karte": "amerika",
+   "name": "Yucatán",
+   "tol": 900,
+   "thema": "Halbinseln",
+   "r": 200,
+   "punkt": [
+    19.5,
+    -89
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Grönland!",
+   "karte": "amerika",
+   "name": "Grönland",
+   "tol": 1200,
+   "thema": "Inseln",
+   "r": 500,
+   "punkte": [
+    [
+     74,
+     -40
+    ],
+    [
+     66,
+     -45
+    ],
+    [
+     80,
+     -45
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Baffininsel!",
+   "karte": "amerika",
+   "name": "Baffininsel",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 350,
+   "punkt": [
+    69,
+    -72
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Neufundland!",
+   "karte": "amerika",
+   "name": "Neufundland",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 170,
+   "punkt": [
+    48.8,
+    -56
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kuba!",
+   "karte": "amerika",
+   "name": "Kuba",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 120,
+   "punkte": [
+    [
+     22.4,
+     -81
+    ],
+    [
+     21.2,
+     -77
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Hispaniola!",
+   "karte": "amerika",
+   "name": "Hispaniola",
+   "tol": 800,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    19,
+    -71
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Galápagos-Inseln!",
+   "karte": "amerika",
+   "name": "Galápagos-Inseln",
+   "tol": 1000,
+   "thema": "Inseln",
+   "r": 120,
+   "punkt": [
+    -0.6,
+    -90.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Feuerland!",
+   "karte": "amerika",
+   "name": "Feuerland",
+   "tol": 900,
+   "thema": "Inseln",
+   "r": 150,
+   "punkt": [
+    -54,
+    -69
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Sierra Nevada (USA)!",
+   "karte": "amerika",
+   "name": "Sierra Nevada",
+   "tol": 800,
+   "thema": "Gebirge",
+   "r": 90,
+   "punkte": [
+    [
+     38,
+     -119.5
+    ],
+    [
+     36.5,
+     -118.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Rocky Mountains!",
+   "karte": "amerika",
+   "name": "Rocky Mountains",
+   "tol": 1000,
+   "thema": "Gebirge",
+   "r": 220,
+   "punkte": [
+    [
+     40,
+     -106
+    ],
+    [
+     45,
+     -111
+    ],
+    [
+     52,
+     -117
+    ],
+    [
+     58,
+     -125
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Appalachen!",
+   "karte": "amerika",
+   "name": "Appalachen",
+   "tol": 900,
+   "thema": "Gebirge",
+   "r": 150,
+   "punkte": [
+    [
+     38,
+     -80
+    ],
+    [
+     35.5,
+     -83
+    ],
+    [
+     42,
+     -75
+    ],
+    [
+     45,
+     -70
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Anden!",
+   "karte": "amerika",
+   "name": "Anden",
+   "tol": 1100,
+   "thema": "Gebirge",
+   "r": 250,
+   "punkte": [
+    [
+     -33,
+     -70
+    ],
+    [
+     -15,
+     -70
+    ],
+    [
+     2,
+     -77
+    ],
+    [
+     -45,
+     -72
+    ],
+    [
+     8,
+     -72
+    ],
+    [
+     -24,
+     -67
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Zentrale Tiefland!",
+   "karte": "amerika",
+   "name": "Zentrales Tiefland",
+   "tol": 900,
+   "thema": "Tiefländer",
+   "r": 350,
+   "punkte": [
+    [
+     41,
+     -90
+    ],
+    [
+     38,
+     -87
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Golfküstenebene!",
+   "karte": "amerika",
+   "name": "Golfküstenebene",
+   "tol": 900,
+   "thema": "Tiefländer",
+   "r": 250,
+   "punkte": [
+    [
+     31,
+     -92
+    ],
+    [
+     29,
+     -97
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Amazonastiefland!",
+   "karte": "amerika",
+   "name": "Amazonastiefland",
+   "tol": 1200,
+   "thema": "Tiefländer",
+   "r": 800,
+   "punkt": [
+    -3,
+    -62
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Pampa!",
+   "karte": "amerika",
+   "name": "Pampa",
+   "tol": 900,
+   "thema": "Tiefländer",
+   "r": 350,
+   "punkt": [
+    -35,
+    -62
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Kanadischen Schild!",
+   "karte": "amerika",
+   "name": "Kanadischer Schild",
+   "tol": 1100,
+   "thema": "Großlandschaften",
+   "r": 450,
+   "punkte": [
+    [
+     56,
+     -95
+    ],
+    [
+     52,
+     -78
+    ],
+    [
+     62,
+     -100
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Great Plains (Große Ebenen)!",
+   "karte": "amerika",
+   "name": "Great Plains",
+   "tol": 900,
+   "thema": "Großlandschaften",
+   "r": 300,
+   "punkte": [
+    [
+     41,
+     -101
+    ],
+    [
+     46,
+     -102
+    ],
+    [
+     36,
+     -100
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Brasilianische Bergland!",
+   "karte": "amerika",
+   "name": "Brasilianisches Bergland",
+   "tol": 1200,
+   "thema": "Großlandschaften",
+   "r": 700,
+   "punkt": [
+    -15,
+    -47
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Patagonien!",
+   "karte": "amerika",
+   "name": "Patagonien",
+   "tol": 1000,
+   "thema": "Großlandschaften",
+   "r": 400,
+   "punkt": [
+    -45,
+    -69
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kanada!",
+   "karte": "amerika",
+   "name": "Kanada",
+   "tol": 1300,
+   "thema": "Staaten",
+   "r": 800,
+   "punkte": [
+    [
+     60,
+     -105
+    ],
+    [
+     50,
+     -75
+    ],
+    [
+     52,
+     -120
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die USA!",
+   "karte": "amerika",
+   "name": "USA",
+   "tol": 1200,
+   "thema": "Staaten",
+   "r": 600,
+   "punkte": [
+    [
+     39,
+     -98
+    ],
+    [
+     40,
+     -85
+    ],
+    [
+     38,
+     -112
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Mexiko!",
+   "karte": "amerika",
+   "name": "Mexiko",
+   "tol": 1000,
+   "thema": "Staaten",
+   "r": 400,
+   "punkte": [
+    [
+     24,
+     -103
+    ],
+    [
+     19,
+     -99
+    ]
+   ]
+  }
+ ]
+}
