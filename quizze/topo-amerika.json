@@ -887,6 +887,284 @@
      -99
     ]
    ]
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Sierra Nevada",
+    "Anden",
+    "Rocky Mountains",
+    "Appalachen"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkte": [
+     [
+      38,
+      -119.5
+     ],
+     [
+      36.5,
+      -118.5
+     ]
+    ],
+    "r": 90
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Brasilianisches Bergland",
+    "Kanadischer Schild",
+    "Patagonien",
+    "Great Plains"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     -15,
+     -47
+    ],
+    "r": 700
+   },
+   "thema": "Großlandschaften"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Neufundland",
+    "Kuba",
+    "Galápagos-Inseln",
+    "Grönland"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     48.8,
+     -56
+    ],
+    "r": 170
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Golf von Mexiko",
+    "Beaufortsee",
+    "Nordwestpassage",
+    "Panamakanal"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     25,
+     -90
+    ],
+    "r": 450
+   },
+   "thema": "Meere und Meeresstraßen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Columbia",
+    "Amazonas",
+    "Sankt-Lorenz-Strom",
+    "Rio Grande"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "fluss": "Columbia"
+   },
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Atlantischer Ozean",
+    "Hudson Bay",
+    "Pazifischer Ozean",
+    "Panamakanal"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkte": [
+     [
+      30,
+      -50
+     ],
+     [
+      10,
+      -35
+     ],
+     [
+      -20,
+      -25
+     ],
+     [
+      45,
+      -40
+     ]
+    ],
+    "r": 900
+   },
+   "thema": "Meere und Meeresstraßen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Mississippi",
+    "Rio Grande",
+    "Titicacasee",
+    "Missouri"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "fluss": "Mississippi"
+   },
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Galápagos-Inseln",
+    "Grönland",
+    "Kuba",
+    "Hispaniola"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     -0.6,
+     -90.5
+    ],
+    "r": 120
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Sankt-Lorenz-Strom",
+    "Titicacasee",
+    "Paraná",
+    "Colorado"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "linie": [
+     [
+      44.2,
+      -76.5
+     ],
+     [
+      45.0,
+      -74.7
+     ],
+     [
+      45.5,
+      -73.5
+     ],
+     [
+      46.8,
+      -71.2
+     ],
+     [
+      47.8,
+      -69.8
+     ],
+     [
+      49.2,
+      -67.3
+     ]
+    ]
+   },
+   "thema": "Flüsse und Seen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Pazifischer Ozean",
+    "Beaufortsee",
+    "Nordwestpassage",
+    "Karibisches Meer"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkte": [
+     [
+      10,
+      -110
+     ],
+     [
+      -20,
+      -95
+     ],
+     [
+      35,
+      -135
+     ],
+     [
+      -40,
+      -90
+     ]
+    ],
+    "r": 900
+   },
+   "thema": "Meere und Meeresstraßen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Florida",
+    "Niederkalifornien",
+    "Yucatán",
+    "Labrador"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     28,
+     -81.6
+    ],
+    "r": 200
+   },
+   "thema": "Halbinseln"
   }
  ]
 }

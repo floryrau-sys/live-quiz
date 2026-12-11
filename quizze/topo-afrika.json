@@ -521,6 +521,214 @@
     6.52,
     3.38
    ]
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Seychellen",
+    "Madagaskar",
+    "Sansibar",
+    "Kapverdische Inseln"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "punkt": [
+     -4.6,
+     55.5
+    ],
+    "r": 80
+   },
+   "thema": "Inseln und Halbinsel"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Straße von Mosambik",
+    "Straße von Gibraltar",
+    "Suezkanal",
+    "Bab el-Mandeb"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "punkte": [
+     [
+      -17,
+      41.5
+     ],
+     [
+      -22,
+      39.5
+     ]
+    ],
+    "r": 200
+   },
+   "thema": "Meeresstraßen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Mittelmeer",
+    "Atlantischer Ozean",
+    "Indischer Ozean",
+    "Golf von Guinea"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "punkte": [
+     [
+      35,
+      18
+     ],
+     [
+      37,
+      5
+     ],
+     [
+      34,
+      28
+     ]
+    ],
+    "r": 300
+   },
+   "thema": "Meere und Ozeane"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Golf von Aden",
+    "Golf von Guinea",
+    "Mittelmeer",
+    "Rotes Meer"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "punkt": [
+     12.5,
+     48
+    ],
+    "r": 180
+   },
+   "thema": "Meere und Ozeane"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Golf von Guinea",
+    "Golf von Aden",
+    "Mittelmeer",
+    "Atlantischer Ozean"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "punkt": [
+     2,
+     3
+    ],
+    "r": 450
+   },
+   "thema": "Meere und Ozeane"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Suezkanal",
+    "Straße von Mosambik",
+    "Straße von Gibraltar",
+    "Bab el-Mandeb"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "r": 10,
+    "linie": [
+     [
+      31.27,
+      32.3
+     ],
+     [
+      30.6,
+      32.3
+     ],
+     [
+      30.0,
+      32.55
+     ]
+    ]
+   },
+   "thema": "Meeresstraßen"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Atlasgebirge",
+    "Kilimandscharo",
+    "Drakensberge",
+    "Tibesti"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "punkte": [
+     [
+      31.5,
+      -6
+     ],
+     [
+      33.5,
+      -3
+     ],
+     [
+      35,
+      2
+     ],
+     [
+      36,
+      6
+     ]
+    ],
+    "r": 150
+   },
+   "thema": "Gebirge und Berge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Kairo",
+    "Dakar",
+    "Lagos",
+    "Rabat"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "punkt": [
+     30.04,
+     31.24
+    ],
+    "r": 12
+   },
+   "thema": "Städte"
   }
  ]
 }

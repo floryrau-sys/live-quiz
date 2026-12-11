@@ -185,6 +185,86 @@
     14.99
    ],
    "name": "Ätna"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Wolga",
+    "Po",
+    "Donau",
+    "Seine"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Volga"
+   }
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Weichsel",
+    "Wolga",
+    "Rhein",
+    "Themse"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Vistula"
+   }
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Tajo",
+    "Oder",
+    "Rhein",
+    "Donau"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Tajo"
+   }
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Donau",
+    "Rhône",
+    "Tajo",
+    "Elbe"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Danube"
+   }
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Elbe",
+    "Weichsel",
+    "Donau",
+    "Themse"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Elbe"
+   }
   }
  ]
 }

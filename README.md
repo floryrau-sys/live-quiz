@@ -35,3 +35,13 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - `kp`: Punkt im Koordinatensystem antippen. `{"t":"kp","q":"…","ziel":[2,-3],"f":"(x-2)^2-3","achsen":[-8,8,-8,8],"tol":3}` (`f` optional, auch Liste; `pk`:[[x,y,"A"]] zeigt gelbe Punkte).
 - `graph`: Gerade oder Parabel mit Reglern einstellen. `{"t":"graph","typ":"lin","ok":{"m":2,"b":-1}}` bzw. `"typ":"quad","ok":{"a":1,"d":2,"e":-3}` (y = a(x−d)² + e).
 - Zufallszahlen: `"vars":{"a":[2,9,1],"b":[-5,5,1,"nz"],"c":"a*b"}`, `"bed":"a!=b"`. Im Text `{a}`, Rechenwerte mit `"=a*b"`. Jedes Spiel neue Zahlen.
+
+
+## Neu (11.12. abends)
+- `winkel`: Winkel einstellen (Zeiger ziehen). `{"t":"winkel","q":"…","ok":35,"tol":15,"anzeige":false,"skala":false}`. `anzeige:true` zeigt den eingestellten Wert (für berechnete Winkel), sonst nur schätzen.
+- `baum`: zweistufiges Baumdiagramm ausfüllen. `{"t":"baum","l":["rot","blau"],"okS":["3/5",…6],"ok":[0.6,…6],"gegeben":[0,1]}`. Reihenfolge der 6 Äste: 1. Stufe oben/unten, dann oben-oben, oben-unten, unten-oben, unten-unten. Eingabe als 3/5, 0,6 oder 60 %.
+- `graph` mit `"typ":"sin"`: y = a·sin(b·x), x in Grad; Achsen z. B. `[-15,375,-3.5,3.5,30,1]` (5./6. Wert = Rasterabstand).
+- `mc`/`tf` mit `"bild":"kegel"` zeigt ein Körpernetz (wuerfel, wuerfel2, wuerfel3, falsch1–3, quader, pyramide, tetraeder, prisma, zylinder, kegel).
+- `mc` mit `"karte":"europa","zeig":{"punkt":[…]}` (oder punkte/r/fluss/linie): umgekehrte Kartenfrage, das Gebiet blinkt. Erzeugt mit umgekehrt.py (nach make.py/afrika.py/amerika.py laufen lassen).
+- **Boss-Finale** (Schalter beim Start): die letzten 2–3 Fragen spielt die Klasse gemeinsam gegen einen Drachen (Lebenspunkte = Spieler × Fragen × 450). Jede richtige Antwort macht Schaden; besiegt = +300 für alle.
+- Rangliste: Schalter „alle / Top 10“ (beim Start und auf der Rangliste). Karten-Auflösung animiert. Rangliste kommt nach 4 s.

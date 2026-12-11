@@ -2002,6 +2002,774 @@
    ],
    "tol": 120,
    "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Korea",
+    "Malakka",
+    "Bretagne",
+    "Labrador"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     37,
+     127.5
+    ],
+    "r": 200
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Schwarzes Meer",
+    "Adria",
+    "Mittelmeer",
+    "Ostsee"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     43.3,
+     34
+    ],
+    "r": 280
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Westghats",
+    "Hindukusch",
+    "Karpaten",
+    "Schwarzwald"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkte": [
+     [
+      15,
+      74.3
+     ],
+     [
+      11,
+      76
+     ]
+    ],
+    "r": 80
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Philippinen",
+    "Grönland",
+    "Sri Lanka",
+    "Seychellen"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     12,
+     122.5
+    ],
+    "r": 450
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Beringmeer",
+    "Hudson Bay",
+    "Ostchinesisches Meer",
+    "Japanisches Meer"
+   ],
+   "ok": 0,
+   "karte": "welt",
+   "zeig": {
+    "punkte": [
+     [
+      58,
+      -175
+     ],
+     [
+      58,
+      177
+     ]
+    ],
+    "r": 550
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Straße von Hormus",
+    "Beringstraße",
+    "Bab al-Mandab",
+    "Straße von Gibraltar"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     26.6,
+     56.4
+    ],
+    "r": 35
+   },
+   "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Kuba",
+    "Jamaika",
+    "Sardinien",
+    "Grönland"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkte": [
+     [
+      22.4,
+      -81
+     ],
+     [
+      21.2,
+      -77
+     ]
+    ],
+    "r": 120
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Donau",
+    "Weichsel",
+    "Elbe",
+    "Dnjepr"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": [
+     "Danube",
+     "Donau"
+    ]
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Borneo",
+    "Kreta",
+    "Taiwan",
+    "Sachalin"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     0.8,
+     114
+    ],
+    "r": 500
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Saale",
+    "Dnjepr",
+    "Wolga",
+    "Oder"
+   ],
+   "ok": 0,
+   "karte": "deutschland",
+   "zeig": {
+    "linie": [
+     [
+      50.27,
+      11.85
+     ],
+     [
+      50.32,
+      11.92
+     ],
+     [
+      50.43,
+      11.8
+     ],
+     [
+      50.5,
+      11.72
+     ],
+     [
+      50.6,
+      11.64
+     ],
+     [
+      50.65,
+      11.37
+     ],
+     [
+      50.72,
+      11.33
+     ],
+     [
+      50.93,
+      11.59
+     ],
+     [
+      51.15,
+      11.81
+     ],
+     [
+      51.2,
+      11.97
+     ],
+     [
+      51.48,
+      11.97
+     ],
+     [
+      51.79,
+      11.74
+     ],
+     [
+      51.97,
+      11.88
+     ]
+    ]
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Sri Lanka",
+    "Sumatra",
+    "Großbritannien",
+    "Balearen"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     7.8,
+     80.7
+    ],
+    "r": 110
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Elbe",
+    "Main",
+    "Wolga",
+    "Oder"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Elbe"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Hinterindien",
+    "Florida",
+    "Apenninenhalbinsel",
+    "Arabische Halbinsel"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     15,
+     102
+    ],
+    "r": 500
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Mittelmeer",
+    "Golf von Bengalen",
+    "Ostsee",
+    "Schwarzes Meer"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkte": [
+     [
+      38,
+      5
+     ],
+     [
+      35,
+      18
+     ],
+     [
+      34,
+      28
+     ]
+    ],
+    "r": 350
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Weichsel",
+    "Main",
+    "Don",
+    "Oder"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Vistula"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Ostsee",
+    "Rotes Meer",
+    "Südchinesisches Meer",
+    "Ostchinesisches Meer"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkte": [
+     [
+      55.5,
+      17
+     ],
+     [
+      59.5,
+      20
+     ],
+     [
+      63,
+      20
+     ]
+    ],
+    "r": 150
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Taiwan",
+    "Großbritannien",
+    "Hispaniola",
+    "Zypern"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     23.7,
+     121
+    ],
+    "r": 100
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Arabisches Meer",
+    "Südchinesisches Meer",
+    "Mittelmeer",
+    "Ostsee"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     15,
+     63
+    ],
+    "r": 550
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Apenninenhalbinsel",
+    "Florida",
+    "Sinai",
+    "Arabische Halbinsel"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkte": [
+     [
+      44,
+      11
+     ],
+     [
+      42,
+      13
+     ],
+     [
+      40,
+      16
+     ]
+    ],
+    "r": 120
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Kamtschatka",
+    "Niederkalifornien",
+    "Neuschottland",
+    "Labrador"
+   ],
+   "ok": 0,
+   "karte": "welt",
+   "zeig": {
+    "punkt": [
+     56,
+     159
+    ],
+    "r": 250
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Golf von Bengalen",
+    "Nordsee",
+    "Ostchinesisches Meer",
+    "Beringmeer"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     15,
+     88
+    ],
+    "r": 450
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Japanische Inseln",
+    "Sardinien",
+    "Sumatra",
+    "Balearen"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkte": [
+     [
+      36,
+      138.5
+     ],
+     [
+      43.5,
+      142.8
+     ],
+     [
+      33,
+      131
+     ]
+    ],
+    "r": 200
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Dnjepr",
+    "Saale",
+    "Rhein",
+    "Elbe"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Dnipro"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Anden",
+    "Hochland von Äthiopien",
+    "Harz",
+    "Pyrenäen"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkte": [
+     [
+      -33,
+      -70
+     ],
+     [
+      -15,
+      -70
+     ],
+     [
+      2,
+      -77
+     ],
+     [
+      -45,
+      -72
+     ],
+     [
+      8,
+      -72
+     ]
+    ],
+    "r": 250
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Bretagne",
+    "Alaska",
+    "Yucatán",
+    "Kamtschatka"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     48.2,
+     -3.1
+    ],
+    "r": 90
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Ostghats",
+    "Anden",
+    "Schwarzwald",
+    "Kaukasus"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkte": [
+     [
+      17.5,
+      82
+     ],
+     [
+      13.5,
+      79
+     ]
+    ],
+    "r": 100
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Alpen",
+    "Karpaten",
+    "Schwarzwald",
+    "Eifel"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkte": [
+     [
+      46.5,
+      7.5
+     ],
+     [
+      47,
+      11
+     ],
+     [
+      47.3,
+      14
+     ]
+    ],
+    "r": 110
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Straße von Dover",
+    "Panamakanal",
+    "Straße von Hormus",
+    "Bosporus"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     51.0,
+     1.45
+    ],
+    "r": 20
+   },
+   "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Labradorsee",
+    "Golf von Bengalen",
+    "Golf von Mexiko",
+    "Ochotskisches Meer"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     58,
+     -55
+    ],
+    "r": 400
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Appalachen",
+    "Rhön",
+    "Westghats",
+    "Erzgebirge"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkte": [
+     [
+      38,
+      -80
+     ],
+     [
+      35.5,
+      -83
+     ],
+     [
+      42,
+      -75
+     ]
+    ],
+    "r": 150
+   },
+   "thema": "Gebirge"
   }
  ]
 }

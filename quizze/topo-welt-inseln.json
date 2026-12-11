@@ -738,6 +738,258 @@
     20.5,
     -157
    ]
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Island",
+    "Sansibar",
+    "Balearen",
+    "Zypern"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     65,
+     -18.5
+    ],
+    "r": 170
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Neufundland",
+    "Balearen",
+    "Malta",
+    "Sachalin"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     48.8,
+     -56
+    ],
+    "r": 170
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Kola",
+    "Krim",
+    "Labrador",
+    "Korea"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     67.8,
+     36
+    ],
+    "r": 150
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Jamaika",
+    "Sachalin",
+    "Borneo",
+    "Hispaniola"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     18.1,
+     -77.3
+    ],
+    "r": 60
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Hinterindien",
+    "Skandinavische Halbinsel",
+    "Arabische Halbinsel",
+    "Labrador"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     15,
+     102
+    ],
+    "r": 500
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Zypern",
+    "Jamaika",
+    "Java",
+    "Großbritannien"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     35.0,
+     33.2
+    ],
+    "r": 70
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Vorderindien",
+    "Iberische Halbinsel",
+    "Neuschottland",
+    "Bretagne"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     18,
+     78
+    ],
+    "r": 700
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Neuschottland",
+    "Vorderindien",
+    "Balkanhalbinsel",
+    "Somalia"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     45,
+     -63.5
+    ],
+    "r": 120
+   },
+   "thema": "Halbinseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Taiwan",
+    "Jamaika",
+    "Java",
+    "Kapverden"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     23.7,
+     121
+    ],
+    "r": 100
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Hawaii",
+    "Großbritannien",
+    "Kuba",
+    "Baffininsel"
+   ],
+   "ok": 0,
+   "karte": "welt",
+   "zeig": {
+    "punkt": [
+     20.5,
+     -157
+    ],
+    "r": 250
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Sizilien",
+    "Seychellen",
+    "Sachalin",
+    "Neufundland"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     37.55,
+     14.2
+    ],
+    "r": 90
+   },
+   "thema": "Inseln"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Borneo",
+    "Großbritannien",
+    "Neufundland",
+    "Sardinien"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     0.8,
+     114
+    ],
+    "r": 500
+   },
+   "thema": "Inseln"
   }
  ]
 }

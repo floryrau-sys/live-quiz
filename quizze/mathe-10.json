@@ -969,6 +969,520 @@
      1
     ]
    }
+  },
+  {
+   "t": "winkel",
+   "q": "Schätze! Stelle einen Winkel von {w}° ein.",
+   "vars": {
+    "w": [
+     15,
+     165,
+     5
+    ]
+   },
+   "bed": "w!=90",
+   "ok": "=w",
+   "tol": 20
+  },
+  {
+   "t": "winkel",
+   "q": "Schätze! Stelle einen rechten Winkel ein.",
+   "ok": 90,
+   "tol": 15
+  },
+  {
+   "t": "winkel",
+   "q": "Welchen Winkel bilden die Uhrzeiger um {h} Uhr? Stelle ihn ein!",
+   "vars": {
+    "h": [
+     1,
+     6,
+     1
+    ]
+   },
+   "ok": "=30*h",
+   "tol": 20
+  },
+  {
+   "t": "winkel",
+   "q": "Der Winkel α ist {w}°. Stelle seinen Nebenwinkel β ein!",
+   "vars": {
+    "w": [
+     20,
+     160,
+     5
+    ]
+   },
+   "ok": "=180-w",
+   "tol": 10,
+   "anzeige": true
+  },
+  {
+   "t": "winkel",
+   "q": "Rechtwinkliges Dreieck: Gegenkathete {a} cm, Ankathete {b} cm. Berechne α und stelle ihn ein!",
+   "vars": {
+    "a": [
+     2,
+     12,
+     1
+    ],
+    "b": [
+     2,
+     12,
+     1
+    ]
+   },
+   "ok": "=round(atan(a/b)*180/PI)",
+   "tol": 8,
+   "anzeige": true,
+   "zeit": 60
+  },
+  {
+   "t": "winkel",
+   "q": "Eine Straße hat {p} % Steigung. Berechne den Steigungswinkel und stelle ihn ein!",
+   "vars": {
+    "p": [
+     10,
+     100,
+     10
+    ]
+   },
+   "ok": "=round(atan(p/100)*180/PI)",
+   "tol": 6,
+   "anzeige": true,
+   "zeit": 60
+  },
+  {
+   "t": "winkel",
+   "q": "In einem Dreieck sind zwei Winkel {a}° und {b}°. Stelle den dritten Winkel ein!",
+   "vars": {
+    "a": [
+     30,
+     80,
+     5
+    ],
+    "b": [
+     20,
+     70,
+     5
+    ]
+   },
+   "ok": "=180-a-b",
+   "tol": 8,
+   "anzeige": true
+  },
+  {
+   "t": "baum",
+   "q": "In einer Urne sind {r} rote und {b} blaue Kugeln. Du ziehst zweimal OHNE Zurücklegen. Trage die fehlenden Wahrscheinlichkeiten ein!",
+   "vars": {
+    "r": [
+     2,
+     6,
+     1
+    ],
+    "b": [
+     2,
+     6,
+     1
+    ],
+    "n": "r+b"
+   },
+   "l": [
+    "rot",
+    "blau"
+   ],
+   "okS": [
+    "{r}/{n}",
+    "{b}/{n}",
+    "{r-1}/{n-1}",
+    "{b}/{n-1}",
+    "{r}/{n-1}",
+    "{b-1}/{n-1}"
+   ],
+   "ok": [
+    "=r/n",
+    "=b/n",
+    "=(r-1)/(n-1)",
+    "=b/(n-1)",
+    "=r/(n-1)",
+    "=(b-1)/(n-1)"
+   ],
+   "gegeben": [
+    0,
+    1
+   ],
+   "zeit": 90
+  },
+  {
+   "t": "baum",
+   "q": "In einer Urne sind {r} rote und {b} blaue Kugeln. Du ziehst zweimal MIT Zurücklegen. Trage alle Wahrscheinlichkeiten ein!",
+   "vars": {
+    "r": [
+     1,
+     7,
+     1
+    ],
+    "b": [
+     1,
+     7,
+     1
+    ],
+    "n": "r+b"
+   },
+   "l": [
+    "rot",
+    "blau"
+   ],
+   "okS": [
+    "{r}/{n}",
+    "{b}/{n}",
+    "{r}/{n}",
+    "{b}/{n}",
+    "{r}/{n}",
+    "{b}/{n}"
+   ],
+   "ok": [
+    "=r/n",
+    "=b/n",
+    "=r/n",
+    "=b/n",
+    "=r/n",
+    "=b/n"
+   ],
+   "gegeben": [],
+   "zeit": 90
+  },
+  {
+   "t": "baum",
+   "q": "Eine Münze wird zweimal geworfen. Trage die fehlenden Wahrscheinlichkeiten ein!",
+   "l": [
+    "Kopf",
+    "Zahl"
+   ],
+   "okS": [
+    "1/2",
+    "1/2",
+    "1/2",
+    "1/2",
+    "1/2",
+    "1/2"
+   ],
+   "ok": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "gegeben": [
+    0
+   ]
+  },
+  {
+   "t": "baum",
+   "q": "Ein Würfel wird zweimal geworfen. Wir achten nur auf „Sechs“ oder „keine Sechs“. Trage die fehlenden Wahrscheinlichkeiten ein!",
+   "l": [
+    "6",
+    "keine"
+   ],
+   "okS": [
+    "1/6",
+    "5/6",
+    "1/6",
+    "5/6",
+    "1/6",
+    "5/6"
+   ],
+   "ok": [
+    0.16666666666666666,
+    0.8333333333333334,
+    0.16666666666666666,
+    0.8333333333333334,
+    0.16666666666666666,
+    0.8333333333333334
+   ],
+   "gegeben": [
+    0
+   ]
+  },
+  {
+   "t": "baum",
+   "q": "Ein Glücksrad hat {n} gleich große Felder, {g} davon sind Gewinn. Es wird zweimal gedreht. Trage alle Wahrscheinlichkeiten ein!",
+   "vars": {
+    "n": [
+     4,
+     10,
+     1
+    ],
+    "g": [
+     1,
+     3,
+     1
+    ],
+    "v": "n-g"
+   },
+   "bed": "g<n",
+   "l": [
+    "Gewinn",
+    "Niete"
+   ],
+   "okS": [
+    "{g}/{n}",
+    "{v}/{n}",
+    "{g}/{n}",
+    "{v}/{n}",
+    "{g}/{n}",
+    "{v}/{n}"
+   ],
+   "ok": [
+    "=g/n",
+    "=v/n",
+    "=g/n",
+    "=v/n",
+    "=g/n",
+    "=v/n"
+   ],
+   "gegeben": [],
+   "zeit": 90
+  },
+  {
+   "t": "graph",
+   "typ": "sin",
+   "q": "Stelle y = {a} · sin(x) ein!",
+   "vars": {
+    "a": [
+     0.5,
+     3,
+     0.5
+    ]
+   },
+   "bed": "a!=1",
+   "ok": {
+    "a": "=a",
+    "b": 1
+   },
+   "achsen": [
+    -15,
+    375,
+    -3.5,
+    3.5,
+    30,
+    1
+   ],
+   "tol": 1.2
+  },
+  {
+   "t": "graph",
+   "typ": "sin",
+   "q": "Stelle y = sin({b}x) ein!",
+   "vars": {
+    "b": [
+     0.5,
+     4,
+     0.5
+    ]
+   },
+   "bed": "b!=1",
+   "ok": {
+    "a": 1,
+    "b": "=b"
+   },
+   "achsen": [
+    -15,
+    375,
+    -3.5,
+    3.5,
+    30,
+    1
+   ],
+   "tol": 1.2
+  },
+  {
+   "t": "graph",
+   "typ": "sin",
+   "q": "Stelle eine Sinuskurve mit der Amplitude {a} und der Periode {P}° ein!",
+   "vars": {
+    "a": [
+     1,
+     3,
+     0.5
+    ],
+    "b": [
+     1,
+     4,
+     1
+    ],
+    "P": "360/b"
+   },
+   "ok": {
+    "a": "=a",
+    "b": "=b"
+   },
+   "achsen": [
+    -15,
+    375,
+    -3.5,
+    3.5,
+    30,
+    1
+   ],
+   "tol": 1.2
+  },
+  {
+   "t": "graph",
+   "typ": "sin",
+   "q": "Stelle die Sinuskurve ein, die durch die gelben Punkte geht!",
+   "vars": {
+    "a": [
+     1,
+     3,
+     0.5
+    ],
+    "b": [
+     0.5,
+     3,
+     0.5
+    ]
+   },
+   "pk": [
+    [
+     "=90/b",
+     "=a",
+     "H"
+    ],
+    [
+     "=180/b",
+     0
+    ]
+   ],
+   "ok": {
+    "a": "=a",
+    "b": "=b"
+   },
+   "achsen": [
+    -15,
+    375,
+    -3.5,
+    3.5,
+    30,
+    1
+   ],
+   "tol": 1.2
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Körper entsteht, wenn man dieses Netz faltet?",
+   "bild": "wuerfel",
+   "a": [
+    "Würfel",
+    "Quadratische Pyramide",
+    "Zylinder",
+    "Kegel"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Körper entsteht, wenn man dieses Netz faltet?",
+   "bild": "quader",
+   "a": [
+    "Quader",
+    "Tetraeder (Dreieckspyramide)",
+    "Zylinder",
+    "Dreiecksprisma"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Körper entsteht, wenn man dieses Netz faltet?",
+   "bild": "pyramide",
+   "a": [
+    "Quadratische Pyramide",
+    "Kegel",
+    "Zylinder",
+    "Würfel"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Körper entsteht, wenn man dieses Netz faltet?",
+   "bild": "tetraeder",
+   "a": [
+    "Tetraeder (Dreieckspyramide)",
+    "Zylinder",
+    "Würfel",
+    "Dreiecksprisma"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Körper entsteht, wenn man dieses Netz faltet?",
+   "bild": "prisma",
+   "a": [
+    "Dreiecksprisma",
+    "Quadratische Pyramide",
+    "Zylinder",
+    "Quader"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Körper entsteht, wenn man dieses Netz faltet?",
+   "bild": "zylinder",
+   "a": [
+    "Zylinder",
+    "Quader",
+    "Tetraeder (Dreieckspyramide)",
+    "Dreiecksprisma"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "q": "Welcher Körper entsteht, wenn man dieses Netz faltet?",
+   "bild": "kegel",
+   "a": [
+    "Kegel",
+    "Tetraeder (Dreieckspyramide)",
+    "Quader",
+    "Dreiecksprisma"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "tf",
+   "q": "Kann man aus diesem Netz einen Würfel falten?",
+   "bild": "wuerfel2",
+   "ok": true
+  },
+  {
+   "t": "tf",
+   "q": "Kann man aus diesem Netz einen Würfel falten?",
+   "bild": "wuerfel3",
+   "ok": true
+  },
+  {
+   "t": "tf",
+   "q": "Kann man aus diesem Netz einen Würfel falten?",
+   "bild": "falsch1",
+   "ok": false
+  },
+  {
+   "t": "tf",
+   "q": "Kann man aus diesem Netz einen Würfel falten?",
+   "bild": "falsch2",
+   "ok": false
+  },
+  {
+   "t": "tf",
+   "q": "Kann man aus diesem Netz einen Würfel falten?",
+   "bild": "falsch3",
+   "ok": false
   }
  ]
 }

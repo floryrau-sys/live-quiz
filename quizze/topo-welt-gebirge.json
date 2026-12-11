@@ -723,6 +723,203 @@
    ],
    "tol": 120,
    "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Thüringer Wald",
+    "Altai",
+    "Pyrenäen",
+    "Skandinavisches Gebirge"
+   ],
+   "ok": 0,
+   "karte": "deutschland",
+   "zeig": {
+    "punkt": [
+     50.65,
+     10.8
+    ],
+    "r": 30
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Sierra Nevada",
+    "Skandinavisches Gebirge",
+    "Rocky Mountains",
+    "Hochland von Äthiopien"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     37.1,
+     -3.3
+    ],
+    "r": 50
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Ural",
+    "Westghats",
+    "Pyrenäen",
+    "Tian Shan"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkte": [
+     [
+      52,
+      58
+     ],
+     [
+      58,
+      59
+     ],
+     [
+      64,
+      59.5
+     ],
+     [
+      67,
+      64
+     ]
+    ],
+    "r": 150
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Harz",
+    "Hochland von Äthiopien",
+    "Pyrenäen",
+    "Taunus"
+   ],
+   "ok": 0,
+   "karte": "deutschland",
+   "zeig": {
+    "punkt": [
+     51.75,
+     10.6
+    ],
+    "r": 30
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Rhein",
+    "Weichsel",
+    "Main",
+    "Elbe"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Rhine"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Don",
+    "Weichsel",
+    "Donau",
+    "Oder"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Don"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Elbe",
+    "Main",
+    "Weichsel",
+    "Wolga"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "fluss": "Elbe"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Ostghats",
+    "Altai",
+    "Thüringer Wald",
+    "Sierra Nevada"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkte": [
+     [
+      17.5,
+      82
+     ],
+     [
+      13.5,
+      79
+     ]
+    ],
+    "r": 100
+   },
+   "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Pyrenäen",
+    "Altai",
+    "Taunus",
+    "Appalachen"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     42.7,
+     0.5
+    ],
+    "r": 90
+   },
+   "thema": "Gebirge"
   }
  ]
 }

@@ -543,6 +543,220 @@
    ],
    "tol": 900,
    "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Nord-Ostsee-Kanal",
+    "Panamakanal",
+    "Straße von Dover",
+    "Beringstraße"
+   ],
+   "ok": 0,
+   "karte": "deutschland",
+   "zeig": {
+    "linie": [
+     [
+      53.89,
+      9.14
+     ],
+     [
+      54.08,
+      9.4
+     ],
+     [
+      54.3,
+      9.66
+     ],
+     [
+      54.36,
+      10.14
+     ]
+    ]
+   },
+   "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Europäisches Nordmeer",
+    "Japanisches Meer",
+    "Hudson Bay",
+    "Mittelmeer"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     68,
+     0
+    ],
+    "r": 450
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Rotes Meer",
+    "Golf von Mexiko",
+    "Japanisches Meer",
+    "Beringmeer"
+   ],
+   "ok": 0,
+   "karte": "asien",
+   "zeig": {
+    "punkt": [
+     21,
+     38
+    ],
+    "r": 300
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Atlantischer Ozean",
+    "Pazifischer Ozean",
+    "Indischer Ozean",
+    "Arktischer Ozean"
+   ],
+   "ok": 0,
+   "karte": "welt",
+   "zeig": {
+    "punkte": [
+     [
+      30,
+      -40
+     ],
+     [
+      0,
+      -25
+     ],
+     [
+      -30,
+      -15
+     ],
+     [
+      45,
+      -30
+     ]
+    ],
+    "r": 1300
+   },
+   "thema": "Ozeane"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Mittelmeer",
+    "Ochotskisches Meer",
+    "Japanisches Meer",
+    "Beringmeer"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkte": [
+     [
+      38,
+      5
+     ],
+     [
+      35,
+      18
+     ],
+     [
+      34,
+      28
+     ]
+    ],
+    "r": 350
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Panamakanal",
+    "Dardanellen",
+    "Suezkanal",
+    "Beringstraße"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "linie": [
+     [
+      9.35,
+      -79.92
+     ],
+     [
+      9.1,
+      -79.7
+     ],
+     [
+      8.9,
+      -79.55
+     ]
+    ]
+   },
+   "thema": "Meerengen und Kanäle"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Karibisches Meer",
+    "Golf von Mexiko",
+    "Arabisches Meer",
+    "Ochotskisches Meer"
+   ],
+   "ok": 0,
+   "karte": "amerika",
+   "zeig": {
+    "punkt": [
+     15,
+     -75
+    ],
+    "r": 600
+   },
+   "thema": "Meere"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Nordsee",
+    "Karibisches Meer",
+    "Japanisches Meer",
+    "Südchinesisches Meer"
+   ],
+   "ok": 0,
+   "karte": "europa",
+   "zeig": {
+    "punkt": [
+     56,
+     3
+    ],
+    "r": 250
+   },
+   "thema": "Meere"
   }
  ]
 }
