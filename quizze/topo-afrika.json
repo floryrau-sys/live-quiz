@@ -1,0 +1,526 @@
+{
+ "titel": "Topographie Afrika",
+ "fach": "Geographie · Klasse 7/8",
+ "fragen": [
+  {
+   "t": "map",
+   "q": "Zeige den Atlantischen Ozean!",
+   "karte": "afrika",
+   "name": "Atlantischer Ozean",
+   "tol": 1500,
+   "thema": "Meere und Ozeane",
+   "r": 900,
+   "punkte": [
+    [
+     0,
+     -15
+    ],
+    [
+     -20,
+     -5
+    ],
+    [
+     25,
+     -25
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Indischen Ozean!",
+   "karte": "afrika",
+   "name": "Indischer Ozean",
+   "tol": 1500,
+   "thema": "Meere und Ozeane",
+   "r": 800,
+   "punkte": [
+    [
+     -12,
+     54
+    ],
+    [
+     -30,
+     48
+    ],
+    [
+     5,
+     52
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Mittelmeer!",
+   "karte": "afrika",
+   "name": "Mittelmeer",
+   "tol": 800,
+   "thema": "Meere und Ozeane",
+   "r": 300,
+   "punkte": [
+    [
+     35,
+     18
+    ],
+    [
+     37,
+     5
+    ],
+    [
+     34,
+     28
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Rote Meer!",
+   "karte": "afrika",
+   "name": "Rotes Meer",
+   "tol": 800,
+   "thema": "Meere und Ozeane",
+   "r": 250,
+   "punkt": [
+    21,
+    38
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Golf von Guinea!",
+   "karte": "afrika",
+   "name": "Golf von Guinea",
+   "tol": 900,
+   "thema": "Meere und Ozeane",
+   "r": 450,
+   "punkt": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Golf von Aden!",
+   "karte": "afrika",
+   "name": "Golf von Aden",
+   "tol": 700,
+   "thema": "Meere und Ozeane",
+   "r": 180,
+   "punkt": [
+    12.5,
+    48
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Straße von Gibraltar!",
+   "karte": "afrika",
+   "name": "Straße von Gibraltar",
+   "tol": 500,
+   "thema": "Meeresstraßen",
+   "r": 20,
+   "punkt": [
+    35.95,
+    -5.6
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Suezkanal!",
+   "karte": "afrika",
+   "name": "Suezkanal",
+   "linie": [
+    [
+     31.27,
+     32.3
+    ],
+    [
+     30.6,
+     32.3
+    ],
+    [
+     30.0,
+     32.55
+    ]
+   ],
+   "r": 10,
+   "tol": 600,
+   "thema": "Meeresstraßen"
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Meerenge Bab el-Mandeb!",
+   "karte": "afrika",
+   "name": "Bab el-Mandeb",
+   "tol": 600,
+   "thema": "Meeresstraßen",
+   "r": 25,
+   "punkt": [
+    12.6,
+    43.3
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Straße von Mosambik!",
+   "karte": "afrika",
+   "name": "Straße von Mosambik",
+   "tol": 800,
+   "thema": "Meeresstraßen",
+   "r": 200,
+   "punkte": [
+    [
+     -17,
+     41.5
+    ],
+    [
+     -22,
+     39.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Madagaskar!",
+   "karte": "afrika",
+   "name": "Madagaskar",
+   "tol": 900,
+   "thema": "Inseln und Halbinsel",
+   "r": 350,
+   "punkt": [
+    -19,
+    46.7
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Kanarischen Inseln!",
+   "karte": "afrika",
+   "name": "Kanarische Inseln",
+   "tol": 700,
+   "thema": "Inseln und Halbinsel",
+   "r": 150,
+   "punkt": [
+    28.3,
+    -15.8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Kapverdischen Inseln!",
+   "karte": "afrika",
+   "name": "Kapverdische Inseln",
+   "tol": 800,
+   "thema": "Inseln und Halbinsel",
+   "r": 150,
+   "punkt": [
+    15.5,
+    -23.8
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Sansibar!",
+   "karte": "afrika",
+   "name": "Sansibar",
+   "tol": 700,
+   "thema": "Inseln und Halbinsel",
+   "r": 40,
+   "punkt": [
+    -6.1,
+    39.35
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Seychellen!",
+   "karte": "afrika",
+   "name": "Seychellen",
+   "tol": 800,
+   "thema": "Inseln und Halbinsel",
+   "r": 80,
+   "punkt": [
+    -4.6,
+    55.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Somali-Halbinsel!",
+   "karte": "afrika",
+   "name": "Somali-Halbinsel",
+   "tol": 900,
+   "thema": "Inseln und Halbinsel",
+   "r": 350,
+   "punkt": [
+    8,
+    47
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Nil!",
+   "karte": "afrika",
+   "name": "Nil",
+   "fluss": [
+    "Nile",
+    "Victoria Nile",
+    "Albert Nile"
+   ],
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Niger!",
+   "karte": "afrika",
+   "name": "Niger",
+   "fluss": "Niger",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Kongo!",
+   "karte": "afrika",
+   "name": "Kongo",
+   "fluss": "Congo",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Sambesi!",
+   "karte": "afrika",
+   "name": "Sambesi",
+   "fluss": "Zambezi",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Senegal (Fluss)!",
+   "karte": "afrika",
+   "name": "Senegal",
+   "linie": [
+    [
+     10.6,
+     -12.1
+    ],
+    [
+     12.5,
+     -11.1
+    ],
+    [
+     13.8,
+     -10.83
+    ],
+    [
+     14.45,
+     -11.44
+    ],
+    [
+     14.9,
+     -12.46
+    ],
+    [
+     15.65,
+     -13.25
+    ],
+    [
+     16.2,
+     -14.2
+    ],
+    [
+     16.65,
+     -14.96
+    ],
+    [
+     16.5,
+     -15.8
+    ],
+    [
+     15.95,
+     -16.5
+    ]
+   ],
+   "tol": 600,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Atlasgebirge!",
+   "karte": "afrika",
+   "name": "Atlasgebirge",
+   "tol": 800,
+   "thema": "Gebirge und Berge",
+   "r": 150,
+   "punkte": [
+    [
+     31.5,
+     -6
+    ],
+    [
+     33.5,
+     -3
+    ],
+    [
+     35,
+     2
+    ],
+    [
+     36,
+     6
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Ahaggar-Gebirge!",
+   "karte": "afrika",
+   "name": "Ahaggar",
+   "tol": 800,
+   "thema": "Gebirge und Berge",
+   "r": 180,
+   "punkt": [
+    23.3,
+    5.5
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Tibesti-Gebirge!",
+   "karte": "afrika",
+   "name": "Tibesti",
+   "tol": 800,
+   "thema": "Gebirge und Berge",
+   "r": 170,
+   "punkt": [
+    20.8,
+    18
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Hochland von Äthiopien!",
+   "karte": "afrika",
+   "name": "Hochland von Äthiopien",
+   "tol": 900,
+   "thema": "Gebirge und Berge",
+   "r": 350,
+   "punkt": [
+    9,
+    39
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Drakensberge!",
+   "karte": "afrika",
+   "name": "Drakensberge",
+   "tol": 800,
+   "thema": "Gebirge und Berge",
+   "r": 130,
+   "punkte": [
+    [
+     -29.5,
+     29.3
+    ],
+    [
+     -26,
+     30.5
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Kilimandscharo!",
+   "karte": "afrika",
+   "name": "Kilimandscharo",
+   "tol": 700,
+   "thema": "Gebirge und Berge",
+   "r": 15,
+   "punkt": [
+    -3.07,
+    37.35
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Kairo!",
+   "karte": "afrika",
+   "name": "Kairo",
+   "tol": 700,
+   "thema": "Städte",
+   "r": 12,
+   "punkt": [
+    30.04,
+    31.24
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Rabat!",
+   "karte": "afrika",
+   "name": "Rabat",
+   "tol": 700,
+   "thema": "Städte",
+   "r": 12,
+   "punkt": [
+    34.02,
+    -6.84
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Algier!",
+   "karte": "afrika",
+   "name": "Algier",
+   "tol": 700,
+   "thema": "Städte",
+   "r": 12,
+   "punkt": [
+    36.75,
+    3.06
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Tunis!",
+   "karte": "afrika",
+   "name": "Tunis",
+   "tol": 700,
+   "thema": "Städte",
+   "r": 12,
+   "punkt": [
+    36.8,
+    10.18
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Dakar!",
+   "karte": "afrika",
+   "name": "Dakar",
+   "tol": 700,
+   "thema": "Städte",
+   "r": 12,
+   "punkt": [
+    14.72,
+    -17.47
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Lagos!",
+   "karte": "afrika",
+   "name": "Lagos",
+   "tol": 700,
+   "thema": "Städte",
+   "r": 12,
+   "punkt": [
+    6.52,
+    3.38
+   ]
+  }
+ ]
+}

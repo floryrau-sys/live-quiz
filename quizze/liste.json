@@ -5,6 +5,11 @@
   "fach": "Natur und Technik · Klasse 7"
  },
  {
+  "id": "topo-afrika",
+  "titel": "Topographie Afrika",
+  "fach": "Geographie · Klasse 7/8"
+ },
+ {
   "id": "topo-europa",
   "titel": "Topographie Europa",
   "fach": "Geographie · Klasse 10"
