@@ -67,3 +67,7 @@ Auf der Startseite oben den Reiter **💡 Brainstorming** wählen, Frage oder Th
 Schüler treten wie beim Quiz per QR-Code oder PIN mit Spitznamen bei (max. 10 Ideen, je 100 Zeichen). Jede Idee landet zuerst rechts in **Warten auf Freigabe**. Erst mit ✓ erscheint sie an der Wand, ✕ verwirft sie. „Alle freigeben“ geht auch. Freigegebene Karten lassen sich mit 🗑 wieder entfernen.
 
 **🗳️ Abstimmen starten** geht in jedem Modus: Jeder Schüler hat 3 Punkte (antippen = Punkt setzen, nochmal antippen = zurücknehmen). **📋 Text kopieren** legt das Ergebnis als Liste in die Zwischenablage, z. B. für ein Tafelbild oder Arbeitsblatt. Gespeichert wird nichts.
+
+## ✋ Melden & Fragen an den Lehrer
+
+Schüler haben unten links auf dem iPad den Knopf **✋ Frage**. Damit können sie sich melden (die Hand bleibt oben, bis du sie runternimmst oder antwortest) oder dir eine kurze Frage schreiben (max. 200 Zeichen). Am Beamer erscheint nur „✋ Mia meldet sich“ bzw. „💬 Neue Frage von Mia“, der Text nicht. Unten rechts öffnet **💬 Fragen** dein Postfach: Dort liest du die Fragen und antwortest privat an den jeweiligen Schüler. Im Brainstorming ist das immer an, im Quiz per Knopf **✋ Melden & Fragen** (auch im Postfach ein-/ausschaltbar). Gespeichert wird nichts.
