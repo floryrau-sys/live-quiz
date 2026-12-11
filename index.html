@@ -196,6 +196,9 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .bbar{display:flex;align-items:center;gap:12px;max-width:900px;margin:10px auto}.bbar span{font-size:44px}.hpb{position:relative;flex:1;height:34px;border-radius:999px;background:#2a0f1c;border:3px solid #000;overflow:hidden;box-shadow:0 0 18px rgba(255,40,80,.5)}.hpb i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff2d55,#ff8a1f);transition:width 1.4s cubic-bezier(.3,1,.4,1)}.hpb b{position:relative;display:block;text-align:center;line-height:28px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000}
 .bossrev{position:fixed;z-index:40;top:64px;left:50%;transform:translateX(-50%);width:min(900px,70vw);text-align:center;padding:10px 18px;border-radius:18px;background:rgba(20,8,24,.92);border:2px solid #ff3b5c;box-shadow:0 0 30px rgba(255,40,80,.5);animation:bossin .45s cubic-bezier(.3,1.5,.5,1) both}@keyframes bossin{0%{transform:translateX(-50%) scale(.4);opacity:0}100%{transform:translateX(-50%)}}.bossrev .bmsg{font-family:var(--h);font-weight:800;font-size:clamp(22px,2.6vw,36px);color:#ff8aa0}.bossrev.win .bmsg{color:#3fd28a;text-shadow:0 0 18px rgba(63,210,138,.8)}
 .vq .vis{height:calc(100vh - 110px);width:56vw;padding:10px;display:flex}.vq .vis{overflow:hidden}.vq .vis>*{flex:1;min-height:0;min-width:0;max-height:100%}.vq .ans{grid-template-columns:1fr!important;gap:8px}.vq .ans .a{padding:8px 14px;min-height:0;font-size:clamp(17px,1.8vw,26px)}.vq .ans{flex:0}.vq .kr{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 110px)}.vq .kr .q{margin:0}.vq .kq{font-size:clamp(22px,2.4vw,34px)}
+.setup .qz.fz{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.setup .qz.fz button{padding:18px 16px;font-size:20px}.setup .qz.fz .ic{width:64px;height:64px}.setup .qz.fz .ic svg{width:56px;height:56px}.setup .qz.fz b{font-size:22px}
+.qnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.qnav .qf{font-family:var(--h);font-size:24px;margin:0 8px;color:#3fe0ff}.qnav .kl{padding:6px 14px}
+.qsum{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(20,26,60,.9);border:1px solid rgba(120,140,220,.35)}.qsum .ic{color:#3fe0ff;display:grid;place-items:center}.qsum .crumb{flex:1;font-size:18px}.qsum b{color:#ffd34d}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -400,8 +403,20 @@ function host(){
   const H={mode:0,jkOn:true,betOn:true,x3On:true,rkAll:true,bossOn:false,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
   app.classList.add('host');document.body.classList.add('host');
   const site=location.href.split('#')[0];
+  function qzArea(L){
+    const parts=x=>{const f=(x.fach||'').split('·').map(t=>t.trim());return{f:f[0]||'Sonstiges',k:f[1]||''}};
+    const subj=[...new Set(L.map(x=>parts(x).f))];
+    if(!L.length)return '<p class="dim">Quizze werden geladen …</p>';
+    const sel=L.find(x=>x.id===H.qid);
+    if(sel&&!H.pickOpen){const p=parts(sel);return `<div class="qsum"><span class="ic">${qIcon(sel)}</span><span class="crumb">${esc(p.f)} › ${esc(p.k)} › <b>${esc(sel.titel)}</b> <span class="dim">(${Q.length} Fragen)</span></span><button type="button" class="ghost" data-qch>Anderes Quiz</button></div>`}
+    if(!H.fach||!subj.includes(H.fach))return `<div class="qz fz">${subj.map(f=>{const n=L.filter(x=>parts(x).f===f).length;return `<button type="button" class="ghost" data-fa="${esc(f)}"><span class="ic">${qIcon({titel:f})}</span><span><b>${esc(f)}</b><br><span class="small dim">${n} ${n===1?'Quiz':'Quizze'}</span></span></button>`}).join('')}</div>`;
+    const inF=L.filter(x=>parts(x).f===H.fach),kls=[...new Set(inF.map(x=>parts(x).k))].sort((a,b)=>(+(a.match(/\d+/)||[99])[0])-(+(b.match(/\d+/)||[99])[0]));
+    const vis=inF.filter(x=>!H.kl||parts(x).k===H.kl);
+    return `<div class="qnav"><button type="button" class="ghost" data-fb>‹ Fächer</button><b class="qf">${esc(H.fach)}</b>${kls.length>1?kls.map(k=>`<button type="button" class="ghost kl" data-kl="${esc(k)}" aria-pressed="${H.kl===k}">${esc(k)}</button>`).join('')+`<button type="button" class="ghost kl" data-kl="" aria-pressed="${!H.kl}">Alle</button>`:''}</div>
+    <div class="opts qz">${vis.map(x=>`<button type="button" class="ghost" data-qz="${esc(x.id)}" aria-pressed="${x.id===H.qid}"><span class="ic">${qIcon(x)}</span><span><b>${esc(x.titel)}</b><br><span class="small dim">${esc(parts(x).k)}</span></span></button>`).join('')}</div>`}
   function qIcon(x){const t=(x.titel+' '+(x.fach||'')).toLowerCase();
     const sv=b=>`<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+    if(/mathe/.test(t))return sv('<rect x="9" y="5" width="30" height="38" rx="5"/><rect x="14" y="10" width="20" height="8" rx="2"/><path d="M16 26h4M18 24v4M28 26h4M16 36h4M28 34l4 4M32 34l-4 4"/>');
     if(/meer|ozean/.test(t))return sv('<path d="M4 30c5-8 10-8 14-2s9 6 13-1 9-6 13 1"/><path d="M4 38c5-5 10-5 14-1s9 4 13 0 9-4 13 0"/><path d="M14 24c2-9 10-14 18-11-6 1-9 5-8 10"/>');
     if(/insel/.test(t))return sv('<path d="M6 38c8-5 28-5 36 0"/><path d="M24 36V18"/><path d="M24 18c-4-5-10-5-14-2 5-1 9 0 14 2z"/><path d="M24 18c4-5 10-5 14-2-5-1-9 0-14 2z"/><path d="M24 18c-1-5 2-9 7-10-3 3-5 6-7 10z"/>');
     if(/gebirge|fl(ü|u)ss/.test(t))return sv('<path d="M4 34l11-16 7 9 6-8 16 15"/><path d="M12 42c6-3 2-6 8-8s4-5 10-6"/>');
@@ -416,15 +431,15 @@ function host(){
     <div class="center" style="place-items:start center"><div class="card setup neon">
     <p class="small" style="margin:0;text-align:center;font-weight:700">Die Klasse spielt am iPad mit: QR-Code scannen, Spitzname eingeben, fertig. Kein Konto, nichts wird gespeichert.</p>
     <div class="st-h"><span class="ln"></span><span class="st-badge"><span class="gl">${qIcon({titel:'welt'})}</span><b>Welches Quiz?</b></span><span class="ln r"></span></div>
-    <div class="opts qz">${L.length?L.map(x=>`<button type="button" class="ghost" data-qz="${esc(x.id)}" aria-pressed="${x.id===H.qid}"><span class="ic">${qIcon(x)}</span><span><b>${esc(x.titel)}</b><br><span class="small dim">${esc(x.fach||'')}</span></span></button>`).join(''):'<p class="dim">Quizze werden geladen …</p>'}</div>
-    ${H.qid?`<div class="st-sep"><span>${Q.length} Fragen</span></div>`:''}
-    <div class="opts">${[10,20,30,60,120,180].map(n=>`<button type="button" class="ghost" data-tt="${n}" aria-pressed="${n===H.t}">${n<60?n+' Sekunden':n/60+' Min'}</button>`).join('')}<button type="button" class="ghost" data-mx aria-pressed="${H.mix}">Fragen mischen</button></div>
+    ${qzArea(L)}
+    ${H.qid&&!H.pickOpen?`    <div class="opts">${[10,20,30,60,120,180].map(n=>`<button type="button" class="ghost" data-tt="${n}" aria-pressed="${n===H.t}">${n<60?n+' Sekunden':n/60+' Min'}</button>`).join('')}<button type="button" class="ghost" data-mx aria-pressed="${H.mix}">Fragen mischen</button></div>
     <div class="opts">${[10,15,20,0].map(n=>`<button type="button" class="ghost" data-cn="${n}" aria-pressed="${n===H.cnt}">${n?n+' Fragen':'Alle Fragen'}</button>`).join('')}</div>
     <div class="st-sep big"><span>Spielmodus</span></div>
     <div class="opts">${[0,2,3,4].map(n=>`<button type="button" class="ghost" data-md="${n}" aria-pressed="${n===H.mode}">${n?n+' Crews (Team)':'Jeder für sich'}</button>`).join('')}</div>
     <div class="opts"><button type="button" class="ghost" data-tg="jkOn" aria-pressed="${H.jkOn}">Joker</button><button type="button" class="ghost" data-tg="betOn" aria-pressed="${H.betOn}">Wettrunden</button><button type="button" class="ghost" data-tg="x3On" aria-pressed="${H.x3On}">3× Bonus</button><button type="button" class="ghost" data-tg="bossOn" aria-pressed="${H.bossOn}">🐉 Boss-Finale</button><button type="button" class="ghost" data-tg="rkAll" aria-pressed="${H.rkAll}">Rangliste: ${H.rkAll?'alle':'Top 10'}</button></div>
+`:''}
     <p class="err">${msg?esc(msg):''}</p>
-    <div class="st-go">${bolt}<button type="button" class="btn st-open" data-open ${H.qid?'':'disabled'}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Spiel eröffnen</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div></div></div>`;
+    ${H.qid&&!H.pickOpen?'':'<!--'}<div class="st-go">${bolt}<button type="button" class="btn st-open" data-open ${H.qid?'':'disabled'}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Spiel eröffnen</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div>${H.qid&&!H.pickOpen?'':'-->'}</div></div>`;
   }
   async function loadList(){try{const r=await fetch('quizze/liste.json',{cache:'no-store'});H.list=await r.json();setup()}catch(e){setup('Quiz-Liste konnte nicht geladen werden.')}}
   async function pick(id){try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});const d=await r.json();Q=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x);TITLE=d.titel;H.qid=id;setup()}catch(e){setup('Dieses Quiz konnte nicht geladen werden.')}}
@@ -742,7 +757,7 @@ function host(){
   }
   app.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if('qz' in d){pick(d.qz)}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
+    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
     else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();

@@ -45,3 +45,4 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - `mc` mit `"karte":"europa","zeig":{"punkt":[…]}` (oder punkte/r/fluss/linie): umgekehrte Kartenfrage, das Gebiet blinkt. Erzeugt mit umgekehrt.py (nach make.py/afrika.py/amerika.py laufen lassen).
 - **Boss-Finale** (Schalter beim Start): die letzten 2–3 Fragen spielt die Klasse gemeinsam gegen einen Drachen (Lebenspunkte = Spieler × Fragen × 450). Jede richtige Antwort macht Schaden; besiegt = +300 für alle.
 - Rangliste: Schalter „alle / Top 10“ (beim Start und auf der Rangliste). Karten-Auflösung animiert. Rangliste kommt nach 4 s.
+- Startseite: Auswahl in Schritten Fach → Klasse → Quiz. Fach und Klasse kommen aus `fach` in liste.json („Geographie · Klasse 10“). Einstellungen erscheinen erst, wenn ein Quiz gewählt ist.
