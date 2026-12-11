@@ -1,0 +1,974 @@
+{
+ "titel": "Mathe Klasse 10",
+ "fach": "Mathematik · Klasse 10",
+ "fragen": [
+  {
+   "t": "kp",
+   "q": "Tippe den Punkt P({x} | {y}) an!",
+   "vars": {
+    "x": [
+     -7,
+     7,
+     1,
+     "nz"
+    ],
+    "y": [
+     -7,
+     7,
+     1,
+     "nz"
+    ]
+   },
+   "ziel": [
+    "=x",
+    "=y"
+   ],
+   "name": "P",
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ],
+   "tol": 3
+  },
+  {
+   "t": "kp",
+   "q": "Tippe den Scheitelpunkt von f(x) = (x − {d})² + {e} an!",
+   "vars": {
+    "d": [
+     -5,
+     5,
+     1,
+     "nz"
+    ],
+    "e": [
+     -5,
+     4,
+     1,
+     "nz"
+    ]
+   },
+   "f": "(x-{d})^2+{e}",
+   "ziel": [
+    "=d",
+    "=e"
+   ],
+   "name": "S",
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ],
+   "tol": 3
+  },
+  {
+   "t": "kp",
+   "q": "Tippe den Scheitelpunkt der Parabel an!",
+   "vars": {
+    "d": [
+     -5,
+     5,
+     1
+    ],
+    "e": [
+     -6,
+     6,
+     1
+    ]
+   },
+   "f": "(-1)*(x-{d})^2+{e}",
+   "ziel": [
+    "=d",
+    "=e"
+   ],
+   "name": "S",
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ],
+   "tol": 3
+  },
+  {
+   "t": "kp",
+   "q": "Wo schneidet die Gerade f(x) = {m}x + {b} die x-Achse? Tippe die Nullstelle an!",
+   "vars": {
+    "m": [
+     -3,
+     3,
+     1,
+     "nz"
+    ],
+    "r": [
+     -6,
+     6,
+     1
+    ],
+    "b": "-m*r"
+   },
+   "bed": "abs(m)>1&&b!=0&&abs(b)<=8",
+   "f": "{m}*x+{b}",
+   "ziel": [
+    "=r",
+    "=0"
+   ],
+   "name": "N",
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ],
+   "tol": 3
+  },
+  {
+   "t": "kp",
+   "q": "Wo schneiden sich die beiden Geraden? Tippe den Schnittpunkt an!",
+   "vars": {
+    "x": [
+     -4,
+     4,
+     1
+    ],
+    "y": [
+     -4,
+     4,
+     1
+    ],
+    "m1": [
+     1,
+     3,
+     1
+    ],
+    "m2": [
+     -3,
+     -1,
+     1
+    ]
+   },
+   "f": [
+    "{m1}*(x-{x})+{y}",
+    "{m2}*(x-{x})+{y}"
+   ],
+   "ziel": [
+    "=x",
+    "=y"
+   ],
+   "name": "S",
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ],
+   "tol": 3
+  },
+  {
+   "t": "kp",
+   "q": "Tippe den Schnittpunkt der Parabel f(x) = x² + {p}x + {c} mit der y-Achse an!",
+   "vars": {
+    "p": [
+     -4,
+     4,
+     1,
+     "nz"
+    ],
+    "c": [
+     -6,
+     6,
+     1,
+     "nz"
+    ]
+   },
+   "bed": "abs(p)>1",
+   "f": "x^2+{p}*x+{c}",
+   "ziel": [
+    "=0",
+    "=c"
+   ],
+   "name": "Sy",
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ],
+   "tol": 3
+  },
+  {
+   "t": "kp",
+   "q": "Die Parabel f(x) = (x − {a})(x − {b}) hat zwei Nullstellen. Tippe die rechte an!",
+   "vars": {
+    "a": [
+     -6,
+     -1,
+     1
+    ],
+    "b": [
+     1,
+     6,
+     1
+    ]
+   },
+   "f": "(x-{a})*(x-{b})",
+   "ziel": [
+    "=b",
+    "=0"
+   ],
+   "name": "N",
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ],
+   "tol": 3
+  },
+  {
+   "t": "graph",
+   "typ": "lin",
+   "q": "Stelle die Gerade y = {m}x + {b} ein!",
+   "vars": {
+    "m": [
+     -3,
+     3,
+     1,
+     "nz"
+    ],
+    "b": [
+     -5,
+     5,
+     1,
+     "nz"
+    ]
+   },
+   "bed": "abs(m)>1",
+   "ok": {
+    "m": "=m",
+    "b": "=b"
+   },
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ]
+  },
+  {
+   "t": "graph",
+   "typ": "lin",
+   "q": "Stelle die Gerade ein, die durch A und B geht!",
+   "vars": {
+    "m": [
+     -3,
+     3,
+     0.5,
+     "nz"
+    ],
+    "b": [
+     -4,
+     4,
+     1
+    ]
+   },
+   "bed": "abs(b+2*m)<=7",
+   "pk": [
+    [
+     0,
+     "=b",
+     "A"
+    ],
+    [
+     2,
+     "=b+2*m",
+     "B"
+    ]
+   ],
+   "ok": {
+    "m": "=m",
+    "b": "=b"
+   },
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ]
+  },
+  {
+   "t": "graph",
+   "typ": "lin",
+   "q": "Stelle eine Gerade mit Steigung {m} ein, die die y-Achse bei {b} schneidet!",
+   "vars": {
+    "m": [
+     -2,
+     2,
+     0.5,
+     "nz"
+    ],
+    "b": [
+     -5,
+     5,
+     1
+    ]
+   },
+   "ok": {
+    "m": "=m",
+    "b": "=b"
+   },
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ]
+  },
+  {
+   "t": "graph",
+   "typ": "quad",
+   "q": "Stelle die Normalparabel mit dem Scheitelpunkt S({d} | {e}) ein!",
+   "vars": {
+    "d": [
+     -5,
+     5,
+     1
+    ],
+    "e": [
+     -5,
+     5,
+     1
+    ]
+   },
+   "ok": {
+    "a": 1,
+    "d": "=d",
+    "e": "=e"
+   },
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ]
+  },
+  {
+   "t": "graph",
+   "typ": "quad",
+   "q": "Stelle die Parabel y = {a}(x − {d})² + {e} ein!",
+   "vars": {
+    "a": [
+     -2,
+     2,
+     0.5,
+     "nz"
+    ],
+    "d": [
+     -4,
+     4,
+     1,
+     "nz"
+    ],
+    "e": [
+     -5,
+     5,
+     1
+    ]
+   },
+   "ok": {
+    "a": "=a",
+    "d": "=d",
+    "e": "=e"
+   },
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ]
+  },
+  {
+   "t": "graph",
+   "typ": "quad",
+   "q": "Stelle die Parabel ein, die durch die drei gelben Punkte geht!",
+   "vars": {
+    "a": [
+     [
+      -1
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      -2
+     ],
+     [
+      0.5
+     ],
+     [
+      -0.5
+     ]
+    ],
+    "d": [
+     -3,
+     3,
+     1
+    ],
+    "e": [
+     -3,
+     3,
+     1
+    ]
+   },
+   "pk": [
+    [
+     "=d",
+     "=e",
+     "S"
+    ],
+    [
+     "=d+1",
+     "=e+a[0]"
+    ],
+    [
+     "=d-1",
+     "=e+a[0]"
+    ]
+   ],
+   "ok": {
+    "a": "=a[0]",
+    "d": "=d",
+    "e": "=e"
+   },
+   "achsen": [
+    -8,
+    8,
+    -8,
+    8
+   ]
+  },
+  {
+   "t": "calc",
+   "q": "Ein rechtwinkliges Dreieck hat die Katheten a = {t[0]} cm und b = {t[1]} cm. Wie lang ist die Hypotenuse c?",
+   "ok": "=t[2]",
+   "unit": "cm",
+   "vars": {
+    "t": [
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      6,
+      8,
+      10
+     ],
+     [
+      5,
+      12,
+      13
+     ],
+     [
+      8,
+      15,
+      17
+     ],
+     [
+      9,
+      12,
+      15
+     ],
+     [
+      12,
+      16,
+      20
+     ],
+     [
+      7,
+      24,
+      25
+     ]
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Katheten a = {a} cm und b = {b} cm. Berechne die Hypotenuse c (auf eine Stelle nach dem Komma).",
+   "ok": "=round(sqrt(a*a+b*b)*10)/10",
+   "unit": "cm",
+   "tol": 0.1,
+   "vars": {
+    "a": [
+     2,
+     9,
+     1
+    ],
+    "b": [
+     2,
+     9,
+     1
+    ]
+   },
+   "bed": "a!=b"
+  },
+  {
+   "t": "calc",
+   "q": "Hypotenuse c = {t[2]} m, Kathete a = {t[0]} m. Wie lang ist die Kathete b?",
+   "ok": "=t[1]",
+   "unit": "m",
+   "vars": {
+    "t": [
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      6,
+      8,
+      10
+     ],
+     [
+      5,
+      12,
+      13
+     ],
+     [
+      8,
+      15,
+      17
+     ],
+     [
+      9,
+      12,
+      15
+     ]
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Löse die Gleichung: x² = {q}. Gib die positive Lösung an.",
+   "ok": "=r",
+   "unit": "",
+   "vars": {
+    "r": [
+     2,
+     15,
+     1
+    ],
+    "q": "r*r"
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Löse: x² − {s}x + {p} = 0. Gib die größere Lösung an.",
+   "ok": "=b",
+   "unit": "",
+   "vars": {
+    "a": [
+     1,
+     6,
+     1
+    ],
+    "b": [
+     2,
+     9,
+     1
+    ],
+    "s": "a+b",
+    "p": "a*b"
+   },
+   "bed": "a<b"
+  },
+  {
+   "t": "calc",
+   "q": "Löse: {a}x + {b} = {c}",
+   "ok": "=x",
+   "unit": "",
+   "vars": {
+    "a": [
+     2,
+     9,
+     1
+    ],
+    "x": [
+     -9,
+     9,
+     1,
+     "nz"
+    ],
+    "b": [
+     -20,
+     20,
+     1,
+     "nz"
+    ],
+    "c": "a*x+b"
+   }
+  },
+  {
+   "t": "calc",
+   "q": "x + y = {s} und x − y = {d}. Wie groß ist x?",
+   "ok": "=x",
+   "unit": "",
+   "vars": {
+    "x": [
+     1,
+     12,
+     1
+    ],
+    "y": [
+     1,
+     12,
+     1
+    ],
+    "s": "x+y",
+    "d": "x-y"
+   }
+  },
+  {
+   "t": "calc",
+   "q": "{p} % von {g} € sind wie viel Euro?",
+   "ok": "=p*g/100",
+   "unit": "€",
+   "tol": 0.01,
+   "vars": {
+    "p": [
+     [
+      5
+     ],
+     [
+      10
+     ],
+     [
+      15
+     ],
+     [
+      20
+     ],
+     [
+      25
+     ],
+     [
+      30
+     ],
+     [
+      40
+     ],
+     [
+      75
+     ]
+    ],
+    "g": [
+     40,
+     400,
+     20
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Ein Handy kostet {g} €. Es wird um {p} % reduziert. Was kostet es jetzt?",
+   "ok": "=g-g*p[0]/100",
+   "unit": "€",
+   "tol": 0.01,
+   "vars": {
+    "g": [
+     100,
+     900,
+     50
+    ],
+    "p": [
+     [
+      10
+     ],
+     [
+      20
+     ],
+     [
+      25
+     ],
+     [
+      30
+     ],
+     [
+      50
+     ]
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "{k} € werden ein Jahr lang mit {p} % verzinst. Wie viel Geld ist es nach einem Jahr?",
+   "ok": "=k*(1+p[0]/100)",
+   "unit": "€",
+   "tol": 0.01,
+   "vars": {
+    "k": [
+     200,
+     5000,
+     100
+    ],
+    "p": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Berechne den Flächeninhalt eines Kreises mit r = {r} cm (auf eine Stelle nach dem Komma).",
+   "ok": "=round(PI*r*r*10)/10",
+   "unit": "cm²",
+   "tol": 0.15,
+   "vars": {
+    "r": [
+     2,
+     10,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Berechne das Volumen einer Kugel mit r = {r} cm (auf ganze cm³ gerundet).",
+   "ok": "=round(4/3*PI*r*r*r)",
+   "unit": "cm³",
+   "tol": 1,
+   "vars": {
+    "r": [
+     2,
+     8,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Ein Kegel hat r = {r} cm und h = {h} cm. Berechne das Volumen (auf ganze cm³ gerundet).",
+   "ok": "=round(PI*r*r*h/3)",
+   "unit": "cm³",
+   "tol": 1,
+   "vars": {
+    "r": [
+     2,
+     8,
+     1
+    ],
+    "h": [
+     3,
+     15,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Eine quadratische Pyramide hat a = {a} cm und h = {h} cm. Wie groß ist ihr Volumen?",
+   "ok": "=a*a*h/3",
+   "unit": "cm³",
+   "tol": 0.5,
+   "vars": {
+    "a": [
+     3,
+     12,
+     3
+    ],
+    "h": [
+     2,
+     12,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Ein Zylinder hat r = {r} cm und h = {h} cm. Berechne das Volumen (auf ganze cm³ gerundet).",
+   "ok": "=round(PI*r*r*h)",
+   "unit": "cm³",
+   "tol": 1,
+   "vars": {
+    "r": [
+     2,
+     7,
+     1
+    ],
+    "h": [
+     3,
+     12,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Rechtwinkliges Dreieck: Hypotenuse = {c} cm, Winkel α = 30°. Wie lang ist die Gegenkathete von α?",
+   "ok": "=c/2",
+   "unit": "cm",
+   "tol": 0.05,
+   "vars": {
+    "c": [
+     4,
+     20,
+     2
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Rechtwinkliges Dreieck: Ankathete = {b} cm, α = {w}°. Berechne die Gegenkathete (eine Stelle nach dem Komma).",
+   "ok": "=round(b*tan(w*PI/180)*10)/10",
+   "unit": "cm",
+   "tol": 0.15,
+   "vars": {
+    "b": [
+     3,
+     12,
+     1
+    ],
+    "w": [
+     20,
+     70,
+     5
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Gegenkathete = {a} cm, Ankathete = {b} cm. Wie groß ist der Winkel α (auf ganze Grad gerundet)?",
+   "ok": "=round(atan(a/b)*180/PI)",
+   "unit": "°",
+   "tol": 1,
+   "vars": {
+    "a": [
+     2,
+     12,
+     1
+    ],
+    "b": [
+     2,
+     12,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Wie viel ist {b} hoch {n}?",
+   "ok": "=pow(b,n)",
+   "unit": "",
+   "vars": {
+    "b": [
+     2,
+     5,
+     1
+    ],
+    "n": [
+     2,
+     5,
+     1
+    ]
+   },
+   "bed": "pow(b,n)<=1000"
+  },
+  {
+   "t": "calc",
+   "q": "Wie viel ist √{q}?",
+   "ok": "=r",
+   "unit": "",
+   "vars": {
+    "r": [
+     4,
+     20,
+     1
+    ],
+    "q": "r*r"
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Eine Bakterienkultur verdoppelt sich jede Stunde. Am Anfang sind es {a}. Wie viele sind es nach {n} Stunden?",
+   "ok": "=a*pow(2,n)",
+   "unit": "",
+   "vars": {
+    "a": [
+     [
+      50
+     ],
+     [
+      100
+     ],
+     [
+      200
+     ],
+     [
+      500
+     ]
+    ],
+    "n": [
+     2,
+     6,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Zwei Würfel werden geworfen. Mit welcher Wahrscheinlichkeit ist die Augensumme 7? Angabe in Prozent, eine Stelle nach dem Komma.",
+   "ok": 16.7,
+   "unit": "%",
+   "tol": 0.1
+  },
+  {
+   "t": "calc",
+   "q": "Blitzrechnen: {a} · {b}",
+   "ok": "=a*b",
+   "unit": "",
+   "vars": {
+    "a": [
+     12,
+     29,
+     1
+    ],
+    "b": [
+     3,
+     9,
+     1
+    ]
+   }
+  },
+  {
+   "t": "calc",
+   "q": "Blitzrechnen: {a}² ",
+   "ok": "=a*a",
+   "unit": "",
+   "vars": {
+    "a": [
+     11,
+     25,
+     1
+    ]
+   }
+  }
+ ]
+}

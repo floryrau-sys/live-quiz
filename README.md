@@ -26,3 +26,9 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - `"punkt":[lat,lon]` oder `"punkte":[[lat,lon],...]` mit `"r":km` = Gebiet (Meer, Insel, Gebirge). Wer innerhalb des Kreises tippt, bekommt volle Punkte; `tol` = Abstand außerhalb, ab dem es 0 Punkte gibt.
 - `"linie":[[lat,lon],...]` = eigene Linie (Kanal, Fluss, der nicht in lib/karte.json ist, z. B. Saale, Main).
 - Karten: europa, welt, deutschland, afrika, asien, amerika.
+
+## Mathe-Fragearten
+- `calc`: Ergebnis eintippen. `{"t":"calc","q":"…","ok":17,"unit":"cm","tol":0.1}`. Richtig = volle Punkte, je schneller desto mehr. Lösung + die 3 Schnellsten am Beamer.
+- `kp`: Punkt im Koordinatensystem antippen. `{"t":"kp","q":"…","ziel":[2,-3],"f":"(x-2)^2-3","achsen":[-8,8,-8,8],"tol":3}` (`f` optional, auch Liste; `pk`:[[x,y,"A"]] zeigt gelbe Punkte).
+- `graph`: Gerade oder Parabel mit Reglern einstellen. `{"t":"graph","typ":"lin","ok":{"m":2,"b":-1}}` bzw. `"typ":"quad","ok":{"a":1,"d":2,"e":-3}` (y = a(x−d)² + e).
+- Zufallszahlen: `"vars":{"a":[2,9,1],"b":[-5,5,1,"nz"],"c":"a*b"}`, `"bed":"a!=b"`. Im Text `{a}`, Rechenwerte mit `"=a*b"`. Jedes Spiel neue Zahlen.

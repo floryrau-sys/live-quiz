@@ -174,6 +174,11 @@ body.scene.title.host{background:radial-gradient(ellipse 22% 26% at 50% 4%,rgba(
 @keyframes goup{0%,100%{box-shadow:none}30%{box-shadow:0 0 30px rgba(24,194,106,.8);border-color:#18c26a}}
 @keyframes godn{0%,100%{box-shadow:none}30%{box-shadow:0 0 24px rgba(232,66,90,.7);border-color:#e8425a}}
 .rk .it.p1{background:linear-gradient(90deg,rgba(120,90,10,.9),rgba(40,30,10,.9))}
+
+.kgrid{flex:1;display:grid;grid-template-columns:auto minmax(280px,1fr);gap:22px;align-items:start;min-height:0;margin-top:8px}
+.ksq{height:calc(100vh - 110px);aspect-ratio:1;max-width:62vw}
+.kr{display:flex;flex-direction:column;gap:12px}.kr .kq{font-size:clamp(24px,2.8vw,44px)!important;margin:0;word-spacing:-.05em}.kr .row{flex-wrap:wrap;margin:6px 0}
+.kx{font-weight:800;font-size:22px;background:rgba(16,21,42,.85);border:1px solid var(--line);border-radius:14px;padding:14px}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -215,6 +220,39 @@ function segDist(p,a,b){const k=Math.cos(p[0]*Math.PI/180),P=[p[1]*k*111.32,p[0]
 function riverLines(names){const n=[].concat(names);const out=[];for(const f of GEO.rivers.features){if(!n.includes(f.properties.name))continue;const g=f.geometry,cs=g.type==='LineString'?[g.coordinates]:g.coordinates;cs.forEach(c=>out.push(c.map(([x,y])=>[y,x])))}return out}
 function tPts(q){return q.punkte||(q.punkt?[q.punkt]:null)}
 function tLines(q){if(q.linie)return typeof q.linie[0][0]==='number'?[q.linie]:q.linie;return riverLines(q.fluss)}
+
+/* ---------- Mathe: Funktionen, Koordinatensystem, Zufallszahlen ---------- */
+const fmt=x=>{if(typeof x!=='number'||!isFinite(x))return String(x);const r=Math.round(x*1000)/1000;return String(r).replace('-','−').replace('.',',')};
+function mkFn(ex){try{const f=new Function('x','const {sqrt,sin,cos,tan,atan,abs,PI,pow,log,exp,round}=Math;return ('+String(ex).replace(/\^/g,'**').replace(/(\d)\s*x/g,'$1*x')+')');f(1);return f}catch(e){return null}}
+function gFn(typ,p){return typ==='quad'?x=>p.a*(x-p.d)**2+p.e:x=>p.m*x+p.b}
+function sg(v,first){const a=Math.abs(v);return v<0?(first?'−':' − ')+fmt(a):(first?fmt(a):' + '+fmt(a))}
+function fstr(typ,p){if(typ==='quad'){const a=p.a===1?'':p.a===-1?'−':fmt(p.a);const inner=p.d===0?'x':'(x'+sg(-p.d)+')';return 'y = '+a+inner+'²'+(p.e?sg(p.e):'')}
+  const m=p.m===0?'':p.m===1?'x':p.m===-1?'−x':fmt(p.m)+'x';return 'y = '+(m||'')+(p.b||!m?(m?sg(p.b):fmt(p.b)):'')}
+function mat(q){if(!q.vars)return q;let V;
+  for(let t=0;t<300;t++){V={};for(const[k,r]of Object.entries(q.vars)){if(Array.isArray(r)&&typeof r[0]==='number'&&r.length<=4&&(r.length<4||r[3]==='nz')&&(r.length<3||typeof r[2]==='number'||r[2]==null)){const st=r[2]||1,n=Math.round((r[1]-r[0])/st);let v;do{v=Math.round((r[0]+Math.floor(Math.random()*(n+1))*st)*1000)/1000}while(r[3]==='nz'&&v===0);V[k]=v}else if(Array.isArray(r))V[k]=r[Math.floor(Math.random()*r.length)];else{try{V[k]=new Function(...Object.keys(V),'const {sqrt,sin,cos,tan,atan,abs,PI,pow,round}=Math;return ('+r+')')(...Object.values(V))}catch(e){V[k]=NaN}}}
+    if(!q.bed)break;try{if(new Function(...Object.keys(V),'const {sqrt,abs,pow,round}=Math;return ('+q.bed+')')(...Object.values(V)))break}catch(e){}}
+  const ev=ex=>{try{return new Function(...Object.keys(V),'const {sqrt,sin,cos,tan,atan,abs,PI,pow,round}=Math;return ('+ex+')')(...Object.values(V))}catch(e){return NaN}};
+  const walk=(o,key)=>{if(typeof o==='string'){if(o[0]==='=')return ev(o.slice(1));if(key==='f')return o.replace(/\{([^}]+)\}/g,(_,e)=>'('+(e in V?V[e]:ev(e))+')');return o.replace(/\{([^}]+)\}/g,(_,e)=>{const v=e in V?V[e]:ev(e);return typeof v==='number'?fmt(v):v}).replace(/\+ −/g,'− ').replace(/− −/g,'+ ')}
+    if(Array.isArray(o))return o.map(x=>walk(x,key));if(o&&typeof o==='object'){const r={};for(const k in o)if(k!=='vars'&&k!=='bed')r[k]=walk(o[k],k);return r}return o};
+  return walk(q)}
+function mkKS(el,ax,o={}){const[x0,x1,y0,y1]=ax,W=600,H=Math.round(W*(y1-y0)/(x1-x0)),px=x=>(x-x0)/(x1-x0)*W,py=y=>H-(y-y0)/(y1-y0)*H;
+  const st=(x1-x0)>24?2:1,NS='http://www.w3.org/2000/svg';let g='';
+  for(let x=Math.ceil(x0);x<=x1;x++)g+=`<line x1="${px(x)}" y1="0" x2="${px(x)}" y2="${H}" stroke="${x===0?'#fff':'rgba(255,255,255,.16)'}" stroke-width="${x===0?2.5:1}"/>`;
+  for(let y=Math.ceil(y0);y<=y1;y++)g+=`<line x1="0" y1="${py(y)}" x2="${W}" y2="${py(y)}" stroke="${y===0?'#fff':'rgba(255,255,255,.16)'}" stroke-width="${y===0?2.5:1}"/>`;
+  for(let x=Math.ceil(x0/st)*st;x<=x1;x+=st)if(x)g+=`<text x="${px(x)}" y="${Math.min(H-4,Math.max(14,py(0)+18))}" fill="#cfd6ff" font-size="15" text-anchor="middle">${fmt(x)}</text>`;
+  for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st)if(y)g+=`<text x="${Math.min(W-14,Math.max(14,px(0)-8))}" y="${py(y)+5}" fill="#cfd6ff" font-size="15" text-anchor="end">${fmt(y)}</text>`;
+  g+=`<text x="${W-8}" y="${Math.max(16,py(0)-8)}" fill="#fff" font-size="18" font-weight="700" text-anchor="end">x</text><text x="${Math.min(W-10,px(0)+10)}" y="18" fill="#fff" font-size="18" font-weight="700">y</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;touch-action:none;background:#101833;border-radius:14px">${g}<g class="cv"></g><g class="pt"></g></svg>`;
+  const svg=el.firstChild,cv=svg.querySelector('.cv'),pt=svg.querySelector('.pt');
+  const curve=(f,col='#3fe0ff',w=4,cls='')=>{let d='',pen=false;for(let i=0;i<=300;i++){const x=x0+(x1-x0)*i/300,y=f(x);if(!isFinite(y)||y<y0-50||y>y1+50){pen=false;continue}d+=(pen?'L':'M')+px(x).toFixed(1)+' '+py(y).toFixed(1);pen=true}
+    const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('fill','none');e.setAttribute('stroke',col);e.setAttribute('stroke-width',w);e.setAttribute('stroke-linecap','round');if(cls)e.setAttribute('class',cls);cv.appendChild(e);return e};
+  const dot=(x,y,col='#ff8a1f',lab='',r=9,bl)=>{const e=document.createElementNS(NS,'g');e.innerHTML=`<circle cx="${px(x)}" cy="${py(y)}" r="${r}" fill="${col}" stroke="#000" stroke-width="2.5"/>${lab?`<text x="${px(x)+(bl?-14:12)}" y="${py(y)+(bl?30:-12)}" text-anchor="${bl?'end':'start'}" fill="#fff" font-size="17" font-weight="800" stroke="#000" stroke-width="3" paint-order="stroke">${esc(lab)}</text>`:''}`;pt.appendChild(e);return e};
+  const at=(cx,cy)=>{const b=svg.getBoundingClientRect(),sc=Math.min(b.width/W,b.height/H),ox=b.left+(b.width-W*sc)/2,oy=b.top+(b.height-H*sc)/2;return[x0+((cx-ox)/sc)/W*(x1-x0),y0+(1-((cy-oy)/sc)/H)*(y1-y0)]};
+  const fs=o.f?[].concat(o.f):[],FC=['#3fe0ff','#ff5fd2'];const drawF=()=>fs.forEach((ex,i)=>{const f=mkFn(ex);if(f)curve(f,FC[i%2],4)});drawF();
+  (o.pk||[]).forEach(([x,y,l])=>dot(x,y,'#ffd21f',l||'',8));
+  return{svg,curve,dot,at,clear:()=>{cv.innerHTML='';pt.innerHTML='';drawF();(o.pk||[]).forEach(([x,y,l])=>dot(x,y,'#ffd21f',l||'',8))},clearCv:()=>{cv.querySelectorAll('.live').forEach(e=>e.remove())}}}
+function gErr(typ,a,ok,ax){const f=gFn(typ,a),g=gFn(typ,ok);let s=0;for(let i=0;i<=40;i++){const x=ax[0]+(ax[1]-ax[0])*i/40;s+=Math.min(10,Math.abs(f(x)-g(x)))}return s/41}
+const AXD=[-8,8,-8,8];
 function targetDist(q,pt){let d=1e9;const ps=tPts(q);if(ps)for(const x of ps)d=Math.min(d,kmDist(pt,x));else for(const ln of tLines(q))for(let i=1;i<ln.length;i++)d=Math.min(d,segDist(pt,ln[i-1],ln[i]));return Math.max(0,d-(q.r||0))}
 const CREWS=[['Crew Orange','#ff8a1f'],['Crew Türkis','#16b3a4'],['Crew Pink','#e83d6b'],['Crew Blau','#3b78e7']];
 const AVN=36;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
@@ -382,7 +420,7 @@ function host(){
       if(Object.keys(H.ans).length>=Object.keys(H.players).length)reveal();
     }
   }
-  function cur(){return Q[H.order[H.i]]}
+  function cur(){if(!H.gq)H.gq={};const k=H.i;if(!H.gq[k])H.gq[k]=mat(Q[H.order[k]]);return H.gq[k]}
   function valid(a){
     const q=cur(),n=H.v.a.length,isI=x=>Number.isInteger(x)&&x>=0&&x<n;
     if(q.t==='mc'||q.t==='tf')return isI(a);
@@ -391,6 +429,9 @@ function host(){
     if(q.t==='num')return typeof a==='number'&&isFinite(a)&&a>=q.min&&a<=q.max;
     if(q.t==='text')return typeof a==='string'&&a.trim().length>0&&a.length<=40;
     if(q.t==='map')return Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(a[0])<=90&&Math.abs(a[1])<=200;
+    if(q.t==='calc')return typeof a==='number'&&isFinite(a)&&Math.abs(a)<1e9;
+    if(q.t==='kp')return Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='number'&&isFinite(x)&&Math.abs(x)<1e4);
+    if(q.t==='graph')return a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(q.ok).every(k=>typeof a[k]==='number'&&isFinite(a[k])&&Math.abs(a[k])<1e4);
     return false;
   }
   function view(q){
@@ -408,18 +449,21 @@ function host(){
     if(q.t==='order')return v.ok.map(k=>v.a[k]).join(' → ');
     if(q.t==='text')return q.ok[0];
     if(q.t==='map')return q.name||'';
+    if(q.t==='calc')return fmt(q.ok)+(q.unit?' '+q.unit:'');
+    if(q.t==='kp')return (q.name||'P')+'('+fmt(q.ziel[0])+' | '+fmt(q.ziel[1])+')';
+    if(q.t==='graph')return fstr(q.typ,q.ok);
     return de(q.ok)+' '+(q.unit||'');
   }
   const nz=x=>String(x).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/₂/g,'2').replace(/[^a-z0-9]/g,'');
   function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
   function match(a,oks){const x=nz(a);return oks.some(o=>{const y=nz(o);if(!y)return false;if(x===y)return true;const tol=y.length>=9?2:y.length>=5?1:0;return lev(x,y)<=tol})}
-  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
+  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',calc:'Rechne und tippe das Ergebnis ein. Je schneller richtig, desto mehr Punkte!',kp:'Tippe am iPad den Punkt im Koordinatensystem an.',graph:'Stelle am iPad mit den Reglern den Graphen ein.',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
   function ranking(){return Object.entries(H.players).sort((a,b)=>b[1].s-a[1].s)}
   function state(){
     const s={ph:H.ph,title:TITLE,mode:H.mode,jk:H.jkOn,pl:Object.entries(H.players).map(([id,p])=>[id,p.n,p.av,p.crew,p.used])};
     if(H.ph==='bet'){s.i=H.i;s.left=Math.max(0,Math.round((H.betEnd-Date.now())/1000));s.sc={};Object.entries(H.players).forEach(([id,p])=>s.sc[id]=p.s)}
     if(H.ph==='q'){s.hide=H.hide;s.frz=H.frz&&H.frz.until>Date.now()?[H.frz.by,H.frz.until-Date.now()]:null}
-    if(H.ph==='q'){const q=cur();Object.assign(s,{m:H.m,i:H.i,tot:H.order.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.t-(Date.now()-H.start)/1000))});if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''});if(q.t==='map')s.karte=q.karte||'europa'}
+    if(H.ph==='q'){const q=cur();Object.assign(s,{m:H.m,i:H.i,tot:H.order.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.t-(Date.now()-H.start)/1000))});if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''});if(q.t==='map')s.karte=q.karte||'europa';if(q.t==='calc')s.unit=q.unit||'';if(q.t==='kp'||q.t==='graph'){s.ax=q.achsen||AXD;s.f=q.f||null;s.pk=q.pk||[];s.snap=q.raster||.5}if(q.t==='graph'){s.typ=q.typ;s.rg=q.regler||(q.typ==='quad'?{a:[-3,3,.5],d:[-6,6,.5],e:[-6,6,.5]}:{m:[-4,4,.5],b:[-6,6,.5]})}}
     if(H.ph==='rev'||H.ph==='end'){
       const r=ranking(),q2=cur();s.i=H.i;s.tot=H.order.length;s.sol=sol();
       s.res={};r.forEach(([id,p],k)=>{s.res[id]=[p.last,p.s,k+1,p.st,q2.t==='map'?p.d:null]});
@@ -446,13 +490,15 @@ function host(){
       <div class="sp"></div><p class="small dim">Unpassenden Namen antippen = entfernen.</p>
       <button type="button" class="btn" data-go ${ps.length?'':'disabled'}>Los geht's</button></div></div>`;
   }
-  function begin(){H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;H.bonus=new Set();H.betQ=new Set();const N=H.order.length,rnd=()=>2+Math.floor(Math.random()*(N-2));
+  function begin(){H.gq={};H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;H.bonus=new Set();H.betQ=new Set();const N=H.order.length,rnd=()=>2+Math.floor(Math.random()*(N-2));
     if(H.x3On){const nb=N>=12?2:1;while(H.bonus.size<nb&&N>3)H.bonus.add(rnd())}
     if(H.betOn&&N>=6){const nw=N>=14?2:1;let g=0;while(H.betQ.size<nw&&g++<50){const k=rnd();if(!H.bonus.has(k))H.betQ.add(k)}}
     Object.values(H.players).forEach(p=>{p.s=0;p.last=0;p.pr=0;p.used='';p.bt=0});ask()}
   function tiles(q,rev,cnt){
     const v=H.v;
     if(q.t==='map')return `<div class="card" style="flex:1;display:flex;flex-direction:column;gap:10px;padding:10px"><div id="hm" class="lmap" style="flex:1;min-height:calc(100vh - 255px)"></div>${rev?`<div style="font-weight:800">${cnt}</div>`:''}</div>`;
+    if(q.t==='kp'||q.t==='graph')return `<div id="hk" class="ksq"></div>`;
+    if(q.t==='calc')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtiges Ergebnis</div><div class="pin" style="font-size:clamp(56px,8vw,120px)">${esc(fmt(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div style="margin-top:12px;font-weight:800;font-size:22px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(44px,6vw,84px)">🧮 Rechnen!</div><p class="dim" style="font-size:20px">Ergebnis am iPad eintippen${q.unit?' (in '+esc(q.unit)+')':''}. Kommazahlen mit Komma.</p>`}</div></div>`;
     if(q.t==='text')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(q.ok[0])}</div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(40px,6vw,80px)">✎ Antwort eintippen</div>`}</div></div>`;
     if(q.t==='num')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin">${esc(de(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(de(q.min))} … ${esc(de(q.max))}</div><div class="dim">${esc(q.unit||'')}</div>`}</div></div>`;
     const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
@@ -476,10 +522,11 @@ function host(){
   function ask2(){if(H.ph==='q')return;clearInterval(H.timer);scene(false);H.hide={};H.dbl={};H.frz=null;if(!(H.betQ&&H.betQ.has(H.i)))H.bets={};setTimeout(()=>SFX('go'),50);
     H.ph='q';H.ans={};H.start=Date.now();const q=cur();H.v=view(q);H.m=H.bonus&&H.bonus.has(H.i)?3:1;
     app.innerHTML=`<div class="top"><span class="chip">Frage <b>${H.i+1}</b> / ${H.order.length}</span>${H.m>1?'<span class="chip x3c">3× PUNKTE</span>':''}${H.betQ&&H.betQ.has(H.i)?'<span class="chip x3c">💰 Wettfrage</span>':''}<span class="chip">PIN <b>${H.pin}</b></span><span class="sp"></span><button type="button" class="ghost" data-skip>Auflösen</button></div>
-    ${q.t==='map'?`<div class="row mrow"><div class="mq">📍 ${esc(q.name||q.q)}</div><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>`:`<div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
+    ${(q.t==='kp'||q.t==='graph')?`<div class="kgrid"><div id="tl">${tiles(q,false)}</div><div class="kr"><div class="q kq">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:0">${esc(hint(q))}</p><div class="row"><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div></div></div>`:q.t==='map'?`<div class="row mrow"><div class="mq">📍 ${esc(q.name||q.q)}</div><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>`:`<div class="q">${esc(q.q)}</div><p class="dim" style="text-align:center;margin:10px 0 0">${esc(hint(q))}</p>
     <div class="row"><div class="bar"><i id="fb"></i></div><div class="tm" id="tm">${H.t}</div><div class="cnt" id="cnt">0<small>Antworten</small></div></div>`}
-    <div id="tl" style="flex:1;display:flex;flex-direction:column">${tiles(q,false)}</div>`;
+    ${(q.t==='kp'||q.t==='graph')?'':`<div id="tl" style="flex:1;display:flex;flex-direction:column">${tiles(q,false)}</div>`}`;
     if(q.t==='map')mkMap(document.getElementById('hm'),q.karte||'europa',{zoom:true});
+    if(q.t==='kp'||q.t==='graph')mkKS(document.getElementById('hk'),q.achsen||AXD,{f:q.f,pk:q.pk});
     bcast();clearInterval(H.timer);
     H.timer=setInterval(()=>{const left=H.t-(Date.now()-H.start)/1000;const fb=document.getElementById('fb'),tm=document.getElementById('tm');if(fb)fb.style.transform=`scaleX(${Math.max(0,left/H.t)})`;const sec=Math.max(0,Math.ceil(left));if(tm&&tm.textContent!=String(sec)){tm.textContent=sec;if(sec<=5&&sec>0)SFX(sec<=3?'tickHi':'tick')}if(left<=0)reveal()},250);
   }
@@ -501,16 +548,24 @@ function host(){
       else if(q.t==='multi'){a.forEach(k=>cnt[k]++);const ok=a.slice().sort().join()===v.ok.join();p.last=ok?base:0;p.st=ok?2:0}
       else if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
       else if(q.t==='text'){const ok=match(a,q.ok);p.last=ok?base:0;p.st=ok?2:0;nums.push([a,ok])}
+      else if(q.t==='calc'){const x=+String(a).replace(',','.').replace('−','-'),tol=q.tol!=null?q.tol:(Number.isInteger(q.ok)?1e-6:Math.max(0.051,Math.abs(q.ok)*0.01)),ok=isFinite(x)&&Math.abs(x-q.ok)<=tol+1e-9;p.last=ok?Math.round(1000-700*Math.min(1,an.ms/T)):0;p.st=ok?2:0;nums.push([p.n,x,ok,an.ms])}
+      else if(q.t==='kp'){const d=Math.hypot(a[0]-q.ziel[0],a[1]-q.ziel[1]),tol=q.tol||2;p.last=Math.round(base*Math.max(0,1-d/tol));p.st=d<.3?2:p.last?1:0;if(d<.3)p.last=base;nums.push([p.n,a,d])}
+      else if(q.t==='graph'){const er=gErr(q.typ,a,q.ok,q.achsen||AXD),tol=q.tol||2.5;p.last=Math.round(base*Math.max(0,1-er/tol));p.st=er<.05?2:p.last?1:0;if(er<.05)p.last=base;nums.push([p.n,a,er])}
       else if(q.t==='map'){const d=targetDist(q,a),tol=q.tol||(q.karte==='welt'?2500:q.karte==='deutschland'?150:600);p.d=Math.round(d);p.last=Math.round(1000*Math.max(0,1-d/tol));p.st=d<=tol*.08?2:p.last?1:0;nums.push([p.n,a,d])}
       else{nums.push([p.n,a]);const d=Math.abs(a-q.ok);p.last=Math.round(1000*Math.max(0,1-d/q.tol));p.st=d<1e-9?2:p.last?1:0}
       fin(id,p);
     }
     let extra=cnt;
+    if(q.t==='calc'){const r=nums.filter(x=>x[2]).sort((a,b)=>a[3]-b[3]);extra=`${r.length} von ${nums.length} richtig`+(r.length?`<br>⚡ Am schnellsten: ${r.slice(0,3).map(x=>esc(x[0])+' ('+fmt(Math.round(x[3]/100)/10)+' s)').join(', ')}`:'')}
+    if(q.t==='kp'||q.t==='graph'){nums.sort((x,y)=>x[2]-y[2]);const r=nums.filter(x=>x[2]<(q.t==='kp'?.3:.05)).length;extra=`${r} von ${nums.length} genau richtig`+(nums.length?`<br><span class="dim">Am nächsten: ${nums.slice(0,3).map(x=>esc(x[0])).join(', ')}</span>`:'')}
     if(q.t==='text'){const r=nums.filter(x=>x[1]).length,wr=[...new Set(nums.filter(x=>!x[1]).map(x=>x[0].trim()))].slice(0,6);extra=`${r} von ${nums.length} richtig`+(wr.length?' · Auch getippt: '+wr.map(esc).join(', '):'')}
     if(q.t==='num'){nums.sort((x,y)=>Math.abs(x[1]-q.ok)-Math.abs(y[1]-q.ok));extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,a])=>esc(n)+' ('+esc(de(a))+')').join(', '):'Keine Antworten'}
     if(q.t==='map'){nums.sort((x,y)=>x[2]-y[2]);extra=nums.length?'Am nächsten dran: '+nums.slice(0,3).map(([n,,d])=>esc(n)+' ('+Math.round(d)+' km)').join(', '):'Keine Antworten';
       if(nums.length&&q.bonusNah!==false){const best=Object.values(H.players).find(p=>p.n===nums[0][0]);if(best&&best.last>0){best.st=2}}}
     document.getElementById('tl').innerHTML=tiles(q,true,extra);
+    if(q.t==='kp'||q.t==='graph'){const kr=document.querySelector('.kr');if(kr)kr.insertAdjacentHTML('beforeend',`<div class="kx">${extra}</div>`);const K=mkKS(document.getElementById('hk'),q.achsen||AXD,{f:q.f,pk:q.pk});
+      if(q.t==='graph'){nums.slice(0,12).reverse().forEach(([n,a],k)=>K.curve(gFn(q.typ,a),'rgba(255,138,31,.55)',2.5));K.curve(gFn(q.typ,q.ok),'#3fd28a',6)}
+      else{nums.slice().reverse().forEach(([n,a],k)=>{const i=nums.length-1-k;K.dot(a[0],a[1],i===0?'#ffd34d':'#ff8a1f',i<3?n:'',i<3?8:6)});K.dot(q.ziel[0],q.ziel[1],'#3fd28a',sol(),12,1)}}
     if(q.t==='map'){const el=document.getElementById('hm');mkMap(el,q.karte||'europa',{zoom:true}).then(m=>{if(!m)return;
       const tp=tPts(q);
       if(tp)tp.forEach((x,k)=>{const c=q.r?LF.circle(x,{radius:q.r*1000,color:'#0a5',weight:2,fillColor:'#3fd28a',fillOpacity:.45}).addTo(m):LF.circleMarker(x,{radius:11,color:'#0a5',weight:4,fillColor:'#3fd28a',fillOpacity:1}).addTo(m);if(!k)c.bindTooltip(esc(q.name||'Ziel'),{permanent:true,direction:'top',className:'tt-ok'})});
@@ -730,6 +785,16 @@ function player(){
       const hints={multi:'Alle richtigen antippen, dann abschicken.',order:'Tippe in der richtigen Reihenfolge.'};
       if(s.t==='map'){app.innerHTML=head+`<p class="dim small" style="margin:0 0 8px">Tippe auf die Karte, um deinen Punkt zu setzen. Du kannst ihn verschieben und zoomen.</p><div id="pm" class="lmap" style="height:58vh"></div><button type="button" class="btn" data-send style="width:100%;margin-top:10px" disabled>Abschicken</button>`;
         P.mp=null;mkMap(document.getElementById('pm'),s.karte,{zoom:true}).then(m=>{if(!m)return;let mk=null;m.on('click',e=>{if(P.picked!==null)return;P.mp=[+e.latlng.lat.toFixed(3),+e.latlng.lng.toFixed(3)];if(mk)mk.setLatLng(e.latlng);else mk=LF.circleMarker(e.latlng,{radius:10,color:'#000',weight:3,fillColor:'#ff8a1f',fillOpacity:1}).addTo(m);SFX('tap');const b=app.querySelector('[data-send]');if(b)b.disabled=false})});return;}
+      if(s.t==='calc'){app.innerHTML=head+`<form class="card" id="cf" style="margin-top:10px;text-align:center" autocomplete="off"><div class="dim">Ergebnis${s.unit?' in '+esc(s.unit):''}</div><input class="f" id="ci" inputmode="decimal" maxlength="14" placeholder="z. B. 12,5" aria-label="Ergebnis" style="font-size:40px;text-align:center;font-weight:800"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
+        const ci=document.getElementById('ci');setTimeout(()=>ci.focus(),50);document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const v=ci.value.trim().replace(',','.').replace('−','-');if(v!==''&&isFinite(+v)&&P.picked===null)submit(+v)});return;}
+      if(s.t==='kp'||s.t==='graph'){const ax=Array.isArray(s.ax)?s.ax:AXD;
+        app.innerHTML=head+`<div class="card" style="margin-top:6px;padding:8px"><div id="pk" style="aspect-ratio:${(ax[1]-ax[0])/(ax[3]-ax[2])};max-height:58vh;margin:0 auto"></div>
+        ${s.t==='graph'?`<div id="gf" style="text-align:center;font-weight:800;font-size:24px;margin:8px 0;font-family:var(--h)"></div>${Object.entries(s.rg||{}).map(([k,r])=>`<label style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px">${esc(k)}<input type="range" data-rg="${esc(k)}" min="${+r[0]}" max="${+r[1]}" step="${+r[2]||.5}" value="${k==='a'?1:0}" style="flex:1;accent-color:#ff8a1f;height:36px"><span style="min-width:3ch;text-align:right" data-rv="${esc(k)}">${k==='a'?1:0}</span></label>`).join('')}`:`<div id="kv" class="dim" style="text-align:center;font-weight:800;font-size:22px;margin:6px 0">Tippe einen Punkt an</div>`}
+        <button type="button" class="btn" data-send style="width:100%;margin-top:8px" ${s.t==='kp'?'disabled':''}>Abschicken</button></div>`;
+        const K=mkKS(document.getElementById('pk'),ax,{f:s.f,pk:s.pk});
+        if(s.t==='kp'){let mk=null;P.kp=null;const sn=+s.snap||.5;K.svg.addEventListener('pointerdown',e=>{if(P.picked!==null)return;let[x,y]=K.at(e.clientX,e.clientY);x=Math.round(x/sn)*sn;y=Math.round(y/sn)*sn;P.kp=[x,y];if(mk)mk.remove();mk=K.dot(x,y,'#ff8a1f','('+fmt(x)+' | '+fmt(y)+')',10);document.getElementById('kv').textContent='Dein Punkt: ('+fmt(x)+' | '+fmt(y)+')';SFX('tap');app.querySelector('[data-send]').disabled=false})}
+        else{const upd=()=>{const p={};app.querySelectorAll('[data-rg]').forEach(r=>{p[r.dataset.rg]=+r.value;app.querySelector(`[data-rv="${r.dataset.rg}"]`).textContent=fmt(+r.value)});P.gp=p;K.clearCv();K.curve(gFn(s.typ,p),'#ff8a1f',5,'live');document.getElementById('gf').textContent=fstr(s.typ,p)};app.querySelectorAll('[data-rg]').forEach(r=>r.addEventListener('input',upd));upd()}
+        return;}
       if(s.t==='text'){app.innerHTML=head+`<form class="card" id="tf" style="margin-top:10px" autocomplete="off"><input class="f" id="ti" maxlength="40" placeholder="Deine Antwort" aria-label="Antwort" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
         document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('ti').value.trim();if(v&&P.picked===null)submit(v)});return;}
       if(s.t==='num'){const mn=+s.min||0,mx=+s.max||10,st=+s.step||1;
@@ -772,6 +837,8 @@ function player(){
     if(e.target.closest('[data-send]')){
       if(P.t==='num')return submit(+document.getElementById('nr').value);
       if(P.t==='map'&&P.mp)return submit(P.mp);
+      if(P.t==='kp'&&P.kp)return submit(P.kp);
+      if(P.t==='graph'&&P.gp)return submit(P.gp);
       if(P.t==='multi'&&P.sel.length)return submit(P.sel.slice());return;}
     if(e.target.closest('[data-reset]')){P.sel=[];app.querySelectorAll('[data-a]').forEach(x=>{x.classList.remove('pick');x.querySelector('.k').textContent=L[+x.dataset.a]});return}
     const b=e.target.closest('[data-a]');if(!b)return;const k=+b.dataset.a;
