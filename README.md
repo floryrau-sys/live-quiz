@@ -120,4 +120,5 @@ Nach der Quizauswahl steht im Quiz-Balken der orange Knopf **🧪 Testmodus**. E
 ## ⛳ Winkel-Golf (Mathematik · Klasse 5/6)
 Eigenes Quiz `winkel-golf` (`"modus":"golf"` in quizze/winkel-golf.json, keine Fragen nötig). Startseite: Mathematik → Klasse 5/6 → ⛳ Winkel-Golf, dann Schwierigkeit (Leicht ±15°, Startlinie nach rechts · Mittel ±10°, gedreht · Schwer ±5°, bis 350° mit überstumpf) und 6/9/12 Bahnen.
 Jeder Schüler spielt dieselben Bahnen (gleicher Zufallsstart) im eigenen Tempo: Winkelart antippen, Gradzahl eintippen, abschlagen. Treffer = 300–500 Punkte je nach Genauigkeit, daneben bis 150, Winkelart richtig +100. Danach Vergleich Schätzung/tatsächlich und Erklärung der Winkelart. Beamer: Live-Rangliste mit Bahn-Punkten, 🏁 Siegerehrung.
+Hilfe-Knopf: Winkelmesser am Abschlag (halbe Punkte). Bahnen mit Spielbahn, Abschlagmatte, Fahne mit Bahnnummer, Steinen, Büschen, Teichen (nur Deko).
 Üben allein: `#golf` bzw. `#golf-0/1/2` (Üben-Link-Knopf im Setup).
