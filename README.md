@@ -88,3 +88,12 @@ Quiz wählen, unter **Spielform** auf **🧱 Punkte-Wand** tippen, Zeit pro Frag
 - Jedes Spiel läuft direkt auf den iPads: oben bis zu 5 Kategorien, darunter 100–500 Punkte. Kategorien kommen automatisch aus dem Quiz: bei Topographie aus dem Thema (Flüsse, Inseln, Städte …), sonst aus dem Fragetyp (Rechnen, Graphen, Begriffe …).
 - Das Team, das dran ist, wählt ein Feld. Beide Teams beantworten die Frage. Richtig = volle Punkte, das andere Team kann mit halben Punkten klauen. 2 versteckte ⭐ Joker-Felder zählen doppelt. Dann ist das andere Team dran.
 - Am Beamer siehst du alle Spiele mit Punktestand und Fortschritt, rechts die Team-Rangliste. **🏁 Siegerehrung** beendet alle Spiele.
+
+## ⚡ Einstieg & Abschluss (eigener Bereich)
+
+Reiter **⚡ Einstieg & Abschluss** auf der Startseite, dann eine Methode wählen:
+
+- **🔁 Blitz-Wiederholung:** Quiz wählen, 5 zufällige Fragen ohne Rangliste und ohne Extras. Nach jeder Frage zeigt der Beamer, wie viel Prozent der Klasse richtig lag, am Ende die Auswertung (mit „Die schwersten nochmal“). Schüler sehen am Ende, wie viele sie richtig hatten.
+- **☁️ Wortwolke:** Frage eintippen, jeder schickt bis zu 3 Begriffe. Gleiche Begriffe (auch anders geschrieben) werden größer. Optional erst nach Freigabe.
+- **🚪 Exit-Ticket:** Zwei Freitextfragen und eine Ankreuzfrage (alles anpassbar). Der Beamer zeigt nur die Zahl der Abgaben und die Ankreuz-Verteilung, die Antworten mit Namen siehst du per „👁 Antworten zeigen“ oder auf der 📱 Fernbedienung. „📋 Text kopieren“ gibt alles als Liste.
+- **🚦 Verstanden-Ampel:** 🟢 / 🟡 / 🔴, jederzeit änderbar, am Beamer anonym als Balken.
