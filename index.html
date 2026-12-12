@@ -247,6 +247,8 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .bsvl{display:flex;flex-direction:column;gap:8px}.bsvb{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:rgba(20,26,60,.9);color:#fff;font-weight:800;font-size:18px}.bsvb.on{background:#ffd34d;color:#14101f;border-color:#ffd34d}.bsvb span{font-size:24px}.bsvb:disabled{opacity:.45}
 .bscopy{position:fixed;inset:20% 20%;z-index:90;font-size:16px}
 @media(max-width:700px){.qsum{flex-wrap:wrap;gap:8px 10px}.qsum .crumb{flex:1 1 calc(100% - 64px);font-size:16px;line-height:1.3}.qsum button{flex:1 1 40%}#app{padding-bottom:78px!important}#mus,#fs,#snd{width:40px;height:40px;font-size:18px;opacity:.7}#fs{right:calc(max(10px,env(safe-area-inset-right)) + 48px)}#mus{right:calc(max(10px,env(safe-area-inset-right)) + 96px)}#snd{right:max(10px,env(safe-area-inset-right))}}
+
+.st-foxb{display:none}@media(min-width:1380px) and (min-height:640px){.st-foxb{display:block;position:fixed;left:max(0px,calc(50% - 560px - min(30vw,calc(84vh * .53)) + 40px));bottom:0;height:min(84vh,calc((50vw - 520px) / .53));z-index:0;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));animation:foxin .8s cubic-bezier(.2,1.4,.4,1) both}}@keyframes foxin{from{transform:translateX(-120px);opacity:0}to{transform:none;opacity:1}}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -497,7 +499,7 @@ function host(){
   // ===== Brainstorming =====
   const BSM={frei:['🧩 Frei sammeln','Alle Ideen landen auf einer Wand. Später kann die Klasse nach Wichtigkeit abstimmen.'],pc:['⚖️ Pro / Contra','Schüler wählen beim Senden Pro oder Contra. Du kannst Karten mit ⇄ auf die andere Seite schieben.'],wichtig:['🏆 Nach Wichtigkeit','Erst sammeln, dann vergibt jeder Schüler 3 Punkte. Die Wand sortiert sich nach Stimmen.']};
   function bsSetup(msg){const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';H.bsm=H.bsm||'frei';if(H.bsNames==null)H.bsNames=true;
-    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">Brainstorming</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div>
+    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">Brainstorming</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
     <div class="center" style="place-items:start center"><div class="card setup neon">
     <p class="small" style="margin:0;text-align:center;font-weight:700">Die Klasse schreibt Ideen am iPad. Sie erscheinen erst an der Wand, wenn du sie freigibst.</p>
     ${TABS()}
@@ -553,7 +555,7 @@ function host(){
   function setup(msg){scene(true,true);H.chat={};H.hands=new Set();H.unr=0;H.inOpen=false;setTimeout(inbox);if(H.sav){Object.assign(H,H.sav);H.sav=null}H.blitzW=false;if(H.area==='bs')return bsSetup(msg);if(H.area==='ea')return eaSetup(msg);
     const L=H.list||[];const sel=L.find(x=>x.id===H.qid);const sub=sel&&sel.fach?sel.fach.split('·')[0].trim()+' Quiz':'Live-Quiz';
     const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';
-    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">${esc(sub)}</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div>
+    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">${esc(sub)}</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
     <div class="center" style="place-items:start center"><div class="card setup neon">
     <p class="small" style="margin:0;text-align:center;font-weight:700">Die Klasse spielt am iPad mit: QR-Code scannen, Spitzname eingeben, fertig. Kein Konto, nichts wird gespeichert.</p>
     ${TABS()}
@@ -745,7 +747,7 @@ function host(){
     if(k==='wolke')cfg=`<div class="eain">${inp('t','☁️ Frage oder Thema')}</div><div class="opts"><button type="button" class="ghost" data-eafr aria-pressed="${H.eaFr}">✋ Erst nach Freigabe zeigen</button></div>`;
     if(k==='ampel')cfg=`<div class="eain">${inp('t','🚦 Frage')}</div>`;
     if(k==='exit')cfg=`<div class="eain">${inp('q1','✏️ Erste Frage (Freitext)')}${inp('q2','✏️ Zweite Frage (Freitext)')}${inp('mq','☑️ Ankreuzfrage')}<label for="ea_mo">Antworten zum Ankreuzen (eine pro Zeile, max. 4)</label><textarea id="ea_mo" data-eaf="mo" rows="3">${esc(H.ea_mo??EAD.mo)}</textarea></div><p class="small" style="text-align:center;margin:0;font-weight:700">Die Antworten mit Namen siehst nur du (am besten auf der 📱 Fernbedienung). Der Beamer zeigt nur, wie viele abgegeben haben, und die Ankreuz-Verteilung.</p>`;
-    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">Einstieg & Abschluss</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div>
+    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">Einstieg & Abschluss</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
     <div class="center" style="place-items:start center"><div class="card setup neon">
     <p class="small" style="margin:0;text-align:center;font-weight:700">Kurze Methoden für den Stundenbeginn oder das Stundenende. Die Klasse macht am iPad mit.</p>
     ${TABS()}<div class="eak">${Object.entries(EAK).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eak="${x}" aria-pressed="${k===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
