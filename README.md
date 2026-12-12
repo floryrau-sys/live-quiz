@@ -97,3 +97,15 @@ Reiter **⚡ Einstieg & Abschluss** auf der Startseite, dann eine Methode wähle
 - **☁️ Wortwolke:** Frage eintippen, jeder schickt bis zu 3 Begriffe. Gleiche Begriffe (auch anders geschrieben) werden größer. Optional erst nach Freigabe.
 - **🚪 Exit-Ticket:** Zwei Freitextfragen und eine Ankreuzfrage (alles anpassbar). Der Beamer zeigt nur die Zahl der Abgaben und die Ankreuz-Verteilung, die Antworten mit Namen siehst du per „👁 Antworten zeigen“ oder auf der 📱 Fernbedienung. „📋 Text kopieren“ gibt alles als Liste.
 - **🚦 Verstanden-Ampel:** 🟢 / 🟡 / 🔴, jederzeit änderbar, am Beamer anonym als Balken.
+
+## 🎁 Serien-Belohnung
+
+Schalter bei den Extras (Standard: an). Wer 5 Fragen in Folge richtig hat (auch 10, 15 …), bekommt zufällig: ⚡ Turbo (nächste Frage zählt doppelt), 💎 +250 Punkte oder 🔄 einen verbrauchten Joker zurück. Der Schüler sieht es auf dem iPad, der Beamer meldet es im Ticker.
+
+## 🧩 Team-Puzzle
+
+Spielform **🧩 Team-Puzzle**. Jeder spielt an seinem iPad, beim Start werden Teams zu 3 gelost. Jedes Team bekommt eigene Fragen (nur Fragen mit Antwortauswahl). Die Antworten (plus Ablenker aus anderen Fragen) werden auf die iPads im Team verteilt, nur einer hat die richtige. Richtig = 1 Feld vor, falsch = 1 Feld zurück und kurze Sperre. Am Beamer fahren die Teams ein Autorennen, Ziel sind 10 richtige. **🏁 Siegerehrung** zeigt die Team-Rangliste.
+
+## 🏠 Üben allein
+
+Bei gewähltem Quiz auf **🏠 Üben-Link** tippen: QR-Code und Link (`…/#ueben-<quiz-id>`). Die Schüler üben im eigenen Tempo ohne PIN und ohne Zeitdruck (10, 20 oder alle Fragen). Nach jeder Antwort kommt sofort die Lösung, falsche Fragen kommen am Ende nochmal (bis zu 2 Wiederholungsrunden). Nichts wird gespeichert.
