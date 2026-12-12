@@ -95,7 +95,7 @@ Reiter **⚡ Einstieg & Abschluss** auf der Startseite, dann eine Methode wähle
 
 - **🔁 Blitz-Wiederholung:** Quiz wählen, 5 zufällige Fragen ohne Rangliste und ohne Extras. Nach jeder Frage zeigt der Beamer, wie viel Prozent der Klasse richtig lag, am Ende die Auswertung (mit „Die schwersten nochmal“). Schüler sehen am Ende, wie viele sie richtig hatten.
 - **☁️ Wortwolke:** Frage eintippen, jeder schickt bis zu 3 Begriffe. Gleiche Begriffe (auch anders geschrieben) werden größer. Optional erst nach Freigabe.
-- **🚪 Exit-Ticket:** Zwei Freitextfragen und eine Ankreuzfrage (alles anpassbar). Der Beamer zeigt nur die Zahl der Abgaben und die Ankreuz-Verteilung, die Antworten mit Namen siehst du per „👁 Antworten zeigen“ oder auf der 📱 Fernbedienung. „📋 Text kopieren“ gibt alles als Liste.
+- **🚪 Exit-Ticket:** 4 Vorlagen (📝 Rückblick mit 3 Satzanfängen, 💬 Offene Fragen, ✅ Verstanden?, 🧠 Wissensfrage zum Ankreuzen), Stundenziel oben, Schüler können ein eigenes Ziel ergänzen, alle Texte änderbar. Jeder Schüler schätzt sich in 4 Stufen ein (Noch am Anfang / Auf dem Weg / Fast geschafft / Geschafft) und schickt sein Ticket als Papierflieger ab. Der Beamer zeigt eine **Bildwelt** ohne Namen: 🚀 Raketen (je sicherer, desto höher), 🌱 Bäume (Keimling bis Baum mit Früchten), ⛰️ Bergsteiger (bis zum Gipfel), 🎯 Pfeile auf der Zielscheibe. Figur antippen = Antworten mit Namen (‹ › blättern, ✕ ausblenden). „📊 Auswertung“: 4 Spalten mit Balken oder 👁 Namen, Hinweise (wer nochmal Erklärung braucht) und bei der Wissensfrage die Verteilung. „📋 Text kopieren“ gibt alles als Liste. Mit 📱 Fernbedienung bleiben die Antworten nur auf deinem Gerät.
 - **🚦 Verstanden-Ampel:** 🟢 / 🟡 / 🔴, jederzeit änderbar, am Beamer anonym als Balken.
 
 ## 🎁 Serien-Belohnung
