@@ -1135,13 +1135,13 @@ async function preview(){scene(true,true);const id=decodeURIComponent(location.h
     let body='';if(q.t==='mc'||q.t==='tf'||q.t==='multi')body=`<ol class="pvo" type="A">${v.a.map((x,k)=>`<li class="${(Array.isArray(v.ok)?v.ok.includes(k):v.ok===k)?'ok':''}">${esc(x)}</li>`).join('')}</ol>`;
     if(q.t==='order')body=`<ol class="pvo">${v.a.map(x=>`<li class="ok">${esc(x)}</li>`).join('')}</ol><div class="dim small">Richtige Reihenfolge (am iPad gemischt)</div>`;
     let so='';try{so=q.t==='baum'?q.okS.map((x,k)=>'①②③④⑤⑥'[k]+' '+x).join(' · '):q.t==='text'?q.ok.join(' / '):solG(q,v)}catch(e){}
-    return `<div class="card pvq"><div class="pvh"><b>${i+1}</b><span class="chip">${TN[q.t]||q.t}</span>${q.thema?`<span class="chip">${esc(q.thema)}</span>`:''}${q.zeit?`<span class="chip">⏱ ${q.zeit>=60?q.zeit/60+' Min':q.zeit+' s'}</span>`:''}${raw.vars?'<span class="chip">🎲 Zufallszahlen</span>':''}</div>
+    return `<div class="card pvq"><div class="pvh"><b>${i+1}</b><span class="chip">${TN[q.t]||q.t}</span>${q.thema?`<span class="chip">${esc(q.thema)}</span>`:''}${q.zeit?`<span class="chip">⏱ ${q.zeit>=60?q.zeit/60+' Min':q.zeit+' s'}</span>`:''}${raw.vars?'<span class="chip">🎲 Zufallszahlen</span>':''}<span style="flex:1"></span><button type="button" class="btn" data-try="${i}" style="padding:6px 14px;font-size:15px">▶ Ausprobieren</button></div>
       <div class="pvt">${esc(q.q)}</div>${q.bild?`<div class="pvb">${netSVG(q.bild)}</div>`:''}${q.zeig?`<div class="dim small">Am iPad blinkt ein Gebiet auf der Karte (${esc(q.karte||'')}).</div>`:''}${body}${so&&!(q.t==='mc'||q.t==='multi'||q.t==='order')?`<div class="pvs">✅ ${esc(so)}${q.unit&&q.t==='calc'?'':''}</div>`:''}</div>`};
   const draw=()=>{const f=P0.f;app.innerHTML=`<div class="pvw"><div class="card" style="text-align:center"><h1 class="logo" style="font-size:44px;transform:rotate(-3deg)">${LOGO}</h1><div class="dim">👁 Lehrer-Vorschau</div><h2 style="margin:4px 0">${esc(d.titel||'')}</h2><p class="dim small" style="margin:0">${Q.length} Fragen · richtige Antworten sind grün markiert. Bei 🎲 werden die Zahlen bei jedem Spiel neu gewürfelt (hier ein Beispiel).</p>
     <div class="row" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap">${themes.length>1?['',...themes].map(t=>`<button type="button" class="ghost" data-pf="${esc(t)}" aria-pressed="${f===t}">${t?esc(t):'Alle'}</button>`).join(''):''}<button type="button" class="ghost" data-pn>🎲 Neue Beispielzahlen</button><a class="ghost" style="padding:8px 14px;border-radius:12px;text-decoration:none;color:inherit;border:1px solid var(--line)" href="#ueben-${encodeURIComponent(id)}" target="_blank">🏠 Selbst durchspielen</a><button type="button" class="ghost" data-pp>🖨 Drucken</button></div></div>
     ${Q.map((q,i)=>[q,i]).filter(([q])=>!f||grp(q)===f).map(([q,i])=>one(q,i)).join('')}</div>`};
   const P0={f:''};draw();
-  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('pf' in b.dataset){P0.f=b.dataset.pf;draw()}if('pn' in b.dataset)draw();if('pp' in b.dataset)print()});
+  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('pf' in b.dataset){P0.f=b.dataset.pf;draw()}if('pn' in b.dataset)draw();if('pp' in b.dataset)print();if('try' in b.dataset){location.hash='#ueben-'+encodeURIComponent(id)+'@'+b.dataset.try;location.reload()}});
 }
 
 /* ============ FERNBEDIENUNG (Lehrer-iPad, nicht am Beamer) ============ */
@@ -1498,21 +1498,25 @@ function player(){
   });
   if(/^#ueben-/.test(location.hash))solo();else if(hp&&P.n)join(hp,P.n);else form();
   /* ---------- Üben allein ---------- */
-  async function solo(){P.solo=true;scene(true,true);const id=decodeURIComponent(location.hash.slice(7));let d;
+  async function solo(){P.solo=true;scene(true,true);const hs=decodeURIComponent(location.hash.slice(7)),[id,one]=hs.split('@');let d;
     try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});d=await r.json()}catch(e){return wait('Quiz nicht gefunden','Bitte den Link prüfen.')}
-    const Q=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x);P.so={Q,title:d.titel,seq:0};
+    const Q=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x);P.so={Q,title:d.titel,seq:0,id};
+    if(one!=null&&Q[+one]){Object.assign(P.so,{order:[+one],N:1,k:0,first:0,wrong:[],round:3,one:+one});return soloQ()}
     app.innerHTML=`<div class="center"><div class="card" style="width:min(520px,100%);text-align:center"><h1 class="logo" style="font-size:56px;transform:rotate(-4deg)">${LOGO}</h1><div class="dim">🏠 Üben allein</div><h2 style="margin:6px 0 14px">${esc(d.titel||'')}</h2>
       <p style="font-weight:700">Im eigenen Tempo, ohne Zeitdruck. Falsche Fragen kommen am Ende nochmal. Nichts wird gespeichert.</p>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">${[10,20,0].filter(n=>!n||n<Q.length).map(n=>`<button type="button" class="btn" data-sn="${n}">${n?n+' Fragen':'Alle '+Q.length}</button>`).join('')}</div></div></div>`;
     app.querySelectorAll('[data-sn]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.sn||Q.length;P.so.order=shuffle(Q.map((_,i)=>i)).slice(0,n);P.so.N=n;P.so.k=0;P.so.first=0;P.so.wrong=[];P.so.round=1;soloQ()}))}
   function soloQ(){const S=P.so;if(S.k>=S.order.length){if(S.wrong.length&&S.round<3){S.order=shuffle(S.wrong);S.wrong=[];S.k=0;S.round++;return wait('🔁 Wiederholung',`Jetzt kommen die ${S.order.length} Fragen nochmal, die noch nicht geklappt haben.<br><br><button type="button" class="btn" id="sgo">Los</button>`),document.getElementById('sgo').addEventListener('click',soloQ)}
+      if(S.one!=null){const back=()=>{location.hash='#vorschau-'+encodeURIComponent(S.id);location.reload()};return wait('👁 Probe beendet',`<button type="button" class="btn" id="sag">🔁 Nochmal (neue Zahlen)</button> <button type="button" class="ghost" id="sbk">← Zurück zur Vorschau</button>`),document.getElementById('sag').addEventListener('click',()=>{S.order=[S.one];S.k=0;soloQ()}),document.getElementById('sbk').addEventListener('click',back)}
       const pc=Math.round(S.first/S.N*100);SFX(pc>=70?'fanfare':'tap');return wait(pc>=90?'🏆 Super!':pc>=60?'👍 Gut gemacht!':'💪 Dranbleiben!',`Beim ersten Versuch richtig: <b>${S.first} von ${S.N}</b> (${pc} %).${S.wrong.length?`<br>Noch offen: ${S.wrong.length}`:''}<br><br><button type="button" class="btn" id="sre">Nochmal üben</button>`),document.getElementById('sre').addEventListener('click',solo)}
     const qi=S.order[S.k],q=mat(S.Q[qi]),v=view(q);S.cur={q,v,qi};S.seq++;
     const st={ph:'q',i:S.seq,tot:S.N,t:q.t,q:q.q,a:v.a,qt:+q.zeit||600,left:+q.zeit||600,pl:[[P.id,'Du',P.av,-1,'',0]],jk:0,atk:0,mode:0,m:1,
-      pwh:`🏠 ${S.round>1?'Wiederholung ':''}Frage <b>${S.k+1}</b> / ${S.order.length} · ✅ ${S.first}`};qx(st,q);onState(st)}
-  function soloAns(a){const S=P.so,{q,v,qi}=S.cur,f=pwGrade(q,v,a),ok=f>=.99;if(S.round===1&&ok)S.first++;if(!ok)S.wrong.push(qi);S.k++;SFX(ok?'right':f>0?'tap':'wrong');
+      pwh:S.one!=null?`👁 Probe: Frage <b>${S.one+1}</b>`:`🏠 ${S.round>1?'Wiederholung ':''}Frage <b>${S.k+1}</b> / ${S.order.length} · ✅ ${S.first}`};qx(st,q);onState(st)}
+  function soloAns(a){const S=P.so,{q,v,qi}=S.cur,f=pwGrade(q,v,a),ok=f>=.99;
+    try{if(q.t==='graph'||q.t==='kp'){const el=document.getElementById('pk');if(el){const K=mkKS(el,q.achsen||AXD,{f:q.f,pk:q.pk});if(q.t==='graph'){K.curve(gFn(q.typ,a),'#ff8a1f',4);K.curve(gFn(q.typ,q.ok),'#3fd28a',6)}else{K.dot(a[0],a[1],'#ff8a1f','Du',8);K.dot(q.ziel[0],q.ziel[1],'#3fd28a',solG(q,v),11,1)}}}
+      if(q.t==='winkel'){const el=document.getElementById('pw');if(el){const K=mkW(el,{skala:true});K.arm(a,'#ff8a1f',5,'Du: '+a+'°');K.arm(q.ok,'#3fd28a',7,q.ok+'°')}}}catch(e){}if(S.round===1&&ok)S.first++;if(!ok)S.wrong.push(qi);S.k++;SFX(ok?'right':f>0?'tap':'wrong');
     const o=document.createElement('div');o.className='card';o.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:65;width:min(560px,94vw);text-align:center;border:3px solid '+(ok?'#3fd28a':f>0?'#ffb020':'#ff5a6e');
-    o.innerHTML=`<div style="font-size:26px;font-weight:900">${ok?'✅ Richtig!':f>0?'🟡 Fast!':'❌ Leider falsch'}</div>${ok?'':`<p style="margin:6px 0;font-weight:700">Lösung: ${esc(solG(q,v))}</p>`}<button type="button" class="btn" id="snx" style="width:100%;margin-top:6px">Weiter</button>`;
+    o.innerHTML=`<div style="font-size:26px;font-weight:900">${ok?'✅ Richtig!':f>0?'🟡 Fast!':'❌ Leider falsch'}</div>${ok&&S.one==null?'':`<p style="margin:6px 0;font-weight:700">Lösung: ${esc(solG(q,v))}</p>`}<button type="button" class="btn" id="snx" style="width:100%;margin-top:6px">Weiter</button>`;
     document.body.appendChild(o);const nx=()=>{o.remove();soloQ()};document.getElementById('snx').addEventListener('click',nx);document.getElementById('snx').focus()}
 }
 (location.hash==='#lehrer'?host:/^#fern-/.test(location.hash)?remote:/^#vorschau-/.test(location.hash)?preview:player)();

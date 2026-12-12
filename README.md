@@ -112,4 +112,4 @@ Bei gewähltem Quiz auf **🏠 Üben-Link** tippen: QR-Code und Link (`…/#uebe
 
 ## 👁 Lehrer-Vorschau
 
-Bei gewähltem Quiz auf **👁 Fragen ansehen** tippen, oder direkt `…/#vorschau-<quiz-id>` öffnen (z. B. `#vorschau-mathe-10`). Zeigt alle Fragen mit markierten Lösungen, Filter nach Thema bzw. Fragetyp, „🎲 Neue Beispielzahlen“ bei Zufallsaufgaben, „🏠 Selbst durchspielen“ und „🖨 Drucken“. Gut zum Weitergeben an Kolleginnen und Kollegen.
+Bei gewähltem Quiz auf **👁 Fragen ansehen** tippen, oder direkt `…/#vorschau-<quiz-id>` öffnen (z. B. `#vorschau-mathe-10`). Zeigt alle Fragen mit markierten Lösungen, bei jeder Frage „▶ Ausprobieren“ (die Aufgabe wie ein Schüler lösen, danach Lösung, bei Graph/Punkt/Winkel grün eingezeichnet), Filter nach Thema bzw. Fragetyp, „🎲 Neue Beispielzahlen“ bei Zufallsaufgaben, „🏠 Selbst durchspielen“ und „🖨 Drucken“. Gut zum Weitergeben an Kolleginnen und Kollegen.
