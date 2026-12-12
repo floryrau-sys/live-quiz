@@ -104,7 +104,11 @@ Schalter bei den Extras (Standard: an). Wer 5 Fragen in Folge richtig hat (auch 
 
 ## 🧩 Team-Puzzle
 
-Spielform **🧩 Team-Puzzle**. Jeder spielt an seinem iPad, beim Start werden Teams zu 3 gelost. Jedes Team bekommt eigene Fragen (nur Fragen mit Antwortauswahl). Die Antworten (plus Ablenker aus anderen Fragen) werden auf die iPads im Team verteilt, nur einer hat die richtige. Richtig = 1 Feld vor, falsch = 1 Feld zurück und kurze Sperre. Am Beamer fahren die Teams ein Autorennen, Ziel sind 10 richtige. **🏁 Siegerehrung** zeigt die Team-Rangliste.
+Spielform **🧩 Team-Puzzle**. Jeder spielt an seinem iPad, beim Start werden die Teams automatisch gelost: **Teamgröße 2, 3 oder 4** wählbar. Jedes Team bekommt eigene Fragen (nur Fragen mit Antwortauswahl). Die Antworten (plus Ablenker aus anderen Fragen) werden auf die iPads im Team verteilt, nur einer hat die richtige. Richtig = 1 Feld vor, falsch = 1 Feld zurück und kurze Sperre. Am Beamer fahren die Teams ein Autorennen **bis 10, 15 oder 20**. Mit **3 oder 5 Runden** wird es ein längeres Spiel: Sobald ein Team im Ziel ist, endet die Runde, alle bekommen Punkte nach Platz (Sieger = Anzahl Teams + 2, dann absteigend), du startest die nächste Runde mit ▶. Am Ende gewinnt die Gesamtwertung (⭐).
+
+## 🏃 Solo-Modus (eigenes Tempo)
+
+Spielform **🏃 Solo-Modus**. Jeder spielt die Fragen des Quiz am eigenen iPad im eigenen Tempo, die oben gewählte Zeit gilt pro Frage (Zeitbalken oben). Punkte: bis 1000 pro Frage, schneller = mehr, ab 3 richtigen in Folge +100. Falsche Antworten zeigen sofort die Lösung. Am Beamer läuft live die Rangliste mit Fortschritt (z. B. 8/15) und ▲▼ für Platzwechsel, oben die Uhr und wie viele fertig sind. **🏆 Siegerehrung** beendet das Spiel für alle. Klappt mit allen Fragearten, auch Mathe mit Rechnen, Graphen und Karten. Joker und Extras gibt es in diesem Modus nicht.
 
 ## 🏠 Üben allein
 
