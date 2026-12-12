@@ -109,3 +109,7 @@ Spielform **🧩 Team-Puzzle**. Jeder spielt an seinem iPad, beim Start werden T
 ## 🏠 Üben allein
 
 Bei gewähltem Quiz auf **🏠 Üben-Link** tippen: QR-Code und Link (`…/#ueben-<quiz-id>`). Die Schüler üben im eigenen Tempo ohne PIN und ohne Zeitdruck (10, 20 oder alle Fragen). Nach jeder Antwort kommt sofort die Lösung, falsche Fragen kommen am Ende nochmal (bis zu 2 Wiederholungsrunden). Nichts wird gespeichert.
+
+## 👁 Lehrer-Vorschau
+
+Bei gewähltem Quiz auf **👁 Fragen ansehen** tippen, oder direkt `…/#vorschau-<quiz-id>` öffnen (z. B. `#vorschau-mathe-10`). Zeigt alle Fragen mit markierten Lösungen, Filter nach Thema bzw. Fragetyp, „🎲 Neue Beispielzahlen“ bei Zufallsaufgaben, „🏠 Selbst durchspielen“ und „🖨 Drucken“. Gut zum Weitergeben an Kolleginnen und Kollegen.
