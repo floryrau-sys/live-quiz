@@ -113,3 +113,6 @@ Bei gewähltem Quiz auf **🏠 Üben-Link** tippen: QR-Code und Link (`…/#uebe
 ## 👁 Lehrer-Vorschau
 
 Bei gewähltem Quiz auf **👁 Fragen ansehen** tippen, oder direkt `…/#vorschau-<quiz-id>` öffnen (z. B. `#vorschau-mathe-10`). Zeigt alle Fragen mit markierten Lösungen, bei jeder Frage „▶ Ausprobieren“ (die Aufgabe wie ein Schüler lösen, danach Lösung, bei Graph/Punkt/Winkel grün eingezeichnet), Filter nach Thema bzw. Fragetyp, „🎲 Neue Beispielzahlen“ bei Zufallsaufgaben, „🏠 Selbst durchspielen“ und „🖨 Drucken“. Gut zum Weitergeben an Kolleginnen und Kollegen.
+
+## 🧪 Testmodus für Lehrer (Fragen auswählen)
+Nach der Quizauswahl steht im Quiz-Balken der orange Knopf **🧪 Testmodus**. Er öffnet in einem neuen Tab alle Fragen mit Lösung. Pro Frage: **▶ Ausprobieren** (selbst lösen) und **✕ Rausnehmen**. Abgewählte Fragen werden blass und kommen im Spiel nicht vor; „↩ Alle wieder rein“ setzt zurück. Die Auswahl wird nur auf diesem Gerät gespeichert (localStorage `gq-ex-<quiz>`), der Startbildschirm zeigt „(X Fragen, Y abgewählt)“ und lädt beim Zurückwechseln neu.
