@@ -1,0 +1,191 @@
+{
+"titel": "Europa: Natur & Leben",
+"fragen": [
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welche warme Meeresströmung sorgt in Nordwesteuropa für milde Winter?",
+"a": [
+"Labradorstrom",
+"Monsun",
+"Humboldtstrom",
+"Golfstrom"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Wie heißen die langen, schmalen Meeresbuchten in Norwegen?",
+"a": [
+"Lagunen",
+"Fjorde",
+"Deltas",
+"Wattflächen"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welches Land ist berühmt für Vulkane, Geysire und Gletscher?",
+"a": [
+"Ungarn",
+"Polen",
+"Niederlande",
+"Island"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welcher ist der höchste Berg der Alpen?",
+"a": [
+"Mont Blanc",
+"Zugspitze",
+"Matterhorn",
+"Großglockner"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welcher ist der längste Fluss Europas?",
+"a": [
+"Wolga",
+"Rhein",
+"Donau",
+"Elbe"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welches Gebirge bildet die Grenze zwischen Europa und Asien?",
+"a": [
+"Ural",
+"Alpen",
+"Karpaten",
+"Pyrenäen"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welcher Vulkan auf Sizilien ist einer der aktivsten Europas?",
+"a": [
+"Hekla",
+"Stromboli",
+"Vesuv",
+"Ätna"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welches Klima hat Südeuropa am Mittelmeer?",
+"a": [
+"Heiße, trockene Sommer und milde, feuchte Winter",
+"Lange Polarnacht im Winter",
+"Kalte Sommer und sehr kalte Winter",
+"Das ganze Jahr Regen und Hitze"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Wofür sind die Niederlande bekannt?",
+"a": [
+"Viele Vulkane",
+"Wüsten",
+"Polder: Land, das dem Meer abgewonnen wurde",
+"Hohe Gebirge"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Was ist in Norwegen ein wichtiger Wirtschaftszweig?",
+"a": [
+"Fischerei und Erdöl",
+"Reisanbau",
+"Kakaoanbau",
+"Baumwollanbau"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Warum fahren viele Urlauber im Sommer ans Mittelmeer?",
+"a": [
+"Mitternachtssonne",
+"Sonne, Wärme und Strände",
+"Schnee zum Skifahren",
+"Tiefe Fjorde"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welche Währung haben Deutschland, Frankreich und Italien gemeinsam?",
+"a": [
+"Euro",
+"Franken",
+"Pfund",
+"Krone"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Was bedeutet „Mitternachtssonne“ in Nordeuropa?",
+"a": [
+"Die Sonne scheint nur nachts",
+"Im Winter ist es immer hell",
+"Die Sonne geht im Westen auf",
+"Im Sommer geht die Sonne nördlich des Polarkreises nicht unter"
+],
+"ok": 3
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Die EU ist ein Zusammenschluss vieler europäischer Staaten.",
+"ok": 0
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Russland liegt nur in Europa.",
+"ok": 1
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Die Alpen liegen unter anderem in Österreich, der Schweiz und Italien.",
+"ok": 0
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "In Skandinavien ist es im Winter länger hell als in Deutschland.",
+"ok": 1
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Die Donau fließt in das Schwarze Meer.",
+"ok": 0
+}
+]
+}

@@ -122,3 +122,6 @@ Eigenes Quiz `winkel-golf` (`"modus":"golf"` in quizze/winkel-golf.json, keine F
 Jeder Schüler spielt dieselben Bahnen (gleicher Zufallsstart) im eigenen Tempo: Winkelart antippen, Gradzahl eintippen, abschlagen. Treffer = 300–500 Punkte je nach Genauigkeit, daneben bis 150, Winkelart richtig +100. Danach Vergleich Schätzung/tatsächlich und Erklärung der Winkelart. Beamer: Live-Rangliste mit Bahn-Punkten, 🏁 Siegerehrung.
 Hilfe-Knopf: Winkelmesser am Abschlag (halbe Punkte). Bahnen mit Spielbahn, Abschlagmatte, Fahne mit Bahnnummer, Steinen, Büschen, Teichen (nur Deko).
 Üben allein: `#golf` bzw. `#golf-0/1/2` (Üben-Link-Knopf im Setup).
+
+## 🌍 Europa Klasse 6 (Geographie)
+7 Quizze unter Geographie → Klasse 6: Flaggen (Bild `"bild":"flagge:fr"`, Dateien img/flaggen/*.svg aus flag-icons, MIT), Hauptstädte (eintippen, Tippfehler werden toleriert), Länder auf der Karte (`"karte":"europa-grenzen","land":"FR"`: Tippen im Land = volle Punkte; umgekehrt `"zeig":{"land":"PL"}` lässt das Land blinken und zoomt hin), Großräume (nur eindeutige Länder; Baltikum, Griechenland, Slowenien weggelassen), Gebirge/Flüsse/Meere, Natur & Leben, Mix. Grenzen: lib/laender-europa.json (Natural Earth 50m, vereinfacht). Erzeugt mit europa6.py (Projektordner).

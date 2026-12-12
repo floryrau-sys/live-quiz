@@ -1,0 +1,2492 @@
+{
+"titel": "Europa Mix (alles durcheinander)",
+"fragen": [
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:no",
+"a": [
+"Belarus",
+"Albanien",
+"Norwegen",
+"Lettland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:se",
+"a": [
+"Nordmazedonien",
+"Schweden",
+"Frankreich",
+"Moldau"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:fi",
+"a": [
+"Österreich",
+"Finnland",
+"Albanien",
+"Luxemburg"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:dk",
+"a": [
+"Luxemburg",
+"Dänemark",
+"Ukraine",
+"Belarus"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:is",
+"a": [
+"Island",
+"Lettland",
+"Bosnien und Herzegowina",
+"Spanien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ee",
+"a": [
+"Serbien",
+"Luxemburg",
+"Estland",
+"Litauen"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:lv",
+"a": [
+"Moldau",
+"Luxemburg",
+"Lettland",
+"Griechenland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:lt",
+"a": [
+"Bosnien und Herzegowina",
+"Litauen",
+"Griechenland",
+"Tschechien"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:gb",
+"a": [
+"Bulgarien",
+"Rumänien",
+"Vereinigtes Königreich",
+"Estland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ie",
+"a": [
+"Ungarn",
+"Luxemburg",
+"Irland",
+"Malta"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:fr",
+"a": [
+"Norwegen",
+"Rumänien",
+"Frankreich",
+"Deutschland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:be",
+"a": [
+"Belgien",
+"Ungarn",
+"Spanien",
+"Ukraine"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:nl",
+"a": [
+"Vereinigtes Königreich",
+"Schweiz",
+"Albanien",
+"Niederlande"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:lu",
+"a": [
+"Lettland",
+"Serbien",
+"Luxemburg",
+"Slowenien"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:de",
+"a": [
+"Deutschland",
+"Malta",
+"Serbien",
+"Island"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:pl",
+"a": [
+"Polen",
+"Niederlande",
+"Kroatien",
+"Estland"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:cz",
+"a": [
+"Russland",
+"Schweden",
+"Belgien",
+"Tschechien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:sk",
+"a": [
+"Slowakei",
+"Tschechien",
+"Niederlande",
+"Bulgarien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:at",
+"a": [
+"Österreich",
+"Kroatien",
+"Albanien",
+"Slowakei"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ch",
+"a": [
+"Schweiz",
+"Irland",
+"Albanien",
+"Malta"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:hu",
+"a": [
+"Ungarn",
+"Portugal",
+"Griechenland",
+"Frankreich"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:pt",
+"a": [
+"Slowenien",
+"Portugal",
+"Albanien",
+"Ungarn"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:es",
+"a": [
+"Serbien",
+"Belgien",
+"Dänemark",
+"Spanien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:it",
+"a": [
+"Griechenland",
+"Albanien",
+"Moldau",
+"Italien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:gr",
+"a": [
+"Norwegen",
+"Slowakei",
+"Griechenland",
+"Bosnien und Herzegowina"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:mt",
+"a": [
+"Deutschland",
+"Italien",
+"Malta",
+"Lettland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:si",
+"a": [
+"Ungarn",
+"Finnland",
+"Irland",
+"Slowenien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:hr",
+"a": [
+"Finnland",
+"Montenegro",
+"Nordmazedonien",
+"Kroatien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ba",
+"a": [
+"Bosnien und Herzegowina",
+"Estland",
+"Vereinigtes Königreich",
+"Ukraine"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:rs",
+"a": [
+"Albanien",
+"Schweden",
+"Serbien",
+"Bosnien und Herzegowina"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:me",
+"a": [
+"Ukraine",
+"Montenegro",
+"Nordmazedonien",
+"Bosnien und Herzegowina"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:mk",
+"a": [
+"Finnland",
+"Österreich",
+"Italien",
+"Nordmazedonien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:al",
+"a": [
+"Montenegro",
+"Albanien",
+"Slowakei",
+"Kroatien"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:bg",
+"a": [
+"Estland",
+"Russland",
+"Polen",
+"Bulgarien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ro",
+"a": [
+"Portugal",
+"Finnland",
+"Italien",
+"Rumänien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ru",
+"a": [
+"Island",
+"Russland",
+"Portugal",
+"Kroatien"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ua",
+"a": [
+"Ukraine",
+"Malta",
+"Russland",
+"Vereinigtes Königreich"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:by",
+"a": [
+"Island",
+"Vereinigtes Königreich",
+"Spanien",
+"Belarus"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:md",
+"a": [
+"Belgien",
+"Österreich",
+"Moldau",
+"Irland"
+],
+"ok": 2
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Norwegen?",
+"ok": [
+"Oslo"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Schweden?",
+"ok": [
+"Stockholm"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Finnland?",
+"ok": [
+"Helsinki"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Dänemark?",
+"ok": [
+"Kopenhagen"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Island?",
+"ok": [
+"Reykjavík",
+"Reykjavik"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Estland?",
+"ok": [
+"Tallinn"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Lettland?",
+"ok": [
+"Riga"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Litauen?",
+"ok": [
+"Vilnius",
+"Wilna"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Vereinigtes Königreich?",
+"ok": [
+"London"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Irland?",
+"ok": [
+"Dublin"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Frankreich?",
+"ok": [
+"Paris"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Belgien?",
+"ok": [
+"Brüssel",
+"Bruxelles"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Niederlande?",
+"ok": [
+"Amsterdam"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Luxemburg?",
+"ok": [
+"Luxemburg"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Deutschland?",
+"ok": [
+"Berlin"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Polen?",
+"ok": [
+"Warschau",
+"Warszawa"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Tschechien?",
+"ok": [
+"Prag",
+"Praha"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Slowakei?",
+"ok": [
+"Bratislava",
+"Pressburg"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Österreich?",
+"ok": [
+"Wien"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Schweiz?",
+"ok": [
+"Bern"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Ungarn?",
+"ok": [
+"Budapest"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Portugal?",
+"ok": [
+"Lissabon",
+"Lisboa"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Spanien?",
+"ok": [
+"Madrid"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Italien?",
+"ok": [
+"Rom",
+"Roma"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Griechenland?",
+"ok": [
+"Athen"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Malta?",
+"ok": [
+"Valletta"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Slowenien?",
+"ok": [
+"Ljubljana",
+"Laibach"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Kroatien?",
+"ok": [
+"Zagreb"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Bosnien und Herzegowina?",
+"ok": [
+"Sarajevo"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Serbien?",
+"ok": [
+"Belgrad",
+"Beograd"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Montenegro?",
+"ok": [
+"Podgorica"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Nordmazedonien?",
+"ok": [
+"Skopje"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Albanien?",
+"ok": [
+"Tirana"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Bulgarien?",
+"ok": [
+"Sofia"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Rumänien?",
+"ok": [
+"Bukarest"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Russland?",
+"ok": [
+"Moskau",
+"Moskwa"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Ukraine?",
+"ok": [
+"Kiew",
+"Kyjiw",
+"Kyiv"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Belarus?",
+"ok": [
+"Minsk"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Moldau?",
+"ok": [
+"Chișinău",
+"Chisinau",
+"Kischinau"
+]
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Norwegen!",
+"karte": "europa-grenzen",
+"land": "NO",
+"name": "Norwegen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Schweden!",
+"karte": "europa-grenzen",
+"land": "SE",
+"name": "Schweden",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Finnland!",
+"karte": "europa-grenzen",
+"land": "FI",
+"name": "Finnland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Dänemark!",
+"karte": "europa-grenzen",
+"land": "DK",
+"name": "Dänemark",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Island!",
+"karte": "europa-grenzen",
+"land": "IS",
+"name": "Island",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Estland!",
+"karte": "europa-grenzen",
+"land": "EE",
+"name": "Estland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Lettland!",
+"karte": "europa-grenzen",
+"land": "LV",
+"name": "Lettland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Litauen!",
+"karte": "europa-grenzen",
+"land": "LT",
+"name": "Litauen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Vereinigtes Königreich!",
+"karte": "europa-grenzen",
+"land": "GB",
+"name": "Vereinigtes Königreich",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Irland!",
+"karte": "europa-grenzen",
+"land": "IE",
+"name": "Irland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Frankreich!",
+"karte": "europa-grenzen",
+"land": "FR",
+"name": "Frankreich",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Belgien!",
+"karte": "europa-grenzen",
+"land": "BE",
+"name": "Belgien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Niederlande!",
+"karte": "europa-grenzen",
+"land": "NL",
+"name": "Niederlande",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Deutschland!",
+"karte": "europa-grenzen",
+"land": "DE",
+"name": "Deutschland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Polen!",
+"karte": "europa-grenzen",
+"land": "PL",
+"name": "Polen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Tschechien!",
+"karte": "europa-grenzen",
+"land": "CZ",
+"name": "Tschechien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Slowakei!",
+"karte": "europa-grenzen",
+"land": "SK",
+"name": "Slowakei",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Österreich!",
+"karte": "europa-grenzen",
+"land": "AT",
+"name": "Österreich",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Schweiz!",
+"karte": "europa-grenzen",
+"land": "CH",
+"name": "Schweiz",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Ungarn!",
+"karte": "europa-grenzen",
+"land": "HU",
+"name": "Ungarn",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Portugal!",
+"karte": "europa-grenzen",
+"land": "PT",
+"name": "Portugal",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Spanien!",
+"karte": "europa-grenzen",
+"land": "ES",
+"name": "Spanien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Italien!",
+"karte": "europa-grenzen",
+"land": "IT",
+"name": "Italien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Griechenland!",
+"karte": "europa-grenzen",
+"land": "GR",
+"name": "Griechenland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Slowenien!",
+"karte": "europa-grenzen",
+"land": "SI",
+"name": "Slowenien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Kroatien!",
+"karte": "europa-grenzen",
+"land": "HR",
+"name": "Kroatien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Bosnien und Herzegowina!",
+"karte": "europa-grenzen",
+"land": "BA",
+"name": "Bosnien und Herzegowina",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Serbien!",
+"karte": "europa-grenzen",
+"land": "RS",
+"name": "Serbien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Albanien!",
+"karte": "europa-grenzen",
+"land": "AL",
+"name": "Albanien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Bulgarien!",
+"karte": "europa-grenzen",
+"land": "BG",
+"name": "Bulgarien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Rumänien!",
+"karte": "europa-grenzen",
+"land": "RO",
+"name": "Rumänien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Russland!",
+"karte": "europa-grenzen",
+"land": "RU",
+"name": "Russland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Ukraine!",
+"karte": "europa-grenzen",
+"land": "UA",
+"name": "Ukraine",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Belarus!",
+"karte": "europa-grenzen",
+"land": "BY",
+"name": "Belarus",
+"tol": 500
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "NO"
+},
+"a": [
+"Irland",
+"Norwegen",
+"Kroatien",
+"Belarus"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "SE"
+},
+"a": [
+"Belarus",
+"Ukraine",
+"Schweden",
+"Norwegen"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "FI"
+},
+"a": [
+"Rumänien",
+"Serbien",
+"Malta",
+"Finnland"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "DK"
+},
+"a": [
+"Polen",
+"Dänemark",
+"Griechenland",
+"Russland"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "IS"
+},
+"a": [
+"Frankreich",
+"Belgien",
+"Island",
+"Irland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "LT"
+},
+"a": [
+"Norwegen",
+"Finnland",
+"Nordmazedonien",
+"Litauen"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "GB"
+},
+"a": [
+"Finnland",
+"Vereinigtes Königreich",
+"Dänemark",
+"Griechenland"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "IE"
+},
+"a": [
+"Belarus",
+"Schweiz",
+"Irland",
+"Estland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "FR"
+},
+"a": [
+"Belgien",
+"Litauen",
+"Serbien",
+"Frankreich"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BE"
+},
+"a": [
+"Belgien",
+"Bosnien und Herzegowina",
+"Dänemark",
+"Schweden"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "NL"
+},
+"a": [
+"Luxemburg",
+"Niederlande",
+"Russland",
+"Polen"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "DE"
+},
+"a": [
+"Slowakei",
+"Spanien",
+"Rumänien",
+"Deutschland"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "PL"
+},
+"a": [
+"Deutschland",
+"Litauen",
+"Griechenland",
+"Polen"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "CZ"
+},
+"a": [
+"Italien",
+"Dänemark",
+"Tschechien",
+"Bosnien und Herzegowina"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "SK"
+},
+"a": [
+"Albanien",
+"Island",
+"Spanien",
+"Slowakei"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "AT"
+},
+"a": [
+"Slowakei",
+"Moldau",
+"Österreich",
+"Estland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "CH"
+},
+"a": [
+"Schweiz",
+"Belgien",
+"Russland",
+"Kroatien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "HU"
+},
+"a": [
+"Ungarn",
+"Belarus",
+"Bosnien und Herzegowina",
+"Rumänien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "PT"
+},
+"a": [
+"Schweiz",
+"Portugal",
+"Finnland",
+"Vereinigtes Königreich"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "ES"
+},
+"a": [
+"Belgien",
+"Lettland",
+"Belarus",
+"Spanien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "IT"
+},
+"a": [
+"Italien",
+"Irland",
+"Litauen",
+"Moldau"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "GR"
+},
+"a": [
+"Griechenland",
+"Nordmazedonien",
+"Russland",
+"Rumänien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "HR"
+},
+"a": [
+"Kroatien",
+"Norwegen",
+"Irland",
+"Montenegro"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BA"
+},
+"a": [
+"Bosnien und Herzegowina",
+"Ungarn",
+"Österreich",
+"Vereinigtes Königreich"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "RS"
+},
+"a": [
+"Norwegen",
+"Schweiz",
+"Serbien",
+"Deutschland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "AL"
+},
+"a": [
+"Estland",
+"Albanien",
+"Deutschland",
+"Niederlande"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BG"
+},
+"a": [
+"Bulgarien",
+"Rumänien",
+"Irland",
+"Dänemark"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "RO"
+},
+"a": [
+"Griechenland",
+"Slowakei",
+"Moldau",
+"Rumänien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "RU"
+},
+"a": [
+"Moldau",
+"Russland",
+"Litauen",
+"Finnland"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "UA"
+},
+"a": [
+"Luxemburg",
+"Ukraine",
+"Estland",
+"Litauen"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BY"
+},
+"a": [
+"Belarus",
+"Belgien",
+"Deutschland",
+"Polen"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Norwegen?",
+"a": [
+"Westeuropa",
+"Nordeuropa",
+"Südeuropa",
+"Osteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Schweden?",
+"a": [
+"Nordeuropa",
+"Südeuropa",
+"Südosteuropa",
+"Osteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Finnland?",
+"a": [
+"Westeuropa",
+"Osteuropa",
+"Südeuropa",
+"Nordeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Dänemark?",
+"a": [
+"Osteuropa",
+"Südosteuropa",
+"Mitteleuropa",
+"Nordeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Island?",
+"a": [
+"Südeuropa",
+"Westeuropa",
+"Nordeuropa",
+"Südosteuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Vereinigtes Königreich?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Osteuropa",
+"Südosteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Irland?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Nordeuropa",
+"Osteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Frankreich?",
+"a": [
+"Südosteuropa",
+"Osteuropa",
+"Mitteleuropa",
+"Westeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Belgien?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Südeuropa",
+"Südosteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Niederlande?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Südeuropa",
+"Osteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Luxemburg?",
+"a": [
+"Südeuropa",
+"Osteuropa",
+"Mitteleuropa",
+"Westeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Deutschland?",
+"a": [
+"Südeuropa",
+"Nordeuropa",
+"Osteuropa",
+"Mitteleuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Polen?",
+"a": [
+"Südeuropa",
+"Mitteleuropa",
+"Nordeuropa",
+"Westeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Tschechien?",
+"a": [
+"Südeuropa",
+"Südosteuropa",
+"Mitteleuropa",
+"Osteuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Slowakei?",
+"a": [
+"Osteuropa",
+"Mitteleuropa",
+"Südosteuropa",
+"Nordeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Österreich?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Südosteuropa",
+"Südeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Schweiz?",
+"a": [
+"Südeuropa",
+"Nordeuropa",
+"Osteuropa",
+"Mitteleuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Ungarn?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Osteuropa",
+"Südeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Portugal?",
+"a": [
+"Südeuropa",
+"Nordeuropa",
+"Mitteleuropa",
+"Südosteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Spanien?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Südeuropa",
+"Osteuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Italien?",
+"a": [
+"Westeuropa",
+"Südeuropa",
+"Nordeuropa",
+"Mitteleuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Malta?",
+"a": [
+"Osteuropa",
+"Südeuropa",
+"Nordeuropa",
+"Südosteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Kroatien?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Osteuropa",
+"Südosteuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Bosnien und Herzegowina?",
+"a": [
+"Mitteleuropa",
+"Südosteuropa",
+"Osteuropa",
+"Westeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Serbien?",
+"a": [
+"Südosteuropa",
+"Nordeuropa",
+"Mitteleuropa",
+"Westeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Montenegro?",
+"a": [
+"Nordeuropa",
+"Mitteleuropa",
+"Westeuropa",
+"Südosteuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Nordmazedonien?",
+"a": [
+"Osteuropa",
+"Westeuropa",
+"Südeuropa",
+"Südosteuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Albanien?",
+"a": [
+"Südosteuropa",
+"Nordeuropa",
+"Westeuropa",
+"Südeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Bulgarien?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Südosteuropa",
+"Nordeuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Rumänien?",
+"a": [
+"Südosteuropa",
+"Südeuropa",
+"Nordeuropa",
+"Westeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Russland?",
+"a": [
+"Osteuropa",
+"Südosteuropa",
+"Südeuropa",
+"Mitteleuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Ukraine?",
+"a": [
+"Nordeuropa",
+"Osteuropa",
+"Südeuropa",
+"Südosteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Belarus?",
+"a": [
+"Osteuropa",
+"Südeuropa",
+"Südosteuropa",
+"Westeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Moldau?",
+"a": [
+"Südosteuropa",
+"Osteuropa",
+"Mitteleuropa",
+"Südeuropa"
+],
+"ok": 1
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Alpen!",
+"karte": "europa",
+"punkt": [
+46.5,
+10.0
+],
+"r": 220,
+"name": "Alpen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Pyrenäen!",
+"karte": "europa",
+"punkt": [
+42.7,
+0.5
+],
+"r": 110,
+"name": "Pyrenäen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Karpaten!",
+"karte": "europa",
+"punkt": [
+47.6,
+24.8
+],
+"r": 230,
+"name": "Karpaten",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige das Skandinavische Gebirge!",
+"karte": "europa",
+"punkt": [
+64.5,
+13.5
+],
+"r": 300,
+"name": "Skandinavisches Gebirge",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Apenninen!",
+"karte": "europa",
+"punkt": [
+43.0,
+12.8
+],
+"r": 160,
+"name": "Apenninen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige den Rhein!",
+"karte": "europa",
+"fluss": "Rhine",
+"name": "Rhein",
+"tol": 400
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Donau!",
+"karte": "europa",
+"fluss": "Danube",
+"name": "Donau",
+"tol": 400
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Elbe!",
+"karte": "europa",
+"fluss": "Elbe",
+"name": "Elbe",
+"tol": 400
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Wolga!",
+"karte": "europa",
+"fluss": "Volga",
+"name": "Wolga",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Nordsee!",
+"karte": "europa",
+"punkt": [
+56.0,
+3.0
+],
+"r": 280,
+"name": "Nordsee",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Ostsee!",
+"karte": "europa",
+"punkt": [
+58.0,
+19.5
+],
+"r": 300,
+"name": "Ostsee",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige das Mittelmeer!",
+"karte": "europa",
+"punkt": [
+36.5,
+16.0
+],
+"r": 650,
+"name": "Mittelmeer",
+"tol": 700
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige das Schwarze Meer!",
+"karte": "europa",
+"punkt": [
+43.3,
+34.5
+],
+"r": 300,
+"name": "Schwarzes Meer",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige den Atlantischen Ozean!",
+"karte": "europa",
+"punkt": [
+48.0,
+-18.0
+],
+"r": 800,
+"name": "Atlantischer Ozean",
+"tol": 800
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Skandinavische Halbinsel!",
+"karte": "europa",
+"punkt": [
+63.0,
+15.0
+],
+"r": 450,
+"name": "Skandinavische Halbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Iberische Halbinsel!",
+"karte": "europa",
+"punkt": [
+40.0,
+-4.0
+],
+"r": 380,
+"name": "Iberische Halbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Apenninhalbinsel (Italien)!",
+"karte": "europa",
+"punkt": [
+42.0,
+13.5
+],
+"r": 250,
+"name": "Apenninhalbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Balkanhalbinsel!",
+"karte": "europa",
+"punkt": [
+42.3,
+22.0
+],
+"r": 330,
+"name": "Balkanhalbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige Island!",
+"karte": "europa",
+"punkt": [
+64.9,
+-18.5
+],
+"r": 200,
+"name": "Island",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige Großbritannien!",
+"karte": "europa",
+"punkt": [
+53.8,
+-2.0
+],
+"r": 300,
+"name": "Großbritannien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige Sizilien!",
+"karte": "europa",
+"punkt": [
+37.5,
+14.2
+],
+"r": 100,
+"name": "Sizilien",
+"tol": 500
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welche warme Meeresströmung sorgt in Nordwesteuropa für milde Winter?",
+"a": [
+"Labradorstrom",
+"Monsun",
+"Humboldtstrom",
+"Golfstrom"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Wie heißen die langen, schmalen Meeresbuchten in Norwegen?",
+"a": [
+"Lagunen",
+"Fjorde",
+"Deltas",
+"Wattflächen"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welches Land ist berühmt für Vulkane, Geysire und Gletscher?",
+"a": [
+"Ungarn",
+"Polen",
+"Niederlande",
+"Island"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welcher ist der höchste Berg der Alpen?",
+"a": [
+"Mont Blanc",
+"Zugspitze",
+"Matterhorn",
+"Großglockner"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welcher ist der längste Fluss Europas?",
+"a": [
+"Wolga",
+"Rhein",
+"Donau",
+"Elbe"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welches Gebirge bildet die Grenze zwischen Europa und Asien?",
+"a": [
+"Ural",
+"Alpen",
+"Karpaten",
+"Pyrenäen"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welcher Vulkan auf Sizilien ist einer der aktivsten Europas?",
+"a": [
+"Hekla",
+"Stromboli",
+"Vesuv",
+"Ätna"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welches Klima hat Südeuropa am Mittelmeer?",
+"a": [
+"Heiße, trockene Sommer und milde, feuchte Winter",
+"Lange Polarnacht im Winter",
+"Kalte Sommer und sehr kalte Winter",
+"Das ganze Jahr Regen und Hitze"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Wofür sind die Niederlande bekannt?",
+"a": [
+"Viele Vulkane",
+"Wüsten",
+"Polder: Land, das dem Meer abgewonnen wurde",
+"Hohe Gebirge"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Was ist in Norwegen ein wichtiger Wirtschaftszweig?",
+"a": [
+"Fischerei und Erdöl",
+"Reisanbau",
+"Kakaoanbau",
+"Baumwollanbau"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Warum fahren viele Urlauber im Sommer ans Mittelmeer?",
+"a": [
+"Mitternachtssonne",
+"Sonne, Wärme und Strände",
+"Schnee zum Skifahren",
+"Tiefe Fjorde"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Welche Währung haben Deutschland, Frankreich und Italien gemeinsam?",
+"a": [
+"Euro",
+"Franken",
+"Pfund",
+"Krone"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Natur & Leben",
+"q": "Was bedeutet „Mitternachtssonne“ in Nordeuropa?",
+"a": [
+"Die Sonne scheint nur nachts",
+"Im Winter ist es immer hell",
+"Die Sonne geht im Westen auf",
+"Im Sommer geht die Sonne nördlich des Polarkreises nicht unter"
+],
+"ok": 3
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Die EU ist ein Zusammenschluss vieler europäischer Staaten.",
+"ok": 0
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Russland liegt nur in Europa.",
+"ok": 1
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Die Alpen liegen unter anderem in Österreich, der Schweiz und Italien.",
+"ok": 0
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "In Skandinavien ist es im Winter länger hell als in Deutschland.",
+"ok": 1
+},
+{
+"t": "tf",
+"thema": "Natur & Leben",
+"q": "Die Donau fließt in das Schwarze Meer.",
+"ok": 0
+}
+]
+}

@@ -1,0 +1,807 @@
+{
+"titel": "Europa: Länder auf der Karte",
+"fragen": [
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Norwegen!",
+"karte": "europa-grenzen",
+"land": "NO",
+"name": "Norwegen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Schweden!",
+"karte": "europa-grenzen",
+"land": "SE",
+"name": "Schweden",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Finnland!",
+"karte": "europa-grenzen",
+"land": "FI",
+"name": "Finnland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Dänemark!",
+"karte": "europa-grenzen",
+"land": "DK",
+"name": "Dänemark",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Island!",
+"karte": "europa-grenzen",
+"land": "IS",
+"name": "Island",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Estland!",
+"karte": "europa-grenzen",
+"land": "EE",
+"name": "Estland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Lettland!",
+"karte": "europa-grenzen",
+"land": "LV",
+"name": "Lettland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Litauen!",
+"karte": "europa-grenzen",
+"land": "LT",
+"name": "Litauen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Vereinigtes Königreich!",
+"karte": "europa-grenzen",
+"land": "GB",
+"name": "Vereinigtes Königreich",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Irland!",
+"karte": "europa-grenzen",
+"land": "IE",
+"name": "Irland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Frankreich!",
+"karte": "europa-grenzen",
+"land": "FR",
+"name": "Frankreich",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Belgien!",
+"karte": "europa-grenzen",
+"land": "BE",
+"name": "Belgien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Niederlande!",
+"karte": "europa-grenzen",
+"land": "NL",
+"name": "Niederlande",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Deutschland!",
+"karte": "europa-grenzen",
+"land": "DE",
+"name": "Deutschland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Polen!",
+"karte": "europa-grenzen",
+"land": "PL",
+"name": "Polen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Tschechien!",
+"karte": "europa-grenzen",
+"land": "CZ",
+"name": "Tschechien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Slowakei!",
+"karte": "europa-grenzen",
+"land": "SK",
+"name": "Slowakei",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Österreich!",
+"karte": "europa-grenzen",
+"land": "AT",
+"name": "Österreich",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Schweiz!",
+"karte": "europa-grenzen",
+"land": "CH",
+"name": "Schweiz",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Ungarn!",
+"karte": "europa-grenzen",
+"land": "HU",
+"name": "Ungarn",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Portugal!",
+"karte": "europa-grenzen",
+"land": "PT",
+"name": "Portugal",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Spanien!",
+"karte": "europa-grenzen",
+"land": "ES",
+"name": "Spanien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Italien!",
+"karte": "europa-grenzen",
+"land": "IT",
+"name": "Italien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Griechenland!",
+"karte": "europa-grenzen",
+"land": "GR",
+"name": "Griechenland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Slowenien!",
+"karte": "europa-grenzen",
+"land": "SI",
+"name": "Slowenien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Kroatien!",
+"karte": "europa-grenzen",
+"land": "HR",
+"name": "Kroatien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Bosnien und Herzegowina!",
+"karte": "europa-grenzen",
+"land": "BA",
+"name": "Bosnien und Herzegowina",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Serbien!",
+"karte": "europa-grenzen",
+"land": "RS",
+"name": "Serbien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Albanien!",
+"karte": "europa-grenzen",
+"land": "AL",
+"name": "Albanien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Bulgarien!",
+"karte": "europa-grenzen",
+"land": "BG",
+"name": "Bulgarien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Rumänien!",
+"karte": "europa-grenzen",
+"land": "RO",
+"name": "Rumänien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Russland!",
+"karte": "europa-grenzen",
+"land": "RU",
+"name": "Russland",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Ukraine!",
+"karte": "europa-grenzen",
+"land": "UA",
+"name": "Ukraine",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Länder",
+"q": "Tippe auf Belarus!",
+"karte": "europa-grenzen",
+"land": "BY",
+"name": "Belarus",
+"tol": 500
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "NO"
+},
+"a": [
+"Irland",
+"Norwegen",
+"Kroatien",
+"Belarus"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "SE"
+},
+"a": [
+"Belarus",
+"Ukraine",
+"Schweden",
+"Norwegen"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "FI"
+},
+"a": [
+"Rumänien",
+"Serbien",
+"Malta",
+"Finnland"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "DK"
+},
+"a": [
+"Polen",
+"Dänemark",
+"Griechenland",
+"Russland"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "IS"
+},
+"a": [
+"Frankreich",
+"Belgien",
+"Island",
+"Irland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "LT"
+},
+"a": [
+"Norwegen",
+"Finnland",
+"Nordmazedonien",
+"Litauen"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "GB"
+},
+"a": [
+"Finnland",
+"Vereinigtes Königreich",
+"Dänemark",
+"Griechenland"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "IE"
+},
+"a": [
+"Belarus",
+"Schweiz",
+"Irland",
+"Estland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "FR"
+},
+"a": [
+"Belgien",
+"Litauen",
+"Serbien",
+"Frankreich"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BE"
+},
+"a": [
+"Belgien",
+"Bosnien und Herzegowina",
+"Dänemark",
+"Schweden"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "NL"
+},
+"a": [
+"Luxemburg",
+"Niederlande",
+"Russland",
+"Polen"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "DE"
+},
+"a": [
+"Slowakei",
+"Spanien",
+"Rumänien",
+"Deutschland"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "PL"
+},
+"a": [
+"Deutschland",
+"Litauen",
+"Griechenland",
+"Polen"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "CZ"
+},
+"a": [
+"Italien",
+"Dänemark",
+"Tschechien",
+"Bosnien und Herzegowina"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "SK"
+},
+"a": [
+"Albanien",
+"Island",
+"Spanien",
+"Slowakei"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "AT"
+},
+"a": [
+"Slowakei",
+"Moldau",
+"Österreich",
+"Estland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "CH"
+},
+"a": [
+"Schweiz",
+"Belgien",
+"Russland",
+"Kroatien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "HU"
+},
+"a": [
+"Ungarn",
+"Belarus",
+"Bosnien und Herzegowina",
+"Rumänien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "PT"
+},
+"a": [
+"Schweiz",
+"Portugal",
+"Finnland",
+"Vereinigtes Königreich"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "ES"
+},
+"a": [
+"Belgien",
+"Lettland",
+"Belarus",
+"Spanien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "IT"
+},
+"a": [
+"Italien",
+"Irland",
+"Litauen",
+"Moldau"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "GR"
+},
+"a": [
+"Griechenland",
+"Nordmazedonien",
+"Russland",
+"Rumänien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "HR"
+},
+"a": [
+"Kroatien",
+"Norwegen",
+"Irland",
+"Montenegro"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BA"
+},
+"a": [
+"Bosnien und Herzegowina",
+"Ungarn",
+"Österreich",
+"Vereinigtes Königreich"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "RS"
+},
+"a": [
+"Norwegen",
+"Schweiz",
+"Serbien",
+"Deutschland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "AL"
+},
+"a": [
+"Estland",
+"Albanien",
+"Deutschland",
+"Niederlande"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BG"
+},
+"a": [
+"Bulgarien",
+"Rumänien",
+"Irland",
+"Dänemark"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "RO"
+},
+"a": [
+"Griechenland",
+"Slowakei",
+"Moldau",
+"Rumänien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "RU"
+},
+"a": [
+"Moldau",
+"Russland",
+"Litauen",
+"Finnland"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "UA"
+},
+"a": [
+"Luxemburg",
+"Ukraine",
+"Estland",
+"Litauen"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Länder",
+"q": "Welches Land blinkt auf der Karte?",
+"karte": "europa-grenzen",
+"zeig": {
+"land": "BY"
+},
+"a": [
+"Belarus",
+"Belgien",
+"Deutschland",
+"Polen"
+],
+"ok": 0
+}
+]
+}

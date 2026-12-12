@@ -1,0 +1,332 @@
+{
+"titel": "Europa: Hauptstädte (eintippen)",
+"fragen": [
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Norwegen?",
+"ok": [
+"Oslo"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Schweden?",
+"ok": [
+"Stockholm"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Finnland?",
+"ok": [
+"Helsinki"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Dänemark?",
+"ok": [
+"Kopenhagen"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Island?",
+"ok": [
+"Reykjavík",
+"Reykjavik"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Estland?",
+"ok": [
+"Tallinn"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Lettland?",
+"ok": [
+"Riga"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Litauen?",
+"ok": [
+"Vilnius",
+"Wilna"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Vereinigtes Königreich?",
+"ok": [
+"London"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Irland?",
+"ok": [
+"Dublin"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Frankreich?",
+"ok": [
+"Paris"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Belgien?",
+"ok": [
+"Brüssel",
+"Bruxelles"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Niederlande?",
+"ok": [
+"Amsterdam"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Luxemburg?",
+"ok": [
+"Luxemburg"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Deutschland?",
+"ok": [
+"Berlin"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Polen?",
+"ok": [
+"Warschau",
+"Warszawa"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Tschechien?",
+"ok": [
+"Prag",
+"Praha"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Slowakei?",
+"ok": [
+"Bratislava",
+"Pressburg"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Österreich?",
+"ok": [
+"Wien"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Schweiz?",
+"ok": [
+"Bern"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Ungarn?",
+"ok": [
+"Budapest"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Portugal?",
+"ok": [
+"Lissabon",
+"Lisboa"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Spanien?",
+"ok": [
+"Madrid"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Italien?",
+"ok": [
+"Rom",
+"Roma"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Griechenland?",
+"ok": [
+"Athen"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Malta?",
+"ok": [
+"Valletta"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Slowenien?",
+"ok": [
+"Ljubljana",
+"Laibach"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Kroatien?",
+"ok": [
+"Zagreb"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Bosnien und Herzegowina?",
+"ok": [
+"Sarajevo"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Serbien?",
+"ok": [
+"Belgrad",
+"Beograd"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Montenegro?",
+"ok": [
+"Podgorica"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Nordmazedonien?",
+"ok": [
+"Skopje"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Albanien?",
+"ok": [
+"Tirana"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Bulgarien?",
+"ok": [
+"Sofia"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Rumänien?",
+"ok": [
+"Bukarest"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Russland?",
+"ok": [
+"Moskau",
+"Moskwa"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Ukraine?",
+"ok": [
+"Kiew",
+"Kyjiw",
+"Kyiv"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Belarus?",
+"ok": [
+"Minsk"
+]
+},
+{
+"t": "text",
+"thema": "Hauptstädte",
+"q": "Wie heißt die Hauptstadt von Moldau?",
+"ok": [
+"Chișinău",
+"Chisinau",
+"Kischinau"
+]
+}
+]
+}

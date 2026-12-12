@@ -1,0 +1,413 @@
+{
+"titel": "Europa: Großräume",
+"fragen": [
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Norwegen?",
+"a": [
+"Westeuropa",
+"Nordeuropa",
+"Südeuropa",
+"Osteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Schweden?",
+"a": [
+"Nordeuropa",
+"Südeuropa",
+"Südosteuropa",
+"Osteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Finnland?",
+"a": [
+"Westeuropa",
+"Osteuropa",
+"Südeuropa",
+"Nordeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Dänemark?",
+"a": [
+"Osteuropa",
+"Südosteuropa",
+"Mitteleuropa",
+"Nordeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Island?",
+"a": [
+"Südeuropa",
+"Westeuropa",
+"Nordeuropa",
+"Südosteuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Vereinigtes Königreich?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Osteuropa",
+"Südosteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Irland?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Nordeuropa",
+"Osteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Frankreich?",
+"a": [
+"Südosteuropa",
+"Osteuropa",
+"Mitteleuropa",
+"Westeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Belgien?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Südeuropa",
+"Südosteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Niederlande?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Südeuropa",
+"Osteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Luxemburg?",
+"a": [
+"Südeuropa",
+"Osteuropa",
+"Mitteleuropa",
+"Westeuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Deutschland?",
+"a": [
+"Südeuropa",
+"Nordeuropa",
+"Osteuropa",
+"Mitteleuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Polen?",
+"a": [
+"Südeuropa",
+"Mitteleuropa",
+"Nordeuropa",
+"Westeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Tschechien?",
+"a": [
+"Südeuropa",
+"Südosteuropa",
+"Mitteleuropa",
+"Osteuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Slowakei?",
+"a": [
+"Osteuropa",
+"Mitteleuropa",
+"Südosteuropa",
+"Nordeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Österreich?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Südosteuropa",
+"Südeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Schweiz?",
+"a": [
+"Südeuropa",
+"Nordeuropa",
+"Osteuropa",
+"Mitteleuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Ungarn?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Osteuropa",
+"Südeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Portugal?",
+"a": [
+"Südeuropa",
+"Nordeuropa",
+"Mitteleuropa",
+"Südosteuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Spanien?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Südeuropa",
+"Osteuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Italien?",
+"a": [
+"Westeuropa",
+"Südeuropa",
+"Nordeuropa",
+"Mitteleuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Malta?",
+"a": [
+"Osteuropa",
+"Südeuropa",
+"Nordeuropa",
+"Südosteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Kroatien?",
+"a": [
+"Mitteleuropa",
+"Westeuropa",
+"Osteuropa",
+"Südosteuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Bosnien und Herzegowina?",
+"a": [
+"Mitteleuropa",
+"Südosteuropa",
+"Osteuropa",
+"Westeuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Serbien?",
+"a": [
+"Südosteuropa",
+"Nordeuropa",
+"Mitteleuropa",
+"Westeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Montenegro?",
+"a": [
+"Nordeuropa",
+"Mitteleuropa",
+"Westeuropa",
+"Südosteuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Nordmazedonien?",
+"a": [
+"Osteuropa",
+"Westeuropa",
+"Südeuropa",
+"Südosteuropa"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Albanien?",
+"a": [
+"Südosteuropa",
+"Nordeuropa",
+"Westeuropa",
+"Südeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Bulgarien?",
+"a": [
+"Westeuropa",
+"Mitteleuropa",
+"Südosteuropa",
+"Nordeuropa"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Rumänien?",
+"a": [
+"Südosteuropa",
+"Südeuropa",
+"Nordeuropa",
+"Westeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Russland?",
+"a": [
+"Osteuropa",
+"Südosteuropa",
+"Südeuropa",
+"Mitteleuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Ukraine?",
+"a": [
+"Nordeuropa",
+"Osteuropa",
+"Südeuropa",
+"Südosteuropa"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Belarus?",
+"a": [
+"Osteuropa",
+"Südeuropa",
+"Südosteuropa",
+"Westeuropa"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Großräume",
+"q": "Zu welchem Großraum gehört Moldau?",
+"a": [
+"Südosteuropa",
+"Osteuropa",
+"Mitteleuropa",
+"Südeuropa"
+],
+"ok": 1
+}
+]
+}

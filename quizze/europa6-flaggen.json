@@ -1,0 +1,512 @@
+{
+"titel": "Europa: Flaggen",
+"fragen": [
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:no",
+"a": [
+"Belarus",
+"Albanien",
+"Norwegen",
+"Lettland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:se",
+"a": [
+"Nordmazedonien",
+"Schweden",
+"Frankreich",
+"Moldau"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:fi",
+"a": [
+"Österreich",
+"Finnland",
+"Albanien",
+"Luxemburg"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:dk",
+"a": [
+"Luxemburg",
+"Dänemark",
+"Ukraine",
+"Belarus"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:is",
+"a": [
+"Island",
+"Lettland",
+"Bosnien und Herzegowina",
+"Spanien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ee",
+"a": [
+"Serbien",
+"Luxemburg",
+"Estland",
+"Litauen"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:lv",
+"a": [
+"Moldau",
+"Luxemburg",
+"Lettland",
+"Griechenland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:lt",
+"a": [
+"Bosnien und Herzegowina",
+"Litauen",
+"Griechenland",
+"Tschechien"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:gb",
+"a": [
+"Bulgarien",
+"Rumänien",
+"Vereinigtes Königreich",
+"Estland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ie",
+"a": [
+"Ungarn",
+"Luxemburg",
+"Irland",
+"Malta"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:fr",
+"a": [
+"Norwegen",
+"Rumänien",
+"Frankreich",
+"Deutschland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:be",
+"a": [
+"Belgien",
+"Ungarn",
+"Spanien",
+"Ukraine"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:nl",
+"a": [
+"Vereinigtes Königreich",
+"Schweiz",
+"Albanien",
+"Niederlande"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:lu",
+"a": [
+"Lettland",
+"Serbien",
+"Luxemburg",
+"Slowenien"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:de",
+"a": [
+"Deutschland",
+"Malta",
+"Serbien",
+"Island"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:pl",
+"a": [
+"Polen",
+"Niederlande",
+"Kroatien",
+"Estland"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:cz",
+"a": [
+"Russland",
+"Schweden",
+"Belgien",
+"Tschechien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:sk",
+"a": [
+"Slowakei",
+"Tschechien",
+"Niederlande",
+"Bulgarien"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:at",
+"a": [
+"Österreich",
+"Kroatien",
+"Albanien",
+"Slowakei"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ch",
+"a": [
+"Schweiz",
+"Irland",
+"Albanien",
+"Malta"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:hu",
+"a": [
+"Ungarn",
+"Portugal",
+"Griechenland",
+"Frankreich"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:pt",
+"a": [
+"Slowenien",
+"Portugal",
+"Albanien",
+"Ungarn"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:es",
+"a": [
+"Serbien",
+"Belgien",
+"Dänemark",
+"Spanien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:it",
+"a": [
+"Griechenland",
+"Albanien",
+"Moldau",
+"Italien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:gr",
+"a": [
+"Norwegen",
+"Slowakei",
+"Griechenland",
+"Bosnien und Herzegowina"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:mt",
+"a": [
+"Deutschland",
+"Italien",
+"Malta",
+"Lettland"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:si",
+"a": [
+"Ungarn",
+"Finnland",
+"Irland",
+"Slowenien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:hr",
+"a": [
+"Finnland",
+"Montenegro",
+"Nordmazedonien",
+"Kroatien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ba",
+"a": [
+"Bosnien und Herzegowina",
+"Estland",
+"Vereinigtes Königreich",
+"Ukraine"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:rs",
+"a": [
+"Albanien",
+"Schweden",
+"Serbien",
+"Bosnien und Herzegowina"
+],
+"ok": 2
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:me",
+"a": [
+"Ukraine",
+"Montenegro",
+"Nordmazedonien",
+"Bosnien und Herzegowina"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:mk",
+"a": [
+"Finnland",
+"Österreich",
+"Italien",
+"Nordmazedonien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:al",
+"a": [
+"Montenegro",
+"Albanien",
+"Slowakei",
+"Kroatien"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:bg",
+"a": [
+"Estland",
+"Russland",
+"Polen",
+"Bulgarien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ro",
+"a": [
+"Portugal",
+"Finnland",
+"Italien",
+"Rumänien"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ru",
+"a": [
+"Island",
+"Russland",
+"Portugal",
+"Kroatien"
+],
+"ok": 1
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:ua",
+"a": [
+"Ukraine",
+"Malta",
+"Russland",
+"Vereinigtes Königreich"
+],
+"ok": 0
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:by",
+"a": [
+"Island",
+"Vereinigtes Königreich",
+"Spanien",
+"Belarus"
+],
+"ok": 3
+},
+{
+"t": "mc",
+"thema": "Flaggen",
+"q": "Zu welchem Land gehört diese Flagge?",
+"bild": "flagge:md",
+"a": [
+"Belgien",
+"Österreich",
+"Moldau",
+"Irland"
+],
+"ok": 2
+}
+]
+}

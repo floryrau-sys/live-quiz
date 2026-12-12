@@ -1,0 +1,262 @@
+{
+"titel": "Europa: Gebirge, Flüsse, Meere",
+"fragen": [
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Alpen!",
+"karte": "europa",
+"punkt": [
+46.5,
+10.0
+],
+"r": 220,
+"name": "Alpen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Pyrenäen!",
+"karte": "europa",
+"punkt": [
+42.7,
+0.5
+],
+"r": 110,
+"name": "Pyrenäen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Karpaten!",
+"karte": "europa",
+"punkt": [
+47.6,
+24.8
+],
+"r": 230,
+"name": "Karpaten",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige das Skandinavische Gebirge!",
+"karte": "europa",
+"punkt": [
+64.5,
+13.5
+],
+"r": 300,
+"name": "Skandinavisches Gebirge",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Apenninen!",
+"karte": "europa",
+"punkt": [
+43.0,
+12.8
+],
+"r": 160,
+"name": "Apenninen",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige den Rhein!",
+"karte": "europa",
+"fluss": "Rhine",
+"name": "Rhein",
+"tol": 400
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Donau!",
+"karte": "europa",
+"fluss": "Danube",
+"name": "Donau",
+"tol": 400
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Elbe!",
+"karte": "europa",
+"fluss": "Elbe",
+"name": "Elbe",
+"tol": 400
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Wolga!",
+"karte": "europa",
+"fluss": "Volga",
+"name": "Wolga",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Nordsee!",
+"karte": "europa",
+"punkt": [
+56.0,
+3.0
+],
+"r": 280,
+"name": "Nordsee",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Ostsee!",
+"karte": "europa",
+"punkt": [
+58.0,
+19.5
+],
+"r": 300,
+"name": "Ostsee",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige das Mittelmeer!",
+"karte": "europa",
+"punkt": [
+36.5,
+16.0
+],
+"r": 650,
+"name": "Mittelmeer",
+"tol": 700
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige das Schwarze Meer!",
+"karte": "europa",
+"punkt": [
+43.3,
+34.5
+],
+"r": 300,
+"name": "Schwarzes Meer",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige den Atlantischen Ozean!",
+"karte": "europa",
+"punkt": [
+48.0,
+-18.0
+],
+"r": 800,
+"name": "Atlantischer Ozean",
+"tol": 800
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Skandinavische Halbinsel!",
+"karte": "europa",
+"punkt": [
+63.0,
+15.0
+],
+"r": 450,
+"name": "Skandinavische Halbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Iberische Halbinsel!",
+"karte": "europa",
+"punkt": [
+40.0,
+-4.0
+],
+"r": 380,
+"name": "Iberische Halbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Apenninhalbinsel (Italien)!",
+"karte": "europa",
+"punkt": [
+42.0,
+13.5
+],
+"r": 250,
+"name": "Apenninhalbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige die Balkanhalbinsel!",
+"karte": "europa",
+"punkt": [
+42.3,
+22.0
+],
+"r": 330,
+"name": "Balkanhalbinsel",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige Island!",
+"karte": "europa",
+"punkt": [
+64.9,
+-18.5
+],
+"r": 200,
+"name": "Island",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige Großbritannien!",
+"karte": "europa",
+"punkt": [
+53.8,
+-2.0
+],
+"r": 300,
+"name": "Großbritannien",
+"tol": 500
+},
+{
+"t": "map",
+"thema": "Topographie",
+"q": "Zeige Sizilien!",
+"karte": "europa",
+"punkt": [
+37.5,
+14.2
+],
+"r": 100,
+"name": "Sizilien",
+"tol": 500
+}
+]
+}
