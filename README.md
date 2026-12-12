@@ -80,3 +80,11 @@ Wenn dein iPad per AirPlay am Beamer hängt, sieht die Klasse alles, was du sieh
 - Der Beamer zeigt nur die Wand bzw. das Quiz, ohne Warteschlange und ohne Fragen-Postfach.
 - Im Quiz steuerst du mit **▶ Weiter** von deinem Gerät aus.
 - Der Code gilt nur für ein Gerät. „📱 Fernbedienung aktiv · trennen“ hebt die Kopplung auf.
+
+## 🧱 Punkte-Wand (Teams gegeneinander)
+
+Quiz wählen, unter **Spielform** auf **🧱 Punkte-Wand** tippen, Zeit pro Frage wählen, Spiel eröffnen. Je 2 Schüler teilen sich ein iPad und geben einen Teamnamen ein. Mit „Los geht's“ werden die iPads paarweise gegeneinander gelost (bei ungerader Zahl spielt ein Spiel zu dritt). Später dazugekommene Teams teilst du mit „➕ neue Teams einteilen“ ein.
+
+- Jedes Spiel läuft direkt auf den iPads: oben bis zu 5 Kategorien, darunter 100–500 Punkte. Kategorien kommen automatisch aus dem Quiz: bei Topographie aus dem Thema (Flüsse, Inseln, Städte …), sonst aus dem Fragetyp (Rechnen, Graphen, Begriffe …).
+- Das Team, das dran ist, wählt ein Feld. Beide Teams beantworten die Frage. Richtig = volle Punkte, das andere Team kann mit halben Punkten klauen. 2 versteckte ⭐ Joker-Felder zählen doppelt. Dann ist das andere Team dran.
+- Am Beamer siehst du alle Spiele mit Punktestand und Fortschritt, rechts die Team-Rangliste. **🏁 Siegerehrung** beendet alle Spiele.
