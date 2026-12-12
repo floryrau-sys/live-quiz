@@ -249,6 +249,26 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 @media(max-width:700px){.qsum{flex-wrap:wrap;gap:8px 10px}.qsum .crumb{flex:1 1 calc(100% - 64px);font-size:16px;line-height:1.3}.qsum button{flex:1 1 40%}#app{padding-bottom:78px!important}#mus,#fs,#snd{width:40px;height:40px;font-size:18px;opacity:.7}#fs{right:calc(max(10px,env(safe-area-inset-right)) + 48px)}#mus{right:calc(max(10px,env(safe-area-inset-right)) + 96px)}#snd{right:max(10px,env(safe-area-inset-right))}}
 
 .st-foxb{display:none}@media(min-width:1380px) and (min-height:640px){.st-foxb{display:block;position:fixed;left:max(0px,calc(50% - 560px - min(30vw,calc(84vh * .53)) + 40px));bottom:0;height:min(84vh,calc((50vw - 520px) / .53));z-index:0;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));animation:foxin .8s cubic-bezier(.2,1.4,.4,1) both}}@keyframes foxin{from{transform:translateX(-120px);opacity:0}to{transform:none;opacity:1}}
+.golf{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start;width:min(1400px,100%);margin:0 auto}
+
+.gf-c{display:flex;flex-direction:column;gap:6px}.gf-top{display:flex;justify-content:space-between;gap:10px;font-size:20px;font-weight:800;padding:0 6px}
+.gf-svg{width:100%;height:auto;max-height:72vh;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}.gf-hint{margin:0;text-align:center}
+.gf-p{background:rgba(16,21,42,.92);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.gf-l{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;opacity:.7}
+.gf-arts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gf-arts button{display:flex;align-items:center;gap:8px;justify-content:flex-start;padding:10px 12px;font-size:17px}
+.gf-arts button[aria-pressed=true]{background:#ff9d1c;color:#1a1030;border-color:#ffd21f}
+.gf-num{font-size:44px;font-weight:900;text-align:center;background:rgba(0,0,0,.3);border-radius:14px;padding:4px}
+.gf-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gf-keys button{font-size:24px;padding:10px 0;font-weight:900}.gf-keys [data-gshot]{grid-column:1/-1;font-size:22px}
+.gf-res{margin:0;font-size:34px}.gf-res.ok{color:#3fd28a}.gf-res.no{color:#ff8a5c}
+.gf-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gf-cmp div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}.gf-cmp b{font-size:34px}
+.gf-st{font-size:38px;letter-spacing:4px;color:rgba(255,255,255,.2)}.gf-st .on{color:#ffd21f;text-shadow:0 0 12px #ff9d1c}
+.gf-pts{font-size:24px;font-weight:900;color:#ffd21f;margin:0}
+.gf-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.gf-sum div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center}.gf-sum b{font-size:32px;color:#ffd21f}.gf-sum span{font-size:13px;opacity:.8;text-align:center}
+@media(max-width:600px){.gf-sum{grid-template-columns:1fr 1fr}}
+.gh-row{display:grid;grid-template-columns:40px 48px 1fr auto 90px;gap:12px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(16,21,42,.85);border:1px solid var(--line);font-size:22px;font-weight:800}
+.gh-row img{width:44px;height:44px;border-radius:50%}.gh-dots{display:flex;gap:5px}.gh-dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.15);display:block}.gh-dots i.h{background:#3fd28a}.gh-dots i.m{background:#ff8a5c}.gh-dots i.s3{background:#ffd21f;box-shadow:0 0 8px #ffd21f}
+.gh-row.done{border-color:#3fd28a}
+@media(max-width:900px),(orientation:portrait){.golf{grid-template-columns:1fr}.gf-svg{max-height:46vh}.gf-arts{grid-template-columns:repeat(3,1fr)}.gf-keys{grid-template-columns:repeat(6,1fr)}.gf-keys button{font-size:22px;padding:8px 0}.gf-num{font-size:34px}.gf-p{gap:7px;padding:12px}}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -438,6 +458,75 @@ const send=(c,t,m)=>c&&c.connected&&c.publish(t,JSON.stringify(m),{qos:0});
 
 /* ============ LEHRER ============ */
 const exGet=id=>{try{return new Set(JSON.parse(localStorage.getItem('gq-ex-'+id)||'[]'))}catch(e){return new Set()}},exSet=(id,st)=>{try{localStorage.setItem('gq-ex-'+id,JSON.stringify([...st]))}catch(e){}};
+/* ---------- ⛳ Winkel-Golf (Engine, global) ---------- */
+const GLV=[{n:'Leicht',tol:15,rot:0,big:0,d:'Startlinie zeigt immer nach rechts, Treffer bei ±15°'},{n:'Mittel',tol:10,rot:1,big:0,d:'Startlinie gedreht, Treffer bei ±10°'},{n:'Schwer',tol:5,rot:1,big:1,d:'gedreht, Winkel bis 350°, Treffer bei ±5°'}];
+function grng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gArt=t=>t===90?'recht':t===180?'gestreckt':t<90?'spitz':t<180?'stumpf':'überstumpf';
+const GART=[['spitz','<path d="M4 20h20M4 20l16-12"/>'],['recht','<path d="M4 20h20M4 20V4M4 14h6v6"/>'],['stumpf','<path d="M8 20h16M8 20L2 8"/>'],['gestreckt','<path d="M2 20h24M9 20a5 5 0 0 1 10 0"/>'],['überstumpf','<path d="M4 14h20M14 14L6 4"/><path d="M18 14a4 4 0 1 1-6-3" stroke-dasharray="2 2"/>']];
+function golfHoles(seed,lv,n){const L=GLV[lv],R=grng(seed*7+lv),out=[],W=1000,HH=620,m=80,used=new Set();
+  for(let k=0;k<n;k++){let h=null;for(let tr=0;tr<800&&!h;tr++){const r=R();let th;
+    if(r<.1&&!used.has(90))th=90;else if(r<.16&&!used.has(180))th=180;else if(L.big&&r<.45)th=Math.round(190+R()*160);else th=Math.round(10+R()*165);
+    if(!L.big&&th>180)th=170;if(lv===0)th=Math.max(10,Math.round(th/5)*5);if(th>=360)th=350;
+    const r0=L.rot?Math.round(R()*24)*15:0,d=230+R()*170,a0=r0*Math.PI/180,a1=(r0+th)*Math.PI/180;
+    const tx=m+R()*(W-2*m),ty=m+R()*(HH-2*m),hx=tx+Math.cos(a1)*d,hy=ty-Math.sin(a1)*d,rx=tx+Math.cos(a0)*230,ry=ty-Math.sin(a0)*230;
+    if([[hx,hy],[rx,ry]].every(([x,y])=>x>m&&x<W-m&&y>m&&y<HH-m)){h={th,r0,d,tx,ty,hx,hy};used.add(th)}}
+    out.push(h||{th:60,r0:0,d:300,tx:300,ty:400,hx:450,hy:140})}return out}
+function golfGame(box,cfg,onHole,onDone){
+  const L=GLV[cfg.lv],HS=golfHoles(cfg.seed,cfg.lv,cfg.n),G={k:0,tot:0,res:[]};let st;
+  const P=(x,y,a,r)=>[x+Math.cos(a*Math.PI/180)*r,y-Math.sin(a*Math.PI/180)*r];
+  const arc=(x,y,r,a,b)=>{const [x1,y1]=P(x,y,a,r),[x2,y2]=P(x,y,a+b,r);return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 ${b>180?1:0} 0 ${x2.toFixed(1)} ${y2.toFixed(1)}`};
+  const field=h=>{let deco='';const R=grng(cfg.seed+h.tx|0);for(let i=0;i<5;i++){const x=40+R()*920,y=40+R()*540;if(Math.hypot(x-h.tx,y-h.ty)<120||Math.hypot(x-h.hx,y-h.hy)<90)continue;deco+=`<circle cx="${x|0}" cy="${y|0}" r="${(8+R()*10)|0}" fill="#2e9e6a" opacity=".55"/>`}
+    return `<defs><pattern id="gstr" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><rect width="40" height="80" fill="#24935f"/><rect x="40" width="40" height="80" fill="#2aa36b"/></pattern><radialGradient id="ghole"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#123"/></radialGradient></defs>
+    <rect x="6" y="6" width="988" height="608" rx="60" fill="url(#gstr)" stroke="#ff4fd8" stroke-width="10"/><rect x="18" y="18" width="964" height="584" rx="50" fill="none" stroke="#3fe0ff" stroke-width="3" opacity=".7"/>${deco}`};
+  function draw(){const h=HS[G.k];st={art:'',v:'',shot:false};
+    box.innerHTML=`<div class="golf"><div class="gf-c"><div class="gf-top"><span>⛳ Bahn <b>${G.k+1}</b> von ${HS.length}</span><span class="dim">${L.n}</span><span>⭐ <b id="gtot">${G.tot}</b></span></div>
+    <svg class="gf-svg" viewBox="0 0 1000 620" id="gsvg">${field(h)}
+    <line x1="${h.tx}" y1="${h.ty}" x2="${P(h.tx,h.ty,h.r0,230)[0]}" y2="${P(h.tx,h.ty,h.r0,230)[1]}" stroke="#fff" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round" opacity=".9"/>
+    <path d="${arc(h.tx,h.ty,62,h.r0,h.th)}" fill="none" stroke="#ffd21f" stroke-width="6" stroke-linecap="round"/>
+    <text x="${P(h.tx,h.ty,h.r0+h.th/2,92)[0]}" y="${P(h.tx,h.ty,h.r0+h.th/2,92)[1]+12}" text-anchor="middle" font-size="38" font-weight="900" fill="#ffd21f" stroke="#0a0f2a" stroke-width="6" paint-order="stroke" id="gqm">?</text>
+    <g id="ghl"><circle cx="${h.hx}" cy="${h.hy}" r="24" fill="url(#ghole)" stroke="#0b3" stroke-width="3"/><line x1="${h.hx}" y1="${h.hy}" x2="${h.hx}" y2="${h.hy-78}" stroke="#eee" stroke-width="4"/><path d="M${h.hx} ${h.hy-78}l40 12-40 12z" fill="#ff7a00"/></g>
+    <g id="gres"></g>
+    <circle id="gball" cx="${h.tx}" cy="${h.ty}" r="15" fill="#fff" stroke="#9ab" stroke-width="2" filter="drop-shadow(0 4px 3px rgba(0,0,0,.4))"/></svg>
+    <p class="small dim gf-hint">Die gestrichelte Linie ist der eine Schenkel. Wie groß ist der Winkel bis zum Loch (gelber Bogen)?</p></div>
+    <div class="gf-p" id="gp"></div></div>`;panel()}
+  function panel(){const p=box.querySelector('#gp'),arts=GART.filter(a=>L.big||a[0]!=='überstumpf');const ok=st.art&&+st.v>0;
+    p.innerHTML=`<div class="gf-l">Winkelart</div><div class="gf-arts">${arts.map(a=>`<button type="button" class="ghost" data-gart="${a[0]}" aria-pressed="${st.art===a[0]}"><svg viewBox="0 0 28 24" width="28" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${a[1]}</svg>${a[0]}</button>`).join('')}</div>
+    <div class="gf-l">Gradzahl</div><div class="gf-num">${st.v||'<span class="dim">0</span>'}°</div>
+    <div class="gf-keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="ghost" data-gk="${n}">${n}</button>`).join('')}<button type="button" class="ghost" data-gk="x">⌫</button><button type="button" class="ghost" data-gk="0">0</button><button type="button" class="btn" data-gshot ${ok?'':'disabled'}>Abschlagen ⛳</button></div>`}
+  function key(k){if(st.shot)return;if(k==='x')st.v=st.v.slice(0,-1);else if(st.v.length<3&&(st.v+k)!=='0'&&+(st.v+k)<360)st.v+=k;panel()}
+  function shot(){if(st.shot||!st.art||!(+st.v>0))return;st.shot=true;const h=HS[G.k],est=+st.v,diff=Math.abs(est-h.th),hit=diff<=L.tol;
+    const artOk=st.art===gArt(h.th),stars=hit?(diff<=L.tol/3?3:diff<=L.tol*2/3?2:1):0;
+    const pts=(hit?300+Math.round(200*(1-diff/L.tol)):Math.max(0,150-3*(diff-L.tol)))+(artOk?100:0);
+    let [ex,ey]=P(h.tx,h.ty,h.r0+est,h.d);ex=Math.min(960,Math.max(40,ex));ey=Math.min(580,Math.max(40,ey));
+    const b=box.querySelector('#gball'),t0=performance.now(),dur=1100,fx=hit?h.hx:ex,fy=hit?h.hy:ey;
+    let fin=0;const finish=()=>{if(fin++)return;b.setAttribute('cx',fx);b.setAttribute('cy',fy);if(hit){b.style.transition='r .4s,opacity .4s';b.setAttribute('r','0');b.style.opacity=0}result()};setTimeout(finish,dur+150);
+    (function an(t){if(fin)return;const u=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-u,3);b.setAttribute('cx',h.tx+(fx-h.tx)*e);b.setAttribute('cy',h.ty+(fy-h.ty)*e);
+      if(u<1)return requestAnimationFrame(an);finish()})(t0);
+    try{SFX('whoosh')}catch(e){}
+    function result(){const g=box.querySelector('#gres');const [hx2,hy2]=P(h.tx,h.ty,h.r0+h.th,h.d);
+      g.innerHTML=`<line x1="${h.tx}" y1="${h.ty}" x2="${P(h.tx,h.ty,h.r0+est,h.d)[0]}" y2="${P(h.tx,h.ty,h.r0+est,h.d)[1]}" stroke="#3fe0ff" stroke-width="5" stroke-dasharray="10 9"/>
+      <path d="${arc(h.tx,h.ty,110,h.r0,est)}" fill="none" stroke="#3fe0ff" stroke-width="5"/><text x="${P(h.tx,h.ty,h.r0+est/2,150)[0]}" y="${P(h.tx,h.ty,h.r0+est/2,150)[1]+10}" text-anchor="middle" font-size="30" font-weight="900" fill="#3fe0ff" stroke="#0a0f2a" stroke-width="6" paint-order="stroke">${est}°</text>
+      ${hit?'':`<line x1="${h.tx}" y1="${h.ty}" x2="${hx2}" y2="${hy2}" stroke="#ffd21f" stroke-width="5" stroke-dasharray="10 9"/>`}
+      <text x="${P(h.tx,h.ty,h.r0+h.th/2,92)[0]}" y="${P(h.tx,h.ty,h.r0+h.th/2,92)[1]+12}" text-anchor="middle" font-size="32" font-weight="900" fill="#ffd21f" stroke="#0a0f2a" stroke-width="6" paint-order="stroke">${h.th}°</text>`;
+      box.querySelector('#gqm')?.remove();try{SFX(hit?'right':'wrong')}catch(e){}
+      G.tot+=pts;G.res.push({th:h.th,est,hit,pts,stars,artOk});box.querySelector('#gtot').textContent=G.tot;
+      const last=G.k>=HS.length-1;
+      box.querySelector('#gp').innerHTML=`<h2 class="gf-res ${hit?'ok':'no'}">${hit?(stars===3?'Hole in one! 🎯':'Eingelocht! ⛳'):'Daneben'}</h2>
+      <div class="gf-cmp"><div><span class="dim small">Deine Schätzung</span><b style="color:#3fe0ff">${est}°</b></div><div><span class="dim small">Tatsächlich</span><b style="color:#ffd21f">${h.th}°</b></div></div>
+      <p style="margin:6px 0;font-weight:800">${diff===0?'Ganz genau!':diff+'° zu '+(est<h.th?'klein':'groß')}</p>
+      <div class="gf-st">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}">★</span>`).join('')}</div>
+      <p class="small" style="margin:6px 0;font-weight:700">${artOk?'✅ '+h.th+'° ist '+gArt(h.th)+'. Richtig!':'❌ Du hast „'+st.art+'“ gewählt. '+h.th+'° ist <b>'+gArt(h.th)+'</b>'+({spitz:' (kleiner als 90°)',recht:' (genau 90°)',stumpf:' (zwischen 90° und 180°)',gestreckt:' (genau 180°)','überstumpf':' (zwischen 180° und 360°)'})[gArt(h.th)]+'.'}</p>
+      <p class="gf-pts">+${pts} Punkte</p>
+      <button type="button" class="btn" data-gnext>${last?'Fertig 🏁':'Nächste Bahn ›'}</button>`;
+      onHole&&onHole(G.k,pts,G.tot,stars)}}
+  function next(){if(G.k>=HS.length-1)return onDone&&onDone(G);G.k++;draw()}
+  box.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+    if(d.gart){if(st.shot)return;st.art=d.gart;panel()}else if(d.gk)key(d.gk);else if('gshot' in d)shot();else if('gnext' in d)next()};
+  const kd=e=>{if(!box.isConnected)return document.removeEventListener('keydown',kd);if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('x');else if(e.key==='Enter'){st.shot?next():shot()}};
+  document.addEventListener('keydown',kd);draw();return G}
+function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av=n?Math.round(G.res.reduce((a,r)=>a+Math.abs(r.est-r.th),0)/n):0,art=G.res.filter(r=>r.artOk).length;
+  return `<div class="gf-sum"><div><b>${G.tot}</b><span>Punkte</span></div><div><b>${hit}/${n}</b><span>eingelocht</span></div><div><b>${av}°</b><span>im Schnitt daneben</span></div><div><b>${art}/${n}</b><span>Winkelart richtig</span></div></div>`}
+
 /* ---- reine Hilfsfunktionen (Lehrer + Üben allein) ---- */
   function view(q){
     const n=(q.a||[]).length,sh=shuffle([...Array(n).keys()]);
@@ -535,7 +624,7 @@ function host(){
     const subj=[...new Set(L.map(x=>parts(x).f))];
     if(!L.length)return '<p class="dim">Quizze werden geladen …</p>';
     const sel=L.find(x=>x.id===H.qid);
-    if(sel&&!H.pickOpen){const p=parts(sel);return `<div class="qsum"><span class="ic">${qIcon(sel)}</span><span class="crumb">${esc(p.f)} › ${esc(p.k)} › <b>${esc(sel.titel)}</b> <span class="dim">(${Q.length} Fragen${H.qAllN>Q.length?`, ${H.qAllN-Q.length} abgewählt`:''})</span></span><button type="button" class="btn" data-pvw data-tip="Testmodus für Lehrer: alle Fragen mit Lösung ansehen, jede selbst ausprobieren und zu schwere Fragen rausnehmen. Die Auswahl gilt danach fürs Spiel (auf diesem Gerät)." style="padding:8px 14px;font-size:16px">🧪 Testmodus</button><button type="button" class="ghost" data-qch>Anderes Quiz</button></div>`}
+    if(sel&&!H.pickOpen){const p=parts(sel);return `<div class="qsum"><span class="ic">${qIcon(sel)}</span><span class="crumb">${esc(p.f)} › ${esc(p.k)} › <b>${esc(sel.titel)}</b> <span class="dim">${H.gm?'(Minigolf)':`(${Q.length} Fragen${H.qAllN>Q.length?`, ${H.qAllN-Q.length} abgewählt`:''})`}</span></span>${H.gm?'':'<button type="button" class="btn" data-pvw data-tip="Testmodus für Lehrer: alle Fragen mit Lösung ansehen, jede selbst ausprobieren und zu schwere Fragen rausnehmen. Die Auswahl gilt danach fürs Spiel (auf diesem Gerät)." style="padding:8px 14px;font-size:16px">🧪 Testmodus</button>'}<button type="button" class="ghost" data-qch>Anderes Quiz</button></div>`}
     if(!H.fach||!subj.includes(H.fach))return `<div class="qz fz">${subj.map(f=>{const n=L.filter(x=>parts(x).f===f).length;return `<button type="button" class="ghost" data-fa="${esc(f)}"><span class="ic">${qIcon({titel:f})}</span><span><b>${esc(f)}</b><br><span class="small dim">${n} ${n===1?'Quiz':'Quizze'}</span></span></button>`}).join('')}</div>`;
     const inF=L.filter(x=>parts(x).f===H.fach),kls=[...new Set(inF.map(x=>parts(x).k))].sort((a,b)=>(+(a.match(/\d+/)||[99])[0])-(+(b.match(/\d+/)||[99])[0]));
     const vis=inF.filter(x=>!H.kl||parts(x).k===H.kl);
@@ -544,6 +633,7 @@ function host(){
   const showTip=e=>{const b=e.target.closest&&e.target.closest('[data-tip]');const t=document.getElementById('tipbar');if(b){H.tip=b.dataset.tip;if(t)t.textContent='ℹ️ '+H.tip}};document.addEventListener('pointerover',showTip);document.addEventListener('focusin',showTip);
   function qIcon(x){const t=(x.titel+' '+(x.fach||'')).toLowerCase();
     const sv=b=>`<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+    if(/golf/.test(t))return sv('<path d="M16 42V6l18 7-18 7"/><ellipse cx="22" cy="42" rx="14" ry="3"/><circle cx="34" cy="36" r="3"/>');
     if(/mathe/.test(t))return sv('<rect x="9" y="5" width="30" height="38" rx="5"/><rect x="14" y="10" width="20" height="8" rx="2"/><path d="M16 26h4M18 24v4M28 26h4M16 36h4M28 34l4 4M32 34l-4 4"/>');
     if(/meer|ozean/.test(t))return sv('<path d="M4 30c5-8 10-8 14-2s9 6 13-1 9-6 13 1"/><path d="M4 38c5-5 10-5 14-1s9 4 13 0 9-4 13 0"/><path d="M14 24c2-9 10-14 18-11-6 1-9 5-8 10"/>');
     if(/insel/.test(t))return sv('<path d="M6 38c8-5 28-5 36 0"/><path d="M24 36V18"/><path d="M24 18c-4-5-10-5-14-2 5-1 9 0 14 2z"/><path d="M24 18c4-5 10-5 14-2-5-1-9 0-14 2z"/><path d="M24 18c-1-5 2-9 7-10-3 3-5 6-7 10z"/>');
@@ -561,7 +651,7 @@ function host(){
     ${TABS()}
     <div class="st-h"><span class="ln"></span><span class="st-badge"><span class="gl">${qIcon({titel:'welt'})}</span><b>Welches Quiz?</b></span><span class="ln r"></span></div>
     ${qzArea(L)}
-    ${H.qid&&!H.pickOpen?`    <div class="opts">${[10,20,30,60,120,180].map(n=>`<button type="button" class="ghost" data-tt="${n}" aria-pressed="${n===H.t}">${n<60?n+' Sekunden':n/60+' Min'}</button>`).join('')}<button type="button" class="ghost" data-mx data-tip="Fragen mischen: zufällige Reihenfolge, damit jedes Spiel anders ist." aria-pressed="${H.mix}">Fragen mischen</button></div>
+    ${H.qid&&!H.pickOpen&&H.gm?golfSet():''}${H.qid&&!H.pickOpen&&!H.gm?`    <div class="opts">${[10,20,30,60,120,180].map(n=>`<button type="button" class="ghost" data-tt="${n}" aria-pressed="${n===H.t}">${n<60?n+' Sekunden':n/60+' Min'}</button>`).join('')}<button type="button" class="ghost" data-mx data-tip="Fragen mischen: zufällige Reihenfolge, damit jedes Spiel anders ist." aria-pressed="${H.mix}">Fragen mischen</button></div>
     <div class="opts">${[10,15,20,0].map(n=>`<button type="button" class="ghost" data-cn="${n}" aria-pressed="${n===H.cnt}">${n?n+' Fragen':'Alle Fragen'}</button>`).join('')}</div>
     <div class="st-sep big"><span>Spielform</span></div>
     <div class="opts"><button type="button" class="ghost" data-pf="" data-tip="Klassen-Quiz: Alle beantworten dieselbe Frage am Beamer, mit Rangliste und allen Extras." aria-pressed="${!H.pf}">🎮 Klassen-Quiz</button><button type="button" class="ghost" data-pf="wand" data-tip="Punkte-Wand: Teams spielen gegeneinander direkt auf den iPads (z. B. 2 gegen 2: je 2 Schüler an einem iPad). Wer dran ist, wählt Kategorie und Punkte (100–500). Richtig = volle Punkte, der Gegner kann mit halben Punkten klauen. 2 Joker-Felder zählen doppelt." aria-pressed="${H.pf==='wand'}">🧱 Punkte-Wand (Teams gegeneinander)</button><button type="button" class="ghost" data-pf="puzzle" data-tip="Team-Puzzle: Teams zu 3, jeder sieht nur einen Teil der Antworten. Nur einer hat die richtige, also müssen sie reden. Am Beamer läuft ein Autorennen bis 10." aria-pressed="${H.pf==='puzzle'}">🧩 Team-Puzzle</button><button type="button" class="ghost" data-solo data-tip="Üben allein: Link und QR-Code für dieses Quiz. Die Schüler üben im eigenen Tempo, auch zu Hause, falsche Fragen kommen am Ende nochmal.">🏠 Üben-Link</button></div>
@@ -573,8 +663,14 @@ function host(){
     <p class="err">${msg?esc(msg):''}</p>
     ${H.qid&&!H.pickOpen?'':'<!--'}<div class="st-go">${bolt}<button type="button" class="btn st-open" data-open ${H.qid?'':'disabled'}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Spiel eröffnen</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div>${H.qid&&!H.pickOpen?'':'-->'}</div></div>`;
   }
+  function golfSet(){const lv=H.glv|0,n=H.gn||6;return `<div class="st-sep big"><span>Schwierigkeit</span></div>
+    <div class="opts">${GLV.map((L,i)=>`<button type="button" class="ghost" data-glv="${i}" data-tip="${L.n}: ${L.d}." aria-pressed="${i===lv}">${['🟢','🟡','🔴'][i]} ${L.n}</button>`).join('')}</div>
+    <p class="small" style="text-align:center;margin:0;font-weight:700">${GLV[lv].d}${lv===2?' (mit überstumpfen Winkeln)':''}.</p>
+    <div class="opts">${[6,9,12].map(k=>`<button type="button" class="ghost" data-gn="${k}" aria-pressed="${k===n}">${k} Bahnen</button>`).join('')}<button type="button" class="ghost" data-solo data-tip="Üben-Link: Jeder spielt allein (auch zu Hause), ohne Rangliste. QR-Code zum Scannen.">🏠 Üben-Link</button></div>
+    <p class="small" style="text-align:center;margin:0;font-weight:700">⛳ Jeder spielt an seinem iPad dieselben Bahnen im eigenen Tempo: Winkelart antippen, Gradzahl eingeben, abschlagen. Je genauer, desto mehr Punkte. Der Beamer zeigt live die Rangliste.</p>
+    <div class="opts"><button type="button" class="ghost" data-tg="askOn" data-tip="Melden & Fragen: Schüler können sich melden oder dir eine Frage schicken." aria-pressed="${H.askOn}">✋ Melden & Fragen</button></div>`}
   async function loadList(){try{const r=await fetch('quizze/liste.json',{cache:'no-store'});H.list=await r.json();setup()}catch(e){setup('Quiz-Liste konnte nicht geladen werden.')}}
-  async function pick(id){try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});const d=await r.json();const all=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x),ex=exGet(id);Q=all.filter((_,i)=>!ex.has(i));if(!Q.length)Q=all;H.qAllN=all.length;TITLE=d.titel;H.qid=id;setup()}catch(e){setup('Dieses Quiz konnte nicht geladen werden.')}}
+  async function pick(id){try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});const d=await r.json();H.gm=d.modus==='golf';if(H.gm){Q=[];H.qAllN=0;TITLE=d.titel;H.qid=id;return setup()}const all=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x),ex=exGet(id);Q=all.filter((_,i)=>!ex.has(i));if(!Q.length)Q=all;H.qAllN=all.length;TITLE=d.titel;H.qid=id;setup()}catch(e){setup('Dieses Quiz konnte nicht geladen werden.')}}
   async function open(){
     app.innerHTML=`<div class="center"><p class="dim">Verbinde mit dem Quiz-Server …</p></div>`;
     for(let i=0;i<BROKERS.length;i++){
@@ -597,6 +693,7 @@ function host(){
     if(H.ph==='pw'&&(m.t==='pwpick'||m.t==='ans'))return pwMsg(m);
     if(H.ph==='ea'&&m.t==='ea')return eaMsg(m);
     if(H.ph==='tp'&&m.t==='tp')return tpMsg(m);
+    if(H.ph==='golf'&&m.t==='golf')return golfMsg(m);
     if(m.t==='ask'||m.t==='hand')return askMsg(m);
     if(H.ph==='bs'&&(m.t==='idea'||m.t==='vote'))return bsMsg(m);
     if(m.t==='join'){
@@ -606,7 +703,7 @@ function host(){
         const used=new Set(Object.values(H.players).map(p=>p.n.toLowerCase()));let base=n,k=2;while(used.has(n.toLowerCase()))n=base.slice(0,12)+' '+k++;
         let crew=-1;if(H.mode){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});crew=c.indexOf(Math.min(...c))}
         H.players[m.id]={n,s:0,last:0,pr:0,av:pickAv(m.av),crew,used:''};SFX('pop');
-        if(H.ph==='lobby')lobby();if(H.ph==='bs')bsHost();if(H.ph==='pw')pwHost();if(H.ph==='ea')eaHost();if(H.ph==='tp'){tpJoin(m.id);tpHost();bcast()}
+        if(H.ph==='lobby')lobby();if(H.ph==='bs')bsHost();if(H.ph==='pw')pwHost();if(H.ph==='ea')eaHost();if(H.ph==='tp'){tpJoin(m.id);tpHost();bcast()}if(H.ph==='golf')golfHost();
       }
       bcast();
     }else if(m.t==='funk'&&H.mode&&H.ph==='q'&&H.players[m.id]&&typeof m.x==='string'&&m.x.length<=20&&FUNK.includes(m.x)){
@@ -665,13 +762,14 @@ function host(){
     if(H.ph==='pw')s.pw=pwPub();
     if(H.ph==='ea')eaPub(s);
     if(H.ph==='tp'||H.ph==='tpend')s.tp=tpPub();
+    if(H.ph==='golf')s.gf=H.gf.cfg;
     if(H.blitzW){s.blitz=1;if(H.ph==='end'){s.okc={};Object.entries(H.players).forEach(([id,p])=>s.okc[id]=p.okc|0)}}
     if(H.ph==='bet'){s.i=H.i;s.left=Math.max(0,Math.round((H.betEnd-Date.now())/1000));s.sc={};Object.entries(H.players).forEach(([id,p])=>s.sc[id]=p.s)}
     if(H.boss)s.boss=[Math.max(0,Math.round(H.boss.hp)),H.boss.max,H.boss.q.has(H.i)?1:0,H.boss.dead?1:0];
     if(H.ph==='q'){s.tb=Object.keys(H.turbo||{}).filter(id=>H.turbo[id]===H.i);s.hide=H.hide;s.frz=H.frz&&H.frz.until>Date.now()?[H.frz.by,H.frz.until-Date.now(),H.frz.imm||[]]:null}
     if(H.ph==='q'){const q=cur();Object.assign(s,{m:H.m,i:H.i,tot:H.order.length,t:q.t,q:q.q,a:H.v.a,left:Math.max(0,Math.round(H.qt-(Date.now()-H.start)/1000)),qt:H.qt,bxk:/mathe/i.test((H.qid||'')+(TITLE||''))?'r':'h'});qx(s,q)}
     if(H.ph==='rev'||H.ph==='end'){
-      const r=ranking(),q2=cur();s.i=H.i;s.tot=H.order.length;s.sol=sol();
+      const r=ranking(),q2=H.gm?{}:cur();s.i=H.i;s.tot=H.order.length;s.sol=H.gm?null:sol();
       s.rw=H.rw;s.res={};r.forEach(([id,p],k)=>{s.res[id]=[p.last,p.s,k+1,p.st,q2.t==='map'?p.d:null]});
       s.n=r.length;
       if(H.mode){const cs=crewScores();s.cs=cs.map(c=>[c.k,c.v]);Object.entries(H.players).forEach(([id,p])=>{if(s.res[id])s.res[id].push(p.crew,cs.findIndex(c=>c.k===p.crew)+1,p.bt||0,p.bx||0)})}
@@ -877,9 +975,17 @@ function host(){
     app.innerHTML=`<canvas id="cf" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas><div class="center"><div style="width:min(900px,100%);text-align:center"><h1 class="logo" style="font-size:clamp(44px,7vw,90px)">Sieger<em>ehrung</em></h1>
     ${r.map((t,k)=>`<div class="card" style="display:flex;align-items:center;gap:14px;margin:8px 0;font-weight:900;font-size:${k?22:30}px;border:3px solid ${TPN[t.k][1]}"><span style="font-size:${k?30:46}px">${['🥇','🥈','🥉'][k]||k+1+'.'}</span><span style="color:${TPN[t.k][1]}">Team ${TPN[t.k][0]}</span><span class="dim" style="font-size:16px;font-weight:700;flex:1;text-align:left">${t.ids.map(id=>esc((H.players[id]||{}).n||'?')).join(', ')}</span><span>${t.done?'🏁':t.prog+' / '+H.tp.goal}</span></div>`).join('')}
     <button type="button" class="ghost" data-again style="margin-top:14px">Neues Spiel</button></div></div>`;confetti();bcast()}
-  function soloLink(){const u=site+'#ueben-'+encodeURIComponent(H.qid),qr=qrcode(0,'M');qr.addData(u);qr.make();const o=document.createElement('div');o.id='rco';
+  function soloLink(){const u=H.gm?site+'#golf-'+(H.glv|0):site+'#ueben-'+encodeURIComponent(H.qid),qr=qrcode(0,'M');qr.addData(u);qr.make();const o=document.createElement('div');o.id='rco';
     o.innerHTML=`<div class="card"><h2 style="margin:0">🏠 Üben allein: ${esc(TITLE)}</h2><p>Mit diesem Link oder QR-Code üben die Schüler im eigenen Tempo, auch zu Hause. Ohne PIN, ohne Anmeldung, nichts wird gespeichert.</p><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><p class="small" style="word-break:break-all"><b>${esc(u)}</b></p><div style="display:flex;gap:8px;justify-content:center"><button type="button" class="ghost" data-cpl>📋 Link kopieren</button><button type="button" class="ghost" data-rcx>Schließen</button></div></div>`;
     o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-rcx]'))o.remove();if(e.target.closest('[data-cpl]'))(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('📋 Link kopiert'),()=>toast('Link markieren und kopieren'))});document.body.appendChild(o)}
+  function golfStart(){H.order=[];H.i=0;H.gq={};H.gf={cfg:{seed:1+Math.floor(Math.random()*1e6),lv:H.glv|0,n:H.gn||6},res:{}};Object.values(H.players).forEach(p=>p.s=0);H.ph='golf';SFX('go');golfHost();bcast()}
+  function golfMsg(m){const p=H.players[m.id],G=H.gf;if(!p||!Number.isInteger(m.h)||m.h<0||m.h>=G.cfg.n||!Number.isInteger(m.p)||m.p<0||m.p>600)return;const r=G.res[m.id]=G.res[m.id]||{};r[m.h]=[m.p,m.st|0];p.s=Object.values(r).reduce((a,x)=>a+x[0],0);clearTimeout(H.gT);H.gT=setTimeout(golfHost,150)}
+  function golfHost(){if(H.ph!=='golf')return;scene(true);const G=H.gf,n=G.cfg.n,r=ranking(),done=r.filter(([id])=>Object.keys(G.res[id]||{}).length>=n).length;
+    app.innerHTML=`<div class="top"><span class="chip">⛳ Winkel-Golf · ${GLV[G.cfg.lv].n} · ${n} Bahnen</span><span class="sp"></span><span class="chip">PIN <b>${H.pin}</b></span><span class="chip"><b>${done}</b> / ${r.length} fertig</span></div>
+    <div style="width:min(1000px,100%);margin:10px auto;display:flex;flex-direction:column;gap:8px">${r.slice(0,H.top10?10:99).map(([id,p],i)=>{const x=G.res[id]||{},c=Object.keys(x).length;return `<div class="gh-row${c>=n?' done':''}"><b style="color:#ffd21f">${i+1}.</b>${av(p.av,44)}<span>${esc(p.n)}${c>=n?' 🏁':''}</span><span class="gh-dots">${[...Array(n).keys()].map(k=>`<i class="${x[k]?(x[k][1]===3?'s3':x[k][1]?'h':'m'):''}"></i>`).join('')}</span><b style="text-align:right">${p.s}</b></div>`}).join('')||'<p class="dim" style="text-align:center">Noch niemand da.</p>'}</div>
+    <p class="small dim" style="text-align:center">🟢 eingelocht · 🟡 Hole in one · 🟠 daneben</p>
+    <div style="text-align:center"><button type="button" class="btn" data-gend>🏁 Siegerehrung</button></div>`}
+  function golfEnd(){if(H.ph!=='golf')return;end()}
   function pwEnd(){clearInterval(H.timer);end()}
   function evt(t){H.ev=H.ev||[];H.ev.push(t);let b=document.getElementById('evt');if(!b){b=document.createElement('div');b.id='evt';document.body.appendChild(b)}const d=document.createElement('div');d.textContent=t;b.appendChild(d);setTimeout(()=>d.remove(),7000)}
   function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
@@ -896,7 +1002,7 @@ function host(){
       <div class="sp"></div><p class="small dim">Unpassenden Namen antippen = entfernen.</p>
       <button type="button" class="btn" data-go ${ps.length?'':'disabled'}>Los geht's</button></div></div>`;
   }
-  function begin(){if(H.pf==='wand')return pwStart();if(H.pf==='puzzle')return tpStart();H.gq={};H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;H.bonus=new Set();H.betQ=new Set();const N=H.order.length,rnd=()=>2+Math.floor(Math.random()*(N-2));
+  function begin(){if(H.gm)return golfStart();if(H.pf==='wand')return pwStart();if(H.pf==='puzzle')return tpStart();H.gq={};H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;H.bonus=new Set();H.betQ=new Set();const N=H.order.length,rnd=()=>2+Math.floor(Math.random()*(N-2));
     if(H.x3On){const nb=N>=12?2:1;while(H.bonus.size<nb&&N>3)H.bonus.add(rnd())}
     if(H.betOn&&N>=6){const nw=N>=14?2:1;let g=0;while(H.betQ.size<nw&&g++<50){const k=rnd();if(!H.bonus.has(k))H.betQ.add(k)}}
     H.boss=null;if(H.bossOn&&N>=5){const nq=N>=10?3:2,ks=new Set();for(let k=N-nq;k<N;k++){ks.add(k);H.bonus.delete(k);H.betQ.delete(k)}const hp=Math.max(1,Object.keys(H.players).length)*nq*450;H.boss={q:ks,first:N-nq,last:N-1,hp,max:hp,dead:false}}
@@ -1104,7 +1210,7 @@ function host(){
     <div class="center"><div style="width:100%"><h1 class="logo" style="font-size:clamp(44px,7vw,96px)">Sieger<em>ehrung</em></h1>
     <div class="pod">${top.map((x,k)=>x?`<div class="col ${cls[k]}" data-p="${plc[k]}"><div class="who">${x[1].crew>=0&&H.mode?`<div class="crewdot" style="background:${CREWS[x[1].crew][1]}"></div>`:av(x[1].av,k===1?110:84)}<div class="nm">${esc(x[1].n)}</div><div class="pt">${x[1].s} Punkte</div></div><div class="blk" style="height:${hts[k]}%"><span>${plc[k]}</span></div></div>`:'<div class="col"></div>').join('')}</div>
     ${mvp}${!H.mode&&r.length>3?`<div class="rest">${r.slice(3,10).map(([,p],k)=>`<span>${k+4}. ${esc(p.n)} · ${p.s}</span>`).join('')}</div>`:''}
-    <div style="display:flex;gap:10px;justify-content:center;margin-top:18px"><button type="button" class="ghost" data-ana>📊 Auswertung</button><button type="button" class="ghost" data-again>Neues Spiel</button></div></div></div>`;
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:18px">${H.gm?'':'<button type="button" class="ghost" data-ana>📊 Auswertung</button>'}<button type="button" class="ghost" data-again>Neues Spiel</button></div></div></div>`;
     SFX('drum');
     [3,2,1].forEach((pl,j)=>setTimeout(()=>{const c=app.querySelector(`.col[data-p="${pl}"]`);if(c)c.classList.add('up');SFX(pl===1?'fanfare':'rankUp');if(pl===1)confetti()},900+j*1300));
   }
@@ -1126,7 +1232,7 @@ function host(){
     if('bsopen' in d||'open' in d||'eago' in d)window.fsEnter&&window.fsEnter();
     if('bsopen' in d){H.bsT=(document.getElementById('bst')||{}).value||H.bsT;open();return}
     if(H.ph==='bs'){if(bsAct(d))return}
-    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){H.pf=d.pf;H.tip=null;setup()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
+    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){H.pf=d.pf;H.tip=null;setup()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
     else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
@@ -1308,6 +1414,7 @@ function player(){
     P.joined=true;const name=me?me[1]:P.n;
     if(s.ph==='pw')return pwPl(s);P.pw=false;
     if(s.ph==='tp'||s.ph==='tpend')return tpPl(s);
+    if(s.ph==='golf'&&s.gf){if(P.gk!==s.gf.seed){P.gk=s.gf.seed;P.key='golf';golfPl(s.gf)}return}
     if(s.rw&&s.rw[P.id]&&P.rwk!==s.i){P.rwk=s.i;setTimeout(()=>ptoast('🎁 5 in Folge! '+s.rw[P.id]),1500)}
     if(s.ph==='q'&&s.tb&&s.tb.includes(P.id)&&P.tbk!==s.i){P.tbk=s.i;setTimeout(()=>ptoast('⚡ Turbo: Diese Frage zählt doppelt!'),500)}
     const key=s.ph+':'+(s.i??'')+(s.wr?':r':'');if(key===P.key){if(s.ph==='q')applyQ(s);if(s.ph==='bs')bsUpd(s);if(s.ph==='ea')eaUpd(s);return}P.key=key;
@@ -1507,7 +1614,15 @@ function player(){
       if(P.sel.length===app.querySelectorAll('[data-a]').length)submit(P.sel.slice());return}
     b.classList.add('pick');submit(k);
   });
-  if(/^#ueben-/.test(location.hash))solo();else if(hp&&P.n)join(hp,P.n);else form();
+  if(/^#golf/.test(location.hash))golfSolo();else if(/^#ueben-/.test(location.hash))solo();else if(hp&&P.n)join(hp,P.n);else form();
+  function golfPl(cfg){scene(true,true);app.innerHTML='<div id="gbox"></div>';
+    golfGame(app.querySelector('#gbox'),cfg,(h,p,tot,st)=>send(P.c,topic(P.pin)+'/p',{t:'golf',id:P.id,h,p,st}),G=>{app.innerHTML=`<div class="center"><div class="card" style="text-align:center;width:min(640px,100%)"><h2 style="font-size:40px">🏁 Alle Bahnen geschafft!</h2>${golfSum(G)}<p class="dim">Schau zum Beamer: Gleich kommt die Siegerehrung.</p></div></div>`})}
+  function golfSolo(){P.solo=true;scene(true,true);const lv0=+(location.hash.match(/^#golf-(\d)/)||[])[1];
+    const menu=()=>{app.innerHTML=`<div class="center"><div class="card" style="text-align:center;width:min(560px,100%);display:flex;flex-direction:column;gap:12px"><h1 class="logo" style="font-size:54px">${LOGO}</h1><h2 style="margin:0">⛳ Winkel-Golf</h2><p class="dim" style="margin:0">Winkel schätzen, abschlagen, einlochen. Allein üben, nichts wird gespeichert.</p>
+      ${GLV.map((L,i)=>`<button type="button" class="${i===lv0?'btn':'ghost'}" data-gsl="${i}" style="padding:14px;font-size:20px">${['🟢','🟡','🔴'][i]} ${L.n}<br><span class="small" style="font-weight:600">${L.d}</span></button>`).join('')}</div></div>`;
+      app.querySelectorAll('[data-gsl]').forEach(b=>b.onclick=()=>play(+b.dataset.gsl))};
+    const play=lv=>{app.innerHTML='<div id="gbox"></div>';golfGame(app.querySelector('#gbox'),{seed:1+Math.floor(Math.random()*1e6),lv,n:6},null,G=>{app.innerHTML=`<div class="center"><div class="card" style="text-align:center;width:min(640px,100%)"><h2 style="font-size:40px">🏁 Geschafft!</h2>${golfSum(G)}<div class="opts"><button type="button" class="btn" id="gag">🔁 Neue Bahnen</button><button type="button" class="ghost" id="gmn">Schwierigkeit ändern</button></div></div></div>`;app.querySelector('#gag').onclick=()=>play(lv);app.querySelector('#gmn').onclick=menu})};
+    menu()}
   /* ---------- Üben allein ---------- */
   async function solo(){P.solo=true;scene(true,true);const hs=decodeURIComponent(location.hash.slice(7)),[id,one]=hs.split('@');let d;
     try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});d=await r.json()}catch(e){return wait('Quiz nicht gefunden','Bitte den Link prüfen.')}
