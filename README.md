@@ -106,6 +106,8 @@ Reiter „🎬 Video“ auf der Lehrerseite. YouTube-Video ohne Ablenkung (keine
 
 - **✂ Ausschnitt:** Start/Ende als m:ss oder beim Abspielen „Jetzt“ tippen. „Im Ausschnitt halten“ (Spulen bleibt drin), „🔁 Ausschnitt wiederholen“ (Schleife, braucht Ende).
 - **📍 Marken:** Hinweis blendet sich an einer Stelle ein („Achte hier auf …“). 👥 = Klasse sieht ihn, sonst nur die Lehreransicht.
+- **❓ Fragen im Video:** Multiple Choice (auch mehrere richtig), Wahr/Falsch, Zuordnen, Text (mehrere richtige Antworten mit | trennen, leer = offen). Pro Frage ⏸ Video wartet (Weiterspielen und Vorspulen gesperrt, bis geantwortet) oder ▶ läuft weiter. Die Frage erscheint neben dem Video, auch im Vollbild. Sofort richtig/falsch, am Ende „x von y richtig“.
+- **📡 Live mit PIN** (Teilen-Reiter): Link `#video-<daten>~<PIN>`, Schüler geben Spitznamen ein, der Beamer zeigt pro Frage % richtig (antippen = alle Antworten) und pro Schüler Punkte. Namen ausblenden, Ergebnisse kopieren. Ohne PIN = Selbstkontrolle.
 - **📝 Auftrag** über dem Video, bis 500 Zeichen. Bis 8 Videos pro Reihe, „Der Reihe nach“: nächstes erst nach dem vorigen.
 - **⚙ Einstellungen:** Titel ausblenden, Tempo 0,25×–2× für die Klasse, Untertitel Deutsch/Englisch/aus.
 - **🔗 Teilen:** Link + QR (`#video-<daten>`), alles steckt im Link, nichts wird gespeichert. „Am Beamer zeigen“ = Lehreransicht mit allen Marken (`!` am Ende). ⭐ Meine Videos speichert Reihen nur im Browser.
