@@ -345,6 +345,165 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .soboard{position:relative;width:min(1100px,100%);margin:10px auto 0}.sorow{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:52px auto 1fr auto minmax(120px,26%) 90px;align-items:center;gap:10px;padding:0 14px;background:rgba(20,16,50,.82);border:2px solid rgba(255,255,255,.12);border-radius:14px;font-weight:800;transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}.sorow.top3{border-color:#ffd21f;background:rgba(60,40,10,.85)}.sopl{color:#ffd21f}.sonm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sopg{position:relative;height:60%;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.sopg i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff8a1f,#ffd21f);border-radius:99px;transition:width .6s}.sopg em{position:relative;display:block;text-align:center;font-style:normal;font-size:.7em;line-height:1.9}.sopt{text-align:right;color:#ffd21f}.soup{color:#3fd28a;font-size:.75em}.sodn{color:#ff5a6e;font-size:.75em}
 #sotb{position:fixed;left:0;right:0;top:0;height:7px;z-index:60;background:rgba(255,255,255,.08)}#sotb i{display:block;height:100%;background:linear-gradient(90deg,#3fd28a,#ffd21f,#ff5a6e);animation:sotb linear forwards;transform-origin:left}@keyframes sotb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .tptot{color:#ffd21f}.tprd{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(5,3,20,.7)}.tprow{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:6px 0;border:3px solid;border-radius:14px;font-weight:900;font-size:22px;background:rgba(255,255,255,.04)}
+
+/* ---------- 🎯 Feedback (Zielscheibe / Profil) ---------- */
+.eak.m5{grid-template-columns:repeat(3,1fr)}
+.fbpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+.fbpool button{border-radius:999px;padding:8px 14px;font-weight:800;font-size:16px;position:relative}
+.fbpool button[aria-pressed=true]{background:linear-gradient(90deg,#ff3ea5,#ff8a1f);color:#fff;border-color:transparent;box-shadow:0 0 14px #ff3ea588}
+.fbpool button .x{margin-left:8px;opacity:.7;font-weight:900}
+.fbadd{display:flex;gap:8px;max-width:620px;margin:4px auto}.fbadd input{flex:1;background:var(--p2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:17px;font-weight:700;color:inherit}
+.fbw{display:grid;grid-template-columns:1fr 340px;gap:16px;height:calc(100vh - 92px);margin:0 10px 10px}
+.fbm{position:relative;border-radius:20px;border:2px solid #ff3ea566;background:radial-gradient(ellipse at 50% 40%,#2a0f4a,#0d0a24 70%);box-shadow:0 0 30px #ff3ea533 inset;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.fbm h1{font-family:var(--h);font-size:clamp(28px,3.2vw,46px);margin:10px 0 0;text-align:center;color:#ffd34d;text-shadow:0 0 18px #ff8a1f88}
+.fbm .fbsub{text-align:center;color:var(--dim);font-weight:700;margin:0}
+.fbc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.fbc svg{max-width:100%;max-height:100%;width:100%;height:100%}
+.fbside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.fbqr{display:flex;gap:12px;align-items:center}.fbqr{padding:10px 14px!important}.fbqr .qr{width:96px;height:96px;background:#fff;border-radius:10px;padding:6px}.fbqr .qr svg{width:100%!important;height:100%!important}
+.fbl{display:flex;flex-direction:column;gap:10px}
+.fbli{display:grid;grid-template-columns:24px 1fr 80px;gap:2px 8px;align-items:center}.fbli .h{grid-column:2/3}
+.fbli .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#111}
+.fbli .t{font-weight:800;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbli .fbav{font-family:var(--h);font-size:28px;font-weight:900;text-align:right;white-space:nowrap;grid-row:1/3;grid-column:3}
+.fbli .h{display:flex;gap:2px;align-items:flex-end;height:18px;border-bottom:1px solid currentColor}
+.fbli .h i{flex:1;background:currentColor;border-radius:3px 3px 0 0;min-height:2px;opacity:.85;position:relative}
+
+.fbcov{position:absolute;inset:110px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:18px;background:repeating-linear-gradient(45deg,#1a0f3a,#1a0f3a 18px,#211347 18px,#211347 36px);border:2px dashed #ff3ea5aa}
+.fbcov .big{font-family:var(--h);font-size:clamp(40px,6vw,84px);font-weight:900;color:#ffd34d;text-shadow:0 0 22px #ff8a1f}
+.fbcov p{font-size:24px;font-weight:800;margin:0}
+.fbin{animation:fbpop .55s cubic-bezier(.2,1.6,.4,1) both}@keyframes fbpop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.fbnx{display:flex;gap:8px}.fbnx input{flex:1;min-width:0;background:var(--p2);border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-weight:700;color:inherit}
+.fbpl{width:min(640px,100%)}
+.fbq{margin:14px 0 6px}.fbq .lb{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;margin-bottom:6px}.fbq .lb i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.fbs5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fbs5 button,.fbs7 button{min-height:54px;font-size:22px;font-weight:900;border-radius:14px;border:3px solid var(--line);background:var(--p2);color:inherit}
+.fbs5 button.on,.fbs7 button.on{border-color:#fff;background:linear-gradient(135deg,#ff3ea5,#ff8a1f);box-shadow:0 0 14px #ff3ea5aa;transform:scale(1.05)}
+.fbsc{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-weight:700;margin-top:3px}
+.fbpr{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:12px 0}
+.fbpr .l{text-align:right;font-weight:900;font-size:17px}.fbpr .r{font-weight:900;font-size:17px}
+.fbs7{display:grid;grid-template-columns:repeat(7,40px);gap:4px}
+.fbs7 button{min-height:40px;font-size:15px;border-radius:50%;padding:0}
+@media(max-width:560px){.fbs7{grid-template-columns:repeat(7,32px)}.fbs7 button{min-height:32px;font-size:13px}.fbpr .l,.fbpr .r{font-size:14px}}
+
+/* ---------- 🗂 Kartenabfrage ---------- */
+.kw{display:flex;flex-direction:column;gap:12px;height:calc(100vh - 92px);margin:0 10px 10px}
+.kw h1{font-family:var(--h);font-size:clamp(26px,3vw,44px);margin:0;text-align:center;color:#ffd34d;text-shadow:0 0 18px #ff8a1f88}
+.kpool{position:relative;min-height:110px;max-height:34vh;overflow:auto;border-radius:18px;border:2px dashed #ffd34d77;background:#0d0a24cc;padding:12px 12px 26px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.kpool .kl{position:absolute;right:12px;bottom:4px;color:var(--dim);font-weight:800;font-size:13px}
+.khead{display:flex;align-items:center;gap:14px}.khead h1{flex:1}
+.kqr{display:flex;align-items:center;gap:10px;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:6px 12px 6px 6px}.kqr .qr{width:104px;height:104px;background:#fff;border-radius:8px;padding:4px}.kqr .qr svg{width:100%!important;height:100%!important}.kqr b{font-family:var(--h);font-size:30px;letter-spacing:1px}
+.kcols{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto}
+.kcol{display:flex;flex-direction:column;gap:8px;border-radius:18px;border:2px solid var(--kc);box-shadow:0 0 18px color-mix(in srgb,var(--kc) 45%,transparent),inset 0 0 18px color-mix(in srgb,var(--kc) 18%,transparent);background:#0d0a24dd;padding:10px;min-height:0;overflow:auto}
+.kcol.over,.kpool.over{outline:4px solid #fff;outline-offset:2px}
+.khd{display:flex;gap:6px;align-items:center}.khd i{width:14px;height:14px;border-radius:50%;background:var(--kc);box-shadow:0 0 10px var(--kc);flex:none}
+.khd input{flex:1;min-width:0;background:transparent;border:0;border-bottom:2px solid #ffffff22;color:#fff;font:inherit;font-weight:900;font-size:19px;padding:4px 2px}
+.khd input:focus{outline:none;border-bottom-color:var(--kc)}
+.khd button{padding:2px 8px;font-size:13px}
+.kz{position:relative;width:170px;min-height:74px;padding:10px 22px 10px 10px;background:linear-gradient(160deg,#fff3a6,#ffd95a);color:#2b2200;border-radius:4px;box-shadow:0 6px 14px #0008;font-weight:800;font-size:16px;line-height:1.2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;word-break:break-word;animation:kzin .35s ease-out}
+.kcol .kz{width:auto;transform:none!important}
+.kz:nth-child(3n){transform:rotate(-1.5deg)}.kz:nth-child(3n+1){transform:rotate(1deg)}
+.kz .kx{position:absolute;right:2px;top:2px;background:none;border:0;color:#6b5a00;font-size:14px;padding:2px 5px;cursor:pointer;opacity:.6}
+.kz.ghost{position:fixed;z-index:99;pointer-events:none;transform:rotate(3deg) scale(1.06)!important;box-shadow:0 18px 30px #000a;opacity:.95;width:170px}
+.kz.drag{opacity:.25}
+@keyframes kzin{from{opacity:0;transform:translateY(-14px) scale(.8)}}
+.kpl{width:min(560px,100%)}
+.kpl textarea{width:100%;min-height:110px;background:linear-gradient(160deg,#fff3a6,#ffd95a);color:#2b2200;border:0;border-radius:6px;padding:12px;font:inherit;font-size:19px;font-weight:800;resize:none;box-shadow:0 6px 14px #0008}
+.kmine{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.kmine .kz{cursor:default;width:150px;min-height:60px;font-size:15px}
+.kmine .kz button{display:block;margin-top:8px;font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid #6b5a00;background:#fff8;color:#2b2200;font-weight:800}
+
+/* ---------- 🎟 Entry-Ticket ---------- */
+.enw{display:grid;grid-template-columns:1fr 300px;gap:16px;height:calc(100vh - 92px);margin:0 10px 10px}
+.enm{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:20px;border:2px solid #29d3ff66;background:radial-gradient(ellipse at 50% 30%,#10264a,#0a0a22 70%);box-shadow:inset 0 0 30px #29d3ff22;overflow:hidden}
+.enq{display:flex;align-items:center;gap:14px;padding:14px 18px 6px}.enq .cat{font-size:13px;font-weight:900;letter-spacing:1px;color:#29d3ff;text-transform:uppercase}
+.enq h1{font-family:var(--h);font-size:clamp(26px,3vw,46px);margin:0;color:#ffd34d;text-shadow:0 0 18px #ff8a1f88;line-height:1.05}
+.enb{flex:1;min-height:0;overflow:auto;padding:12px 18px 18px;display:flex;flex-direction:column}
+.encov{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.encov .stk{position:relative;width:240px;height:130px}
+.encov .stk span{position:absolute;inset:0;border-radius:14px;border:3px solid #29d3ff;background:#10182e;box-shadow:0 0 18px #29d3ff66;display:grid;place-items:center;font-family:var(--h);font-size:56px;color:#29d3ff}
+.encov .stk span:nth-child(1){transform:rotate(-8deg) translate(-14px,6px);border-color:#ff3ea5;box-shadow:0 0 18px #ff3ea566}.encov .stk span:nth-child(2){transform:rotate(5deg) translate(12px,-2px);border-color:#ffb020;box-shadow:0 0 18px #ffb02066}
+.encov .big{font-family:var(--h);font-size:clamp(36px,5vw,70px);font-weight:900;color:#fff}
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-content:start}
+.tk{--c:#29d3ff;position:relative;display:grid;grid-template-columns:62px 1fr;min-height:92px;border-radius:12px;background:#13102c;border:2px solid var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent);animation:tkin .5s cubic-bezier(.2,1.4,.4,1) both}
+.tk::before,.tk::after{content:"";position:absolute;left:52px;width:20px;height:20px;border-radius:50%;background:#0a0a22;border:2px solid var(--c)}.tk::before{top:-11px}.tk::after{bottom:-11px}
+.tk .no{display:grid;place-items:center;background:var(--c);color:#111;font-family:var(--h);font-weight:900;font-size:22px;border-radius:9px 0 0 9px;border-right:3px dashed #0a0a22}
+.tk .tx{padding:12px 14px;font-weight:800;font-size:clamp(17px,1.6vw,22px);line-height:1.25;word-break:break-word}
+@keyframes tkin{from{opacity:0;transform:translateY(30px) rotate(-4deg) scale(.8)}}
+.enside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.enabw{display:flex;flex-direction:column;gap:24px;margin:auto;width:min(900px,100%)}
+.enab{display:grid;grid-template-columns:minmax(120px,280px) 1fr 110px;gap:14px;align-items:center;font-weight:900;font-size:clamp(20px,2.4vw,34px)}
+.enab .tr{height:clamp(46px,8vh,80px);background:#151b4a;border-radius:16px;overflow:hidden}.enab .tr i{display:block;height:100%;border-radius:16px;transition:width .8s cubic-bezier(.2,1,.3,1)}
+.ensk{margin:auto;width:min(1000px,100%)}
+.enmo{margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;width:min(900px,100%);align-items:end;height:min(60vh,460px)}
+.enmo div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.enmo i{width:70%;border-radius:12px 12px 4px 4px;background:linear-gradient(#ff3ea5,#ff8a1f);box-shadow:0 0 16px #ff3ea588;min-height:4px;transition:height .8s}
+.enmo b{font-size:clamp(40px,5vw,72px);line-height:1}.enmo span{font-family:var(--h);font-size:28px;font-weight:900}
+.enth{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0a0a22ee}
+.enth .n{font-family:var(--h);font-size:clamp(90px,16vw,220px);font-weight:900;color:#29d3ff;text-shadow:0 0 40px #29d3ff;line-height:1}
+.enth p{font-size:26px;font-weight:800;margin:0}
+.enpk{position:fixed;inset:0;z-index:70;background:#000a;display:grid;place-items:center;padding:20px}
+.enpk>.card{width:min(860px,100%);max-height:88vh;overflow:auto}
+.encats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.encats button{border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.encats button[aria-pressed=true]{background:#29d3ff;color:#111;border-color:transparent}
+.enql{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.enql button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;font-weight:700;font-size:15px;border-radius:12px}
+.enql button[aria-pressed=true]{border-color:#ffd34d;box-shadow:0 0 0 2px #ffd34d inset;background:#2a2410}
+.enql button .ty{flex:none;font-size:12px;font-weight:900;color:#29d3ff;min-width:84px}
+.enown{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:6px}
+.enown input{width:100%;background:var(--p2);border:2px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-weight:700;color:inherit;margin:4px 0}
+.enpl{width:min(600px,100%)}
+.enpl textarea,.enpl input.f{width:100%}
+.ensc{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.ensc button{min-height:48px;font-size:18px;font-weight:900;border-radius:10px;border:2px solid var(--line);background:var(--p2);color:inherit;padding:0}
+.ensc button.on,.enabp button.on,.enmop button.on{border-color:#fff;background:linear-gradient(135deg,#29d3ff,#3fd28a);color:#111;transform:scale(1.06)}
+.enabp{display:grid;gap:10px}.enabp button{min-height:72px;font-size:22px;font-weight:900;border-radius:16px;border:3px solid var(--line);background:var(--p2);color:inherit}
+.enmop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.enmop button{min-height:80px;font-size:44px;border-radius:16px;border:3px solid var(--line);background:var(--p2)}
+/* 🎬 Video */
+.vwrap [hidden]{display:none!important}
+.vmain{min-width:0}.vwrap.vq{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:stretch}.vwrap.vq:fullscreen,.vwrap.vq.vfake{display:grid;align-items:stretch}.vwrap.vq:fullscreen .vmain,.vwrap.vq.vfake .vmain{display:flex;flex-direction:column;justify-content:center;background:#05060f}.vwrap.vq:fullscreen .vqp,.vwrap.vq.vfake .vqp{justify-content:center}.vwrap.vq:fullscreen .vqgo{margin-top:8px}@media(max-width:760px){.vwrap.vq{grid-template-columns:1fr}}
+.vqp{background:#120a2e;border-left:3px solid #ffd34d;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:100vh}.vqh{display:flex;justify-content:space-between;gap:8px;font-weight:900;color:#ffd34d;font-size:15px;flex-wrap:wrap}.vqh span{color:#a3add0;font-weight:700;font-size:13px}.vqx{margin:0;font-size:clamp(18px,2.2vw,24px);font-weight:800;line-height:1.25}
+.vqa{display:flex;flex-direction:column;gap:8px}.vqo{display:flex;gap:10px;align-items:center;text-align:left;background:#1b2442;color:#fff;border:2px solid #2b3768;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;font-size:17px;min-height:50px}.vqo b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#2b3768}.vqo[aria-pressed=true]{border-color:#2de2e6;background:#123a4a;box-shadow:0 0 12px #2de2e666}.vqo[aria-pressed=true] b{background:#2de2e6;color:#05060f}
+.vqz{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center;font-weight:800}.vqz select,.vqt{background:#0d1028;color:#fff;border:2px solid #2b3768;border-radius:10px;min-height:46px;font:inherit;font-weight:700;padding:6px 8px;width:100%;box-sizing:border-box}
+.vqgo{margin-top:auto}.vqf{border-radius:12px;padding:12px;font-weight:700}.vqf b{font-family:var(--h);font-size:28px}.vqf p{margin:6px 0 0}.vqf.ok{background:#0f3d2a;border:2px solid #3fd28a}.vqf.ok b{color:#3fd28a}.vqf.no{background:#3d1020;border:2px solid #ff5a6a}.vqf.no b{color:#ff5a6a}.vqf.mid{background:#1b2442;border:2px solid #2de2e6}
+.vmk i.vqd{background:#ff4fd8;box-shadow:0 0 6px #ff4fd8;width:8px;height:8px;border-radius:50%;margin-left:-4px;top:7px}.vsc{font-weight:900;font-size:22px;color:#ffd34d;margin:0}
+.vqe{border:1px solid #2b3768;border-radius:12px;padding:8px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.vqe.bad{border-color:#ff8a1f}.vqe .vmr{margin:0}.vqe select.vin{flex:1}.vok{min-width:44px}.vok[aria-pressed=true]{background:#3fd28a;color:#05060f;border-color:#3fd28a}.vsm{align-self:flex-start;min-height:36px;padding:4px 12px}.vwarn{color:#ff8a1f;font-weight:700;margin:0}.vqe [data-vx=qtf][aria-pressed=true]{background:#2de2e6;color:#05060f}
+.vlive{margin-top:12px;border-top:1px solid #2b3768;padding-top:10px}.vtag.live{background:#3fd28a}
+.vlg{max-width:440px;display:flex;flex-direction:column;gap:10px;text-align:center}.vlg input{background:#0d1028;color:#fff;border:2px solid #2de2e6;border-radius:12px;min-height:52px;font:inherit;font-size:22px;font-weight:800;text-align:center}
+.vlv{max-width:1300px;margin:0 auto;padding:12px 18px 40px}.vlhd{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.vlhd .logo{margin:0;font-size:40px}.vlhd>div:nth-child(2){display:flex;flex-direction:column;flex:1}.vlhd>div b{font-family:var(--h);font-size:30px}.vlhd span{color:#3fd28a;font-weight:800}.vlpin{font-family:var(--h);font-size:28px;font-weight:800}.vlpin b{font-size:52px;color:#ffd34d;letter-spacing:2px}.vlqr{width:120px;height:120px;background:#fff;padding:6px;border-radius:10px;cursor:zoom-in}.vlqr svg{width:100%;height:100%}
+.vlbar{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}.vlbar span{font-weight:900;font-size:20px;margin-right:auto;text-shadow:0 2px 6px #000}
+.vlgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}@media(max-width:900px){.vlgrid{grid-template-columns:1fr}}.vlcol h3{margin:0 0 8px}
+.vlq{display:grid;grid-template-columns:44px 1fr 150px;gap:10px;align-items:center;width:100%;text-align:left;background:#1b2442;border:1px solid #2b3768;border-radius:12px;padding:8px 10px;margin:6px 0;color:#fff;font:inherit}.vlq.on{border-color:#ffd34d}.vlq .n{font-family:var(--h);font-size:24px;font-weight:900;color:#ff4fd8}.vlq .x{font-weight:800;display:flex;flex-direction:column}.vlq small{font-weight:600;color:#a3add0}.vlq .bar{position:relative;height:26px;background:#0d1028;border-radius:8px;overflow:hidden}.vlq .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#3fd28a,#2de2e6)}.vlq .bar em{position:relative;font-style:normal;font-weight:900;display:block;text-align:center;line-height:26px}
+.vlans{display:flex;flex-wrap:wrap;gap:6px;padding:4px 4px 10px}.vlans span{background:#0d1028;border:1px solid #2b3768;border-radius:10px;padding:4px 10px;font-weight:700}.vlans span.ok{border-color:#3fd28a}.vlans span.no{border-color:#ff5a6a}.vlans b{margin-right:6px;color:#ffd34d}
+.vlp{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid #2b3768;font-weight:800}.vlp .r{width:26px;color:#a3add0}.vlp .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlp .dots{display:flex;gap:3px;flex-wrap:wrap;max-width:50%}.vlp .dots i{width:12px;height:12px;border-radius:50%;background:#2b3768}.vlp .dots i.ok{background:#3fd28a}.vlp .dots i.no{background:#ff5a6a}.vlp .dots i.mid{background:#2de2e6}.vlp>b{color:#ffd34d;min-width:44px;text-align:right}
+.vwrap{background:#05060f;border:2px solid #2de2e6;border-radius:16px;overflow:hidden;box-shadow:0 0 18px #2de2e655}.vwrap.vfake{position:fixed;inset:0;z-index:90;border-radius:0;display:flex;flex-direction:column;justify-content:center}.vwrap:fullscreen{display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0}.vwrap:-webkit-full-screen{display:flex;flex-direction:column;justify-content:center}
+.vfr{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 50% 45%,#1d2350,#05060f 70%);max-height:calc(100vh - 70px);margin:0 auto;width:100%}.vfr .vyt,.vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsh{position:absolute;inset:0;z-index:2;cursor:pointer}.vfr:not(.on) .vsh{pointer-events:none}
+.vpause,.vend,.vgate{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:14px}
+.vpause{background:#05060fd9;cursor:pointer}.vpause b,.vbig{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:#2de2e6;color:#05060f;border:3px solid #000;box-shadow:0 0 0 6px #2de2e655,0 0 30px #2de2e6;padding:0 0 0 6px}
+.vend{background:#05060ff2}.vend b{font-family:var(--h);font-size:clamp(30px,5vw,56px);color:#3fd28a;text-shadow:3px 3px 0 #000}.vend .ghost,.vend .btn{min-width:240px}
+.vgate{background:linear-gradient(160deg,#1a0f3a,#05060f 60%,#2a0c2c)}.vgate .vgt{font-family:var(--h);font-weight:900;font-size:clamp(22px,3.6vw,40px);color:#fff;text-shadow:0 0 12px #ff4fd8}.vgate p{max-width:520px;margin:0;font-size:14px;color:#a3add0;font-weight:600}
+.vhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;background:#ffd34d;color:#1b0f02;font-weight:900;padding:8px 16px;border-radius:12px;border:2px solid #000;pointer-events:none}
+.vpop{position:absolute;left:4%;right:4%;top:5%;z-index:5;background:#120a2ef2;border:3px solid #ffd34d;border-radius:14px;padding:10px 16px;font-size:clamp(17px,2.4vw,28px);font-weight:800;color:#fff;box-shadow:0 0 22px #ffd34d88;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;pointer-events:none}.vpop b{color:#ffd34d}.vpop em{font-size:13px;color:#a3add0;font-style:normal;margin-left:auto}
+.vctl{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0d1028;flex-wrap:wrap}.vb{background:#1b2442;color:#fff;border:1px solid #2b3768;border-radius:10px;min-width:44px;height:40px;font-weight:900;font-size:15px;padding:0 8px}.vpp{background:#2de2e6;color:#05060f;border-color:#000;font-size:18px}
+.vtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:#cfd6f5;min-width:92px;text-align:center}.vbar{position:relative;flex:1 1 200px;height:40px;display:flex;align-items:center}.vseek{width:100%;accent-color:#2de2e6;position:relative;z-index:1}
+.vmk{position:absolute;inset:0;pointer-events:none}.vmk i{position:absolute;top:6px;width:4px;height:10px;margin-left:-2px;background:#ffd34d;border-radius:2px;box-shadow:0 0 6px #ffd34d}.vmk u{position:absolute;bottom:7px;height:4px;background:#ff4fd8;border-radius:2px;opacity:.85}
+.vctl select{background:#1b2442;color:#fff;border:1px solid #2b3768;border-radius:10px;height:40px;font-weight:800;padding:0 6px}.vvol{width:80px;accent-color:#2de2e6}
+@media(max-width:600px){.vvol{display:none}.vtime{min-width:0}}
+.vview{max-width:1100px;margin:0 auto;padding:12px clamp(8px,2vw,24px) 40px;display:flex;flex-direction:column;gap:12px}.vhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.vhead .logo{font-size:clamp(26px,4vw,40px);margin:0}.vhead>b{font-family:var(--h);font-size:clamp(20px,3vw,30px);color:#fff}.vtag{background:#ff4fd8;color:#000;font-weight:900;border-radius:10px;padding:3px 10px;font-size:13px}
+.vauf{background:#141b33;border-left:6px solid #ffd34d;border-radius:12px;padding:10px 16px}.vauf b{color:#ffd34d}.vauf p{margin:4px 0 0;font-size:clamp(17px,2.2vw,22px);font-weight:700;white-space:pre-wrap}
+.vtt{margin:0;font-family:var(--h);font-size:clamp(22px,3vw,32px)}.vclip{margin:-4px 0 0;font-weight:700;opacity:.85}
+.vlist{display:flex;flex-wrap:wrap;gap:8px}.vlist button{display:flex;align-items:center;gap:8px;text-align:left;max-width:100%;position:relative}.vlist button b{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#2de2e6;color:#05060f}.vlist button[aria-pressed=true]{border-color:#2de2e6;box-shadow:0 0 12px #2de2e666}.vlist button:disabled{opacity:.5}.vlist button:disabled b{background:#555}.vlist em{font-size:12px;font-style:normal;opacity:.8}.vlist.ed i{font-style:normal;margin-left:4px;opacity:.6;padding:0 4px}.vlist.ed i:hover{opacity:1;color:#ff5a6a}.vadd{border-style:dashed}
+.vnote summary{cursor:pointer;font-weight:800}.vnote textarea{width:100%;min-height:120px;margin:8px 0;box-sizing:border-box;background:#0d1028;color:#fff;border:1px solid #2b3768;border-radius:12px;padding:10px;font:inherit}.vnote div{display:flex;gap:8px}
+.vedit .vin{width:100%;box-sizing:border-box;background:#0d1028;color:#fff;border:1px solid #2b3768;border-radius:12px;padding:10px 12px;font:inherit;font-weight:600;min-height:44px}.vedit .vrow{display:flex;gap:8px;margin:8px 0}.vedit .vrow .vtn{max-width:34%}
+.vegrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}@media(max-width:900px){.vegrid{grid-template-columns:1fr}}
+.vempty{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;border:2px dashed #2b3768;border-radius:16px;font-weight:800;color:#a3add0;font-size:18px;line-height:1.6}
+.vepan{background:#0d1028;border:1px solid #2b3768;border-radius:16px;padding:10px}.vtabs{display:flex;flex-wrap:wrap;gap:6px}.vtabs button{min-height:36px;padding:4px 10px;font-size:14px}.vtabs button[aria-pressed=true]{background:#2de2e6;color:#05060f;border-color:#2de2e6}.vpn{padding:6px 2px 0}.vpn .small{margin:6px 0}
+.vse{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vse label{font-weight:800;font-size:14px}.vse span{display:flex;gap:6px;margin-top:4px}.vse .ghost{min-height:44px;padding:6px 10px}
+.vck{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:inherit;padding:8px 0;width:100%;font:inherit}.vck i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #4b5aa0;display:grid;place-items:center;font-style:normal;font-weight:900;color:#05060f}.vck[aria-pressed=true] i{background:#2de2e6;border-color:#2de2e6}.vck[aria-pressed=true] i::after{content:'✓'}.vck span{display:flex;flex-direction:column;font-size:13px;color:#a3add0;font-weight:600}.vck b{font-size:16px;color:#fff}.vck:disabled{opacity:.45}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.vbtns .btn{min-height:46px;font-size:17px;padding:8px 16px}.vbtns.col{flex-direction:column}.vinfo{font-weight:800;color:#2de2e6}
+.vmr{display:flex;gap:6px;margin:6px 0;align-items:center}.vmr .vmt{width:78px;flex:none}.vmr .ghost{min-height:44px;padding:4px 10px}.vmr [data-vx=mk][aria-pressed=false]{opacity:.45}.vmr [data-vx=mload]{flex:1;text-align:left}
+.vlab{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px;margin:6px 0}.vlab textarea{resize:vertical}
+.vshare{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}.vshare .qr{background:#fff;padding:8px;border-radius:12px;width:150px;height:150px;box-sizing:border-box;margin:0}.vshare .qr svg{height:100%!important}.vmine .vrow .ghost{flex:none;white-space:nowrap}.vshare .qr svg,.vqrb svg{width:100%;height:auto;display:block}#rco .vqrb{width:min(70vh,520px);height:auto}
+.vmine{margin-top:12px;border-top:1px solid #2b3768;padding-top:10px}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -535,6 +694,25 @@ const send=(c,t,m)=>c&&c.connected&&c.publish(t,JSON.stringify(m),{qos:0});
 
 /* ============ LEHRER ============ */
 const exGet=id=>{try{return new Set(JSON.parse(localStorage.getItem('gq-ex-'+id)||'[]'))}catch(e){return new Set()}},exSet=(id,st)=>{try{localStorage.setItem('gq-ex-'+id,JSON.stringify([...st]))}catch(e){}};
+/* ---------- 🎯 Feedback: Zielscheibe / Profil (global) ---------- */
+const FBN='Feedback-Radar';
+const FBC=['#ff3ea5','#29d3ff','#3fd28a','#ffb020','#b57bff','#ff6b3d','#7cf0e0','#ffe14d'];
+const FBF={ziel:['🎯','Zielscheibe','Kriterien mit 1 bis 5 Punkten. Gut = Mitte'],prof:['📈','Gegensatz-Profil','Gegensatzpaare von −3 bis +3, Durchschnitt als Linie']};
+const FBPOOL={ziel:['verständlich','gut gegliedert','frei vorgetragen','anschaulich','laut und deutlich','Blickkontakt','Zeit eingehalten','Folien übersichtlich','fachlich richtig','spannend','Fragen gut beantwortet','gut zusammengearbeitet'],
+  prof:['langweilig – spannend','unverständlich – verständlich','leise – laut','unsicher – sicher','ungeordnet – gut gegliedert','abgelesen – frei vorgetragen','zu kurz – zu lang','unübersichtlich – übersichtlich','ruhig – unruhig','traurig – fröhlich','langsam – schnell','einfach – kompliziert']};
+const FBDEF={ziel:['verständlich','gut gegliedert','frei vorgetragen','anschaulich'],prof:['langweilig – spannend','unverständlich – verständlich','leise – laut','unsicher – sicher','ungeordnet – gut gegliedert','abgelesen – frei vorgetragen']};
+const fbPair=x=>{const a=String(x).split(/\s*[–—]\s*|\s+-\s+|\s*↔\s*/).map(y=>y.trim()).filter(Boolean);return a.length>=2?[a[0],a.slice(1).join(' ')]:null};
+/* ---------- 🎟 Entry-Ticket (global) ---------- */
+const ENT={text:['✍️','Text'],wort:['☁️','Ein Wort'],ab:['⚖️','A oder B'],skala:['📏','Skala 0–10'],stimmung:['😊','Stimmung']};
+const ENMO=['😫','🙁','😐','🙂','😄'];
+const ENTC=['#29d3ff','#ff3ea5','#3fd28a','#ffb020','#b57bff','#ff6b3d','#7cf0e0','#ffe14d'];
+const ENQ=[['🔙','Rückblick',[['Was hast du aus der letzten Stunde mitgenommen?','text'],['Erkläre in einem Satz, worum es letzte Stunde ging.','text'],['Was war letzte Stunde noch schwierig?','text'],['Die letzte Stunde in einem Wort:','wort'],['Wie sicher fühlst du dich beim Thema der letzten Stunde?','skala'],['Konntest du die Hausaufgaben gut lösen?','ab','Ja, gut','Eher nicht']]],
+ ['🆕','Neues Thema',[['Was fällt dir zum neuen Thema ein?','wort'],['Was weißt du schon über unser neues Thema?','text'],['Welche Frage hast du zum neuen Thema?','text'],['Wie viel weißt du schon darüber?','skala'],['Klingt das Thema eher …','ab','spannend','langweilig']]],
+ ['😊',"Wie geht's?",[["Wie geht's dir heute?",'stimmung'],['Wie war dein Morgen?','stimmung'],['Wie wach bist du gerade?','skala'],['Dein Wochenende in einem Wort:','wort'],['Was hast du heute noch vor?','text']]],
+ ['👋','Kennenlernen',[['Welche Superkraft hättest du gern, und wofür würdest du sie nutzen?','text'],['Welche zwei Dinge nimmst du mit auf eine einsame Insel?','text'],['Wenn du ein Tier wärst: Welches wärst du?','wort'],['Wenn du eine Farbe wärst: Welche wärst du?','wort'],['Was kannst du richtig gut, was hier kaum jemand weiß?','text'],['Dein Lieblingsessen?','wort']]],
+ ['🤔','Was wäre, wenn …',[['Was wäre, wenn es keine Autos mehr gäbe?','text'],['Was wäre, wenn du einen Tag lang Lehrer wärst?','text'],['Was würdest du mit einer Million Euro machen?','text'],['Was wäre, wenn die Schule erst um 10 Uhr beginnt?','text'],['Lieber fliegen können oder unsichtbar sein?','ab','fliegen','unsichtbar']]],
+ ['⚖️','Entweder-oder',[['Sommer oder Winter?','ab','Sommer','Winter'],['Pizza oder Döner?','ab','Pizza','Döner'],['Fahrrad oder Bus?','ab','Fahrrad','Bus'],['Buch oder Film?','ab','Buch','Film'],['Hund oder Katze?','ab','Hund','Katze'],['Berge oder Meer?','ab','Berge','Meer'],['Früh aufstehen oder lange aufbleiben?','ab','früh aufstehen','lange aufbleiben']]],
+ ['💭','Nachdenken',[['Was macht eine gute Klasse aus?','text'],['Wofür bist du heute dankbar?','text'],['Wie wichtig ist dir Umweltschutz?','skala'],['Hausaufgaben sind …','ab','sinnvoll','unnötig'],['Was möchtest du dieses Jahr unbedingt lernen?','text']]]];
 /* ---------- 🚪 Exit-Ticket: Bildwelten (global) ---------- */
 const XLV=['Noch am Anfang','Auf dem Weg','Fast geschafft','Geschafft'];
 const XW={rakete:['🚀','Rakete','Je sicherer, desto höher fliegt die Rakete'],baum:['🌱','Baum','Vom Keimling zum Baum mit Früchten'],berg:['⛰️','Berg','Je sicherer, desto näher am Gipfel'],ziel:['🎯','Zielscheibe','Je sicherer, desto näher an der Mitte']};
@@ -785,7 +963,7 @@ function host(){
     if(/welt/.test(t))return sv('<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-6 6-6 28 0 34M24 7c6 6 6 28 0 34M10 15h28M10 33h28"/>');
     if(/europa|topo|geo/.test(t))return sv('<path d="M3 38l12-18 7 9 7-12 16 21z"/><path d="M12 25l3-5 3 4M26 22l3-5 3 4"/>');
     return sv('<circle cx="24" cy="24" r="6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="12"/>')}
-  function setup(msg){scene(true,true);H.chat={};H.hands=new Set();H.unr=0;H.inOpen=false;setTimeout(inbox);if(H.sav){Object.assign(H,H.sav);H.sav=null}H.blitzW=false;if(H.area==='bs')return bsSetup(msg);if(H.area==='ea')return eaSetup(msg);
+  function setup(msg){scene(true,true);H.chat={};H.hands=new Set();H.unr=0;H.inOpen=false;setTimeout(inbox);if(H.sav){Object.assign(H,H.sav);H.sav=null}H.blitzW=false;if(H.area==='bs')return bsSetup(msg);if(H.area==='ea')return eaSetup(msg);if(H.area==='vid')return vidEdit(TABS);
     const L=H.list||[];const sel=L.find(x=>x.id===H.qid);const sub=sel&&sel.fach?sel.fach.split('·')[0].trim()+' Quiz':'Live-Quiz';
     const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';
     app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">${esc(sub)}</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
@@ -948,7 +1126,7 @@ function host(){
     if(m.rid!==H.rid){if(!H.rk||m.k!==H.rk)return;H.rid=m.rid;H.rk=rid().slice(0,6);document.getElementById('rco')?.remove();H.inOpen=false;toast('📱 Fernbedienung verbunden');if(H.ph==='bs')bsHost();inbox()}
     const a=m.a;
     if(a==='bs'&&H.ph==='bs'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['bsok','bsno','bsall','bsmv','bsdel','bsph'])if(k in m.d)d[k]=String(m.d[k]);bsAct(d)}
-    else if(a==='ea'&&H.ph==='ea'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['eaok','eano','eaall'])if(k in m.d)d[k]=String(m.d[k]);eaAct(d)}
+    else if(a==='ea'&&H.ph==='ea'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['eaok','eano','eaall','eafbshow','eafblock','eafbnext','eaklock','eaenshow','eaenlock','eaenrand'])if(k in m.d)d[k]=String(m.d[k]);eaAct(d)}
     else if(a==='rep'&&typeof m.to==='string'&&typeof m.x==='string'&&H.players[m.to]){const x=m.x.trim().slice(0,200);if(x){(H.chat[m.to]=H.chat[m.to]||[]).push([1,x]);H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,x});inbox()}}
     else if(a==='down'&&typeof m.to==='string'){H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,v:0});inbox()}
     else if(a==='ask'){H.askOn=!H.askOn;inbox()}
@@ -980,9 +1158,9 @@ function host(){
     d.innerHTML=`<div class="hdr"><h3 class="sp">💬 Meldungen & Fragen</h3>${H.ph!=='bs'?`<button type="button" class="ghost sm" data-askoff aria-pressed="${H.askOn}">${H.askOn?'An':'Aus'}</button>`:''}<button type="button" class="ghost sm" data-inx>✕</button></div><p class="dim small" style="margin:0">Nur du siehst das hier. Antworten gehen nur an den jeweiligen Schüler.${!H.askOn&&H.ph!=='bs'?' <b>Fragen sind gerade ausgeschaltet.</b>':''}</p>`+
       (ids.map(id=>{const p=H.players[id],hd=H.hands.has(id);return`<div class="st${hd?' hd':''}"><div class="hdr">${av(p.av,30)}<span class="sp">${esc(p.n)}${hd?' ✋':''}</span>${hd?`<button type="button" class="ghost sm" data-down="${id}">Hand runter</button>`:''}</div>${(H.chat[id]||[]).slice(-8).map(([f,x])=>`<div class="m${f?' t':''}">${f?'Du: ':''}${esc(x)}</div>`).join('')}<form data-to="${id}"><input class="f" maxlength="200" placeholder="Antwort an ${esc(p.n)} …" autocomplete="off"><button class="btn sm">Senden</button></form></div>`}).join('')||'<p class="dim small">Noch keine Meldungen. Schüler tippen auf ihrem iPad unten links auf „✋ Frage“.</p>');
     if(keep&&keep[0]){const n=d.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
-  function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button></div>`}
-  const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer']};
-  const EAD={wolke:'Was fällt dir zum Thema ein?',ampel:'Wie gut hast du das heute verstanden?',q1:'Das habe ich heute gelernt:',q2:'Das ist mir noch unklar:',mq:'Wie sicher fühlst du dich beim Thema?',mo:'😀 sicher\n🙂 geht so\n😕 unsicher',r1:'Heute habe ich gelernt, dass …',r2:'Besonders interessant fand ich …',r3:'Noch nicht verstanden habe ich …',o1:'Was hast du heute gelernt?',o2:'Welche Frage hast du noch?',v1:'Was war heute noch schwierig?',wq:'',wo:'',ziel:''};
+  function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button><button type="button" class="ghost" data-area="vid" aria-pressed="${a==='vid'}">🎬 Video</button></div>`}
+  const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer'],fb:['🎯',FBN,'Präsentationen bewerten: Zielscheibe oder Profil'],karte:['🗂','Kartenabfrage','2–3 Zettel pro Kopf, am Beamer ordnen'],entry:['🎟','Entry-Ticket','Frage zum Stundenstart, verdeckt sammeln, aufdecken']};
+  const EAD={wolke:'Was fällt dir zum Thema ein?',ampel:'Wie gut hast du das heute verstanden?',q1:'Das habe ich heute gelernt:',q2:'Das ist mir noch unklar:',mq:'Wie sicher fühlst du dich beim Thema?',mo:'😀 sicher\n🙂 geht so\n😕 unsicher',r1:'Heute habe ich gelernt, dass …',r2:'Besonders interessant fand ich …',r3:'Noch nicht verstanden habe ich …',o1:'Was hast du heute gelernt?',o2:'Welche Frage hast du noch?',v1:'Was war heute noch schwierig?',fbt:'Gruppe 1',karte:'Was gehört alles zu unserem Thema?',kh:'',wq:'',wo:'',ziel:''};
   function eaSetup(msg){const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>',L=H.list||[],k=H.eak;
     const inp=(n,l,ml)=>`<label for="ea_${n}">${l}</label><input id="ea_${n}" data-eaf="${n}" maxlength="${ml||120}" value="${esc(H['ea_'+n]??EAD[n==='t'?k:n]??'')}" autocomplete="off">`;
     let cfg='';
@@ -995,34 +1173,81 @@ function host(){
       <div class="eain">${tp==='rueck'?inp('r1','📝 Satzanfang 1')+inp('r2','📝 Satzanfang 2')+inp('r3','📝 Satzanfang 3'):tp==='offen'?inp('o1','💬 Frage 1')+inp('o2','💬 Frage 2'):tp==='verst'?inp('v1','✏️ Zusatzfrage (Freitext, leer lassen = keine)'):inp('wq','🧠 Wissensfrage')+`<label for="ea_wo">Antworten: erste Zeile = richtig (wird gemischt), höchstens 4</label><textarea id="ea_wo" data-eaf="wo" rows="4" placeholder="Richtige Antwort&#10;Falsche Antwort&#10;Falsche Antwort">${esc(H.ea_wo??'')}</textarea>`}</div>
       <div class="st-sep big"><span>Bild an der Tafel</span></div><div class="eak xk">${Object.entries(XW).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eawelt="${x}" aria-pressed="${wl===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
       <p class="small" style="text-align:center;margin:0;font-weight:700">Am Ende schätzt sich jeder ein (${XLV.join(' · ')}). Am Beamer erscheint jeder als Figur, ohne Namen. Die Antworten mit Namen siehst du, wenn du eine Figur antippst, oder auf der 📱 Fernbedienung.</p>`}
+    if(k==='entry'){const th=H.enTh??0;cfg=`<div class="st-sep big"><span>Frage wählen</span></div>${enPicker(false)}
+      <div class="st-sep big"><span>Denkzeit</span></div><div class="opts">${[[0,'aus'],[20,'20 s'],[30,'30 s'],[60,'1 Min']].map(([v,l])=>`<button type="button" class="ghost" data-eaenth="${v}" aria-pressed="${th===v}">⏳ ${l}</button>`).join('')}</div>
+      <div class="opts"><button type="button" class="ghost" data-eaenh aria-pressed="${H.enHide!==false}">🙈 Antworten verdeckt sammeln, du deckst auf</button></div>
+      <p class="small" style="text-align:center;margin:0;font-weight:700">Die Klasse antwortet per QR-Code, ohne Namen. Am Beamer zählen erst nur die eingelösten Tickets, dann deckst du auf: Texte als bunte Tickets, ein Wort als Wortwolke, A/B als Balken, Skala als Punkte mit Durchschnitt, Stimmung als Emoji-Balken. Mit „▶ Nächste Frage“ oder „🎲 Zufallsfrage“ geht es direkt weiter.</p>`}
+    if(k==='karte'){const n=H.ea_kn||3;cfg=`<div class="eain">${inp('t','🗂 Frage oder Thema',120)}</div>
+      <div class="st-sep big"><span>Karten pro Schüler</span></div><div class="opts">${[1,2,3,4,5].map(x=>`<button type="button" class="ghost" data-eakn="${x}" aria-pressed="${n===x}">${x}</button>`).join('')}</div>
+      <div class="eain"><label for="ea_kh">🏷 Überschriften schon vorbereiten (eine pro Zeile, freiwillig, geht auch später am Beamer)</label><textarea id="ea_kh" data-eaf="kh" rows="3" placeholder="Was die Pflanze braucht&#10;Was entsteht&#10;Wo es passiert">${esc(H.ea_kh??'')}</textarea></div>
+      <p class="small" style="text-align:center;margin:0;font-weight:700">Jeder schickt bis zu ${n} Notizzettel, ohne Namen. Am Beamer legst du Überschriften an und ziehst die Zettel mit dem Finger oder der Maus darunter. Doppelte kannst du übereinander sortieren oder mit ✕ wegnehmen. „📋 Text kopieren“ gibt das Ergebnis als Liste.</p>`}
+    if(k==='fb'){const f=H.ea_fbf||'ziel',S=fbS(),sel=S.sel[f],pool=[...FBPOOL[f],...S.own[f]];
+      cfg=`<div class="st-sep big"><span>Form</span></div><div class="eak xk" style="grid-template-columns:1fr 1fr">${Object.entries(FBF).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eafbf="${x}" aria-pressed="${f===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
+      <div class="eain">${inp('fbt','🎤 Wer präsentiert? (steht groß am Beamer, z. B. „Gruppe 1“ oder ein Thema)',60)}</div>
+      <div class="st-sep big"><span>${f==='ziel'?'Kriterien':'Gegensatzpaare'} antippen (${sel.length} gewählt, ${f==='ziel'?'2 bis 8':'2 bis 10'})</span></div>
+      <div class="fbpool">${pool.map(x=>{const own=S.own[f].includes(x);return `<button type="button" class="ghost" data-eafbc="${esc(x)}" aria-pressed="${sel.includes(x)}">${esc(x)}${own?`<span class="x" data-eafbdel="${esc(x)}" title="Löschen">✕</span>`:''}</button>`}).join('')}</div>
+      <div class="fbadd"><input id="fbnew" maxlength="60" placeholder="${f==='ziel'?'Eigenes Kriterium, z. B. „Quellen angegeben“':'Eigenes Paar, z. B. „langweilig – spannend“'}" autocomplete="off"><button type="button" class="btn" data-eafbadd>＋ Dazu</button></div>
+      <div class="opts"><button type="button" class="ghost" data-eafbh aria-pressed="${H.ea_fbH!==false}">🙈 Ergebnis erst verdeckt, du deckst es auf</button></div>
+      <p class="small" style="text-align:center;margin:0;font-weight:700">${f==='ziel'?'Jeder vergibt pro Kriterium 1 bis 5 Punkte. Am Beamer landet jede Bewertung als Punkt auf der Zielscheibe: gute Werte in der Mitte. Dazu der Durchschnitt pro Kriterium.':'Jeder setzt pro Paar einen Punkt zwischen −3 und +3. Am Beamer siehst du die Verteilung und den Durchschnitt als Linie.'} Anonym, ohne Namen. Danach mit „▶ Nächste Präsentation“ gleich die nächste Gruppe bewerten.</p>`}
     app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">Einstieg & Abschluss</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
     <div class="center" style="place-items:start center"><div class="card setup neon">
     <p class="small" style="margin:0;text-align:center;font-weight:700">Kurze Methoden für den Stundenbeginn oder das Stundenende. Die Klasse macht am iPad mit.</p>
-    ${TABS()}<div class="eak">${Object.entries(EAK).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eak="${x}" aria-pressed="${k===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
+    ${TABS()}<div class="eak m5">${Object.entries(EAK).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eak="${x}" aria-pressed="${k===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
     ${cfg}<p class="err">${msg?esc(msg):''}</p>
     ${k?`<div class="st-go">${bolt}<button type="button" class="btn st-open" data-eago ${k==='blitz'&&!H.qid?'disabled':''}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>${esc(EAK[k][1])} starten</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div>`:''}</div></div>`;
-    app.querySelectorAll('[data-eaf]').forEach(i=>i.addEventListener('input',()=>H['ea_'+i.dataset.eaf]=i.value))}
+    app.querySelectorAll('[data-eaf]').forEach(i=>i.addEventListener('input',()=>H['ea_'+i.dataset.eaf]=i.value));
+    ['enx','ena','enb'].forEach(id=>{const e=document.getElementById(id);e&&e.addEventListener('input',enGrab)});
+    const fn=document.getElementById('fbnew');if(fn)fn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fbAdd()}})}
+  function fbS(){if(!H.fbS){let o=null;try{o=JSON.parse(localStorage.getItem('gq-fb')||'null')}catch(e){}H.fbS={sel:{ziel:(o&&o.sel&&o.sel.ziel)||FBDEF.ziel.slice(),prof:(o&&o.sel&&o.sel.prof)||FBDEF.prof.slice()},own:{ziel:(o&&o.own&&o.own.ziel)||[],prof:(o&&o.own&&o.own.prof)||[]}}}return H.fbS}
+  function fbSave(){try{localStorage.setItem('gq-fb',JSON.stringify(H.fbS))}catch(e){}}
+  function fbAdd(){const f=H.ea_fbf||'ziel',S=fbS(),i=document.getElementById('fbnew');let x=(i&&i.value||'').replace(/\s+/g,' ').trim().slice(0,60);if(!x)return i&&i.focus();
+    if(f==='prof'){const pr=fbPair(x);if(!pr)return setup('Bitte als Paar mit Strich eingeben, z. B. „leise – laut“');x=pr[0]+' – '+pr[1]}
+    if(![...FBPOOL[f],...S.own[f]].includes(x))S.own[f].push(x);const mx=f==='ziel'?8:10;if(!S.sel[f].includes(x)&&S.sel[f].length<mx)S.sel[f].push(x);fbSave();setup();setTimeout(()=>{const n=document.getElementById('fbnew');n&&n.focus()},30)}
+  function fbClick(d){const f=H.ea_fbf||'ziel',S=fbS(),mx=f==='ziel'?8:10;
+    if('eafbf' in d){H.ea_fbf=d.eafbf}
+    else if('eafbdel' in d){const x=d.eafbdel;S.own[f]=S.own[f].filter(y=>y!==x);S.sel[f]=S.sel[f].filter(y=>y!==x);fbSave()}
+    else if('eafbc' in d){const x=d.eafbc,L=S.sel[f];if(L.includes(x))S.sel[f]=L.filter(y=>y!==x);else{if(L.length>=mx)return setup(`Höchstens ${mx} auf einmal`);L.push(x)}fbSave()}
+    else if('eafbadd' in d)return fbAdd();
+    else if('eafbh' in d)H.ea_fbH=H.ea_fbH===false;
+    else return false;setup();return true}
   function eaGo(){if(!H.eak)return;
+    if(H.eak==='entry'){enGrab();if(!enCur())return setup('Bitte eine Frage wählen oder eine eigene eintippen.')}
+    if(H.eak==='fb'){const f=H.ea_fbf||'ziel',n=fbS().sel[f].length;if(n<2)return setup('Bitte mindestens 2 '+(f==='ziel'?'Kriterien':'Gegensatzpaare')+' antippen.')}
     if(H.eak==='blitz'){if(!H.qid)return;H.sav={jkOn:H.jkOn,betOn:H.betOn,x3On:H.x3On,atkOn:H.atkOn,goalOn:H.goalOn,wheelOn:H.wheelOn,bountyOn:H.bountyOn,bossOn:H.bossOn,cnt:H.cnt,mix:H.mix,pf:H.pf,mode:H.mode};
       Object.assign(H,{jkOn:false,betOn:false,x3On:false,atkOn:false,goalOn:false,wheelOn:false,bountyOn:false,bossOn:false,cnt:5,mix:true,pf:'',mode:0});H.blitzW=true;open();return}
     open()}
   function eaInit(){const k=H.eak,g=n=>(H['ea_'+n]??EAD[n]??'').trim();
     const tpl=H.ea_tpl||'rueck',xl=tpl==='rueck'?['r1','r2','r3']:tpl==='offen'?['o1','o2']:tpl==='verst'?['v1']:[];
-    H.ea={k,tpl,welt:H.ea_welt||'rakete',ziel:g('ziel'),own:!!H.ea_own,labels:xl.map(g).filter(Boolean),wq:tpl==='wissen'?g('wq'):'',wo:tpl==='wissen'?g('wo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4):[],ord:[],view:'bild',sel:null,names:false,t:(H.ea_t??EAD[k]??'').trim()||EAD[k]||'',fr:H.eaFr,q1:g('q1')||EAD.q1,q2:g('q2')||EAD.q2,mq:g('mq'),mo:g('mo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4),pend:[],words:[],ans:{},v:{},kk:0,show:false}}
+    H.ea={k,tpl,welt:H.ea_welt||'rakete',ziel:g('ziel'),own:!!H.ea_own,labels:xl.map(g).filter(Boolean),wq:tpl==='wissen'?g('wq'):'',wo:tpl==='wissen'?g('wo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4):[],ord:[],view:'bild',sel:null,names:false,t:(H.ea_t??EAD[k]??'').trim()||EAD[k]||'',fr:H.eaFr,q1:g('q1')||EAD.q1,q2:g('q2')||EAD.q2,mq:g('mq'),mo:g('mo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4),pend:[],words:[],ans:{},v:{},kk:0,show:false};
+    if(k==='entry'){const q=enCur()||{x:ENQ[0][2][0][0],t:'text',a:'',b:'',cat:'🔙 Rückblick'};H.ea.t=q.x;H.ea.en={q,r:1,ans:{},ord:[],lock:false,hide:H.enHide!==false,revT:0,th:0,thk:0,pick:false,hist:[]};if(H.enTh)setTimeout(()=>{if(H.ph==='ea'&&H.ea.en){enThink();bcast()}},50)}
+    if(k==='karte')H.ea.kq={max:H.ea_kn||3,cards:[],cols:(H.ea_kh||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8),lock:false};
+    if(k==='fb'){const f=H.ea_fbf||'ziel',sel=fbS().sel[f];H.ea.t=g('fbt')||'Gruppe 1';H.ea.fb={form:f,crit:f==='ziel'?sel.slice(0,8):sel.map(fbPair).filter(Boolean).slice(0,10),hide0:H.ea_fbH!==false,hide:H.ea_fbH!==false,r:1,lock:false,votes:{},hist:[],revT:0}}}
   const eaNorm=w=>w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   function eaCloud(){const m={};H.ea.words.forEach(x=>{const n=eaNorm(x.w);if(!n)return;if(!m[n])m[n]=[x.w,0];m[n][1]++});return Object.values(m).sort((a,b)=>b[1]-a[1])}
   function eaPub(s){const E=H.ea;s.i=E.k;const o={k:E.k,t:E.t};
     if(E.k==='wolke'){o.np={};o.na={};E.pend.forEach(x=>o.np[x.id]=(o.np[x.id]||0)+1);E.words.forEach(x=>o.na[x.id]=(o.na[x.id]||0)+1)}
     if(E.k==='exit'){Object.assign(o,{tpl:E.tpl,welt:E.welt,ziel:E.ziel,own:E.own,labels:E.labels,wq:E.wq,wo:E.wo,done:Object.keys(E.ans)})}
-    if(E.k==='ampel')o.v=E.v;s.ea=o}
+    if(E.k==='ampel')o.v=E.v;
+    if(E.k==='entry'){const N=E.en;Object.assign(o,{q:N.q,r:N.r,lock:N.lock,thk:N.thk,th:Math.max(0,Math.ceil((N.th-Date.now())/1000)),done:Object.keys(N.ans)})}
+    if(E.k==='karte'){const K=E.kq,km={};K.cards.forEach(c=>(km[c.id]=km[c.id]||[]).push([c.kk,c.x]));Object.assign(o,{max:K.max,lock:K.lock,km})}
+    if(E.k==='fb'){const F=E.fb;Object.assign(o,{form:F.form,crit:F.crit,r:F.r,lock:F.lock,done:Object.keys(F.votes)})}s.ea=o}
   function eaPriv(){const E=H.ea,n=id=>(H.players[id]||{}).n||'?',o={k:E.k,t:E.t};
     if(E.k==='wolke')o.pend=E.pend.map(x=>[x.kk,x.n,x.w]);
     if(E.k==='exit'){o.labels=E.labels;o.wq=E.wq;o.list=E.ord.filter(id=>E.ans[id]).map(id=>{const a=E.ans[id];return [n(id),a.st,a.g||'',a.a,E.wq?[E.wo[a.mc]??'–',a.mc===0?1:0]:null]})}
-    if(E.k==='ampel')o.list=Object.entries(E.v).map(([id,v])=>[n(id),v]);return o}
+    if(E.k==='ampel')o.list=Object.entries(E.v).map(([id,v])=>[n(id),v]);
+    if(E.k==='entry'){const N=E.en;Object.assign(o,{q:N.q,n:Object.keys(N.ans).length,hide:N.hide,lock:N.lock})}
+    if(E.k==='karte'){const K=E.kq;Object.assign(o,{n:K.cards.length,np:new Set(K.cards.map(c=>c.id)).size,lock:K.lock,cols:K.cols.map((c,i)=>[c,K.cards.filter(x=>x.col===i).length]),pool:K.cards.filter(x=>x.col==null).length})}
+    if(E.k==='fb'){const F=E.fb,st=fbStat(F);Object.assign(o,{form:F.form,crit:F.crit,n:st.n,avg:st.avg,hide:F.hide,lock:F.lock})}return o}
   function eaMsg(m){const E=H.ea,p=H.players[m.id];if(!E||!p)return;
     if(E.k==='wolke'&&typeof m.w==='string'){const w=m.w.replace(/\s+/g,' ').trim().slice(0,30);if(!w)return;const mine=E.pend.filter(x=>x.id===m.id).length+E.words.filter(x=>x.id===m.id).length;if(mine>=3)return;const it={kk:++E.kk,id:m.id,n:p.n,w};if(E.fr)E.pend.push(it);else E.words.push(it);SFX('pop')}
     else if(E.k==='exit'){if(!Number.isInteger(m.st)||m.st<0||m.st>3)return;const a=(Array.isArray(m.a)?m.a:[]).slice(0,E.labels.length).map(x=>String(x||'').slice(0,300).trim()),mc=Number.isInteger(m.mc)&&m.mc>=0&&m.mc<E.wo.length?m.mc:-1,g=E.own?String(m.g||'').slice(0,140).trim():'';if(!(m.id in E.ans)){SFX('whoosh');E.ord.push(m.id)}E.ans[m.id]={a,mc,st:m.st,g};E.last=m.id;E.lastT=Date.now()}
     else if(E.k==='ampel'&&[0,1,2].includes(m.v)){E.v[m.id]=m.v;SFX('tap')}
+    else if(E.k==='entry'){const N=E.en,t=N.q.t;if(m.r!==N.r||N.lock||Date.now()<N.th)return;let v=m.v;
+      if(t==='text'||t==='wort'){if(typeof v!=='string')return;v=v.replace(/\s+/g,' ').trim().slice(0,t==='wort'?30:200);if(t==='wort')v=v.split(' ')[0];if(!v)return}
+      else{const mx={ab:1,skala:10,stimmung:4}[t];if(!Number.isInteger(v)||v<0||v>mx)return}
+      if(!(m.id in N.ans)){N.ord.push(m.id);SFX('pop')}N.ans[m.id]=v}
+    else if(E.k==='karte'){const K=E.kq;if(Number.isInteger(m.del)){K.cards=K.cards.filter(c=>!(c.kk===m.del&&c.id===m.id))}else{if(K.lock||typeof m.x!=='string')return;const x=m.x.replace(/\s+/g,' ').trim().slice(0,140);if(!x||K.cards.filter(c=>c.id===m.id).length>=K.max)return;K.cards.push({kk:++E.kk,id:m.id,x,col:null});SFX('pop')}if(H.kDrag){H.kPend=1;bcast();return}}
+    else if(E.k==='fb'){const F=E.fb,lo=F.form==='ziel'?1:-3,hi=F.form==='ziel'?5:3;if(m.r!==F.r||F.lock||!Array.isArray(m.v)||m.v.length!==F.crit.length||!m.v.every(x=>Number.isInteger(x)&&x>=lo&&x<=hi))return;if(!(m.id in F.votes))SFX('pop');F.votes[m.id]=m.v.slice()}
     else return;eaHost();bcast()}
   function eaAct(d){const E=H.ea;if(!E)return false;const k=+(d.eaok||d.eano||0);
     if('eaok' in d){const j=E.pend.findIndex(x=>x.kk===k);if(j>=0){E.words.push(E.pend[j]);E.pend.splice(j,1);SFX('right')}}
@@ -1030,6 +1255,22 @@ function host(){
     else if('eaall' in d){E.words.push(...E.pend);E.pend=[];SFX('right')}
     else if('eadel' in d){const n=d.eadel;E.words=E.words.filter(x=>eaNorm(x.w)!==n)}
     else if('eashow' in d)E.show=!E.show;
+    else if('eaenshow' in d){const N=E.en;if(!N)return false;N.hide=!N.hide;if(!N.hide){N.revT=Date.now();SFX('reveal')}}
+    else if('eaenlock' in d){const N=E.en;if(!N)return false;N.lock=!N.lock;SFX('tap')}
+    else if('eaenth2' in d){if(!E.en)return false;if(!H.enTh)H.enTh=30;enThink()}
+    else if('eaenpick' in d){if(!E.en)return false;E.en.pick=true}else if('eaenpx' in d){E.en.pick=false}
+    else if('eaenc' in d&&E.en){H.enCat=+d.eaenc}else if('eaent' in d&&E.en){enGrab();H.enOT=d.eaent}
+    else if(('eaenrand' in d||'eaenr' in d)&&E.en){const N=E.en,cat=H.enCat??0;if(N.ord.length)N.hist.push({q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])});enRand(cat);enNew(enCur())}
+    else if('eaenq' in d&&E.en){const N=E.en;if(N.ord.length)N.hist.push({q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])});H.enSel=d.eaenq.split(':').map(Number);H.enCat=H.enSel[0];enNew(enCur())}
+    else if('eaenown' in d&&E.en){enGrab();const N=E.en;H.enSel='own';const q=enCur();if(!q){toast('Bitte erst eine Frage eintippen');return true}if(N.ord.length)N.hist.push({q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])});H.enOX='';enNew(q)}
+    else if('eaklock' in d){if(!E.kq)return false;E.kq.lock=!E.kq.lock;SFX('tap')}
+    else if('eakadd' in d){const K=E.kq;if(!K||K.cols.length>=8)return true;K.cols.push('');H.kFocus=K.cols.length-1}
+    else if('eakcdel' in d){const K=E.kq,i=+d.eakcdel;K.cols.splice(i,1);K.cards.forEach(c=>{if(c.col===i)c.col=null;else if(c.col>i)c.col--})}
+    else if('eakdel' in d){const K=E.kq;K.cards=K.cards.filter(c=>c.kk!==+d.eakdel);eaHost();bcast();return true}
+    else if('eakpool' in d){const K=E.kq;K.cards.forEach(c=>c.col=null)}
+    else if('eafbshow' in d){const F=E.fb;if(!F)return false;F.hide=!F.hide;if(!F.hide){F.revT=Date.now();SFX('reveal')}}
+    else if('eafblock' in d){const F=E.fb;if(!F)return false;F.lock=!F.lock;SFX('tap')}
+    else if('eafbnext' in d){const F=E.fb;if(!F)return false;const st=fbStat(F);if(st.n)F.hist.push({t:E.t,n:st.n,avg:st.avg});const i=document.getElementById('fbnt');E.t=(i&&i.value.trim().slice(0,60))||fbNextName(E.t);F.r++;F.votes={};F.lock=false;F.nx=undefined;F.hide=F.hide0;F.revT=0;SFX('whoosh')}
     else if('eafig' in d){E.sel=d.eafig;E.lastT=0}else if('eaclose' in d)E.sel=null;else if('eanav' in d){const L=E.ord.filter(id=>E.ans[id]);const i=L.indexOf(E.sel);E.sel=L[(i+ +d.eanav+L.length)%L.length]}else if('eaview' in d){E.view=E.view==='ausw'?'bild':'ausw';E.lastT=0}else if('eanames' in d)E.names=!E.names;
     else if('eacopy' in d){const t=eaText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('📋 Kopiert!'),()=>{const w=document.createElement('textarea');w.value=t;w.className='bscopy';document.body.appendChild(w);w.select();toast('Text markiert: Cmd+C drücken')});return true}
     else if('eaend' in d){clearInterval(H.beat);H.ph='setup';try{H.c.end(true)}catch(e){}H.players={};setup();return true}
@@ -1037,6 +1278,11 @@ function host(){
   function eaText(){const E=H.ea,n=id=>(H.players[id]||{}).n||'?';
     if(E.k==='wolke')return `Wortwolke: ${E.t}\n\n`+eaCloud().map(([w,c])=>`- ${w}${c>1?' ('+c+'×)':''}`).join('\n');
     if(E.k==='exit')return `Exit-Ticket${E.ziel?'\nZiel: '+E.ziel:''}\n\n`+E.ord.filter(id=>E.ans[id]).map(id=>{const a=E.ans[id];return `${n(id)} (${XLV[a.st]})${a.g?'\n  Eigenes Ziel: '+a.g:''}${E.labels.map((l,i)=>`\n  ${l} ${a.a[i]||'–'}`).join('')}${E.wq?`\n  ${E.wq} ${E.wo[a.mc]??'–'} ${a.mc===0?'✓':'✗'}`:''}`}).join('\n\n');
+    if(E.k==='entry'){const N=E.en,fm=(q,a)=>{const n=a.length;if(q.t==='text'||q.t==='wort')return a.map(x=>'  - '+x).join('\n');if(q.t==='ab')return `  ${q.a}: ${a.filter(x=>x===0).length}\n  ${q.b}: ${a.filter(x=>x===1).length}`;if(q.t==='skala')return `  Ø ${(a.reduce((s,x)=>s+x,0)/Math.max(1,n)).toFixed(1).replace('.',',')} (0–10)`;return ENMO.map((e,v)=>`  ${e} ${a.filter(x=>x===v).length}`).join('\n')};
+      return 'Entry-Ticket\n\n'+[...N.hist,{q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])}].filter(h=>h.n).map(h=>`${h.q.x} (${h.n} Antworten)\n${fm(h.q,h.a)}`).join('\n\n')||'Noch keine Antworten.'}
+    if(E.k==='karte'){const K=E.kq,L=c=>`  - ${c.x}`;return `Kartenabfrage: ${E.t}\n\n`+K.cols.map((h,i)=>`${h||'Überschrift '+(i+1)}\n`+(K.cards.filter(c=>c.col===i).map(L).join('\n')||'  –')).join('\n\n')+(K.cards.some(c=>c.col==null)?`\n\nNoch nicht zugeordnet\n`+K.cards.filter(c=>c.col==null).map(L).join('\n'):'')}
+    if(E.k==='fb'){const F=E.fb,st=fbStat(F),all=[...F.hist,...(st.n?[{t:E.t,n:st.n,avg:st.avg}]:[])],cl=c=>F.form==='ziel'?c:c[0]+' – '+c[1],fm=a=>a==null?'–':(F.form==='prof'&&a>0?'+':'')+a.toFixed(1).replace('.',',');
+      return `${FBN} (${FBF[F.form][1]}${F.form==='ziel'?', 1 bis 5':', −3 bis +3'})\n\n`+(all.map(h=>`${h.t} (${h.n} Bewertungen)\n`+F.crit.map((c,i)=>`  ${cl(c)}: Ø ${fm(h.avg[i])}`).join('\n')).join('\n\n')||'Noch keine Bewertungen.')}
     const C=['🟢','🟡','🔴'];return `Verstanden-Ampel: ${E.t}\n\n`+[0,1,2].map(v=>`${C[v]} ${Object.entries(E.v).filter(([,x])=>x===v).map(([id])=>n(id)).join(', ')||'–'}`).join('\n')}
   function eaHost(){if(H.ph!=='ea')return;scene(true);const E=H.ea,np=Object.keys(H.players).length,url=site+'#'+H.pin,qr=qrcode(0,'M');qr.addData(url);qr.make();const n=id=>(H.players[id]||{}).n||'?';
     let main='',side='';
@@ -1048,8 +1294,101 @@ function host(){
       main=`<p class="eabig" style="font-size:clamp(26px,3vw,40px)">${vs.length} / ${np} abgestimmt</p><div class="eabars">${C.map(([l,c],v)=>{const k=vs.filter(x=>x===v).length;return `<div class="eabar"><span>${l}</span><div class="tr"><i style="width:${Math.round(k/N*100)}%;background:${c}"></i></div><span>${k}</span></div>`}).join('')}</div>
       <div style="text-align:center">${priv}</div>${E.show&&!H.rid?`<div class="ealist">${C.map(([l],v)=>`<div class="card">${l}: ${Object.entries(E.v).filter(([,x])=>x===v).map(([id])=>esc(n(id))).join(', ')||'–'}</div>`).join('')}</div>`:''}`}
     if(E.k==='exit')return xHost(np,qr);
+    if(E.k==='fb')return fbHost(np,qr);
+    if(E.k==='karte')return kHost(np,qr);
+    if(E.k==='entry'){const ae=document.activeElement,fid=ae&&['enx','ena','enb'].includes(ae.id)?ae.id:null;enHost(np,qr);if(fid){const e=document.getElementById(fid);e&&e.focus()}return}
     app.innerHTML=`<div class="top"><span class="chip">${EAK[E.k][0]} ${EAK[E.k][1]}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="chip"><b>${np}</b> dabei</span><span class="sp"></span><button type="button" class="ghost" data-eacopy>📋 Text kopieren</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
     <div class="bsg"><div class="bsmain"><h1 class="bstopic">${esc(E.k==='exit'?'🚪 Exit-Ticket':E.t)}</h1>${main}</div><aside class="bsside"><div class="card bsqr"><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div><div class="dim small">PIN</div><div class="pin" style="font-size:40px">${H.pin}</div></div></div>${side}</aside></div>`}
+  const KC=['#29d3ff','#3fd28a','#ff3ea5','#ffb020','#b57bff','#ff6b3d','#7cf0e0','#ffe14d'];
+  function kHost(np,qr){if(H.kDrag){H.kPend=1;return}const E=H.ea,K=E.kq,ae=document.activeElement,foc=ae&&ae.dataset&&'khi' in ae.dataset?[+ae.dataset.khi,ae.selectionStart,ae.selectionEnd]:null,
+      card=c=>`<div class="kz" data-kk="${c.kk}">${esc(c.x)}<button type="button" class="kx" data-eakdel="${c.kk}" aria-label="Karte entfernen">✕</button></div>`,pool=K.cards.filter(c=>c.col==null),dev=new Set(K.cards.map(c=>c.id)).size;
+    app.innerHTML=`<div class="top"><span class="chip">🗂 Kartenabfrage</span><span class="chip">PIN <b>${H.pin}</b></span><span class="chip">📝 <b>${K.cards.length}</b> Karten · ${dev} / ${np} Geräte</span>${K.lock?'<span class="chip" style="color:#ffd34d">⏹ Einreichen beendet</span>':''}<span class="sp"></span><button type="button" class="ghost" data-eakadd>＋ Überschrift</button><button type="button" class="ghost" data-eaklock>${K.lock?'🔓 Einreichen öffnen':'⏹ Einreichen beenden'}</button>${K.cols.length&&K.cards.some(c=>c.col!=null)?'<button type="button" class="ghost" data-eakpool>↩ Alle zurück</button>':''}<button type="button" class="ghost" data-eacopy>📋 Text kopieren</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
+    <div class="kw"><div class="khead"><h1>${esc(E.t)}</h1><div class="kqr"><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div><div class="dim small">PIN</div><b>${H.pin}</b></div></div></div><div class="kpool" data-kcol="pool">${pool.length?'<div class="kl">Zettel nach unten ziehen ↓</div>':''}${pool.map(card).join('')||`<p class="dim" style="font-size:20px;font-weight:800;margin:auto">${K.cards.length?'Alle Zettel sind sortiert 🎉':'Noch keine Zettel … QR-Code scannen, bis zu '+K.max+' Karten schicken.'}</p>`}</div>
+    <div class="kcols">${K.cols.map((h,i)=>`<div class="kcol" data-kcol="${i}" style="--kc:${KC[i%8]}"><div class="khd"><i></i><input data-khi="${i}" value="${esc(h)}" maxlength="40" placeholder="Überschrift ${i+1}" autocomplete="off"><button type="button" class="ghost" data-eakcdel="${i}" title="Spalte löschen, Zettel gehen zurück nach oben">✕</button></div>${K.cards.filter(c=>c.col===i).map(card).join('')}</div>`).join('')||'<p class="dim" style="font-size:20px;font-weight:800;text-align:center;align-self:center">Tippe oben auf „＋ Überschrift“, um Spalten anzulegen. Dann die Zettel hineinziehen.</p>'}</div></div>`;
+    app.querySelectorAll('[data-khi]').forEach(i=>{i.addEventListener('input',()=>K.cols[+i.dataset.khi]=i.value);i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()})});
+    const f=H.kFocus!=null?[H.kFocus,0,0]:foc;H.kFocus=null;if(f){const i=app.querySelector(`[data-khi="${f[0]}"]`);if(i){i.focus();try{if(foc)i.setSelectionRange(f[1],f[2])}catch(e){}}}}
+  (function kDragInit(){let g=null,src=null,ov=null;
+    const tgt=(x,y)=>{const el=document.elementFromPoint(x,y);return el?[el.closest('[data-kcol]'),el.closest('.kz:not(.drag)')]:[null,null]};
+    document.addEventListener('pointerdown',e=>{if(!(H.ph==='ea'&&H.ea&&H.ea.k==='karte'))return;const c=e.target.closest('.kz[data-kk]');if(!c||e.target.closest('button'))return;e.preventDefault();
+      const r=c.getBoundingClientRect();src=c;H.kDrag=true;g=c.cloneNode(true);g.classList.add('ghost');g.style.width=r.width+'px';g.dx=e.clientX-r.left;g.dy=e.clientY-r.top;g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.appendChild(g);c.classList.add('drag');SFX('tap')});
+    document.addEventListener('pointermove',e=>{if(!g)return;g.style.left=(e.clientX-g.dx)+'px';g.style.top=(e.clientY-g.dy)+'px';const [col]=tgt(e.clientX,e.clientY);if(ov!==col){ov&&ov.classList.remove('over');ov=col;ov&&ov.classList.add('over')}});
+    const end=e=>{if(!g)return;const [col,bef]=tgt(e.clientX,e.clientY);g.remove();g=null;ov&&ov.classList.remove('over');ov=null;H.kDrag=false;
+      const K=H.ea&&H.ea.kq;if(K&&src){const kk=+src.dataset.kk,j=K.cards.findIndex(c=>c.kk===kk);if(j>=0&&col){const c=K.cards.splice(j,1)[0];c.col=col.dataset.kcol==='pool'?null:+col.dataset.kcol;
+        const b=bef&&+bef.dataset.kk!==kk?K.cards.findIndex(x=>x.kk===+bef.dataset.kk):-1;if(b>=0)K.cards.splice(b,0,c);else K.cards.push(c);SFX('pop')}}
+      src=null;H.kPend=0;eaHost()};
+    document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
+  function enCur(){const c=H.enCat??0,sel=H.enSel;if(sel==='own'){const t=H.enOT||'text',x=(H.enOX||'').trim();if(!x)return null;return {x,t,a:(H.enOA||'').trim()||'A',b:(H.enOB||'').trim()||'B',cat:'✍️ Eigene Frage'}}
+    const [ci,qi]=sel||[c,0],q=ENQ[ci][2][qi];return {x:q[0],t:q[1],a:q[2]||'',b:q[3]||'',cat:ENQ[ci][0]+' '+ENQ[ci][1]}}
+  function enRand(ci){const L=ENQ[ci][2],cur=H.enSel&&H.enSel!=='own'&&H.enSel[0]===ci?H.enSel[1]:-1;let i;do{i=Math.floor(Math.random()*L.length)}while(L.length>1&&i===cur);H.enSel=[ci,i]}
+  function enPicker(live){if(!H.enSel)H.enSel=[H.enCat??0,0];const c=H.enCat??0,sel=H.enSel,ot=H.enOT||'text';
+    return `<div class="encats">${ENQ.map(([i,l],j)=>`<button type="button" class="ghost" data-eaenc="${j}" aria-pressed="${c===j}">${i} ${esc(l)}</button>`).join('')}</div>
+    <div class="opts" style="justify-content:flex-start"><button type="button" class="btn" data-eaenr>🎲 Zufällig aus „${esc(ENQ[c][1])}“</button></div>
+    <div class="enql">${ENQ[c][2].map((q,i)=>`<button type="button" class="ghost" data-eaenq="${c}:${i}" aria-pressed="${!live&&Array.isArray(sel)&&sel[0]===c&&sel[1]===i}"><span class="ty">${ENT[q[1]][0]} ${ENT[q[1]][1]}</span>${esc(q[0])}${q[1]==='ab'?` <span class="dim small">(${esc(q[2])} / ${esc(q[3])})</span>`:''}</button>`).join('')}</div>
+    <div class="enown"><b>✍️ Eigene Frage</b><input id="enx" maxlength="140" value="${esc(H.enOX||'')}" placeholder="z. B. Was erwartest du von der Klassenfahrt?" autocomplete="off">
+    <div class="encats">${Object.entries(ENT).map(([k,[i,l]])=>`<button type="button" class="ghost" data-eaent="${k}" aria-pressed="${ot===k}">${i} ${l}</button>`).join('')}</div>
+    ${ot==='ab'?`<div style="display:flex;gap:8px"><input id="ena" maxlength="40" value="${esc(H.enOA||'')}" placeholder="Antwort A"><input id="enb" maxlength="40" value="${esc(H.enOB||'')}" placeholder="Antwort B"></div>`:''}
+    <button type="button" class="${live?'btn':'ghost'}" data-eaenown aria-pressed="${!live&&sel==='own'}" style="margin-top:6px">${live?'▶ Diese Frage stellen':'✓ Eigene Frage nehmen'}</button></div>`}
+  function enGrab(){const g=id=>{const e=document.getElementById(id);return e?e.value:null};const x=g('enx'),a=g('ena'),b=g('enb');if(x!=null)H.enOX=x;if(a!=null)H.enOA=a;if(b!=null)H.enOB=b}
+  function enNew(q){const E=H.ea,N=E.en;if(!q)return;N.q=q;N.r++;N.ans={};N.ord=[];N.lock=false;N.hide=H.enHide!==false;N.revT=0;N.th=0;N.pick=false;E.t=q.x;SFX('whoosh');if(H.enTh)enThink()}
+  function enThink(){const N=H.ea.en;N.th=Date.now()+(H.enTh||30)*1000;N.thk++;clearInterval(H.enTimer);H.enTimer=setInterval(()=>{if(H.ph!=='ea'||!H.ea.en||Date.now()>N.th+300){clearInterval(H.enTimer);if(H.ph==='ea'&&H.ea.en){SFX('reveal');eaHost();bcast()}return}eaHost()},250)}
+  function enHost(np,qr){const E=H.ea,N=E.en,q=N.q,A=N.ord.filter(id=>id in N.ans).map(id=>N.ans[id]),n=A.length,anim=Date.now()-N.revT<1500,ths=Math.max(0,Math.ceil((N.th-Date.now())/1000));
+    let body;
+    if(N.hide)body=`<div class="encov"><div class="stk"><span>?</span><span>?</span><span>?</span></div><div class="big">${n} ${n===1?'Ticket':'Tickets'} eingelöst</div><p class="dim" style="font-size:20px;margin:0">Noch verdeckt. Aufdecken, wenn alle fertig sind.</p><button type="button" class="btn big" data-eaenshow>👁 Aufdecken</button></div>`;
+    else if(!n)body='<div class="encov"><div class="big" style="font-size:36px">Noch keine Antworten …</div></div>';
+    else if(q.t==='text')body=`<div class="tks">${A.map((x,i)=>`<div class="tk" style="--c:${ENTC[i%8]};${anim?`animation-delay:${i*90}ms`:'animation:none'}"><div class="no">Nº${i+1}</div><div class="tx">${esc(x)}</div></div>`).join('')}</div>`;
+    else if(q.t==='wort'){const m={};A.forEach(w=>{const k=eaNorm(w);if(!k)return;if(!m[k])m[k]=[w,0];m[k][1]++});const cl=Object.values(m).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cl.map(x=>x[1]));
+      body=`<div class="wolk" style="margin:auto">${cl.map(([w,c],i)=>`<span style="font-size:${Math.round(26+60*(c/mx))}px;color:${ENTC[i%8]};text-shadow:0 0 14px ${ENTC[i%8]}88${anim?`;animation:fbpop .5s ${i*60}ms both`:''}">${esc(w)}</span>`).join('')}</div>`}
+    else if(q.t==='ab'){const k=[0,1].map(v=>A.filter(x=>x===v).length);body=`<div class="enabw">${[q.a,q.b].map((l,v)=>`<div class="enab"><span>${v?'🅱':'🅰'} ${esc(l)}</span><div class="tr"><i style="width:${anim?0:Math.round(k[v]/n*100)}%;background:${v?'linear-gradient(90deg,#ff3ea5,#ff8a1f)':'linear-gradient(90deg,#29d3ff,#3fd28a)'}" data-w="${Math.round(k[v]/n*100)}"></i></div><span>${Math.round(k[v]/n*100)} %</span></div>`).join('')}<p class="dim" style="text-align:center;font-size:20px;margin:0">${k[0]} : ${k[1]} Stimmen</p></div>`}
+    else if(q.t==='skala'){const W=1000,X=v=>60+v*88,c=Array(11).fill(0),avg=A.reduce((a,b)=>a+b,0)/n;let dots='';A.forEach((v,i)=>{const y=300-c[v]*26;c[v]++;dots+=`<circle cx="${X(v)}" cy="${y}" r="11" fill="${ENTC[v%8]}" stroke="#0a0a22" stroke-width="2"${anim?` class="fbin" style="animation-delay:${i*50}ms;transform-origin:${X(v)}px ${y}px"`:''}/>`});
+      const top=Math.min(...c.map(k=>300-k*26))-90;body=`<div class="ensk"><svg viewBox="0 ${top} ${W} ${380-top}" style="width:100%;max-height:60vh"><line x1="40" y1="324" x2="${W-40}" y2="324" stroke="#8a6bd8" stroke-width="3"/>${[...Array(11).keys()].map(v=>`<text x="${X(v)}" y="360" text-anchor="middle" font-size="26" font-weight="900" fill="#c9b8ff">${v}</text>`).join('')}${dots}<g filter="url(#none)"><line x1="${X(avg)}" y1="${Math.min(...c.map(k=>300-k*26))-30}" x2="${X(avg)}" y2="324" stroke="#ffd34d" stroke-width="4" stroke-dasharray="8 6"/><text x="${X(avg)}" y="${Math.min(...c.map(k=>300-k*26))-40}" text-anchor="middle" font-size="34" font-weight="900" fill="#ffd34d">Ø ${avg.toFixed(1).replace('.',',')}</text></g></svg></div>`}
+    else{const k=[0,1,2,3,4].map(v=>A.filter(x=>x===v).length),mx=Math.max(1,...k);body=`<div class="enmo">${ENMO.map((e,v)=>`<div><span>${k[v]}</span><i style="height:${Math.round(k[v]/mx*100)}%"></i><b>${e}</b></div>`).join('')}</div>`}
+    const pk=N.pick?`<div class="enpk"><div class="card"><div class="hdr" style="display:flex;align-items:center"><h2 style="margin:0;flex:1">▶ Nächste Frage</h2><button type="button" class="ghost" data-eaenpx>✕</button></div>${enPicker(true)}</div></div>`:'';
+    app.innerHTML=`<div class="top"><span class="chip">🎟 PIN <b>${H.pin}</b></span><span class="chip">✋ <b>${n}</b> / ${np}</span>${N.lock?'<span class="chip" style="color:#ffd34d">⏹ zu</span>':''}<span class="sp"></span><button type="button" class="ghost" data-eaenshow>${N.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-eaenlock>${N.lock?'🔓 Öffnen':'⏹ Stopp'}</button><button type="button" class="ghost" data-eaenth2>⏳ Denkzeit</button><button type="button" class="ghost" data-eaenrand>🎲 Zufall</button><button type="button" class="btn" data-eaenpick>▶ Nächste Frage</button><button type="button" class="ghost" data-eacopy>📋</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
+    <div class="enw"><div class="enm"><div class="enq"><div style="flex:1"><div class="cat">${esc(q.cat)} · ${ENT[q.t][0]} ${ENT[q.t][1]}</div><h1>${esc(q.x)}</h1>${q.t==='ab'?`<div class="dim" style="font-weight:800;font-size:20px">🅰 ${esc(q.a)} oder 🅱 ${esc(q.b)}</div>`:''}</div></div><div class="enb">${body}</div>${ths>0?`<div class="enth"><p>⏳ Denkzeit</p><div class="n">${ths}</div><p class="dim">Erst nachdenken, dann schreiben.</p></div>`:''}</div>
+    <aside class="enside"><div class="card fbqr" style="flex-direction:column;text-align:center"><div class="dim small" style="font-weight:800">Mitmachen</div><div class="qr" style="width:190px;height:190px">${qr.createSvgTag({scalable:true,margin:0})}</div><div><div class="dim small">PIN</div><div class="pin" style="font-size:44px;position:static">${H.pin}</div></div></div>
+    ${N.hist.length?`<div class="card"><div class="dim small" style="margin-bottom:6px">Schon gefragt</div>${N.hist.map(h=>`<div class="small" style="margin:3px 0">• ${esc(h.q.x)} <span class="dim">(${h.n})</span></div>`).join('')}</div>`:''}</aside></div>${pk}`;
+    if(anim&&q.t==='ab'&&!N.hide)setTimeout(()=>app.querySelectorAll('.enab i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),60);
+    if(N.pick){['enx','ena','enb'].forEach(id=>{const e=document.getElementById(id);e&&e.addEventListener('input',enGrab)})}}
+  function enSetClick(d){enGrab();
+    if('eaenc' in d){H.enCat=+d.eaenc}else if('eaenr' in d){enRand(H.enCat??0)}else if('eaenq' in d){H.enSel=d.eaenq.split(':').map(Number);H.enCat=H.enSel[0]}
+    else if('eaent' in d){H.enOT=d.eaent}else if('eaenown' in d){if(!(H.enOX||'').trim())return setup('Bitte erst eine eigene Frage eintippen.'),true;H.enSel='own'}
+    else if('eaenth' in d){H.enTh=+d.eaenth}else if('eaenh' in d){H.enHide=H.enHide===false}else return false;setup();return true}
+  function fbStat(F){const V=Object.values(F.votes),n=V.length,k=F.form==='ziel'?5:7,lo=F.form==='ziel'?1:-3;
+    return {n,avg:F.crit.map((_,i)=>n?V.reduce((a,v)=>a+v[i],0)/n:null),hist:F.crit.map((_,i)=>{const h=Array(k).fill(0);V.forEach(v=>h[v[i]-lo]++);return h})}}
+  function fbNextName(t){const m=String(t).match(/^(.*?)(\d+)\s*$/);return m?m[1]+(+m[2]+1):t+' 2'}
+  function fbZiel(F,st,anim){const N=F.crit.length,R=100,seg=360/N,P=(a,r)=>[Math.cos((a-90)*Math.PI/180)*r,Math.sin((a-90)*Math.PI/180)*r],f=x=>x.toFixed(1);
+    let g=`<defs><radialGradient id="fbg"><stop offset="0" stop-color="#ff3ea5" stop-opacity=".55"/><stop offset="1" stop-color="#ff3ea5" stop-opacity="0"/></radialGradient><filter id="fbgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    F.crit.forEach((c,i)=>{const a0=i*seg,a1=a0+seg,[x0,y0]=P(a0,R),[x1,y1]=P(a1,R);g+=`<path d="M0 0L${f(x0)} ${f(y0)}A${R} ${R} 0 ${seg>180?1:0} 1 ${f(x1)} ${f(y1)}z" fill="${FBC[i%8]}" fill-opacity=".07"/>`});
+    [5,4,3,2,1].forEach(k=>{g+=`<circle r="${k*20}" fill="none" stroke="${k===1?'#ff3ea5':'#8a6bd8'}" stroke-opacity="${k===1?.9:.45}" stroke-width="${k===1?1.6:.8}"/>`});
+    g+=`<circle r="20" fill="url(#fbg)"/>`;
+    F.crit.forEach((c,i)=>{const [x,y]=P(i*seg,R);g+=`<line x1="0" y1="0" x2="${f(x)}" y2="${f(y)}" stroke="#8a6bd8" stroke-opacity=".5" stroke-width=".8"/>`});
+    [1,2,3,4,5].forEach(k=>{const [x,y]=P(0,(5-k)*20+10);g+=`<text x="${f(x+3)}" y="${f(y+2.5)}" font-size="7" font-weight="800" fill="#c9b8ff" fill-opacity=".75">${k}</text>`});
+    // Punkte
+    const ids=Object.keys(F.votes);let dots='';
+    ids.forEach((id,j)=>F.votes[id].forEach((s,i)=>{const a=i*seg+seg*(.12+.76*xh(id,i*7+F.r)),r=(5-s)*20+20*(.18+.64*xh(id,i*13+99)),[x,y]=P(a,r);
+      dots+=`<circle cx="${f(x)}" cy="${f(y)}" r="3.3" fill="${FBC[i%8]}" stroke="#0b0820" stroke-width=".8"${anim?` class="fbin" style="animation-delay:${(j*N+i)*25%1400}ms;transform-origin:${f(x)}px ${f(y)}px"`:''}/>`}));
+    let av='';st.avg.forEach((m,i)=>{if(m==null)return;const [x,y]=P(i*seg+seg/2,(5-m)*20+10);av+=`<g filter="url(#fbgl)"${anim?` class="fbin" style="animation-delay:1500ms;transform-origin:${f(x)}px ${f(y)}px"`:''}><path d="M${f(x)} ${f(y-7)}l7 7-7 7-7-7z" fill="#fff" stroke="${FBC[i%8]}" stroke-width="2.5"/></g>`});
+    let lb='';F.crit.forEach((c,i)=>{const [x,y]=P(i*seg+seg/2,R+12);lb+=`<circle cx="${f(x)}" cy="${f(y)}" r="8" fill="${FBC[i%8]}"/><text x="${f(x)}" y="${f(y+3.6)}" text-anchor="middle" font-size="10" font-weight="900" fill="#111">${i+1}</text>`});
+    return `<svg viewBox="-122 -122 244 244">${g}${dots}${av}${lb}</svg>`}
+  function fbProf(F,st,anim){const N=F.crit.length,W=1000,RH=64,T=50,X0=330,DX=56,H2=T+N*RH+10,cx=v=>X0+(v+3)*DX,mx=Math.max(1,...st.hist.flat());
+    let g=`<defs><filter id="fbgl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    [-3,-2,-1,0,1,2,3].forEach(v=>{g+=`<text x="${cx(v)}" y="${T-18}" text-anchor="middle" font-size="20" font-weight="800" fill="#a3add0">${Math.abs(v)}</text>`});
+    g+=`<line x1="${cx(0)}" y1="${T-6}" x2="${cx(0)}" y2="${H2-10}" stroke="#ffd34d" stroke-opacity=".6" stroke-dasharray="5 6" stroke-width="2"/>`;
+    F.crit.forEach(([l,r],i)=>{const y=T+i*RH+RH/2;g+=`<rect x="20" y="${y-RH/2+4}" width="${W-40}" height="${RH-8}" rx="14" fill="#ffffff" fill-opacity="${i%2?.03:.07}"/><line x1="${cx(-3)}" y1="${y}" x2="${cx(3)}" y2="${y}" stroke="#8a6bd8" stroke-opacity=".6" stroke-width="2"/>`+
+      [-3,-2,-1,0,1,2,3].map(v=>`<circle cx="${cx(v)}" cy="${y}" r="4" fill="#8a6bd8"/>`).join('')+
+      `<text x="${cx(-3)-26}" y="${y+8}" text-anchor="end" font-size="24" font-weight="800" fill="#eef1fb">${esc(l)}</text><text x="${cx(3)+26}" y="${y+8}" font-size="24" font-weight="800" fill="#eef1fb">${esc(r)}</text>`;
+      st.hist[i].forEach((k,j)=>{if(!k)return;const rr=8+18*Math.sqrt(k/mx);g+=`<circle cx="${cx(j-3)}" cy="${y}" r="${rr.toFixed(1)}" fill="#29d3ff" fill-opacity=".28" stroke="#29d3ff" stroke-opacity=".6"${anim?` class="fbin" style="animation-delay:${i*120}ms;transform-origin:${cx(j-3)}px ${y}px"`:''}/>`+(k>1?`<text x="${cx(j-3)}" y="${y-rr-4}" text-anchor="middle" font-size="14" font-weight="800" fill="#7fe3ff">${k}</text>`:'')})});
+    const pts=st.avg.map((m,i)=>m==null?null:[cx(m),T+i*RH+RH/2]).filter(Boolean);
+    if(pts.length){const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1]).join('');g+=`<g filter="url(#fbgl2)"${anim?' class="fbin" style="animation-delay:900ms;transform-origin:center"':''}><path d="${d}" fill="none" stroke="#ff3ea5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1]}" r="10" fill="#ff3ea5" stroke="#fff" stroke-width="3"/>`).join('')}</g>`}
+    return `<svg viewBox="0 0 ${W} ${H2}" preserveAspectRatio="xMidYMid meet">${g}</svg>`}
+  function fbHost(np,qr){const ae=document.activeElement,foc=ae&&ae.id==='fbnt'?[ae.selectionStart,ae.selectionEnd]:null;fbHost2(np,qr);const i=document.getElementById('fbnt');if(i){i.addEventListener('input',()=>H.ea.fb.nx=i.value);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();eaAct({eafbnext:'1'})}});if(foc){i.focus();try{i.setSelectionRange(foc[0],foc[1])}catch(e){}}}}
+  function fbHost2(np,qr){const E=H.ea,F=E.fb,st=fbStat(F),anim=!F.hide&&Date.now()-F.revT<2500,Z=F.form==='ziel',fm=a=>a==null?'–':(!Z&&a>0?'+':'')+a.toFixed(1).replace('.',',');
+    const chart=F.hide?`<div class="fbcov"><div class="big">🙈 Verdeckt</div><p>${st.n} ${st.n===1?'Bewertung':'Bewertungen'} eingegangen</p><button type="button" class="btn big" data-eafbshow>👁 Ergebnis aufdecken</button></div>`:(Z?fbZiel(F,st,anim):fbProf(F,st,anim));
+    const leg=`<div class="card"><h3 style="margin:0 0 10px">${Z?'Ø pro Kriterium (von 5)':'Ø pro Paar'}</h3><div class="fbl">${F.crit.map((c,i)=>{const h=st.hist[i],m=Math.max(1,...h);return `<div class="fbli" style="color:${Z?FBC[i%8]:'#29d3ff'}"><span class="n" style="background:${Z?FBC[i%8]:'#29d3ff'}">${i+1}</span><span class="t" style="color:var(--txt)">${esc(Z?c:c[0]+' ↔ '+c[1])}</span>${F.hide?'':`<div class="h" title="Verteilung" style="grid-row:2">${h.map((k,j)=>`<i style="height:${Math.round(k/m*100)}%"></i>`).join('')}</div>`}<span class="fbav">${F.hide?'?':'Ø '+fm(st.avg[i])}</span></div>`}).join('')}</div>${Z&&!F.hide?'<p class="dim small" style="margin:10px 0 0">◆ = Durchschnitt · Mitte = 5 Punkte</p>':''}</div>`;
+    app.innerHTML=`<div class="top"><span class="chip">🎯 ${esc(FBN)}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="chip">✋ <b>${st.n}</b> / ${np} bewertet</span>${F.lock?'<span class="chip" style="color:#ffd34d">⏹ Abgabe beendet</span>':''}<span class="sp"></span><button type="button" class="ghost" data-eafbshow>${F.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-eafblock>${F.lock?'🔓 Abgabe öffnen':'⏹ Abgabe beenden'}</button><button type="button" class="ghost" data-eacopy>📋 Text kopieren</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
+    <div class="fbw"><div class="fbm"><h1>${esc(E.t)}</h1><p class="fbsub">${Z?'🎯 Zielscheibe · 1 bis 5 Punkte · Mitte = volle Punktzahl':'📈 Gegensatz-Profil · −3 bis +3'} · anonym</p><div class="fbc">${chart}</div></div>
+    <aside class="fbside"><div class="card fbqr"><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div><div class="dim small">PIN</div><div class="pin" style="font-size:40px;position:static">${H.pin}</div></div></div>${leg}
+    <div class="card"><div class="dim small" style="margin-bottom:6px">Nächste Präsentation</div><div class="fbnx"><input id="fbnt" maxlength="60" value="${esc(F.nx??fbNextName(E.t))}" autocomplete="off"><button type="button" class="btn" data-eafbnext>▶ Los</button></div>${F.hist.length?`<p class="dim small" style="margin:8px 0 0">Schon bewertet: ${F.hist.map(h=>esc(h.t)).join(', ')} · alles unter 📋 Text kopieren</p>`:''}</div></aside></div>`}
   function xHost(np,qr){const E=H.ea,n=id=>(H.players[id]||{}).n||'?',A=E.ord.filter(id=>E.ans[id]).map(id=>[id,E.ans[id]]),N=Math.max(1,A.length),last=Date.now()-(E.lastT||0)<900?E.last:null;
     let body;
     if(E.view==='ausw'){const ok=A.filter(([,a])=>a.mc===0).length,cols=[0,1,2,3].map(l=>{const L=A.filter(([,a])=>a.st===l);return `<div class="xcol"><div class="xch">${xIcon(E.welt,l)}<b>${XLV[l]}</b><span class="xn">${L.length}</span></div>${E.names&&!H.rid?L.map(([id])=>`<button type="button" class="ghost xnm" data-eafig="${esc(id)}">${esc(n(id))}</button>`).join(''):`<div class="xbarv"><i style="height:${Math.round(L.length/N*100)}%"></i></div>`}</div>`}).join('');
@@ -1533,13 +1872,13 @@ function host(){
     const t0=performance.now();const fr=t=>{if(!document.body.contains(cv))return;g.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35*d;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()});if(t-t0<6000)requestAnimationFrame(fr);else g.clearRect(0,0,cv.width,cv.height)};requestAnimationFrame(fr);
   }
   app.addEventListener('click',e=>{
-    const b=e.target.closest('button,[data-eafig]');if(!b)return;const d=b.dataset;
+    const b=e.target.closest('[data-eafbdel],button,[data-eafig]');if(!b)return;const d=b.dataset;
     if('area' in d){H.area=d.area;H.tip=null;setup();return}
     if('bsm' in d){H.bsm=d.bsm;H.tip=BSM[d.bsm][1];setup();return}if('bsn' in d){H.bsNames=!H.bsNames;if(H.ph==='bs')bsHost();else setup();return}
     if('bsopen' in d||'open' in d||'eago' in d)window.fsEnter&&window.fsEnter();
     if('bsopen' in d){H.bsT=(document.getElementById('bst')||{}).value||H.bsT;open();return}
     if(H.ph==='bs'){if(bsAct(d))return}
-    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;H.terAuto=false;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){if(d.pf==='ter'){if(!H.mode){H.mode=4;H.terAuto=true}twLoad()}else if(H.pf==='ter'&&H.terAuto){H.mode=0;H.terAuto=false}H.pf=d.pf;H.tip=null;setup()}else if('tw' in d){H.terW=+d.tw;setup()}else if('tnext' in d){terNext(+d.tnext)}else if('tfin' in d){terFinal()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
+    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;H.terAuto=false;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){if(d.pf==='ter'){if(!H.mode){H.mode=4;H.terAuto=true}twLoad()}else if(H.pf==='ter'&&H.terAuto){H.mode=0;H.terAuto=false}H.pf=d.pf;H.tip=null;setup()}else if('tw' in d){H.terW=+d.tw;setup()}else if('tnext' in d){terNext(+d.tnext)}else if('tfin' in d){terFinal()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if('eakn' in d){H.ea_kn=+d.eakn;setup()}else if(H.eak==='entry'&&H.ph!=='ea'&&enSetClick(d)){}else if(H.ph!=='ea'&&H.eak==='fb'&&('eafbadd' in d?(fbAdd(),1):fbClick(d))){}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
     else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
@@ -1582,6 +1921,9 @@ function remote(){
   function eaRc(E){const C=['🟢','🟡','🔴'];
     if(E.k==='wolke')return E.pend?`<div class="card"><h2>📥 Begriffe freigeben ${E.pend.length}</h2>${E.pend.length>1?'<button type="button" class="ghost" data-eall style="width:100%;margin-top:6px">✓ Alle freigeben</button>':''}${E.pend.map(([k,n,w])=>`<div class="bsp"><div><div style="font-weight:800">${esc(w)}</div><div class="dim small">${esc(n)}</div></div><button type="button" class="ok" data-eok="${k}">✓</button><button type="button" class="no" data-eno="${k}">✕</button></div>`).join('')||'<p class="dim small">Neue Begriffe erscheinen hier.</p>'}</div>`:'';
     if(E.k==='exit')return `<div class="card"><h2>🚪 Exit-Tickets (${E.list.length})</h2>${E.list.map(([n,st,g,a,w])=>`<div class="st"><b>${esc(n)}</b> · ${XLV[st]}${g?`<div class="m">🎯 ${esc(g)}</div>`:''}${(E.labels||[]).map((l,i)=>`<div class="m">${esc(l)} ${esc(a[i]||'–')}</div>`).join('')}${w?`<div class="m">🧠 ${w[1]?'✅':'❌'} ${esc(w[0])}</div>`:''}</div>`).join('')||'<p class="dim small">Noch keine Abgaben.</p>'}</div>`;
+    if(E.k==='entry')return `<div class="card"><h2>🎟 ${esc(E.q.x)}</h2><p class="dim small">${E.n} Antworten${E.lock?' · beendet':''}${E.hide?' · am Beamer verdeckt':''}</p><div class="row" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn" data-ens>${E.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-enl>${E.lock?'🔓 Wieder öffnen':'⏹ Antworten beenden'}</button><button type="button" class="ghost" data-enr>🎲 Zufallsfrage</button></div><p class="dim small">Eine bestimmte Frage wählst du am Beamer-Gerät mit „▶ Nächste Frage“.</p></div>`;
+    if(E.k==='karte')return `<div class="card"><h2>🗂 ${esc(E.t)}</h2><p class="dim small">${E.n} Karten von ${E.np} Geräten${E.lock?' · Einreichen beendet':''}</p>${(E.cols||[]).map(([h,n])=>`<div class="st">${esc(h||'(ohne Überschrift)')}: <b>${n}</b></div>`).join('')}<div class="st">Noch nicht sortiert: <b>${E.pool}</b></div><p class="dim small">Sortieren geht am Beamer-Gerät.</p><button type="button" class="btn" data-ekl style="margin-top:8px">${E.lock?'🔓 Einreichen öffnen':'⏹ Einreichen beenden'}</button></div>`;
+    if(E.k==='fb'){const Z=E.form==='ziel',fm=a=>a==null?'–':(!Z&&a>0?'+':'')+a.toFixed(1).replace('.',',');return `<div class="card"><h2>🎯 ${esc(E.t)}</h2><p class="dim small">${E.n} Bewertungen${E.lock?' · Abgabe beendet':''}${E.hide?' · am Beamer verdeckt':''}</p>${(E.crit||[]).map((c,i)=>`<div class="st">${esc(Z?c:c[0]+' – '+c[1])}: <b>Ø ${fm(E.avg[i])}</b></div>`).join('')}<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button type="button" class="btn" data-efs>${E.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-efl>${E.lock?'🔓 Abgabe öffnen':'⏹ Abgabe beenden'}</button><button type="button" class="ghost" data-efn>▶ Nächste Präsentation</button></div></div>`}
     if(E.k==='ampel')return `<div class="card"><h2>🚦 ${esc(E.t)}</h2>${[0,1,2].map(v=>`<div class="st">${C[v]} ${E.list.filter(x=>x[1]===v).map(x=>esc(x[0])).join(', ')||'–'}</div>`).join('')}</div>`;return ''}
   function draw(){const s=R.s,a=document.activeElement,keep=a&&a.tagName==='INPUT'?[a.closest('form')?.dataset.to,a.value]:null;
     const B=s.bs,ids=Object.keys(s.ch||{}).sort((x,y)=>(s.hd.includes(y)?1:0)-(s.hd.includes(x)?1:0));
@@ -1595,7 +1937,7 @@ function remote(){
     if(keep&&keep[0]){const n=app.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
   app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if('ok' in d)snd({a:'bs',d:{bsok:d.ok}});else if('no' in d)snd({a:'bs',d:{bsno:d.no}});else if('all' in d)snd({a:'bs',d:{bsall:1}});else if('ph' in d)snd({a:'bs',d:{bsph:d.ph}});
-    else if('eok' in d)snd({a:'ea',d:{eaok:d.eok}});else if('eno' in d)snd({a:'ea',d:{eano:d.eno}});else if('eall' in d)snd({a:'ea',d:{eaall:1}});
+    else if('eok' in d)snd({a:'ea',d:{eaok:d.eok}});else if('eno' in d)snd({a:'ea',d:{eano:d.eno}});else if('eall' in d)snd({a:'ea',d:{eaall:1}});else if('efs' in d)snd({a:'ea',d:{eafbshow:1}});else if('ekl' in d)snd({a:'ea',d:{eaklock:1}});else if('ens' in d)snd({a:'ea',d:{eaenshow:1}});else if('enl' in d)snd({a:'ea',d:{eaenlock:1}});else if('enr' in d)snd({a:'ea',d:{eaenrand:1}});else if('efl' in d)snd({a:'ea',d:{eafblock:1}});else if('efn' in d)snd({a:'ea',d:{eafbnext:1}});
     else if('down' in d)snd({a:'down',to:d.down});else if('ask' in d)snd({a:'ask'});else if('nx' in d)snd({a:'next'});else return;
     if(R.s&&R.s.bs&&('ok' in d||'no' in d)){R.s.bs.pend=R.s.bs.pend.filter(p=>String(p[0])!==(d.ok||d.no));draw()}});
   app.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),x=i.value.trim();if(!x)return;snd({a:'rep',to:f.dataset.to,x});i.value=''});
@@ -1836,8 +2178,52 @@ function player(){
         send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,a,mc:P.eaA.mc,st:P.eaA.st,g});P.eaEdit=0;SFX('whoosh');P.key='';
         const pl=document.createElement('div');pl.className='xplane';pl.innerHTML='<svg viewBox="0 0 40 28" width="90"><path d="M0 0l40 14-40 14 8-14z" fill="#fff" stroke="#99a" stroke-width="1.5"/></svg>';document.body.appendChild(pl);setTimeout(()=>pl.remove(),1300);
         setTimeout(()=>wait('✈️ Abgegeben',fin),700)});return}
+    if(E.k==='entry'){const q=E.q||{},done=(E.done||[]).includes(P.id);if(P.enR!==E.r){P.enR=E.r;P.enV=null;P.enEdit=0;P.enDraft=''}
+      if(E.thk!==P.enThk){P.enThk=E.thk;P.enEnd=E.th>0?Date.now()+E.th*1000:0}
+      P.enS=`${E.r}|${E.lock?1:0}|${done&&!P.enEdit?1:0}|${E.thk}`;clearInterval(P.enTm);
+      if(E.lock)return wait('⏹ Antworten beendet',done?'Danke! Dein Ticket ist angekommen. Schau nach vorne zum Beamer.':'Schau nach vorne zum Beamer.');
+      if(done&&!P.enEdit){wait('🎟 Ticket eingelöst!','Deine Antwort ist angekommen, ohne Namen. Schau nach vorne zum Beamer.<br><br><button type="button" class="ghost" id="ened">Nochmal ändern</button>');document.getElementById('ened').addEventListener('click',()=>{P.enEdit=1;eaPl(s)});return}
+      const left=()=>Math.max(0,Math.ceil((P.enEnd-Date.now())/1000));
+      if(left()>0){const draw=()=>{const l=left();if(!l){clearInterval(P.enTm);return eaPl(s)}app.innerHTML=`<div class="center"><div class="card enpl" style="text-align:center"><div class="dim small">🎟 Entry-Ticket</div><h2 class="bstp">${esc(q.x)}</h2><div style="font-family:var(--h);font-size:110px;font-weight:900;color:#29d3ff;line-height:1">${l}</div><p style="font-weight:800">⏳ Denkzeit: erst nachdenken, gleich kannst du antworten.</p></div></div>`};draw();P.enTm=setInterval(draw,300);return}
+      const v=P.enV;let inp='';
+      if(q.t==='text')inp=`<textarea class="f" id="env" rows="4" maxlength="200" placeholder="Deine Antwort …">${esc(P.enDraft||'')}</textarea>`;
+      else if(q.t==='wort')inp=`<input class="f" id="env" maxlength="30" placeholder="Ein Wort" value="${esc(P.enDraft||'')}" autocomplete="off" enterkeyhint="send">`;
+      else if(q.t==='ab')inp=`<div class="enabp">${[q.a,q.b].map((l,i)=>`<button type="button" data-env="${i}" class="${v===i?'on':''}">${i?'🅱':'🅰'} ${esc(l)}</button>`).join('')}</div>`;
+      else if(q.t==='skala')inp=`<div class="ensc">${[...Array(11).keys()].map(i=>`<button type="button" data-env="${i}" class="${v===i?'on':''}">${i}</button>`).join('')}</div><div class="fbsc"><span>0 = gar nicht</span><span>10 = total</span></div>`;
+      else inp=`<div class="enmop">${ENMO.map((e,i)=>`<button type="button" data-env="${i}" class="${v===i?'on':''}">${e}</button>`).join('')}</div>`;
+      app.innerHTML=`<div class="center" style="place-items:start center"><div class="card enpl"><div class="dim small">🎟 Entry-Ticket · ohne Namen</div><h2 class="bstp">${esc(q.x)}</h2>${inp}<button type="button" class="btn" data-engo style="width:100%;margin-top:12px">🎟 Ticket einlösen</button><p class="dim small">Am Beamer erscheint deine Antwort ohne Namen.</p></div></div>`;
+      const t=document.getElementById('env');if(t){t.addEventListener('input',()=>P.enDraft=t.value);if(q.t==='wort')t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})}
+      app.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',()=>{P.enV=+b.dataset.env;app.querySelectorAll('[data-env]').forEach(x=>x.classList.toggle('on',x===b));SFX('tap')}));
+      function go(){let val;if(t){val=t.value.trim();if(!val)return t.focus()}else{val=P.enV;if(val==null)return ptoast('Bitte erst etwas antippen')}
+        send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,r:E.r,v:val});P.enEdit=0;P.enS=`${E.r}|0|1|${E.thk}`;SFX('whoosh');
+        wait('🎟 Ticket eingelöst!','Deine Antwort ist angekommen, ohne Namen. Schau nach vorne zum Beamer.<br><br><button type="button" class="ghost" id="ened">Nochmal ändern</button>');document.getElementById('ened').addEventListener('click',()=>{P.enEdit=1;eaPl(s)})}
+      app.querySelector('[data-engo]').addEventListener('click',go);return}
+    if(E.k==='karte'){const mine=(E.km||{})[P.id]||[],left=(E.max||3)-mine.length;P.kS=JSON.stringify([mine.map(x=>x[0]),E.lock]);
+      if(E.lock){app.innerHTML=`<div class="center"><div class="card kpl"><div class="big">⏹ Einreichen beendet</div><p class="dim">Schau nach vorne: Jetzt wird sortiert.</p>${mine.length?`<div class="kmine">${mine.map(([k,x])=>`<div class="kz">${esc(x)}</div>`).join('')}</div>`:''}</div></div>`;return}
+      app.innerHTML=`<div class="center" style="place-items:start center"><div class="card kpl"><div class="dim small">🗂 Kartenabfrage · ohne Namen</div><h2 class="bstp">${esc(E.t||'')}</h2>
+      ${left>0?`<textarea id="kx" maxlength="140" placeholder="Deine Karte …" enterkeyhint="send"></textarea><div class="fbsc"><span id="kc">0 / 140</span><span>noch ${left} von ${E.max}</span></div><button type="button" class="btn" data-kgo style="width:100%;margin-top:8px">📝 Karte abschicken</button>`:`<p style="font-weight:800">✅ Danke! Du hast alle ${E.max} Karten geschickt. Schau nach vorne zum Beamer.</p>`}
+      ${mine.length?`<h3 style="margin:16px 0 0">Deine Karten</h3><div class="kmine">${mine.map(([k,x])=>`<div class="kz">${esc(x)}<button type="button" data-kdel="${k}">Zurückziehen</button></div>`).join('')}</div>`:''}<p class="dim small">Am Beamer erscheint deine Karte ohne Namen.</p></div></div>`;
+      const t=document.getElementById('kx');if(t){t.value=P.kDraft||'';const cnt=()=>{P.kDraft=t.value;document.getElementById('kc').textContent=t.value.length+' / 140'};cnt();t.addEventListener('input',cnt);
+        const go=()=>{const x=t.value.trim();if(!x)return t.focus();send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,x});P.kDraft='';t.value='';cnt();SFX('whoosh');ptoast('📝 Karte ist am Beamer!')};
+        app.querySelector('[data-kgo]').addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}})}
+      app.querySelectorAll('[data-kdel]').forEach(b=>b.addEventListener('click',()=>{send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,del:+b.dataset.kdel});b.closest('.kz').remove();SFX('tap')}));return}
+    if(E.k==='fb'){const crit=E.crit||[],Z=E.form==='ziel',done=(E.done||[]).includes(P.id);if(P.fbR!==E.r){P.fbR=E.r;P.fbV=null;P.fbEdit=0}
+      P.fbS=`${E.r}|${E.lock?1:0}|${done&&!P.fbEdit?1:0}`;
+      if(E.lock){P.fbEdit=0;P.fbS=`${E.r}|1|${done?1:0}`;return wait('⏹ Abgabe beendet',done?'Danke! Deine Bewertung ist angekommen. Schau nach vorne zum Beamer.':'Schau nach vorne zum Beamer.')}
+      if(done&&!P.fbEdit){wait('🎯 Danke!','Deine Bewertung ist anonym angekommen. Niemand sieht, wer was gegeben hat.<br><br><button type="button" class="ghost" id="fbed">Nochmal ändern</button>');document.getElementById('fbed').addEventListener('click',()=>{P.fbEdit=1;eaPl(s)});return}
+      const v=P.fbV||crit.map(()=>null);P.fbV=v;
+      app.innerHTML=`<div class="center" style="place-items:start center"><div class="card eapl fbpl"><div class="dim small">🎯 ${esc(FBN)} · anonym</div><h2 class="bstp" style="margin:4px 0 0">${esc(E.t||'')}</h2>
+      ${Z?crit.map((c,i)=>`<div class="fbq"><div class="lb"><i style="background:${FBC[i%8]}"></i>${esc(c)}</div><div class="fbs5">${[1,2,3,4,5].map(k=>`<button type="button" data-fbi="${i}" data-fbv="${k}" class="${v[i]===k?'on':''}">${k}</button>`).join('')}</div><div class="fbsc"><span>1 = gar nicht</span><span>5 = voll getroffen</span></div></div>`).join('')
+        :crit.map(([l,r],i)=>`<div class="fbpr"><span class="l">${esc(l)}</span><div class="fbs7">${[-3,-2,-1,0,1,2,3].map(k=>`<button type="button" data-fbi="${i}" data-fbv="${k}" class="${v[i]===k?'on':''}">${Math.abs(k)}</button>`).join('')}</div><span class="r">${esc(r)}</span></div>`).join('')}
+      <button type="button" class="btn" data-fbgo style="width:100%;margin-top:12px">🎯 Abschicken</button><p class="dim small">Am Beamer erscheinst du nur als Punkt, ohne Namen.</p></div></div>`;
+      app.querySelectorAll('[data-fbv]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.fbi;P.fbV[i]=+b.dataset.fbv;app.querySelectorAll(`[data-fbi="${i}"]`).forEach(x=>x.classList.toggle('on',x===b));SFX('tap')}));
+      app.querySelector('[data-fbgo]').addEventListener('click',()=>{const j=P.fbV.findIndex(x=>x==null);if(j>=0)return ptoast('Bitte noch „'+(Z?crit[j]:crit[j][0]+' – '+crit[j][1])+'“ bewerten');
+        send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,r:E.r,v:P.fbV});P.fbEdit=0;SFX('whoosh');P.fbS=`${E.r}|0|1`;wait('🎯 Danke!','Deine Bewertung ist anonym angekommen. Niemand sieht, wer was gegeben hat.<br><br><button type="button" class="ghost" id="fbed">Nochmal ändern</button>');document.getElementById('fbed').addEventListener('click',()=>{P.fbEdit=1;eaPl(s)})});return}
     wait('Moment …','')}
   function eaUpd(s){const E=s.ea||{};
+    if(E.k==='entry'){const done=(E.done||[]).includes(P.id),k=`${E.r}|${E.lock?1:0}|${done&&!P.enEdit?1:0}|${E.thk}`;if(P.enR!==E.r||(k!==P.enS&&!(P.enS===`${E.r}|0|1|${E.thk}`&&!done)))eaPl(s);return}
+    if(E.k==='karte'){const mine=(E.km||{})[P.id]||[];if(JSON.stringify([mine.map(x=>x[0]),E.lock])!==P.kS){const a=document.activeElement;const typing=a&&a.id==='kx';eaPl(s);if(typing){const t=document.getElementById('kx');t&&t.focus()}}return}
+    if(E.k==='fb'){const done=(E.done||[]).includes(P.id),k=`${E.r}|${E.lock?1:0}|${done&&!P.fbEdit?1:0}`;if(P.fbR!==E.r||(k!==P.fbS&&!(P.fbS===`${E.r}|0|1`&&!done)))eaPl(s);return}
     if(E.k==='wolke'){const e=document.getElementById('eainfo');if(e){const np=(E.np||{})[P.id]|0,na=(E.na||{})[P.id]|0,n=np+na;e.textContent=`Du hast ${n} von 3 Begriffen geschickt`+(np?` · ${np} warten auf Freigabe`:'');const b=app.querySelector('[data-eaw]'),i=document.getElementById('eaw');if(b&&n>=3){b.disabled=true;i.disabled=true;b.textContent='Danke! Alle 3 geschickt'}}}
     if(E.k==='ampel'){const v=(E.v||{})[P.id];if(v!=null&&P.eav==null)P.eav=v;app.querySelectorAll('[data-eav]').forEach(x=>x.classList.toggle('on',+x.dataset.eav===P.eav))}
     if(E.k==='exit'&&(E.done||[]).includes(P.id)&&!P.eaEdit&&document.getElementById('ea1')&&!document.activeElement?.closest?.('.eapl'))eaPl(s)}
@@ -1982,6 +2368,230 @@ function player(){
     o.innerHTML=`<div style="font-size:26px;font-weight:900">${ok?'✅ Richtig!':f>0?'🟡 Fast!':'❌ Leider falsch'}</div>${ok&&S.one==null?'':`<p style="margin:6px 0;font-weight:700">Lösung: ${esc(solG(q,v))}</p>`}<button type="button" class="btn" id="snx" style="width:100%;margin-top:6px">Weiter</button>`;
     document.body.appendChild(o);const nx=()=>{o.remove();soloQ()};document.getElementById('snx').addEventListener('click',nx);document.getElementById('snx').focus()}
 }
-(location.hash==='#lehrer'?host:/^#fern-/.test(location.hash)?remote:/^#vorschau-/.test(location.hash)?preview:player)();
+/* ===== 🎬 Klassen-Video: YouTube ohne Ablenkung ===== */
+const VID={
+  sp:[.25,.5,.75,1,1.25,1.5,2],
+  id(u){u=String(u||'').trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/|\/v\/)([\w-]{11})/);return m?m[1]:''},
+  tm(x){x=String(x??'').trim().replace(',','.');if(!x)return null;const p=x.split(':').map(Number);if(p.some(isNaN))return null;return p.reduce((a,b)=>a*60+b,0)},
+  ft(s){s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+c:m+':'+c},
+  enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s+'==='.slice((s.length+3)%4)))))}catch(e){return null}},
+  api:null,
+  load(){return VID.api||(VID.api=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();const pr=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{pr&&pr();ok()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{VID.api=null;no()};document.head.appendChild(s)}))},
+  toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)},
+  copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>VID.toast(msg||'📋 Kopiert'),()=>VID.toast('Bitte markieren und kopieren'))}
+};
+/* Player: box = Element, v = {id,s,e,h,l,m}, o = {cc,sp,lehrer,frei,gate,title,onEnd,onTitle} */
+function vPlayer(box,v,o){
+  const ui=document.createElement('div');ui.className='vwrap';
+  ui.innerHTML=`<div class="vmain"><div class="vfr"><div class="vyt"></div><div class="vsh"></div><div class="vpause" hidden><b>▶</b></div><div class="vpop" hidden></div><div class="vend" hidden></div><div class="vgate"><div class="vgt">${o.title?esc(o.title):'Video'}</div><button type="button" class="vbig" data-vp="go" aria-label="Video laden">▶</button><p>Das Video kommt von YouTube. Erst wenn du ▶ tippst, wird es geladen. Ohne Vorschläge, ohne Kommentare.</p></div><div class="vhint" hidden>Tippe einmal aufs Video ▶</div></div>
+  <div class="vctl"><button type="button" class="vb vpp" data-vp="pp" aria-label="Abspielen">▶</button><button type="button" class="vb" data-vp="b" aria-label="10 Sekunden zurück">↺10</button><button type="button" class="vb" data-vp="f" aria-label="10 Sekunden vor">10↻</button><span class="vtime">0:00</span><div class="vbar"><div class="vmk"></div><input type="range" class="vseek" min="0" max="100" step="0.1" value="0" aria-label="Zeit"></div>
+  <select class="vsp" aria-label="Tempo" ${o.sp===false?'disabled':''}>${VID.sp.map(x=>`<option value="${x}" ${x===1?'selected':''}>${String(x).replace('.',',')}×</option>`).join('')}</select><select class="vcc" aria-label="Untertitel"><option value="">UT aus</option><option value="de">UT Deutsch</option><option value="en">UT Englisch</option></select><input type="range" class="vvol" min="0" max="100" value="100" aria-label="Lautstärke"><button type="button" class="vb" data-vp="fs" aria-label="Vollbild">⛶</button></div></div><div class="vqp" hidden></div>`;
+  box.innerHTML='';box.appendChild(ui);
+  const $=s=>ui.querySelector(s),fr=$('.vfr'),seek=$('.vseek'),A={v,o,p:null,ok:false,lt:0,popT:0,done:false};
+  $('.vcc').value=o.cc||'';
+  const lo=()=>(!A.o.frei&&A.v.h&&A.v.s)?A.v.s:0,hi=()=>{const d=A.p&&A.p.getDuration?A.p.getDuration()||0:0;return(!A.o.frei&&A.v.h&&A.v.e)?Math.min(A.v.e,d||A.v.e):d};
+  const ms=()=>(A.v.m||[]).filter(m=>A.o.lehrer||m[2]);
+  function marks(){const a=lo(),b=hi();$('.vmk').innerHTML=b>a?ms().filter(m=>m[0]>=a&&m[0]<=b).map(m=>`<i style="left:${(m[0]-a)/(b-a)*100}%" title="${esc(VID.ft(m[0])+' '+m[1])}"></i>`).join('')+qs().filter(q=>q.t>=a&&q.t<=b).map(q=>`<i class="vqd" style="left:${(q.t-a)/(b-a)*100}%"></i>`).join('')+(A.o.frei&&A.v.e?`<u style="left:${(A.v.s||0)/b*100}%;width:${(A.v.e-(A.v.s||0))/b*100}%"></u>`:''):''}
+  function pop(m){const p=$('.vpop');p.innerHTML=`<b>📍 ${esc(VID.ft(m[0]))}</b>${esc(m[1])}${!m[2]?'<em>nur du siehst das</em>':''}`;p.hidden=false;p.classList.remove('fbin');void p.offsetWidth;p.classList.add('fbin');clearTimeout(A.popT);A.popT=setTimeout(()=>p.hidden=true,7000);try{SFX('pop')}catch(e){}}
+  function end(){if(!A.p)return;A.p.pauseVideo();A.done=true;const e=$('.vend'),nq=qs().filter(q=>!q.r&&q.y==='tx'?0:1).length,rq=Object.values(A.ans).filter(x=>x.ok).length;e.innerHTML=`<b>✓ Geschafft</b>${qs().length&&nq?`<p class="vsc">🎯 ${rq} von ${nq} Fragen richtig</p>`:''}<button type="button" class="ghost" data-vp="again">🔁 Nochmal ansehen</button>${o.next?`<button type="button" class="btn" data-vp="next">▶ Nächstes Video</button>`:''}`;e.hidden=false;$('.vpause').hidden=true;o.onEnd&&o.onEnd()}
+  function tick(){if(!ui.isConnected){clearInterval(A.iv);return}const p=A.p;if(!p||!p.getCurrentTime)return;let t=p.getCurrentTime()||0;const st=p.getPlayerState?p.getPlayerState():-1,a=lo(),b=hi();
+    if(!A.o.frei&&A.v.e&&t>=A.v.e-.08&&st===1){if(A.v.l){p.seekTo(A.v.s||0,true);t=A.v.s||0;A.lt=t-.01;if(!A.done){A.done=true;o.onEnd&&o.onEnd()}}else{end();t=A.v.e}}
+    if(!A.o.frei&&A.v.h&&A.v.s&&t<A.v.s-.6&&st===1){p.seekTo(A.v.s,true);t=A.v.s}
+    if(st===1&&t>A.lt&&t-A.lt<2){ms().forEach(m=>{if(m[0]>A.lt&&m[0]<=t)pop(m)});qs().forEach((q,i)=>{if(q.t>A.lt&&q.t<=t)qShow(i)})}A.lt=t;
+    if(!A.drag){seek.min=a;seek.max=b||1;seek.value=t}
+    const rel=!A.o.frei&&A.v.h&&(A.v.s||A.v.e);$('.vtime').textContent=rel?VID.ft(t-a)+' / '+VID.ft(b-a):VID.ft(t)+' / '+VID.ft(b);
+    if(b&&!A.mk){A.mk=1;marks()}}
+  function state(s){const pp=$('.vpp');pp.textContent=s===1?'❚❚':'▶';pp.setAttribute('aria-label',s===1?'Pause':'Abspielen');
+    if(s===1&&A.lock&&A.qi!=null&&!A.ans[A.qi]){A.p.pauseVideo();return}if(s===1){A.ok=true;fr.classList.add('on');$('.vhint').hidden=true;$('.vpause').hidden=true;$('.vend').hidden=true;$('.vsh').style.pointerEvents=''}
+    if(s===2&&$('.vend').hidden&&!A.lock)$('.vpause').hidden=false;
+    if(s===0){if(A.o.frei)$('.vpause').hidden=false;else end()}}
+  function cc(l){const p=A.p;if(!p||!p.setOption)return;try{if(!l){p.unloadModule('captions');p.unloadModule('cc');return}p.loadModule('captions');const tl=p.getOption('captions','tracklist')||[];const has=tl.find(x=>(x.languageCode||'').startsWith(l));p.setOption('captions','track',has?{languageCode:has.languageCode}:tl.length?{languageCode:tl[0].languageCode,translationLanguage:{languageCode:l}}:{languageCode:l})}catch(e){}}
+
+  const qs=()=>A.o.noq?[]:(A.v.q||[]);A.ans={};A.zs={};A.qi=null;
+  const nrm=x=>String(x||'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9äöü]/g,'');
+  function qHead(q,i){return `<div class="vqh">❓ Frage ${i+1} von ${qs().length}<span>${q.s?'⏸ Video wartet':'▶ Video läuft weiter'}</span></div><p class="vqx">${esc(q.x)}</p>`}
+  function qShow(i){const q=qs()[i];if(!q||A.ans[i]||A.qi===i)return;A.qi=i;if(q.s){A.lock=true;A.p&&A.p.pauseVideo()}
+    let h=qHead(q,i)+'<div class="vqa">';
+    if(q.y==='mc')h+=(q.r.length>1?'<p class="small">Mehrere Antworten sind richtig.</p>':'')+q.o.map((x,j)=>`<button type="button" class="vqo" data-vqo="${j}" aria-pressed="false"><b>${'ABCDEF'[j]}</b><span>${esc(x)}</span></button>`).join('');
+    if(q.y==='tf')h+=`<button type="button" class="vqo" data-vqo="1" aria-pressed="false"><b>✓</b><span>Wahr</span></button><button type="button" class="vqo" data-vqo="0" aria-pressed="false"><b>✗</b><span>Falsch</span></button>`;
+    if(q.y==='zu'){const rs=A.zs[i]||(A.zs[i]=shuffle(q.o.map(x=>x[1])));h+=q.o.map((x,j)=>`<label class="vqz"><span>${esc(x[0])}</span><select data-vqz="${j}"><option value="">… wählen</option>${rs.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>`).join('')}
+    if(q.y==='tx')h+=`<input class="vqt" maxlength="200" placeholder="Deine Antwort" autocomplete="off">`;
+    const b=$('.vqp');b.innerHTML=h+'</div><button type="button" class="btn vqgo" data-vp="qok">Antworten</button>';b.hidden=false;ui.classList.add('vq');b.classList.remove('fbin');void b.offsetWidth;b.classList.add('fbin');try{SFX('reveal')}catch(e){}}
+  function qCheck(){const i=A.qi,q=qs()[i],b=$('.vqp');if(!q)return;let ok=null,v='',sol='';const sel=[...b.querySelectorAll('[data-vqo][aria-pressed=true]')].map(x=>+x.dataset.vqo);
+    if(q.y==='mc'){if(!sel.length)return VID.toast('Bitte eine Antwort antippen');v=sel.map(j=>q.o[j]).join(' / ');ok=sel.length===q.r.length&&sel.every(j=>q.r.includes(j));sol=q.r.map(j=>q.o[j]).join(' / ')}
+    if(q.y==='tf'){if(!sel.length)return VID.toast('Bitte Wahr oder Falsch antippen');v=sel[0]?'Wahr':'Falsch';ok=sel[0]===q.r;sol=q.r?'Wahr':'Falsch'}
+    if(q.y==='zu'){const z=[...b.querySelectorAll('[data-vqz]')];if(z.some(x=>!x.value))return VID.toast('Bitte alles zuordnen');v=z.map((x,j)=>q.o[j][0]+' → '+x.value).join('; ');ok=z.every((x,j)=>x.value===q.o[j][1]);sol=q.o.map(x=>esc(x[0])+' → '+esc(x[1])).join('<br>')}
+    if(q.y==='tx'){v=b.querySelector('.vqt').value.trim();if(!v)return VID.toast('Bitte eine Antwort eintippen');const acc=String(q.r||'').split('|').map(x=>x.trim()).filter(Boolean);ok=acc.length?acc.some(x=>nrm(x)===nrm(v)):null;sol=esc(acc[0]||'')}
+    if(q.y!=='zu')sol=esc(sol);
+    A.ans[i]={ok,v};o.onAns&&o.onAns(i,q,ok,v);try{SFX(ok===false?'tap':'right')}catch(e){}
+    b.innerHTML=qHead(q,i)+`<div class="vqf ${ok===true?'ok':ok===false?'no':'mid'}"><b>${ok===true?'✓ Richtig!':ok===false?'✗ Leider nicht richtig':'✓ Antwort gespeichert'}</b>${ok===false?'<p>Richtig ist:<br>'+sol+'</p>':''}</div><button type="button" class="btn vqgo" data-vp="qnext">${A.lock?'▶ Weiter im Video':'Schließen'}</button>`;marks2()}
+  function qClose(){A.qi=null;$('.vqp').hidden=true;ui.classList.remove('vq');if(A.lock){A.lock=false;A.p&&A.p.playVideo()}}
+  function marks2(){A.mk=0}
+  A.go=()=>{const g=$('.vgate');g.innerHTML='<div class="vgt">Video lädt …</div>';VID.load().then(()=>{const el=$('.vyt');A.p=new YT.Player(el,{host:'https://www.youtube-nocookie.com',videoId:A.v.id,playerVars:{controls:0,rel:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,cc_load_policy:o.cc?1:0,cc_lang_pref:o.cc||'de',hl:'de',start:Math.floor(A.v.s||0),autoplay:1,origin:location.origin},
+      events:{onReady(){g.remove();const d=A.p.getVideoData&&A.p.getVideoData();if(d&&d.title&&o.onTitle)o.onTitle(d.title);try{A.p.setPlaybackRate(+$('.vsp').value)}catch(e){}A.p.setVolume(+$('.vvol').value);if(A.v.s)A.p.seekTo(A.v.s,true);A.p.playVideo();setTimeout(()=>{if(!A.ok){$('.vsh').style.pointerEvents='none';$('.vhint').hidden=false}},1600);setTimeout(()=>cc($('.vcc').value),1200);A.iv=setInterval(tick,200)},
+      onStateChange(e){state(e.data)},onApiChange(){if($('.vcc').value)cc($('.vcc').value)},onError(){g.remove?.();$('.vfr').insertAdjacentHTML('beforeend','<div class="vgate"><div class="vgt">😕 Dieses Video lässt sich hier nicht abspielen.</div><p>Manche Videos erlauben das Einbetten nicht. Probier ein anderes.</p></div>')}}})}).catch(()=>{g.innerHTML='<div class="vgt">😕 YouTube ist gerade nicht erreichbar.</div><p>Vielleicht blockiert das Schulnetz YouTube. Später nochmal probieren.</p><button type="button" class="vbig" data-vp="go">↻</button>'})};
+  A.play=()=>{if(!A.p)return A.go();if(A.lock&&A.qi!=null&&!A.ans[A.qi])return VID.toast('Erst die Frage beantworten');const st=A.p.getPlayerState();if(st===1)A.p.pauseVideo();else{const t=A.p.getCurrentTime(),b=hi();if(!A.o.frei&&A.v.e&&t>=A.v.e-.3)A.p.seekTo(A.v.s||0,true);else if(b&&t>=b-.3)A.p.seekTo(lo(),true);A.p.playVideo()}};
+  A.seek=t=>{if(!A.p)return;const a=lo(),b=hi()||t;t=Math.max(a,Math.min(b,t));if(!A.o.frei){const cur=A.t(),k=qs().findIndex((q,i)=>q.s&&!A.ans[i]&&q.t>cur+.05&&q.t<=t);if(k>=0){t=qs()[k].t;A.p.seekTo(t,true);A.lt=t;seek.value=t;qShow(k);return}}A.p.seekTo(t,true);A.lt=t;seek.value=t;$('.vend').hidden=true};
+  A.t=()=>A.p&&A.p.getCurrentTime?A.p.getCurrentTime():0;
+  A.set=(v2,o2)=>{if(v2)A.v=v2;if(o2)Object.assign(A.o,o2);A.mk=0;marks()};
+  A.clip=()=>{A.o.frei=false;A.mk=0;marks();if(!A.p)return A.go();A.p.seekTo(A.v.s||0,true);A.p.playVideo()};
+  A.full=()=>{A.o.frei=true;A.mk=0;marks();if(A.p)A.p.playVideo()};
+  ui.addEventListener('click',e=>{const qo=e.target.closest('[data-vqo]');if(qo){const q=qs()[A.qi];if(!q||A.ans[A.qi])return;const multi=q.y==='mc'&&q.r.length>1;if(!multi)ui.querySelectorAll('[data-vqo]').forEach(x=>x.setAttribute('aria-pressed','false'));qo.setAttribute('aria-pressed',multi?String(qo.getAttribute('aria-pressed')!=='true'):'true');try{SFX('tap')}catch(x){}return}const b=e.target.closest('[data-vp]');if(e.target.closest('.vsh')||e.target.closest('.vpause'))return A.play();if(!b)return;const k=b.dataset.vp;
+    if(k==='qok')qCheck();else if(k==='qnext')qClose();else if(k==='go')A.go();else if(k==='pp')A.play();else if(k==='b')A.seek(A.t()-10);else if(k==='f')A.seek(A.t()+10);else if(k==='again'){$('.vend').hidden=true;A.p.seekTo(A.v.s||0,true);A.p.playVideo()}else if(k==='next')o.next&&o.next();
+    else if(k==='fs'){const fs=document.fullscreenElement||document.webkitFullscreenElement;if(fs)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else if(ui.classList.contains('vfake'))ui.classList.remove('vfake');else{const r=ui.requestFullscreen||ui.webkitRequestFullscreen;if(r)Promise.resolve(r.call(ui)).catch(()=>ui.classList.add('vfake'));else ui.classList.add('vfake')}}});
+  seek.addEventListener('input',()=>{A.drag=true;$('.vtime').textContent=VID.ft(+seek.value)});seek.addEventListener('change',()=>{A.drag=false;A.seek(+seek.value)});
+  ui.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('vqt'))qCheck()});$('.vsp').addEventListener('change',e=>{try{A.p&&A.p.setPlaybackRate(+e.target.value)}catch(x){}});
+  $('.vcc').addEventListener('change',e=>cc(e.target.value));
+  $('.vvol').addEventListener('input',e=>{if(A.p){A.p.setVolume(+e.target.value);+e.target.value?A.p.unMute():A.p.mute()}});
+  if(o.gate===false)A.go();
+  return A}
+
+/* Schüler-/Beamer-Ansicht: #video-<daten>   (mit ! am Ende = Lehrer: alle Marken, nichts gesperrt) */
+function videoView(){scene(true,true);let r0=location.hash.slice(7);const L=r0.endsWith('!');if(L)r0=r0.slice(0,-1);const [raw,PIN]=r0.split('~'),D=VID.dec(raw);let LV=null;
+  if(!D||!Array.isArray(D.v)||!D.v.length){app.innerHTML='<div class="center"><div class="card">Dieser Video-Link ist ungültig. Bitte den QR-Code nochmal scannen.</div></div>';return}
+  const key='gq-vd-'+Math.floor(xh(raw,7)*1e9),dn=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}},nk=key.replace('vd','vn');
+  let cur=0,P=null,started=false;
+  const free=i=>L||!D.r||i===0||dn().includes(i-1);
+  function draw(){const v=D.v[cur],d=dn();
+    app.innerHTML=`<div class="vview"><div class="vhead"><h1 class="logo">${LOGO}</h1><b>🎬 ${esc(D.T||'Video')}</b>${L?'<span class="vtag">Lehreransicht: alle Marken</span>':''}${LV?`<span class="vtag live">📡 ${esc(LV.n)}</span>`:''}</div>
+    ${v.a?`<div class="vauf"><b>📝 Auftrag</b><p>${esc(v.a)}</p></div>`:''}
+    ${!D.nt&&v.t?`<h2 class="vtt">${D.v.length>1?(cur+1)+'. ':''}${esc(v.t)}</h2>`:''}
+    <div class="vbox"></div>
+    ${v.e||v.s?`<p class="small vclip">✂ Ausschnitt ${VID.ft(v.s||0)} bis ${v.e?VID.ft(v.e):'Schluss'}${v.l?' · 🔁 läuft in Schleife':''}</p>`:''}
+    ${D.v.length>1?`<div class="vlist">${D.v.map((x,i)=>{const ok=free(i);return `<button type="button" class="ghost" data-vv="${i}" aria-pressed="${i===cur}" ${ok?'':'disabled'}><b>${d.includes(i)?'✓':ok?i+1:'🔒'}</b><span>${!D.nt&&x.t?esc(x.t):'Video '+(i+1)}</span>${ok?'':'<em>erst nach Video '+i+'</em>'}</button>`}).join('')}</div>`:''}
+    <details class="vnote"><summary>🗒 Meine Notizen</summary><textarea maxlength="3000" placeholder="Was fällt dir auf? Notizen bleiben nur auf diesem Gerät.">${esc(localStorage.getItem(nk)||'')}</textarea><div><button type="button" class="ghost" data-vn="t">⏱ Zeit einfügen</button><button type="button" class="ghost" data-vn="c">📋 Kopieren</button></div></details></div>`;
+    P=vPlayer(app.querySelector('.vbox'),v,{cc:D.cc??'de',sp:D.sp!==0,lehrer:L,title:D.nt?'Video '+(cur+1):(v.t||D.T||'Video'),gate:started?false:undefined,
+      next:cur<D.v.length-1?()=>{cur++;draw()}:null,onAns(i,q,ok,v){LV&&LV.s({va:1,i:cur+'.'+i,ok,v:String(v).slice(0,200)})},onEnd(){LV&&LV.s({vd:1,c:cur});const a=dn();if(!a.includes(cur)){a.push(cur);localStorage.setItem(key,JSON.stringify(a))}if(D.v.length>1)app.querySelectorAll('[data-vv]').forEach((b,i)=>{const ok=free(i);b.disabled=!ok;b.querySelector('b').textContent=dn().includes(i)?'✓':ok?i+1:'🔒';const em=b.querySelector('em');if(ok&&em)em.remove()})}});
+    const g=P.go;P.go=()=>{started=true;g()};
+    const ta=app.querySelector('.vnote textarea');ta.addEventListener('input',()=>localStorage.setItem(nk,ta.value))}
+  app.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('vv' in b.dataset&&!b.disabled){cur=+b.dataset.vv;draw()}
+    if(b.dataset.vn==='t'){const ta=app.querySelector('.vnote textarea'),s='['+VID.ft(P.t())+'] ';ta.setRangeText(s,ta.selectionStart,ta.selectionEnd,'end');ta.focus();localStorage.setItem(nk,ta.value)}
+    if(b.dataset.vn==='c')VID.copy(app.querySelector('.vnote textarea').value,'📋 Notizen kopiert')};
+  if(!PIN||L)return draw();
+  const sk='gq-vl-'+PIN;let k0=ss.get(sk+'k')||rid();ss.set(sk+'k',k0);
+  function gate(msg){app.innerHTML=`<div class="center"><div class="card neon vlg"><h1 class="logo">${LOGO}</h1><b>🎬 ${esc(D.T||'Video')}</b><p class="small">📡 Live mit PIN ${esc(PIN)}: Deine Antworten kommen bei deiner Lehrkraft an.</p><input id="vln" maxlength="16" placeholder="Dein Spitzname" autocomplete="off" value="${esc(ss.get(sk+'n')||'')}"><button type="button" class="btn" id="vlgo">Los geht's</button><p class="err">${msg?esc(msg):''}</p></div></div>`;
+    const go=()=>{const n=app.querySelector('#vln').value.trim();if(n.length<2)return gate('Bitte einen Spitznamen mit mindestens 2 Zeichen.');ss.set(sk+'n',n);app.innerHTML='<div class="center"><p class="dim">Verbinde …</p></div>';
+      const c=connect(Math.max(0,Math.min(BROKERS.length-1,+PIN[0]-1)));let done=false;const to=setTimeout(()=>{if(!done){c.end(true);gate('Keine Verbindung. Ist das Internet da?')}},8000);
+      c.on('connect',()=>{if(done)return LV.s({vh:1,c:cur});done=true;clearTimeout(to);LV={c,n,s(m){try{c.publish(topic(PIN)+'/p',JSON.stringify(Object.assign({k:k0,n},m)))}catch(e){}}};LV.s({vh:1,c:cur});setInterval(()=>LV.s({vh:1,c:cur}),15000);draw()})};
+    app.querySelector('#vlgo').onclick=go;app.querySelector('#vln').onkeydown=e=>{if(e.key==='Enter')go()}}
+  gate()}
+
+/* Lehrer-Editor (Reiter 🎬 Video) */
+function vidEdit(TABS){scene(true,true);
+  const LS='gq-vid',LM='gq-vids',nv=()=>({id:'',u:'',t:'',a:'',s:0,e:0,h:1,l:0,m:[],q:[]});
+  let S;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!S||!Array.isArray(S.v)||!S.v.length)S={T:'',r:1,nt:0,cc:'de',sp:1,v:[nv()],c:0,tab:'cut'};
+  S.v.forEach(v=>v.q=v.q||[]);const save=()=>localStorage.setItem(LS,JSON.stringify(S)),mine=()=>{try{return JSON.parse(localStorage.getItem(LM)||'[]')}catch(e){return[]}};
+  let P=null;const V=()=>S.v[S.c]||(S.c=0,S.v[0]);
+  const pack=()=>{const o={T:S.T.trim(),v:S.v.filter(v=>v.id).map(v=>{const x={id:v.id};if(v.t)x.t=v.t;if(v.a.trim())x.a=v.a.trim();if(v.s)x.s=v.s;if(v.e)x.e=v.e;if(v.s||v.e){x.h=v.h?1:0;if(v.e&&v.l)x.l=1}const qq=v.q.filter(qOk).map(q=>{const y={t:q.t,y:q.y,x:q.x.trim()};if(q.s)y.s=1;if(q.y==='mc'){const o=q.o.map((t,j)=>[t.trim(),q.r.includes(j)]).filter(a=>a[0]);y.o=o.map(a=>a[0]);y.r=o.map((a,j)=>a[1]?j:-1).filter(j=>j>=0)}if(q.y==='tf')y.r=q.r?1:0;if(q.y==='zu')y.o=q.o.filter(a=>a[0].trim()&&a[1].trim()).map(a=>[a[0].trim(),a[1].trim()]);if(q.y==='tx'&&String(q.r||'').trim())y.r=String(q.r).trim();return y}).sort((a,b)=>a.t-b.t);if(qq.length)x.q=qq;if(v.m.length)x.m=v.m.filter(m=>m[1].trim()).map(m=>[m[0],m[1].trim(),m[2]?1:0]).sort((a,b)=>a[0]-b[0]);return x})};if(S.nt)o.nt=1;if(S.r&&o.v.length>1)o.r=1;if(S.cc!=='de')o.cc=S.cc;if(!S.sp)o.sp=0;return o};
+  const link=L=>location.href.split('#')[0]+'#video-'+VID.enc(pack())+(L?'!':'');
+  function qOk(q){if(!q.x.trim())return false;if(q.y==='mc')return q.o.filter(t=>t.trim()).length>=2&&q.r.some(j=>(q.o[j]||'').trim());if(q.y==='zu')return q.o.filter(a=>a[0].trim()&&a[1].trim()).length>=2;return true}
+  const QY={mc:'🔘 Multiple Choice',tf:'✓✗ Wahr/Falsch',zu:'🔗 Zuordnen',tx:'✍️ Text'};
+  const nq=(y,t)=>({t,y,s:1,x:'',o:y==='mc'?['','','']:y==='zu'?[['',''],['',''],['','']]:[],r:y==='mc'?[]:y==='tf'?1:''});
+  app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">🎬 Video für die Klasse</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div>
+  <div class="center" style="place-items:start center"><div class="card setup neon vedit"><p class="small" style="margin:0;text-align:center;font-weight:700">YouTube-Video ohne Ablenkung: keine Vorschläge, keine Kommentare, kein Wegklicken. Ausschnitt wählen, Marken setzen, per QR teilen.</p>${TABS()}
+  <div class="vel"></div><div class="veu"></div><div class="vegrid"><div class="vepl"></div><div class="vepan"></div></div></div></div>`;
+  const card=app.querySelector('.vedit'),$=s=>card.querySelector(s);
+  function list(){$('.vel').innerHTML=`<div class="vlist ed">${S.v.map((v,i)=>`<button type="button" class="ghost" data-vx="sel" data-i="${i}" aria-pressed="${i===S.c}"><b>${i+1}</b><span>${esc(v.t||(v.id?'Video '+(i+1):'Neues Video'))}</span>${S.v.length>1?`<i data-vx="rm" data-i="${i}" title="Entfernen">✕</i>`:''}</button>`).join('')}<button type="button" class="ghost vadd" data-vx="add" ${S.v.length>=8?'disabled':''}>＋ Video</button></div>`}
+  function url(){const v=V();$('.veu').innerHTML=`<div class="vrow"><input class="vin" data-vf="u" value="${esc(v.u||(v.id?'https://youtu.be/'+v.id:''))}" placeholder="YouTube-Link einfügen, z. B. https://youtu.be/…" autocomplete="off"><input class="vin vtn" data-vf="t" value="${esc(v.t)}" maxlength="80" placeholder="Titel (optional)"></div>`}
+  function player(){const v=V();P=null;if(!v.id){$('.vepl').innerHTML='<div class="vempty">🎬<br>Füge oben einen YouTube-Link ein.</div>';return}
+    P=vPlayer($('.vepl'),{...v,m:v.m},{cc:S.cc,lehrer:true,frei:true,noq:true,title:v.t||'Vorschau',onTitle(t){if(!V().t){V().t=t;save();list();url()}}})}
+  const syncP=()=>{if(P)P.set({...V()})};
+  function pan(){const v=V(),tb=S.tab,T=[['cut','✂ Ausschnitt'],['mk','📍 Marken'],['qq','❓ Fragen'],['auf','📝 Auftrag'],['set','⚙ Einstellungen'],['share','🔗 Teilen']];
+    let h=`<div class="vtabs">${T.map(([k,l])=>`<button type="button" class="ghost" data-vx="tab" data-k="${k}" aria-pressed="${tb===k}">${l}</button>`).join('')}</div><div class="vpn">`;
+    if(tb==='cut')h+=`<p class="small">Nur ein Stück zeigen: Start und Ende als Minute:Sekunde eintragen oder beim Abspielen an der passenden Stelle „Jetzt“ tippen.</p>
+      <div class="vse"><label>Start<span><input class="vin" data-vf="s" value="${v.s?VID.ft(v.s):''}" placeholder="0:00"><button type="button" class="ghost" data-vx="now" data-k="s">Jetzt</button></span></label><label>Ende<span><input class="vin" data-vf="e" value="${v.e?VID.ft(v.e):''}" placeholder="bis Schluss"><button type="button" class="ghost" data-vx="now" data-k="e">Jetzt</button></span></label></div>
+      <button type="button" class="vck" data-vx="ck" data-k="h" aria-pressed="${!!v.h}"><i></i><span><b>Im Ausschnitt halten</b>Vor- und Zurückspulen bleibt zwischen Start und Ende.</span></button>
+      <button type="button" class="vck" data-vx="ck" data-k="l" aria-pressed="${!!v.l}" ${v.e?'':'disabled'}><i></i><span><b>🔁 Ausschnitt wiederholen</b>Läuft am Ende wieder vom Start. Braucht ein Ende.</span></button>
+      <div class="vbtns"><button type="button" class="btn" data-vx="clip" ${v.id?'':'disabled'}>▶ Ausschnitt abspielen</button><button type="button" class="ghost" data-vx="full" ${v.id?'':'disabled'}>Ganzes Video</button></div>
+      ${v.s||v.e?`<p class="small vinfo">Ausschnitt: ${VID.ft(v.s)} bis ${v.e?VID.ft(v.e):'Schluss'}${v.e?' ('+VID.ft(v.e-v.s)+' lang)':''}</p>`:''}`;
+    if(tb==='mk')h+=`<p class="small">An einer Stelle blendet sich ein Hinweis ein, z. B. „Achte hier auf …“. Mit 👥 sieht ihn auch die Klasse, sonst nur du in der Lehreransicht.</p>
+      <div class="vmks">${v.m.map((m,i)=>`<div class="vmr"><input class="vin vmt" data-vm="t" data-i="${i}" value="${VID.ft(m[0])}"><input class="vin" data-vm="x" data-i="${i}" value="${esc(m[1])}" maxlength="140"><button type="button" class="ghost" data-vx="mk" data-i="${i}" aria-pressed="${!!m[2]}" title="Klasse sieht die Marke">👥</button><button type="button" class="ghost" data-vx="mdel" data-i="${i}" aria-label="Löschen">✕</button></div>`).join('')||'<p class="small" style="opacity:.7">Noch keine Marken.</p>'}</div>
+      <div class="vbtns"><button type="button" class="btn" data-vx="madd" ${v.id&&v.m.length<20?'':'disabled'}>📍 Marke jetzt setzen</button></div>`;
+    if(tb==='qq')h+=`<p class="small">An einer Stelle im Video erscheint eine Frage neben dem Video, auch im Vollbild. ⏸ = Video wartet, bis geantwortet ist. ▶ = Video läuft weiter.</p>
+      <div class="vqs">${v.q.map((q,i)=>`<div class="vqe ${qOk(q)?'':'bad'}"><div class="vmr"><input class="vin vmt" data-vq="t" data-i="${i}" value="${VID.ft(q.t)}"><select class="vin" data-vq="y" data-i="${i}">${Object.entries(QY).map(([k,l])=>`<option value="${k}" ${q.y===k?'selected':''}>${l}</option>`).join('')}</select><button type="button" class="ghost" data-vx="qs" data-i="${i}" title="Video wartet / läuft weiter">${q.s?'⏸':'▶'}</button><button type="button" class="ghost" data-vx="qdel" data-i="${i}" aria-label="Frage löschen">✕</button></div>
+        <input class="vin" data-vq="x" data-i="${i}" value="${esc(q.x)}" maxlength="200" placeholder="${q.y==='tf'?'Aussage, z. B. „Der Motor hat vier Takte.“':q.y==='zu'?'Aufgabe, z. B. „Ordne richtig zu.“':'Frage'}">
+        ${q.y==='mc'?q.o.map((t,j)=>`<div class="vmr"><button type="button" class="ghost vok" data-vx="qok" data-i="${i}" data-j="${j}" aria-pressed="${q.r.includes(j)}" title="richtig">${q.r.includes(j)?'✓':'✗'}</button><input class="vin" data-vq="o" data-i="${i}" data-j="${j}" value="${esc(t)}" maxlength="120" placeholder="Antwort ${'ABCDEF'[j]}">${q.o.length>2?`<button type="button" class="ghost" data-vx="qodel" data-i="${i}" data-j="${j}">✕</button>`:''}</div>`).join('')+(q.o.length<6?`<button type="button" class="ghost vsm" data-vx="qoadd" data-i="${i}">＋ Antwort</button>`:''):''}
+        ${q.y==='tf'?`<div class="vmr"><span class="small">Richtig ist:</span><button type="button" class="ghost" data-vx="qtf" data-i="${i}" data-k="1" aria-pressed="${!!q.r}">✓ Wahr</button><button type="button" class="ghost" data-vx="qtf" data-i="${i}" data-k="0" aria-pressed="${!q.r}">✗ Falsch</button></div>`:''}
+        ${q.y==='zu'?q.o.map((a,j)=>`<div class="vmr"><input class="vin" data-vq="zl" data-i="${i}" data-j="${j}" value="${esc(a[0])}" maxlength="80" placeholder="Begriff"><b>→</b><input class="vin" data-vq="zr" data-i="${i}" data-j="${j}" value="${esc(a[1])}" maxlength="80" placeholder="gehört zu">${q.o.length>2?`<button type="button" class="ghost" data-vx="qodel" data-i="${i}" data-j="${j}">✕</button>`:''}</div>`).join('')+(q.o.length<6?`<button type="button" class="ghost vsm" data-vx="qoadd" data-i="${i}">＋ Paar</button>`:''):''}
+        ${q.y==='tx'?`<input class="vin" data-vq="r" data-i="${i}" value="${esc(q.r||'')}" maxlength="200" placeholder="Richtige Antwort (mehrere mit | trennen, leer = offene Frage)">`:''}
+        ${qOk(q)?'':'<p class="small vwarn">⚠ Noch unvollständig, wird nicht geteilt.</p>'}</div>`).join('')||'<p class="small" style="opacity:.7">Noch keine Fragen.</p>'}</div>
+      <p class="small" style="margin-top:8px"><b>Frage an der aktuellen Stelle einfügen:</b></p><div class="vbtns">${Object.entries(QY).map(([k,l])=>`<button type="button" class="ghost" data-vx="qadd" data-k="${k}" ${v.id&&v.q.length<15?'':'disabled'}>${l}</button>`).join('')}</div>`;
+    if(tb==='auf')h+=`<label class="vlab">Auftrag oder Hinweis über dem Video<textarea class="vin" data-vf="a" maxlength="500" rows="4" placeholder="z. B. Schau genau hin: Welche drei Antriebe werden genannt? Notiere sie.">${esc(v.a)}</textarea></label><p class="small">Gilt für dieses Video. Bis 500 Zeichen.</p>`;
+    if(tb==='set')h+=`<label class="vlab">Name der Videoreihe<input class="vin" data-vs="T" value="${esc(S.T)}" maxlength="60" placeholder="z. B. Antriebe der Zukunft"></label>
+      <button type="button" class="vck" data-vx="sk" data-k="nt" aria-pressed="${!!S.nt}"><i></i><span><b>Titel ausblenden</b>Die Klasse sieht nicht, wie das Video heißt (gut fürs Raten).</span></button>
+      <button type="button" class="vck" data-vx="sk" data-k="r" aria-pressed="${!!S.r}"><i></i><span><b>Der Reihe nach</b>Bei mehreren Videos geht das nächste erst auf, wenn das vorige zu Ende geschaut ist.</span></button>
+      <button type="button" class="vck" data-vx="sk" data-k="sp" aria-pressed="${!!S.sp}"><i></i><span><b>Tempo für die Klasse</b>Schüler dürfen langsamer (0,25×) oder schneller (2×) schauen.</span></button>
+      <label class="vlab">Untertitel am Anfang<select class="vin" data-vs="cc"><option value="de" ${S.cc==='de'?'selected':''}>Deutsch</option><option value="en" ${S.cc==='en'?'selected':''}>Englisch</option><option value="" ${!S.cc?'selected':''}>Aus</option></select></label>`;
+    if(tb==='share'){const ok=S.v.some(v=>v.id);if(!ok)h+='<p class="small">Füge zuerst einen YouTube-Link ein.</p>';else{const u=link(),qr=qrcode(0,u.length>900?'L':'M');qr.addData(u);qr.make();
+      h+=`<div class="vshare"><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div><p class="small"><b>Klasse scannt den QR-Code</b> und sieht nur das Video mit deinem Auftrag. Alles steckt im Link, nichts wird gespeichert, kein Konto.</p>
+      <div class="vbtns col"><button type="button" class="btn" data-vx="cp">📋 Link kopieren</button><button type="button" class="ghost" data-vx="big">🔍 QR groß zeigen</button><button type="button" class="ghost" data-vx="open">👀 Als Schüler ansehen</button><button type="button" class="ghost" data-vx="beam">🖥 Am Beamer zeigen (mit allen Marken)</button></div></div></div>
+      <div class="vlive"><b>📡 Live mit PIN</b><p class="small">Die Klasse gibt einen Spitznamen ein, und du siehst am Beamer, wer welche Frage richtig hat und welche Frage schwer war. Ohne PIN ist es Selbstkontrolle: Die Schüler sehen nur selbst richtig oder falsch, geht auch zu Hause.</p><button type="button" class="btn" data-vx="live" ${S.v.some(v=>v.q&&v.q.some(qOk))?'':'disabled'}>📡 Live mit PIN starten</button>${S.v.some(v=>v.q&&v.q.some(qOk))?'':'<p class="small">Lege dafür zuerst unter ❓ Fragen mindestens eine Frage an.</p>'}</div>${u.length>2300?'<p class="small vwarn">⚠ Der Link ist sehr lang. Falls der QR-Code schlecht scannt: „Link kopieren“ und per AirDrop oder Lernplattform schicken.</p>':''}`}
+      const M=mine();h+=`<div class="vmine"><b>⭐ Meine Videos</b> <span class="small">(nur auf diesem Gerät)</span><div class="vrow"><input class="vin" id="vmn" maxlength="60" placeholder="Name zum Speichern" value="${esc(S.T)}"><button type="button" class="ghost" data-vx="msave" ${ok?'':'disabled'}>💾 Speichern</button></div>${M.map((x,i)=>`<div class="vmr"><button type="button" class="ghost" data-vx="mload" data-i="${i}">📂 ${esc(x.n)} <span class="small">· ${x.s.v.length} Video${x.s.v.length>1?'s':''}</span></button><button type="button" class="ghost" data-vx="mrm" data-i="${i}" aria-label="Löschen">✕</button></div>`).join('')}<button type="button" class="ghost" data-vx="new" style="margin-top:6px">🆕 Neu anfangen</button></div>`}
+    $('.vepan').innerHTML=h+'</div>'}
+  function all(){list();url();player();pan()}
+  card.addEventListener('input',e=>{const t=e.target,v=V();
+    if(t.dataset.vf==='u'){v.u=t.value;const id=VID.id(t.value);if(id!==v.id){v.id=id;v.t='';$('.vtn').value='';save();list();player();pan()}else save()}
+    else if(t.dataset.vf==='t'){v.t=t.value;save();list()}else if(t.dataset.vf==='a'){v.a=t.value;save()}
+    else if(t.dataset.vs==='T'){S.T=t.value;save()}
+    else if(t.dataset.vm==='x'){v.m[+t.dataset.i][1]=t.value;save();syncP()}
+    else if(t.dataset.vq){const q=v.q[+t.dataset.i],j=+t.dataset.j,f=t.dataset.vq;if(!q)return;if(f==='x')q.x=t.value;else if(f==='o')q.o[j]=t.value;else if(f==='zl')q.o[j][0]=t.value;else if(f==='zr')q.o[j][1]=t.value;else if(f==='r')q.r=t.value;else return;save();const ok=qOk(q),box=t.closest('.vqe');if(box&&box.classList.contains('bad')===ok){box.classList.toggle('bad',!ok);const w=box.querySelector('.vwarn');if(ok&&w)w.remove();else if(!ok&&!w)box.insertAdjacentHTML('beforeend','<p class="small vwarn">⚠ Noch unvollständig, wird nicht geteilt.</p>')}}});
+  card.addEventListener('change',e=>{const t=e.target,v=V();
+    if(t.dataset.vf==='s'||t.dataset.vf==='e'){const x=VID.tm(t.value);v[t.dataset.vf]=x==null?0:x;if(v.e&&v.e<=v.s){v.e=0;VID.toast('Das Ende muss nach dem Start liegen')}if(!v.e)v.l=0;save();syncP();pan()}
+    else if(t.dataset.vm==='t'){const x=VID.tm(t.value);if(x!=null)v.m[+t.dataset.i][0]=x;save();syncP();pan()}
+    else if(t.dataset.vs==='cc'){S.cc=t.value;save();if(P)P.set(null,{cc:S.cc})}
+    else if(t.dataset.vq==='t'){const x=VID.tm(t.value);if(x!=null)v.q[+t.dataset.i].t=x;v.q.sort((a,b)=>a.t-b.t);save();syncP();pan()}
+    else if(t.dataset.vq==='y'){const q=v.q[+t.dataset.i],n=nq(t.value,q.t);n.x=q.x;n.s=q.s;v.q[+t.dataset.i]=n;save();pan()}});
+  card.addEventListener('click',e=>{const b=e.target.closest('[data-vx]');if(!b||b.disabled)return;const k=b.dataset.vx,i=+b.dataset.i,v=V();
+    if(k==='rm'){e.stopPropagation();S.v.splice(i,1);if(S.c>=S.v.length)S.c=S.v.length-1;save();all();return}
+    if(k==='sel'){S.c=i;save();all()}else if(k==='add'){S.v.push(nv());S.c=S.v.length-1;save();all();card.querySelector('[data-vf="u"]').focus()}
+    else if(k==='tab'){S.tab=b.dataset.k;save();pan()}
+    else if(k==='now'){if(!P||!P.p)return VID.toast('Erst das Video abspielen');const t=Math.round(P.t()*10)/10;v[b.dataset.k]=t;if(v.e&&v.e<=v.s){if(b.dataset.k==='s')v.e=0;else{v.e=0;VID.toast('Das Ende muss nach dem Start liegen')}}save();syncP();pan()}
+    else if(k==='ck'){v[b.dataset.k]=v[b.dataset.k]?0:1;if(b.dataset.k==='l'&&v.l)v.h=1;save();syncP();pan()}
+    else if(k==='sk'){S[b.dataset.k]=S[b.dataset.k]?0:1;save();pan();if(b.dataset.k==='sp'&&P)P.set(null,{sp:!!S.sp})}
+    else if(k==='clip'){if(!P)return;P.set({...v});P.clip()}else if(k==='full'){if(P)P.full()}
+    else if(k==='madd'){const t=P&&P.p?Math.round(P.t()):0;v.m.push([t,'Achte hier auf …',1]);v.m.sort((a,b)=>a[0]-b[0]);save();syncP();pan();const ins=card.querySelectorAll('[data-vm="x"]'),j=v.m.findIndex(m=>m[0]===t);if(ins[j]){ins[j].focus();ins[j].select()}}
+    else if(k==='mk'){v.m[i][2]=v.m[i][2]?0:1;save();syncP();pan()}
+    else if(k==='qadd'){const t=P&&P.p?Math.round(P.t()):(v.s||0);const q=nq(b.dataset.k,t);v.q.push(q);v.q.sort((a,b)=>a.t-b.t);save();syncP();pan();const j=v.q.indexOf(q),x=card.querySelector(`[data-vq="x"][data-i="${j}"]`);if(x){x.focus();x.scrollIntoView({block:'center'})}}
+    else if(k==='qdel'){v.q.splice(i,1);save();syncP();pan()}else if(k==='qs'){v.q[i].s=v.q[i].s?0:1;save();pan()}
+    else if(k==='qok'){const q=v.q[i],j=+b.dataset.j;q.r=q.r.includes(j)?q.r.filter(x=>x!==j):[...q.r,j];save();pan()}
+    else if(k==='qtf'){v.q[i].r=+b.dataset.k;save();pan()}
+    else if(k==='qoadd'){const q=v.q[i];q.o.push(q.y==='zu'?['','']:'');save();pan()}
+    else if(k==='qodel'){const q=v.q[i],j=+b.dataset.j;q.o.splice(j,1);if(q.y==='mc')q.r=q.r.filter(x=>x!==j).map(x=>x>j?x-1:x);save();pan()}
+    else if(k==='live')vidLive(pack(),()=>vidEdit(TABS));else if(k==='mdel'){v.m.splice(i,1);save();syncP();pan()}
+    else if(k==='cp')VID.copy(link(),'📋 Link kopiert');else if(k==='open')window.open(link(),'_blank');else if(k==='beam')window.open(link(true),'_blank');
+    else if(k==='big'){const u=link(),qr=qrcode(0,u.length>900?'L':'M');qr.addData(u);qr.make();const o=document.createElement('div');o.id='rco';o.innerHTML=`<div class="card"><h2 style="margin:0">🎬 ${esc(S.T||'Video für die Klasse')}</h2><p>Scannen und los. Nichts wird gespeichert.</p><div class="qr vqrb">${qr.createSvgTag({scalable:true,margin:0})}</div><button type="button" class="ghost" data-rcx>Schließen</button></div>`;o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-rcx]'))o.remove()});document.body.appendChild(o)}
+    else if(k==='msave'){const n=(card.querySelector('#vmn').value||S.T||'Video').trim().slice(0,60),M=mine().filter(x=>x.n!==n);M.unshift({n,s:JSON.parse(JSON.stringify({...S,c:0,tab:'cut'}))});localStorage.setItem(LM,JSON.stringify(M.slice(0,30)));VID.toast('💾 Gespeichert');pan()}
+    else if(k==='mload'){const x=mine()[i];if(x){S={...x.s,c:0,tab:'share'};save();all()}}
+    else if(k==='mrm'){const M=mine();M.splice(i,1);localStorage.setItem(LM,JSON.stringify(M));pan()}
+    else if(k==='new'){S={T:'',r:1,nt:0,cc:'de',sp:1,v:[nv()],c:0,tab:'cut'};save();all()}});
+  all()}
+
+/* 📡 Video live: Lehrer-Auswertung mit PIN */
+async function vidLive(D,back){scene(true,true);app.innerHTML='<div class="center"><p class="dim">Verbinde mit dem Quiz-Server …</p></div>';
+  let c=null,pin='';for(let i=0;i<BROKERS.length&&!c;i++){const x=connect(i);const ok=await new Promise(r=>{const to=setTimeout(()=>r(false),7000);x.once('connect',()=>{clearTimeout(to);r(true)})});if(ok){c=x;pin=String(i+1)+String(Math.floor(10000+Math.random()*89999))}else x.end(true)}
+  if(!c){app.innerHTML='<div class="center"><div class="card">Keine Verbindung zum Quiz-Server. Ist das Internet da?<br><button type="button" class="ghost" id="vlb">Zurück</button></div></div>';app.querySelector('#vlb').onclick=back;return}
+  const QS=[];D.v.forEach((v,vi)=>(v.q||[]).forEach((q,qi)=>QS.push({id:vi+'.'+qi,vi,q})));const PL={};let hideN=false,open=null,rt=0;
+  const u=location.href.split('#')[0]+'#video-'+VID.enc(D)+'~'+pin,qr=qrcode(0,u.length>900?'L':'M');qr.addData(u);qr.make();const qsvg=qr.createSvgTag({scalable:true,margin:0});
+  c.subscribe(topic(pin)+'/p');c.on('connect',()=>c.subscribe(topic(pin)+'/p'));
+  c.on('message',(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch(e){return}if(!d.k||!d.n)return;const p=PL[d.k]||(PL[d.k]={n:String(d.n).slice(0,16),a:{},c:0,dn:[]});p.t=Date.now();if('c' in d)p.c=d.c|0;if(d.vd&&!p.dn.includes(d.c))p.dn.push(d.c);
+    if(d.va&&QS.some(x=>x.id===d.i)&&!p.a[d.i]){p.a[d.i]={ok:d.ok,v:String(d.v||'').slice(0,200)};try{SFX('pop')}catch(e){}}clearTimeout(rt);rt=setTimeout(draw,150)});
+  const sc=p=>QS.filter(x=>p.a[x.id]&&p.a[x.id].ok===true).length,graded=QS.filter(x=>!(x.q.y==='tx'&&!x.q.r));
+  function draw(){if(app.dataset.vl!==pin)return;const ps=Object.entries(PL).sort((a,b)=>sc(b[1])-sc(a[1])||a[1].n.localeCompare(b[1].n));
+    const qrow=x=>{const an=ps.filter(([,p])=>p.a[x.id]),ok=an.filter(([,p])=>p.a[x.id].ok===true).length,gr=!(x.q.y==='tx'&&!x.q.r),pc=an.length?Math.round(ok/an.length*100):0;
+      return `<button type="button" class="vlq ${open===x.id?'on':''}" data-vlq="${x.id}"><span class="n">${D.v.length>1?(x.vi+1)+'.':''}${QS.filter(y=>y.vi===x.vi).indexOf(x)+1}</span><span class="x">${esc(x.q.x)}<small>${VID.ft(x.q.t)} · ${an.length} von ${ps.length} beantwortet</small></span>${gr?`<span class="bar"><i style="width:${pc}%"></i><em>${an.length?pc+' %':'–'}</em></span>`:'<span class="bar open"><em>offen</em></span>'}</button>${open===x.id?`<div class="vlans">${an.map(([,p])=>`<span class="${p.a[x.id].ok===true?'ok':p.a[x.id].ok===false?'no':''}">${hideN?'':`<b>${esc(p.n)}</b>`}${esc(p.a[x.id].v)}</span>`).join('')||'<em>Noch keine Antworten.</em>'}</div>`:''}`};
+    app.dataset.vl=pin;
+    app.innerHTML=`<div class="vlv"><div class="vlhd"><h1 class="logo">${LOGO}</h1><div><b>🎬 ${esc(D.T||'Video')}</b><span>📡 Live-Auswertung</span></div><div class="vlpin">PIN <b>${pin}</b></div><div class="vlqr" data-vlx="big" title="Groß zeigen">${qsvg}</div></div>
+    <div class="vlbar"><span>👥 ${ps.length} dabei</span><button type="button" class="ghost" data-vlx="hide" aria-pressed="${hideN}">🙈 Namen ausblenden</button><button type="button" class="ghost" data-vlx="copy">📋 Ergebnisse kopieren</button><button type="button" class="ghost" data-vlx="end">⏹ Beenden</button></div>
+    <div class="vlgrid"><div class="card vlcol"><h3>❓ Fragen</h3>${QS.map(qrow).join('')}</div>
+    <div class="card vlcol"><h3>🏆 Klasse</h3>${ps.length?ps.map(([,p],i)=>`<div class="vlp"><span class="r">${i+1}</span><span class="nm">${hideN?'Schüler '+(i+1):esc(p.n)}</span><span class="dots">${QS.map(x=>{const a=p.a[x.id];return `<i class="${a?a.ok===true?'ok':a.ok===false?'no':'mid':''}"></i>`}).join('')}</span><b>${sc(p)}/${graded.length}</b></div>`).join(''):'<p class="small">Warte auf die Klasse … QR-Code scannen, Spitzname eingeben.</p>'}</div></div></div>`}
+  app.onclick=e=>{const b=e.target.closest('[data-vlx],[data-vlq]');if(!b)return;const k=b.dataset.vlx;
+    if(b.dataset.vlq){open=open===b.dataset.vlq?null:b.dataset.vlq;return draw()}
+    if(k==='hide'){hideN=!hideN;draw()}
+    if(k==='big'){const o=document.createElement('div');o.id='rco';o.innerHTML=`<div class="card"><h2 style="margin:0">📡 PIN ${pin}</h2><p>Scannen, Spitzname eingeben, Video schauen.</p><div class="qr vqrb">${qsvg}</div><button type="button" class="ghost" data-rcx>Schließen</button></div>`;o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-rcx]'))o.remove()});document.body.appendChild(o)}
+    if(k==='copy'){const t=(D.T||'Video')+'\n\n'+Object.values(PL).map(p=>p.n+': '+sc(p)+'/'+graded.length+' richtig\n'+QS.map(x=>{const a=p.a[x.id];return '  '+x.q.x+': '+(a?a.v+(a.ok===true?' ✓':a.ok===false?' ✗':''):'–')}).join('\n')).join('\n\n');VID.copy(t,'📋 Ergebnisse kopiert')}
+    if(k==='end'){app.onclick=null;app.dataset.vl='';try{c.end(true)}catch(x){}back()}};
+  app.dataset.vl=pin;draw()}
+(location.hash==='#lehrer'?host:/^#video-/.test(location.hash)?videoView:/^#fern-/.test(location.hash)?remote:/^#vorschau-/.test(location.hash)?preview:player)();
 }
 </script></body></html>
