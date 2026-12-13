@@ -110,6 +110,10 @@ Spielform **🧩 Team-Puzzle**. Jeder spielt an seinem iPad, beim Start werden d
 
 Spielform **🏃 Solo-Modus**. Jeder spielt die Fragen des Quiz am eigenen iPad im eigenen Tempo, die oben gewählte Zeit gilt pro Frage (Zeitbalken oben). Punkte: bis 1000 pro Frage, schneller = mehr, ab 3 richtigen in Folge +100. Falsche Antworten zeigen sofort die Lösung. Am Beamer läuft live die Rangliste mit Fortschritt (z. B. 8/15) und ▲▼ für Platzwechsel, oben die Uhr und wie viele fertig sind. **🏆 Siegerehrung** beendet das Spiel für alle. Klappt mit allen Fragearten, auch Mathe mit Rechnen, Graphen und Karten. Joker und Extras gibt es in diesem Modus nicht.
 
+
+## 🏎️ Wettrennen
+
+Spielform **🏎️ Wettrennen**. Läuft wie der Solo-Modus (jeder am eigenen iPad im eigenen Tempo, Zeit oben = pro Frage, alle Fragearten), aber am Beamer fährt jedes Kind ein eigenes Neon-Auto auf einer Rennstrecke (Sonnenuntergang, Palmen, Neon-Gitter). Jede richtige Antwort = ein Stück vor, ab 3 richtigen in Folge 🔥 **Turbo** (1,5-fach, mit Flammen), falsch = das Auto schlingert und bleibt stehen. Das Ziel liegt bei 90 % der Fragen: Wer zuerst ankommt, gewinnt (🥇🥈🥉 am Auto), danach zählt die gefahrene Strecke. Wer im Ziel ist, bekommt am iPad „Im Ziel! Platz X“. Das iPad zeigt oben das eigene Auto, den Platz und die Strecke in %. Siegerehrung zeigt Zielzeit bzw. % der Strecke. Die 8 Autos (img/race/*.webp, je 6 Bilder mit drehenden Rädern) sind in Blender gebaut und gerendert.
 ## 🏠 Üben allein
 
 Bei gewähltem Quiz auf **🏠 Üben-Link** tippen: QR-Code und Link (`…/#ueben-<quiz-id>`). Die Schüler üben im eigenen Tempo ohne PIN und ohne Zeitdruck (10, 20 oder alle Fragen). Nach jeder Antwort kommt sofort die Lösung, falsche Fragen kommen am Ende nochmal (bis zu 2 Wiederholungsrunden). Nichts wird gespeichert.
