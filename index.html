@@ -331,7 +331,7 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .tptot{color:#ffd21f}.tprd{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(5,3,20,.7)}.tprow{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:6px 0;border:3px solid;border-radius:14px;font-weight:900;font-size:22px;background:rgba(255,255,255,.04)}
 
 /* ---------- 🎯 Feedback (Zielscheibe / Profil) ---------- */
-.eak.m5{grid-template-columns:repeat(5,1fr)}@media(max-width:900px){.eak.m5{grid-template-columns:repeat(3,1fr)}}
+.eak.m5{grid-template-columns:repeat(3,1fr)}
 .fbpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
 .fbpool button{border-radius:999px;padding:8px 14px;font-weight:800;font-size:16px;position:relative}
 .fbpool button[aria-pressed=true]{background:linear-gradient(90deg,#ff3ea5,#ff8a1f);color:#fff;border-color:transparent;box-shadow:0 0 14px #ff3ea588}
@@ -369,6 +369,30 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .fbs7{display:grid;grid-template-columns:repeat(7,40px);gap:4px}
 .fbs7 button{min-height:40px;font-size:15px;border-radius:50%;padding:0}
 @media(max-width:560px){.fbs7{grid-template-columns:repeat(7,32px)}.fbs7 button{min-height:32px;font-size:13px}.fbpr .l,.fbpr .r{font-size:14px}}
+
+/* ---------- 🗂 Kartenabfrage ---------- */
+.kw{display:flex;flex-direction:column;gap:12px;height:calc(100vh - 92px);margin:0 10px 10px}
+.kw h1{font-family:var(--h);font-size:clamp(26px,3vw,44px);margin:0;text-align:center;color:#ffd34d;text-shadow:0 0 18px #ff8a1f88}
+.kpool{position:relative;min-height:110px;max-height:34vh;overflow:auto;border-radius:18px;border:2px dashed #ffd34d77;background:#0d0a24cc;padding:12px 140px 12px 12px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.kpool .kl{position:absolute;right:12px;top:10px;color:var(--dim);font-weight:800;font-size:13px;text-align:right}
+.kcols{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto}
+.kcol{display:flex;flex-direction:column;gap:8px;border-radius:18px;border:2px solid var(--kc);box-shadow:0 0 18px color-mix(in srgb,var(--kc) 45%,transparent),inset 0 0 18px color-mix(in srgb,var(--kc) 18%,transparent);background:#0d0a24dd;padding:10px;min-height:0;overflow:auto}
+.kcol.over,.kpool.over{outline:4px solid #fff;outline-offset:2px}
+.khd{display:flex;gap:6px;align-items:center}.khd i{width:14px;height:14px;border-radius:50%;background:var(--kc);box-shadow:0 0 10px var(--kc);flex:none}
+.khd input{flex:1;min-width:0;background:transparent;border:0;border-bottom:2px solid #ffffff22;color:#fff;font:inherit;font-weight:900;font-size:19px;padding:4px 2px}
+.khd input:focus{outline:none;border-bottom-color:var(--kc)}
+.khd button{padding:2px 8px;font-size:13px}
+.kz{position:relative;width:170px;min-height:74px;padding:10px 22px 10px 10px;background:linear-gradient(160deg,#fff3a6,#ffd95a);color:#2b2200;border-radius:4px;box-shadow:0 6px 14px #0008;font-weight:800;font-size:16px;line-height:1.2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;word-break:break-word;animation:kzin .35s ease-out}
+.kcol .kz{width:auto;transform:none!important}
+.kz:nth-child(3n){transform:rotate(-1.5deg)}.kz:nth-child(3n+1){transform:rotate(1deg)}
+.kz .kx{position:absolute;right:2px;top:2px;background:none;border:0;color:#6b5a00;font-size:14px;padding:2px 5px;cursor:pointer;opacity:.6}
+.kz.ghost{position:fixed;z-index:99;pointer-events:none;transform:rotate(3deg) scale(1.06)!important;box-shadow:0 18px 30px #000a;opacity:.95;width:170px}
+.kz.drag{opacity:.25}
+@keyframes kzin{from{opacity:0;transform:translateY(-14px) scale(.8)}}
+.kpl{width:min(560px,100%)}
+.kpl textarea{width:100%;min-height:110px;background:linear-gradient(160deg,#fff3a6,#ffd95a);color:#2b2200;border:0;border-radius:6px;padding:12px;font:inherit;font-size:19px;font-weight:800;resize:none;box-shadow:0 6px 14px #0008}
+.kmine{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.kmine .kz{cursor:default;width:150px;min-height:60px;font-size:15px}
+.kmine .kz button{display:block;margin-top:8px;font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid #6b5a00;background:#fff8;color:#2b2200;font-weight:800}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -980,7 +1004,7 @@ function host(){
     if(m.rid!==H.rid){if(!H.rk||m.k!==H.rk)return;H.rid=m.rid;H.rk=rid().slice(0,6);document.getElementById('rco')?.remove();H.inOpen=false;toast('📱 Fernbedienung verbunden');if(H.ph==='bs')bsHost();inbox()}
     const a=m.a;
     if(a==='bs'&&H.ph==='bs'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['bsok','bsno','bsall','bsmv','bsdel','bsph'])if(k in m.d)d[k]=String(m.d[k]);bsAct(d)}
-    else if(a==='ea'&&H.ph==='ea'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['eaok','eano','eaall','eafbshow','eafblock','eafbnext'])if(k in m.d)d[k]=String(m.d[k]);eaAct(d)}
+    else if(a==='ea'&&H.ph==='ea'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['eaok','eano','eaall','eafbshow','eafblock','eafbnext','eaklock'])if(k in m.d)d[k]=String(m.d[k]);eaAct(d)}
     else if(a==='rep'&&typeof m.to==='string'&&typeof m.x==='string'&&H.players[m.to]){const x=m.x.trim().slice(0,200);if(x){(H.chat[m.to]=H.chat[m.to]||[]).push([1,x]);H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,x});inbox()}}
     else if(a==='down'&&typeof m.to==='string'){H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,v:0});inbox()}
     else if(a==='ask'){H.askOn=!H.askOn;inbox()}
@@ -1013,8 +1037,8 @@ function host(){
       (ids.map(id=>{const p=H.players[id],hd=H.hands.has(id);return`<div class="st${hd?' hd':''}"><div class="hdr">${av(p.av,30)}<span class="sp">${esc(p.n)}${hd?' ✋':''}</span>${hd?`<button type="button" class="ghost sm" data-down="${id}">Hand runter</button>`:''}</div>${(H.chat[id]||[]).slice(-8).map(([f,x])=>`<div class="m${f?' t':''}">${f?'Du: ':''}${esc(x)}</div>`).join('')}<form data-to="${id}"><input class="f" maxlength="200" placeholder="Antwort an ${esc(p.n)} …" autocomplete="off"><button class="btn sm">Senden</button></form></div>`}).join('')||'<p class="dim small">Noch keine Meldungen. Schüler tippen auf ihrem iPad unten links auf „✋ Frage“.</p>');
     if(keep&&keep[0]){const n=d.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
   function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button></div>`}
-  const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer'],fb:['🎯',FBN,'Präsentationen bewerten: Zielscheibe oder Profil']};
-  const EAD={wolke:'Was fällt dir zum Thema ein?',ampel:'Wie gut hast du das heute verstanden?',q1:'Das habe ich heute gelernt:',q2:'Das ist mir noch unklar:',mq:'Wie sicher fühlst du dich beim Thema?',mo:'😀 sicher\n🙂 geht so\n😕 unsicher',r1:'Heute habe ich gelernt, dass …',r2:'Besonders interessant fand ich …',r3:'Noch nicht verstanden habe ich …',o1:'Was hast du heute gelernt?',o2:'Welche Frage hast du noch?',v1:'Was war heute noch schwierig?',fbt:'Gruppe 1',wq:'',wo:'',ziel:''};
+  const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer'],fb:['🎯',FBN,'Präsentationen bewerten: Zielscheibe oder Profil'],karte:['🗂','Kartenabfrage','2–3 Zettel pro Kopf, am Beamer ordnen']};
+  const EAD={wolke:'Was fällt dir zum Thema ein?',ampel:'Wie gut hast du das heute verstanden?',q1:'Das habe ich heute gelernt:',q2:'Das ist mir noch unklar:',mq:'Wie sicher fühlst du dich beim Thema?',mo:'😀 sicher\n🙂 geht so\n😕 unsicher',r1:'Heute habe ich gelernt, dass …',r2:'Besonders interessant fand ich …',r3:'Noch nicht verstanden habe ich …',o1:'Was hast du heute gelernt?',o2:'Welche Frage hast du noch?',v1:'Was war heute noch schwierig?',fbt:'Gruppe 1',karte:'Was gehört alles zu unserem Thema?',kh:'',wq:'',wo:'',ziel:''};
   function eaSetup(msg){const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>',L=H.list||[],k=H.eak;
     const inp=(n,l,ml)=>`<label for="ea_${n}">${l}</label><input id="ea_${n}" data-eaf="${n}" maxlength="${ml||120}" value="${esc(H['ea_'+n]??EAD[n==='t'?k:n]??'')}" autocomplete="off">`;
     let cfg='';
@@ -1027,6 +1051,10 @@ function host(){
       <div class="eain">${tp==='rueck'?inp('r1','📝 Satzanfang 1')+inp('r2','📝 Satzanfang 2')+inp('r3','📝 Satzanfang 3'):tp==='offen'?inp('o1','💬 Frage 1')+inp('o2','💬 Frage 2'):tp==='verst'?inp('v1','✏️ Zusatzfrage (Freitext, leer lassen = keine)'):inp('wq','🧠 Wissensfrage')+`<label for="ea_wo">Antworten: erste Zeile = richtig (wird gemischt), höchstens 4</label><textarea id="ea_wo" data-eaf="wo" rows="4" placeholder="Richtige Antwort&#10;Falsche Antwort&#10;Falsche Antwort">${esc(H.ea_wo??'')}</textarea>`}</div>
       <div class="st-sep big"><span>Bild an der Tafel</span></div><div class="eak xk">${Object.entries(XW).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eawelt="${x}" aria-pressed="${wl===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
       <p class="small" style="text-align:center;margin:0;font-weight:700">Am Ende schätzt sich jeder ein (${XLV.join(' · ')}). Am Beamer erscheint jeder als Figur, ohne Namen. Die Antworten mit Namen siehst du, wenn du eine Figur antippst, oder auf der 📱 Fernbedienung.</p>`}
+    if(k==='karte'){const n=H.ea_kn||3;cfg=`<div class="eain">${inp('t','🗂 Frage oder Thema',120)}</div>
+      <div class="st-sep big"><span>Karten pro Schüler</span></div><div class="opts">${[1,2,3,4,5].map(x=>`<button type="button" class="ghost" data-eakn="${x}" aria-pressed="${n===x}">${x}</button>`).join('')}</div>
+      <div class="eain"><label for="ea_kh">🏷 Überschriften schon vorbereiten (eine pro Zeile, freiwillig, geht auch später am Beamer)</label><textarea id="ea_kh" data-eaf="kh" rows="3" placeholder="Was die Pflanze braucht&#10;Was entsteht&#10;Wo es passiert">${esc(H.ea_kh??'')}</textarea></div>
+      <p class="small" style="text-align:center;margin:0;font-weight:700">Jeder schickt bis zu ${n} Notizzettel, ohne Namen. Am Beamer legst du Überschriften an und ziehst die Zettel mit dem Finger oder der Maus darunter. Doppelte kannst du übereinander sortieren oder mit ✕ wegnehmen. „📋 Text kopieren“ gibt das Ergebnis als Liste.</p>`}
     if(k==='fb'){const f=H.ea_fbf||'ziel',S=fbS(),sel=S.sel[f],pool=[...FBPOOL[f],...S.own[f]];
       cfg=`<div class="st-sep big"><span>Form</span></div><div class="eak xk" style="grid-template-columns:1fr 1fr">${Object.entries(FBF).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eafbf="${x}" aria-pressed="${f===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
       <div class="eain">${inp('fbt','🎤 Wer präsentiert? (steht groß am Beamer, z. B. „Gruppe 1“ oder ein Thema)',60)}</div>
@@ -1063,6 +1091,7 @@ function host(){
   function eaInit(){const k=H.eak,g=n=>(H['ea_'+n]??EAD[n]??'').trim();
     const tpl=H.ea_tpl||'rueck',xl=tpl==='rueck'?['r1','r2','r3']:tpl==='offen'?['o1','o2']:tpl==='verst'?['v1']:[];
     H.ea={k,tpl,welt:H.ea_welt||'rakete',ziel:g('ziel'),own:!!H.ea_own,labels:xl.map(g).filter(Boolean),wq:tpl==='wissen'?g('wq'):'',wo:tpl==='wissen'?g('wo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4):[],ord:[],view:'bild',sel:null,names:false,t:(H.ea_t??EAD[k]??'').trim()||EAD[k]||'',fr:H.eaFr,q1:g('q1')||EAD.q1,q2:g('q2')||EAD.q2,mq:g('mq'),mo:g('mo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4),pend:[],words:[],ans:{},v:{},kk:0,show:false};
+    if(k==='karte')H.ea.kq={max:H.ea_kn||3,cards:[],cols:(H.ea_kh||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8),lock:false};
     if(k==='fb'){const f=H.ea_fbf||'ziel',sel=fbS().sel[f];H.ea.t=g('fbt')||'Gruppe 1';H.ea.fb={form:f,crit:f==='ziel'?sel.slice(0,8):sel.map(fbPair).filter(Boolean).slice(0,10),hide0:H.ea_fbH!==false,hide:H.ea_fbH!==false,r:1,lock:false,votes:{},hist:[],revT:0}}}
   const eaNorm=w=>w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   function eaCloud(){const m={};H.ea.words.forEach(x=>{const n=eaNorm(x.w);if(!n)return;if(!m[n])m[n]=[x.w,0];m[n][1]++});return Object.values(m).sort((a,b)=>b[1]-a[1])}
@@ -1070,16 +1099,19 @@ function host(){
     if(E.k==='wolke'){o.np={};o.na={};E.pend.forEach(x=>o.np[x.id]=(o.np[x.id]||0)+1);E.words.forEach(x=>o.na[x.id]=(o.na[x.id]||0)+1)}
     if(E.k==='exit'){Object.assign(o,{tpl:E.tpl,welt:E.welt,ziel:E.ziel,own:E.own,labels:E.labels,wq:E.wq,wo:E.wo,done:Object.keys(E.ans)})}
     if(E.k==='ampel')o.v=E.v;
+    if(E.k==='karte'){const K=E.kq,km={};K.cards.forEach(c=>(km[c.id]=km[c.id]||[]).push([c.kk,c.x]));Object.assign(o,{max:K.max,lock:K.lock,km})}
     if(E.k==='fb'){const F=E.fb;Object.assign(o,{form:F.form,crit:F.crit,r:F.r,lock:F.lock,done:Object.keys(F.votes)})}s.ea=o}
   function eaPriv(){const E=H.ea,n=id=>(H.players[id]||{}).n||'?',o={k:E.k,t:E.t};
     if(E.k==='wolke')o.pend=E.pend.map(x=>[x.kk,x.n,x.w]);
     if(E.k==='exit'){o.labels=E.labels;o.wq=E.wq;o.list=E.ord.filter(id=>E.ans[id]).map(id=>{const a=E.ans[id];return [n(id),a.st,a.g||'',a.a,E.wq?[E.wo[a.mc]??'–',a.mc===0?1:0]:null]})}
     if(E.k==='ampel')o.list=Object.entries(E.v).map(([id,v])=>[n(id),v]);
+    if(E.k==='karte'){const K=E.kq;Object.assign(o,{n:K.cards.length,np:new Set(K.cards.map(c=>c.id)).size,lock:K.lock,cols:K.cols.map((c,i)=>[c,K.cards.filter(x=>x.col===i).length]),pool:K.cards.filter(x=>x.col==null).length})}
     if(E.k==='fb'){const F=E.fb,st=fbStat(F);Object.assign(o,{form:F.form,crit:F.crit,n:st.n,avg:st.avg,hide:F.hide,lock:F.lock})}return o}
   function eaMsg(m){const E=H.ea,p=H.players[m.id];if(!E||!p)return;
     if(E.k==='wolke'&&typeof m.w==='string'){const w=m.w.replace(/\s+/g,' ').trim().slice(0,30);if(!w)return;const mine=E.pend.filter(x=>x.id===m.id).length+E.words.filter(x=>x.id===m.id).length;if(mine>=3)return;const it={kk:++E.kk,id:m.id,n:p.n,w};if(E.fr)E.pend.push(it);else E.words.push(it);SFX('pop')}
     else if(E.k==='exit'){if(!Number.isInteger(m.st)||m.st<0||m.st>3)return;const a=(Array.isArray(m.a)?m.a:[]).slice(0,E.labels.length).map(x=>String(x||'').slice(0,300).trim()),mc=Number.isInteger(m.mc)&&m.mc>=0&&m.mc<E.wo.length?m.mc:-1,g=E.own?String(m.g||'').slice(0,140).trim():'';if(!(m.id in E.ans)){SFX('whoosh');E.ord.push(m.id)}E.ans[m.id]={a,mc,st:m.st,g};E.last=m.id;E.lastT=Date.now()}
     else if(E.k==='ampel'&&[0,1,2].includes(m.v)){E.v[m.id]=m.v;SFX('tap')}
+    else if(E.k==='karte'){const K=E.kq;if(Number.isInteger(m.del)){K.cards=K.cards.filter(c=>!(c.kk===m.del&&c.id===m.id))}else{if(K.lock||typeof m.x!=='string')return;const x=m.x.replace(/\s+/g,' ').trim().slice(0,140);if(!x||K.cards.filter(c=>c.id===m.id).length>=K.max)return;K.cards.push({kk:++E.kk,id:m.id,x,col:null});SFX('pop')}if(H.kDrag){H.kPend=1;bcast();return}}
     else if(E.k==='fb'){const F=E.fb,lo=F.form==='ziel'?1:-3,hi=F.form==='ziel'?5:3;if(m.r!==F.r||F.lock||!Array.isArray(m.v)||m.v.length!==F.crit.length||!m.v.every(x=>Number.isInteger(x)&&x>=lo&&x<=hi))return;if(!(m.id in F.votes))SFX('pop');F.votes[m.id]=m.v.slice()}
     else return;eaHost();bcast()}
   function eaAct(d){const E=H.ea;if(!E)return false;const k=+(d.eaok||d.eano||0);
@@ -1088,6 +1120,11 @@ function host(){
     else if('eaall' in d){E.words.push(...E.pend);E.pend=[];SFX('right')}
     else if('eadel' in d){const n=d.eadel;E.words=E.words.filter(x=>eaNorm(x.w)!==n)}
     else if('eashow' in d)E.show=!E.show;
+    else if('eaklock' in d){if(!E.kq)return false;E.kq.lock=!E.kq.lock;SFX('tap')}
+    else if('eakadd' in d){const K=E.kq;if(!K||K.cols.length>=8)return true;K.cols.push('');H.kFocus=K.cols.length-1}
+    else if('eakcdel' in d){const K=E.kq,i=+d.eakcdel;K.cols.splice(i,1);K.cards.forEach(c=>{if(c.col===i)c.col=null;else if(c.col>i)c.col--})}
+    else if('eakdel' in d){const K=E.kq;K.cards=K.cards.filter(c=>c.kk!==+d.eakdel);eaHost();bcast();return true}
+    else if('eakpool' in d){const K=E.kq;K.cards.forEach(c=>c.col=null)}
     else if('eafbshow' in d){const F=E.fb;if(!F)return false;F.hide=!F.hide;if(!F.hide){F.revT=Date.now();SFX('reveal')}}
     else if('eafblock' in d){const F=E.fb;if(!F)return false;F.lock=!F.lock;SFX('tap')}
     else if('eafbnext' in d){const F=E.fb;if(!F)return false;const st=fbStat(F);if(st.n)F.hist.push({t:E.t,n:st.n,avg:st.avg});const i=document.getElementById('fbnt');E.t=(i&&i.value.trim().slice(0,60))||fbNextName(E.t);F.r++;F.votes={};F.lock=false;F.nx=undefined;F.hide=F.hide0;F.revT=0;SFX('whoosh')}
@@ -1098,6 +1135,7 @@ function host(){
   function eaText(){const E=H.ea,n=id=>(H.players[id]||{}).n||'?';
     if(E.k==='wolke')return `Wortwolke: ${E.t}\n\n`+eaCloud().map(([w,c])=>`- ${w}${c>1?' ('+c+'×)':''}`).join('\n');
     if(E.k==='exit')return `Exit-Ticket${E.ziel?'\nZiel: '+E.ziel:''}\n\n`+E.ord.filter(id=>E.ans[id]).map(id=>{const a=E.ans[id];return `${n(id)} (${XLV[a.st]})${a.g?'\n  Eigenes Ziel: '+a.g:''}${E.labels.map((l,i)=>`\n  ${l} ${a.a[i]||'–'}`).join('')}${E.wq?`\n  ${E.wq} ${E.wo[a.mc]??'–'} ${a.mc===0?'✓':'✗'}`:''}`}).join('\n\n');
+    if(E.k==='karte'){const K=E.kq,L=c=>`  - ${c.x}`;return `Kartenabfrage: ${E.t}\n\n`+K.cols.map((h,i)=>`${h||'Überschrift '+(i+1)}\n`+(K.cards.filter(c=>c.col===i).map(L).join('\n')||'  –')).join('\n\n')+(K.cards.some(c=>c.col==null)?`\n\nNoch nicht zugeordnet\n`+K.cards.filter(c=>c.col==null).map(L).join('\n'):'')}
     if(E.k==='fb'){const F=E.fb,st=fbStat(F),all=[...F.hist,...(st.n?[{t:E.t,n:st.n,avg:st.avg}]:[])],cl=c=>F.form==='ziel'?c:c[0]+' – '+c[1],fm=a=>a==null?'–':(F.form==='prof'&&a>0?'+':'')+a.toFixed(1).replace('.',',');
       return `${FBN} (${FBF[F.form][1]}${F.form==='ziel'?', 1 bis 5':', −3 bis +3'})\n\n`+(all.map(h=>`${h.t} (${h.n} Bewertungen)\n`+F.crit.map((c,i)=>`  ${cl(c)}: Ø ${fm(h.avg[i])}`).join('\n')).join('\n\n')||'Noch keine Bewertungen.')}
     const C=['🟢','🟡','🔴'];return `Verstanden-Ampel: ${E.t}\n\n`+[0,1,2].map(v=>`${C[v]} ${Object.entries(E.v).filter(([,x])=>x===v).map(([id])=>n(id)).join(', ')||'–'}`).join('\n')}
@@ -1112,8 +1150,27 @@ function host(){
       <div style="text-align:center">${priv}</div>${E.show&&!H.rid?`<div class="ealist">${C.map(([l],v)=>`<div class="card">${l}: ${Object.entries(E.v).filter(([,x])=>x===v).map(([id])=>esc(n(id))).join(', ')||'–'}</div>`).join('')}</div>`:''}`}
     if(E.k==='exit')return xHost(np,qr);
     if(E.k==='fb')return fbHost(np,qr);
+    if(E.k==='karte')return kHost(np,qr);
     app.innerHTML=`<div class="top"><span class="chip">${EAK[E.k][0]} ${EAK[E.k][1]}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="chip"><b>${np}</b> dabei</span><span class="sp"></span><button type="button" class="ghost" data-eacopy>📋 Text kopieren</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
     <div class="bsg"><div class="bsmain"><h1 class="bstopic">${esc(E.k==='exit'?'🚪 Exit-Ticket':E.t)}</h1>${main}</div><aside class="bsside"><div class="card bsqr"><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div><div class="dim small">PIN</div><div class="pin" style="font-size:40px">${H.pin}</div></div></div>${side}</aside></div>`}
+  const KC=['#29d3ff','#3fd28a','#ff3ea5','#ffb020','#b57bff','#ff6b3d','#7cf0e0','#ffe14d'];
+  function kHost(np,qr){if(H.kDrag){H.kPend=1;return}const E=H.ea,K=E.kq,ae=document.activeElement,foc=ae&&ae.dataset&&'khi' in ae.dataset?[+ae.dataset.khi,ae.selectionStart,ae.selectionEnd]:null,
+      card=c=>`<div class="kz" data-kk="${c.kk}">${esc(c.x)}<button type="button" class="kx" data-eakdel="${c.kk}" aria-label="Karte entfernen">✕</button></div>`,pool=K.cards.filter(c=>c.col==null),dev=new Set(K.cards.map(c=>c.id)).size;
+    app.innerHTML=`<div class="top"><span class="chip">🗂 Kartenabfrage</span><span class="chip">PIN <b>${H.pin}</b></span><span class="chip">📝 <b>${K.cards.length}</b> Karten · ${dev} / ${np} Geräte</span>${K.lock?'<span class="chip" style="color:#ffd34d">⏹ Einreichen beendet</span>':''}<span class="sp"></span><button type="button" class="ghost" data-eakadd>＋ Überschrift</button><button type="button" class="ghost" data-eaklock>${K.lock?'🔓 Einreichen öffnen':'⏹ Einreichen beenden'}</button>${K.cols.length&&K.cards.some(c=>c.col!=null)?'<button type="button" class="ghost" data-eakpool>↩ Alle zurück</button>':''}<button type="button" class="ghost" data-eacopy>📋 Text kopieren</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
+    <div class="kw"><h1>${esc(E.t)}</h1><div class="kpool" data-kcol="pool"><div class="kl"><div class="xqr" style="position:static;width:96px;padding:6px;margin-left:auto"><div class="qr" style="width:84px;height:84px">${qr.createSvgTag({scalable:true,margin:0})}</div><div class="pin" style="font-size:18px">${H.pin}</div></div>${pool.length?'Zettel nach unten ziehen':''}</div>${pool.map(card).join('')||`<p class="dim" style="font-size:20px;font-weight:800;margin:auto">${K.cards.length?'Alle Zettel sind sortiert 🎉':'Noch keine Zettel … QR-Code scannen, bis zu '+K.max+' Karten schicken.'}</p>`}</div>
+    <div class="kcols">${K.cols.map((h,i)=>`<div class="kcol" data-kcol="${i}" style="--kc:${KC[i%8]}"><div class="khd"><i></i><input data-khi="${i}" value="${esc(h)}" maxlength="40" placeholder="Überschrift ${i+1}" autocomplete="off"><button type="button" class="ghost" data-eakcdel="${i}" title="Spalte löschen, Zettel gehen zurück nach oben">✕</button></div>${K.cards.filter(c=>c.col===i).map(card).join('')}</div>`).join('')||'<p class="dim" style="font-size:20px;font-weight:800;text-align:center;align-self:center">Tippe oben auf „＋ Überschrift“, um Spalten anzulegen. Dann die Zettel hineinziehen.</p>'}</div></div>`;
+    app.querySelectorAll('[data-khi]').forEach(i=>{i.addEventListener('input',()=>K.cols[+i.dataset.khi]=i.value);i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()})});
+    const f=H.kFocus!=null?[H.kFocus,0,0]:foc;H.kFocus=null;if(f){const i=app.querySelector(`[data-khi="${f[0]}"]`);if(i){i.focus();try{if(foc)i.setSelectionRange(f[1],f[2])}catch(e){}}}}
+  (function kDragInit(){let g=null,src=null,ov=null;
+    const tgt=(x,y)=>{const el=document.elementFromPoint(x,y);return el?[el.closest('[data-kcol]'),el.closest('.kz:not(.drag)')]:[null,null]};
+    document.addEventListener('pointerdown',e=>{if(!(H.ph==='ea'&&H.ea&&H.ea.k==='karte'))return;const c=e.target.closest('.kz[data-kk]');if(!c||e.target.closest('button'))return;e.preventDefault();
+      const r=c.getBoundingClientRect();src=c;H.kDrag=true;g=c.cloneNode(true);g.classList.add('ghost');g.style.width=r.width+'px';g.dx=e.clientX-r.left;g.dy=e.clientY-r.top;g.style.left=r.left+'px';g.style.top=r.top+'px';document.body.appendChild(g);c.classList.add('drag');SFX('tap')});
+    document.addEventListener('pointermove',e=>{if(!g)return;g.style.left=(e.clientX-g.dx)+'px';g.style.top=(e.clientY-g.dy)+'px';const [col]=tgt(e.clientX,e.clientY);if(ov!==col){ov&&ov.classList.remove('over');ov=col;ov&&ov.classList.add('over')}});
+    const end=e=>{if(!g)return;const [col,bef]=tgt(e.clientX,e.clientY);g.remove();g=null;ov&&ov.classList.remove('over');ov=null;H.kDrag=false;
+      const K=H.ea&&H.ea.kq;if(K&&src){const kk=+src.dataset.kk,j=K.cards.findIndex(c=>c.kk===kk);if(j>=0&&col){const c=K.cards.splice(j,1)[0];c.col=col.dataset.kcol==='pool'?null:+col.dataset.kcol;
+        const b=bef&&+bef.dataset.kk!==kk?K.cards.findIndex(x=>x.kk===+bef.dataset.kk):-1;if(b>=0)K.cards.splice(b,0,c);else K.cards.push(c);SFX('pop')}}
+      src=null;H.kPend=0;eaHost()};
+    document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
   function fbStat(F){const V=Object.values(F.votes),n=V.length,k=F.form==='ziel'?5:7,lo=F.form==='ziel'?1:-3;
     return {n,avg:F.crit.map((_,i)=>n?V.reduce((a,v)=>a+v[i],0)/n:null),hist:F.crit.map((_,i)=>{const h=Array(k).fill(0);V.forEach(v=>h[v[i]-lo]++);return h})}}
   function fbNextName(t){const m=String(t).match(/^(.*?)(\d+)\s*$/);return m?m[1]+(+m[2]+1):t+' 2'}
@@ -1555,7 +1612,7 @@ function host(){
     if('bsopen' in d||'open' in d||'eago' in d)window.fsEnter&&window.fsEnter();
     if('bsopen' in d){H.bsT=(document.getElementById('bst')||{}).value||H.bsT;open();return}
     if(H.ph==='bs'){if(bsAct(d))return}
-    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){H.pf=d.pf;H.tip=null;setup()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if(H.ph!=='ea'&&H.eak==='fb'&&('eafbadd' in d?(fbAdd(),1):fbClick(d))){}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
+    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){H.pf=d.pf;H.tip=null;setup()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if('eakn' in d){H.ea_kn=+d.eakn;setup()}else if(H.ph!=='ea'&&H.eak==='fb'&&('eafbadd' in d?(fbAdd(),1):fbClick(d))){}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
     else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
@@ -1598,6 +1655,7 @@ function remote(){
   function eaRc(E){const C=['🟢','🟡','🔴'];
     if(E.k==='wolke')return E.pend?`<div class="card"><h2>📥 Begriffe freigeben ${E.pend.length}</h2>${E.pend.length>1?'<button type="button" class="ghost" data-eall style="width:100%;margin-top:6px">✓ Alle freigeben</button>':''}${E.pend.map(([k,n,w])=>`<div class="bsp"><div><div style="font-weight:800">${esc(w)}</div><div class="dim small">${esc(n)}</div></div><button type="button" class="ok" data-eok="${k}">✓</button><button type="button" class="no" data-eno="${k}">✕</button></div>`).join('')||'<p class="dim small">Neue Begriffe erscheinen hier.</p>'}</div>`:'';
     if(E.k==='exit')return `<div class="card"><h2>🚪 Exit-Tickets (${E.list.length})</h2>${E.list.map(([n,st,g,a,w])=>`<div class="st"><b>${esc(n)}</b> · ${XLV[st]}${g?`<div class="m">🎯 ${esc(g)}</div>`:''}${(E.labels||[]).map((l,i)=>`<div class="m">${esc(l)} ${esc(a[i]||'–')}</div>`).join('')}${w?`<div class="m">🧠 ${w[1]?'✅':'❌'} ${esc(w[0])}</div>`:''}</div>`).join('')||'<p class="dim small">Noch keine Abgaben.</p>'}</div>`;
+    if(E.k==='karte')return `<div class="card"><h2>🗂 ${esc(E.t)}</h2><p class="dim small">${E.n} Karten von ${E.np} Geräten${E.lock?' · Einreichen beendet':''}</p>${(E.cols||[]).map(([h,n])=>`<div class="st">${esc(h||'(ohne Überschrift)')}: <b>${n}</b></div>`).join('')}<div class="st">Noch nicht sortiert: <b>${E.pool}</b></div><p class="dim small">Sortieren geht am Beamer-Gerät.</p><button type="button" class="btn" data-ekl style="margin-top:8px">${E.lock?'🔓 Einreichen öffnen':'⏹ Einreichen beenden'}</button></div>`;
     if(E.k==='fb'){const Z=E.form==='ziel',fm=a=>a==null?'–':(!Z&&a>0?'+':'')+a.toFixed(1).replace('.',',');return `<div class="card"><h2>🎯 ${esc(E.t)}</h2><p class="dim small">${E.n} Bewertungen${E.lock?' · Abgabe beendet':''}${E.hide?' · am Beamer verdeckt':''}</p>${(E.crit||[]).map((c,i)=>`<div class="st">${esc(Z?c:c[0]+' – '+c[1])}: <b>Ø ${fm(E.avg[i])}</b></div>`).join('')}<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button type="button" class="btn" data-efs>${E.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-efl>${E.lock?'🔓 Abgabe öffnen':'⏹ Abgabe beenden'}</button><button type="button" class="ghost" data-efn>▶ Nächste Präsentation</button></div></div>`}
     if(E.k==='ampel')return `<div class="card"><h2>🚦 ${esc(E.t)}</h2>${[0,1,2].map(v=>`<div class="st">${C[v]} ${E.list.filter(x=>x[1]===v).map(x=>esc(x[0])).join(', ')||'–'}</div>`).join('')}</div>`;return ''}
   function draw(){const s=R.s,a=document.activeElement,keep=a&&a.tagName==='INPUT'?[a.closest('form')?.dataset.to,a.value]:null;
@@ -1612,7 +1670,7 @@ function remote(){
     if(keep&&keep[0]){const n=app.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
   app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if('ok' in d)snd({a:'bs',d:{bsok:d.ok}});else if('no' in d)snd({a:'bs',d:{bsno:d.no}});else if('all' in d)snd({a:'bs',d:{bsall:1}});else if('ph' in d)snd({a:'bs',d:{bsph:d.ph}});
-    else if('eok' in d)snd({a:'ea',d:{eaok:d.eok}});else if('eno' in d)snd({a:'ea',d:{eano:d.eno}});else if('eall' in d)snd({a:'ea',d:{eaall:1}});else if('efs' in d)snd({a:'ea',d:{eafbshow:1}});else if('efl' in d)snd({a:'ea',d:{eafblock:1}});else if('efn' in d)snd({a:'ea',d:{eafbnext:1}});
+    else if('eok' in d)snd({a:'ea',d:{eaok:d.eok}});else if('eno' in d)snd({a:'ea',d:{eano:d.eno}});else if('eall' in d)snd({a:'ea',d:{eaall:1}});else if('efs' in d)snd({a:'ea',d:{eafbshow:1}});else if('ekl' in d)snd({a:'ea',d:{eaklock:1}});else if('efl' in d)snd({a:'ea',d:{eafblock:1}});else if('efn' in d)snd({a:'ea',d:{eafbnext:1}});
     else if('down' in d)snd({a:'down',to:d.down});else if('ask' in d)snd({a:'ask'});else if('nx' in d)snd({a:'next'});else return;
     if(R.s&&R.s.bs&&('ok' in d||'no' in d)){R.s.bs.pend=R.s.bs.pend.filter(p=>String(p[0])!==(d.ok||d.no));draw()}});
   app.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),x=i.value.trim();if(!x)return;snd({a:'rep',to:f.dataset.to,x});i.value=''});
@@ -1853,6 +1911,15 @@ function player(){
         send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,a,mc:P.eaA.mc,st:P.eaA.st,g});P.eaEdit=0;SFX('whoosh');P.key='';
         const pl=document.createElement('div');pl.className='xplane';pl.innerHTML='<svg viewBox="0 0 40 28" width="90"><path d="M0 0l40 14-40 14 8-14z" fill="#fff" stroke="#99a" stroke-width="1.5"/></svg>';document.body.appendChild(pl);setTimeout(()=>pl.remove(),1300);
         setTimeout(()=>wait('✈️ Abgegeben',fin),700)});return}
+    if(E.k==='karte'){const mine=(E.km||{})[P.id]||[],left=(E.max||3)-mine.length;P.kS=JSON.stringify([mine.map(x=>x[0]),E.lock]);
+      if(E.lock){app.innerHTML=`<div class="center"><div class="card kpl"><div class="big">⏹ Einreichen beendet</div><p class="dim">Schau nach vorne: Jetzt wird sortiert.</p>${mine.length?`<div class="kmine">${mine.map(([k,x])=>`<div class="kz">${esc(x)}</div>`).join('')}</div>`:''}</div></div>`;return}
+      app.innerHTML=`<div class="center" style="place-items:start center"><div class="card kpl"><div class="dim small">🗂 Kartenabfrage · ohne Namen</div><h2 class="bstp">${esc(E.t||'')}</h2>
+      ${left>0?`<textarea id="kx" maxlength="140" placeholder="Deine Karte …" enterkeyhint="send"></textarea><div class="fbsc"><span id="kc">0 / 140</span><span>noch ${left} von ${E.max}</span></div><button type="button" class="btn" data-kgo style="width:100%;margin-top:8px">📝 Karte abschicken</button>`:`<p style="font-weight:800">✅ Danke! Du hast alle ${E.max} Karten geschickt. Schau nach vorne zum Beamer.</p>`}
+      ${mine.length?`<h3 style="margin:16px 0 0">Deine Karten</h3><div class="kmine">${mine.map(([k,x])=>`<div class="kz">${esc(x)}<button type="button" data-kdel="${k}">Zurückziehen</button></div>`).join('')}</div>`:''}<p class="dim small">Am Beamer erscheint deine Karte ohne Namen.</p></div></div>`;
+      const t=document.getElementById('kx');if(t){t.value=P.kDraft||'';const cnt=()=>{P.kDraft=t.value;document.getElementById('kc').textContent=t.value.length+' / 140'};cnt();t.addEventListener('input',cnt);
+        const go=()=>{const x=t.value.trim();if(!x)return t.focus();send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,x});P.kDraft='';t.value='';cnt();SFX('whoosh');ptoast('📝 Karte ist am Beamer!')};
+        app.querySelector('[data-kgo]').addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}})}
+      app.querySelectorAll('[data-kdel]').forEach(b=>b.addEventListener('click',()=>{send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,del:+b.dataset.kdel});b.closest('.kz').remove();SFX('tap')}));return}
     if(E.k==='fb'){const crit=E.crit||[],Z=E.form==='ziel',done=(E.done||[]).includes(P.id);if(P.fbR!==E.r){P.fbR=E.r;P.fbV=null;P.fbEdit=0}
       P.fbS=`${E.r}|${E.lock?1:0}|${done&&!P.fbEdit?1:0}`;
       if(E.lock){P.fbEdit=0;P.fbS=`${E.r}|1|${done?1:0}`;return wait('⏹ Abgabe beendet',done?'Danke! Deine Bewertung ist angekommen. Schau nach vorne zum Beamer.':'Schau nach vorne zum Beamer.')}
@@ -1867,6 +1934,7 @@ function player(){
         send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,r:E.r,v:P.fbV});P.fbEdit=0;SFX('whoosh');P.fbS=`${E.r}|0|1`;wait('🎯 Danke!','Deine Bewertung ist anonym angekommen. Niemand sieht, wer was gegeben hat.<br><br><button type="button" class="ghost" id="fbed">Nochmal ändern</button>');document.getElementById('fbed').addEventListener('click',()=>{P.fbEdit=1;eaPl(s)})});return}
     wait('Moment …','')}
   function eaUpd(s){const E=s.ea||{};
+    if(E.k==='karte'){const mine=(E.km||{})[P.id]||[];if(JSON.stringify([mine.map(x=>x[0]),E.lock])!==P.kS){const a=document.activeElement;const typing=a&&a.id==='kx';eaPl(s);if(typing){const t=document.getElementById('kx');t&&t.focus()}}return}
     if(E.k==='fb'){const done=(E.done||[]).includes(P.id),k=`${E.r}|${E.lock?1:0}|${done&&!P.fbEdit?1:0}`;if(P.fbR!==E.r||(k!==P.fbS&&!(P.fbS===`${E.r}|0|1`&&!done)))eaPl(s);return}
     if(E.k==='wolke'){const e=document.getElementById('eainfo');if(e){const np=(E.np||{})[P.id]|0,na=(E.na||{})[P.id]|0,n=np+na;e.textContent=`Du hast ${n} von 3 Begriffen geschickt`+(np?` · ${np} warten auf Freigabe`:'');const b=app.querySelector('[data-eaw]'),i=document.getElementById('eaw');if(b&&n>=3){b.disabled=true;i.disabled=true;b.textContent='Danke! Alle 3 geschickt'}}}
     if(E.k==='ampel'){const v=(E.v||{})[P.id];if(v!=null&&P.eav==null)P.eav=v;app.querySelectorAll('[data-eav]').forEach(x=>x.classList.toggle('on',+x.dataset.eav===P.eav))}
