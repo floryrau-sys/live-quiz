@@ -401,7 +401,7 @@ function gErr(typ,a,ok,ax){const f=gFn(typ,a),g=gFn(typ,ok);let s=0;for(let i=0;
 const AXD=[-8,8,-8,8];
 function targetDist(q,pt){if(q.land&&inLand(q.land,pt))return 0;let d=1e9;const ps=tPts(q);if(ps)for(const x of ps)d=Math.min(d,kmDist(pt,x));else for(const ln of tLines(q))for(let i=1;i<ln.length;i++)d=Math.min(d,segDist(pt,ln[i-1],ln[i]));return Math.max(0,d-(q.r||0))}
 const CREWS=[['Crew Orange','#ff8a1f'],['Crew Türkis','#16b3a4'],['Crew Pink','#e83d6b'],['Crew Blau','#3b78e7']];
-const AVN=48;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
+const AVN=48;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg?v=2" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
 const APP=['GO','!','ETHE','!'];const LOGO=APP[0]+'<em>'+APP[1]+'</em>'+APP[2]+'<em>'+APP[3]+'</em>';document.title=APP.join('');
 const MUS=(()=>{let ac=null,master=null,on=ss.get('nq-mus')!=='0',mood='lobby',timer=null,step=0,next=0,intro=false;
   const BPM=112,S=60/BPM/4;
@@ -1440,7 +1440,7 @@ function player(){
     <input class="f" id="pin" inputmode="numeric" maxlength="6" placeholder="Spiel-PIN" value="${esc(hp)}" aria-label="Spiel-PIN">
     <input class="f" id="nick" maxlength="15" placeholder="Spitzname" value="${esc(P.n)}" aria-label="Spitzname">
     <div class="dim small" style="text-align:left;margin-top:4px">Wähle deinen Avatar:</div>
-    <div class="avs">${[...Array(AVN).keys()].map(i=>`<button type="button" data-avp="${i}" aria-pressed="${i===P.av}" aria-label="Avatar ${i+1}"><img src="img/av/${i}.jpg" alt=""></button>`).join('')}</div>
+    <div class="avs">${[...Array(AVN).keys()].map(i=>`<button type="button" data-avp="${i}" aria-pressed="${i===P.av}" aria-label="Avatar ${i+1}"><img src="img/av/${i}.jpg?v=2" alt=""></button>`).join('')}</div>
     <p class="err">${msg?esc(msg):''}</p><button class="btn" style="width:100%">Mitspielen</button></form></div>`;
     app.querySelectorAll('[data-avp]').forEach(b=>b.addEventListener('click',()=>{P.av=+b.dataset.avp;ss.set('nq-av',P.av);app.querySelectorAll('[data-avp]').forEach(x=>x.setAttribute('aria-pressed',x===b));SFX('tap')}));
     document.getElementById('jf').addEventListener('submit',e=>{e.preventDefault();join(document.getElementById('pin').value.trim(),document.getElementById('nick').value.trim())});
