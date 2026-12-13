@@ -395,6 +395,52 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .kpl textarea{width:100%;min-height:110px;background:linear-gradient(160deg,#fff3a6,#ffd95a);color:#2b2200;border:0;border-radius:6px;padding:12px;font:inherit;font-size:19px;font-weight:800;resize:none;box-shadow:0 6px 14px #0008}
 .kmine{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.kmine .kz{cursor:default;width:150px;min-height:60px;font-size:15px}
 .kmine .kz button{display:block;margin-top:8px;font-size:12px;padding:3px 8px;border-radius:8px;border:1px solid #6b5a00;background:#fff8;color:#2b2200;font-weight:800}
+
+/* ---------- 🎟 Entry-Ticket ---------- */
+.enw{display:grid;grid-template-columns:1fr 300px;gap:16px;height:calc(100vh - 92px);margin:0 10px 10px}
+.enm{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:20px;border:2px solid #29d3ff66;background:radial-gradient(ellipse at 50% 30%,#10264a,#0a0a22 70%);box-shadow:inset 0 0 30px #29d3ff22;overflow:hidden}
+.enq{display:flex;align-items:center;gap:14px;padding:14px 18px 6px}.enq .cat{font-size:13px;font-weight:900;letter-spacing:1px;color:#29d3ff;text-transform:uppercase}
+.enq h1{font-family:var(--h);font-size:clamp(26px,3vw,46px);margin:0;color:#ffd34d;text-shadow:0 0 18px #ff8a1f88;line-height:1.05}
+.enb{flex:1;min-height:0;overflow:auto;padding:12px 18px 18px;display:flex;flex-direction:column}
+.encov{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.encov .stk{position:relative;width:240px;height:130px}
+.encov .stk span{position:absolute;inset:0;border-radius:14px;border:3px solid #29d3ff;background:#10182e;box-shadow:0 0 18px #29d3ff66;display:grid;place-items:center;font-family:var(--h);font-size:56px;color:#29d3ff}
+.encov .stk span:nth-child(1){transform:rotate(-8deg) translate(-14px,6px);border-color:#ff3ea5;box-shadow:0 0 18px #ff3ea566}.encov .stk span:nth-child(2){transform:rotate(5deg) translate(12px,-2px);border-color:#ffb020;box-shadow:0 0 18px #ffb02066}
+.encov .big{font-family:var(--h);font-size:clamp(36px,5vw,70px);font-weight:900;color:#fff}
+.tks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-content:start}
+.tk{--c:#29d3ff;position:relative;display:grid;grid-template-columns:62px 1fr;min-height:92px;border-radius:12px;background:#13102c;border:2px solid var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 40%,transparent);animation:tkin .5s cubic-bezier(.2,1.4,.4,1) both}
+.tk::before,.tk::after{content:"";position:absolute;left:52px;width:20px;height:20px;border-radius:50%;background:#0a0a22;border:2px solid var(--c)}.tk::before{top:-11px}.tk::after{bottom:-11px}
+.tk .no{display:grid;place-items:center;background:var(--c);color:#111;font-family:var(--h);font-weight:900;font-size:22px;border-radius:9px 0 0 9px;border-right:3px dashed #0a0a22}
+.tk .tx{padding:12px 14px;font-weight:800;font-size:clamp(17px,1.6vw,22px);line-height:1.25;word-break:break-word}
+@keyframes tkin{from{opacity:0;transform:translateY(30px) rotate(-4deg) scale(.8)}}
+.enside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.enabw{display:flex;flex-direction:column;gap:24px;margin:auto;width:min(900px,100%)}
+.enab{display:grid;grid-template-columns:minmax(120px,280px) 1fr 110px;gap:14px;align-items:center;font-weight:900;font-size:clamp(20px,2.4vw,34px)}
+.enab .tr{height:clamp(46px,8vh,80px);background:#151b4a;border-radius:16px;overflow:hidden}.enab .tr i{display:block;height:100%;border-radius:16px;transition:width .8s cubic-bezier(.2,1,.3,1)}
+.ensk{margin:auto;width:min(1000px,100%)}
+.enmo{margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;width:min(900px,100%);align-items:end;height:min(60vh,460px)}
+.enmo div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.enmo i{width:70%;border-radius:12px 12px 4px 4px;background:linear-gradient(#ff3ea5,#ff8a1f);box-shadow:0 0 16px #ff3ea588;min-height:4px;transition:height .8s}
+.enmo b{font-size:clamp(40px,5vw,72px);line-height:1}.enmo span{font-family:var(--h);font-size:28px;font-weight:900}
+.enth{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0a0a22ee}
+.enth .n{font-family:var(--h);font-size:clamp(90px,16vw,220px);font-weight:900;color:#29d3ff;text-shadow:0 0 40px #29d3ff;line-height:1}
+.enth p{font-size:26px;font-weight:800;margin:0}
+.enpk{position:fixed;inset:0;z-index:70;background:#000a;display:grid;place-items:center;padding:20px}
+.enpk>.card{width:min(860px,100%);max-height:88vh;overflow:auto}
+.encats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.encats button{border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.encats button[aria-pressed=true]{background:#29d3ff;color:#111;border-color:transparent}
+.enql{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.enql button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;font-weight:700;font-size:15px;border-radius:12px}
+.enql button[aria-pressed=true]{border-color:#ffd34d;box-shadow:0 0 0 2px #ffd34d inset;background:#2a2410}
+.enql button .ty{flex:none;font-size:12px;font-weight:900;color:#29d3ff;min-width:84px}
+.enown{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:6px}
+.enown input{width:100%;background:var(--p2);border:2px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-weight:700;color:inherit;margin:4px 0}
+.enpl{width:min(600px,100%)}
+.enpl textarea,.enpl input.f{width:100%}
+.ensc{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}.ensc button{min-height:48px;font-size:18px;font-weight:900;border-radius:10px;border:2px solid var(--line);background:var(--p2);color:inherit;padding:0}
+.ensc button.on,.enabp button.on,.enmop button.on{border-color:#fff;background:linear-gradient(135deg,#29d3ff,#3fd28a);color:#111;transform:scale(1.06)}
+.enabp{display:grid;gap:10px}.enabp button{min-height:72px;font-size:22px;font-weight:900;border-radius:16px;border:3px solid var(--line);background:var(--p2);color:inherit}
+.enmop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.enmop button{min-height:80px;font-size:44px;border-radius:16px;border:3px solid var(--line);background:var(--p2)}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -593,6 +639,17 @@ const FBPOOL={ziel:['verständlich','gut gegliedert','frei vorgetragen','anschau
   prof:['langweilig – spannend','unverständlich – verständlich','leise – laut','unsicher – sicher','ungeordnet – gut gegliedert','abgelesen – frei vorgetragen','zu kurz – zu lang','unübersichtlich – übersichtlich','ruhig – unruhig','traurig – fröhlich','langsam – schnell','einfach – kompliziert']};
 const FBDEF={ziel:['verständlich','gut gegliedert','frei vorgetragen','anschaulich'],prof:['langweilig – spannend','unverständlich – verständlich','leise – laut','unsicher – sicher','ungeordnet – gut gegliedert','abgelesen – frei vorgetragen']};
 const fbPair=x=>{const a=String(x).split(/\s*[–—]\s*|\s+-\s+|\s*↔\s*/).map(y=>y.trim()).filter(Boolean);return a.length>=2?[a[0],a.slice(1).join(' ')]:null};
+/* ---------- 🎟 Entry-Ticket (global) ---------- */
+const ENT={text:['✍️','Text'],wort:['☁️','Ein Wort'],ab:['⚖️','A oder B'],skala:['📏','Skala 0–10'],stimmung:['😊','Stimmung']};
+const ENMO=['😫','🙁','😐','🙂','😄'];
+const ENTC=['#29d3ff','#ff3ea5','#3fd28a','#ffb020','#b57bff','#ff6b3d','#7cf0e0','#ffe14d'];
+const ENQ=[['🔙','Rückblick',[['Was hast du aus der letzten Stunde mitgenommen?','text'],['Erkläre in einem Satz, worum es letzte Stunde ging.','text'],['Was war letzte Stunde noch schwierig?','text'],['Die letzte Stunde in einem Wort:','wort'],['Wie sicher fühlst du dich beim Thema der letzten Stunde?','skala'],['Konntest du die Hausaufgaben gut lösen?','ab','Ja, gut','Eher nicht']]],
+ ['🆕','Neues Thema',[['Was fällt dir zum neuen Thema ein?','wort'],['Was weißt du schon über unser neues Thema?','text'],['Welche Frage hast du zum neuen Thema?','text'],['Wie viel weißt du schon darüber?','skala'],['Klingt das Thema eher …','ab','spannend','langweilig']]],
+ ['😊',"Wie geht's?",[["Wie geht's dir heute?",'stimmung'],['Wie war dein Morgen?','stimmung'],['Wie wach bist du gerade?','skala'],['Dein Wochenende in einem Wort:','wort'],['Was hast du heute noch vor?','text']]],
+ ['👋','Kennenlernen',[['Welche Superkraft hättest du gern, und wofür würdest du sie nutzen?','text'],['Welche zwei Dinge nimmst du mit auf eine einsame Insel?','text'],['Wenn du ein Tier wärst: Welches wärst du?','wort'],['Wenn du eine Farbe wärst: Welche wärst du?','wort'],['Was kannst du richtig gut, was hier kaum jemand weiß?','text'],['Dein Lieblingsessen?','wort']]],
+ ['🤔','Was wäre, wenn …',[['Was wäre, wenn es keine Autos mehr gäbe?','text'],['Was wäre, wenn du einen Tag lang Lehrer wärst?','text'],['Was würdest du mit einer Million Euro machen?','text'],['Was wäre, wenn die Schule erst um 10 Uhr beginnt?','text'],['Lieber fliegen können oder unsichtbar sein?','ab','fliegen','unsichtbar']]],
+ ['⚖️','Entweder-oder',[['Sommer oder Winter?','ab','Sommer','Winter'],['Pizza oder Döner?','ab','Pizza','Döner'],['Fahrrad oder Bus?','ab','Fahrrad','Bus'],['Buch oder Film?','ab','Buch','Film'],['Hund oder Katze?','ab','Hund','Katze'],['Berge oder Meer?','ab','Berge','Meer'],['Früh aufstehen oder lange aufbleiben?','ab','früh aufstehen','lange aufbleiben']]],
+ ['💭','Nachdenken',[['Was macht eine gute Klasse aus?','text'],['Wofür bist du heute dankbar?','text'],['Wie wichtig ist dir Umweltschutz?','skala'],['Hausaufgaben sind …','ab','sinnvoll','unnötig'],['Was möchtest du dieses Jahr unbedingt lernen?','text']]]];
 /* ---------- 🚪 Exit-Ticket: Bildwelten (global) ---------- */
 const XLV=['Noch am Anfang','Auf dem Weg','Fast geschafft','Geschafft'];
 const XW={rakete:['🚀','Rakete','Je sicherer, desto höher fliegt die Rakete'],baum:['🌱','Baum','Vom Keimling zum Baum mit Früchten'],berg:['⛰️','Berg','Je sicherer, desto näher am Gipfel'],ziel:['🎯','Zielscheibe','Je sicherer, desto näher an der Mitte']};
@@ -1006,7 +1063,7 @@ function host(){
     if(m.rid!==H.rid){if(!H.rk||m.k!==H.rk)return;H.rid=m.rid;H.rk=rid().slice(0,6);document.getElementById('rco')?.remove();H.inOpen=false;toast('📱 Fernbedienung verbunden');if(H.ph==='bs')bsHost();inbox()}
     const a=m.a;
     if(a==='bs'&&H.ph==='bs'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['bsok','bsno','bsall','bsmv','bsdel','bsph'])if(k in m.d)d[k]=String(m.d[k]);bsAct(d)}
-    else if(a==='ea'&&H.ph==='ea'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['eaok','eano','eaall','eafbshow','eafblock','eafbnext','eaklock'])if(k in m.d)d[k]=String(m.d[k]);eaAct(d)}
+    else if(a==='ea'&&H.ph==='ea'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['eaok','eano','eaall','eafbshow','eafblock','eafbnext','eaklock','eaenshow','eaenlock','eaenrand'])if(k in m.d)d[k]=String(m.d[k]);eaAct(d)}
     else if(a==='rep'&&typeof m.to==='string'&&typeof m.x==='string'&&H.players[m.to]){const x=m.x.trim().slice(0,200);if(x){(H.chat[m.to]=H.chat[m.to]||[]).push([1,x]);H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,x});inbox()}}
     else if(a==='down'&&typeof m.to==='string'){H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,v:0});inbox()}
     else if(a==='ask'){H.askOn=!H.askOn;inbox()}
@@ -1039,7 +1096,7 @@ function host(){
       (ids.map(id=>{const p=H.players[id],hd=H.hands.has(id);return`<div class="st${hd?' hd':''}"><div class="hdr">${av(p.av,30)}<span class="sp">${esc(p.n)}${hd?' ✋':''}</span>${hd?`<button type="button" class="ghost sm" data-down="${id}">Hand runter</button>`:''}</div>${(H.chat[id]||[]).slice(-8).map(([f,x])=>`<div class="m${f?' t':''}">${f?'Du: ':''}${esc(x)}</div>`).join('')}<form data-to="${id}"><input class="f" maxlength="200" placeholder="Antwort an ${esc(p.n)} …" autocomplete="off"><button class="btn sm">Senden</button></form></div>`}).join('')||'<p class="dim small">Noch keine Meldungen. Schüler tippen auf ihrem iPad unten links auf „✋ Frage“.</p>');
     if(keep&&keep[0]){const n=d.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
   function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button></div>`}
-  const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer'],fb:['🎯',FBN,'Präsentationen bewerten: Zielscheibe oder Profil'],karte:['🗂','Kartenabfrage','2–3 Zettel pro Kopf, am Beamer ordnen']};
+  const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer'],fb:['🎯',FBN,'Präsentationen bewerten: Zielscheibe oder Profil'],karte:['🗂','Kartenabfrage','2–3 Zettel pro Kopf, am Beamer ordnen'],entry:['🎟','Entry-Ticket','Frage zum Stundenstart, verdeckt sammeln, aufdecken']};
   const EAD={wolke:'Was fällt dir zum Thema ein?',ampel:'Wie gut hast du das heute verstanden?',q1:'Das habe ich heute gelernt:',q2:'Das ist mir noch unklar:',mq:'Wie sicher fühlst du dich beim Thema?',mo:'😀 sicher\n🙂 geht so\n😕 unsicher',r1:'Heute habe ich gelernt, dass …',r2:'Besonders interessant fand ich …',r3:'Noch nicht verstanden habe ich …',o1:'Was hast du heute gelernt?',o2:'Welche Frage hast du noch?',v1:'Was war heute noch schwierig?',fbt:'Gruppe 1',karte:'Was gehört alles zu unserem Thema?',kh:'',wq:'',wo:'',ziel:''};
   function eaSetup(msg){const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>',L=H.list||[],k=H.eak;
     const inp=(n,l,ml)=>`<label for="ea_${n}">${l}</label><input id="ea_${n}" data-eaf="${n}" maxlength="${ml||120}" value="${esc(H['ea_'+n]??EAD[n==='t'?k:n]??'')}" autocomplete="off">`;
@@ -1053,6 +1110,10 @@ function host(){
       <div class="eain">${tp==='rueck'?inp('r1','📝 Satzanfang 1')+inp('r2','📝 Satzanfang 2')+inp('r3','📝 Satzanfang 3'):tp==='offen'?inp('o1','💬 Frage 1')+inp('o2','💬 Frage 2'):tp==='verst'?inp('v1','✏️ Zusatzfrage (Freitext, leer lassen = keine)'):inp('wq','🧠 Wissensfrage')+`<label for="ea_wo">Antworten: erste Zeile = richtig (wird gemischt), höchstens 4</label><textarea id="ea_wo" data-eaf="wo" rows="4" placeholder="Richtige Antwort&#10;Falsche Antwort&#10;Falsche Antwort">${esc(H.ea_wo??'')}</textarea>`}</div>
       <div class="st-sep big"><span>Bild an der Tafel</span></div><div class="eak xk">${Object.entries(XW).map(([x,[i,l,t]])=>`<button type="button" class="ghost" data-eawelt="${x}" aria-pressed="${wl===x}"><b>${i}</b>${l}<span>${t}</span></button>`).join('')}</div>
       <p class="small" style="text-align:center;margin:0;font-weight:700">Am Ende schätzt sich jeder ein (${XLV.join(' · ')}). Am Beamer erscheint jeder als Figur, ohne Namen. Die Antworten mit Namen siehst du, wenn du eine Figur antippst, oder auf der 📱 Fernbedienung.</p>`}
+    if(k==='entry'){const th=H.enTh??0;cfg=`<div class="st-sep big"><span>Frage wählen</span></div>${enPicker(false)}
+      <div class="st-sep big"><span>Denkzeit</span></div><div class="opts">${[[0,'aus'],[20,'20 s'],[30,'30 s'],[60,'1 Min']].map(([v,l])=>`<button type="button" class="ghost" data-eaenth="${v}" aria-pressed="${th===v}">⏳ ${l}</button>`).join('')}</div>
+      <div class="opts"><button type="button" class="ghost" data-eaenh aria-pressed="${H.enHide!==false}">🙈 Antworten verdeckt sammeln, du deckst auf</button></div>
+      <p class="small" style="text-align:center;margin:0;font-weight:700">Die Klasse antwortet per QR-Code, ohne Namen. Am Beamer zählen erst nur die eingelösten Tickets, dann deckst du auf: Texte als bunte Tickets, ein Wort als Wortwolke, A/B als Balken, Skala als Punkte mit Durchschnitt, Stimmung als Emoji-Balken. Mit „▶ Nächste Frage“ oder „🎲 Zufallsfrage“ geht es direkt weiter.</p>`}
     if(k==='karte'){const n=H.ea_kn||3;cfg=`<div class="eain">${inp('t','🗂 Frage oder Thema',120)}</div>
       <div class="st-sep big"><span>Karten pro Schüler</span></div><div class="opts">${[1,2,3,4,5].map(x=>`<button type="button" class="ghost" data-eakn="${x}" aria-pressed="${n===x}">${x}</button>`).join('')}</div>
       <div class="eain"><label for="ea_kh">🏷 Überschriften schon vorbereiten (eine pro Zeile, freiwillig, geht auch später am Beamer)</label><textarea id="ea_kh" data-eaf="kh" rows="3" placeholder="Was die Pflanze braucht&#10;Was entsteht&#10;Wo es passiert">${esc(H.ea_kh??'')}</textarea></div>
@@ -1072,6 +1133,7 @@ function host(){
     ${cfg}<p class="err">${msg?esc(msg):''}</p>
     ${k?`<div class="st-go">${bolt}<button type="button" class="btn st-open" data-eago ${k==='blitz'&&!H.qid?'disabled':''}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>${esc(EAK[k][1])} starten</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div>`:''}</div></div>`;
     app.querySelectorAll('[data-eaf]').forEach(i=>i.addEventListener('input',()=>H['ea_'+i.dataset.eaf]=i.value));
+    ['enx','ena','enb'].forEach(id=>{const e=document.getElementById(id);e&&e.addEventListener('input',enGrab)});
     const fn=document.getElementById('fbnew');if(fn)fn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fbAdd()}})}
   function fbS(){if(!H.fbS){let o=null;try{o=JSON.parse(localStorage.getItem('gq-fb')||'null')}catch(e){}H.fbS={sel:{ziel:(o&&o.sel&&o.sel.ziel)||FBDEF.ziel.slice(),prof:(o&&o.sel&&o.sel.prof)||FBDEF.prof.slice()},own:{ziel:(o&&o.own&&o.own.ziel)||[],prof:(o&&o.own&&o.own.prof)||[]}}}return H.fbS}
   function fbSave(){try{localStorage.setItem('gq-fb',JSON.stringify(H.fbS))}catch(e){}}
@@ -1086,6 +1148,7 @@ function host(){
     else if('eafbh' in d)H.ea_fbH=H.ea_fbH===false;
     else return false;setup();return true}
   function eaGo(){if(!H.eak)return;
+    if(H.eak==='entry'){enGrab();if(!enCur())return setup('Bitte eine Frage wählen oder eine eigene eintippen.')}
     if(H.eak==='fb'){const f=H.ea_fbf||'ziel',n=fbS().sel[f].length;if(n<2)return setup('Bitte mindestens 2 '+(f==='ziel'?'Kriterien':'Gegensatzpaare')+' antippen.')}
     if(H.eak==='blitz'){if(!H.qid)return;H.sav={jkOn:H.jkOn,betOn:H.betOn,x3On:H.x3On,atkOn:H.atkOn,goalOn:H.goalOn,wheelOn:H.wheelOn,bountyOn:H.bountyOn,bossOn:H.bossOn,cnt:H.cnt,mix:H.mix,pf:H.pf,mode:H.mode};
       Object.assign(H,{jkOn:false,betOn:false,x3On:false,atkOn:false,goalOn:false,wheelOn:false,bountyOn:false,bossOn:false,cnt:5,mix:true,pf:'',mode:0});H.blitzW=true;open();return}
@@ -1093,6 +1156,7 @@ function host(){
   function eaInit(){const k=H.eak,g=n=>(H['ea_'+n]??EAD[n]??'').trim();
     const tpl=H.ea_tpl||'rueck',xl=tpl==='rueck'?['r1','r2','r3']:tpl==='offen'?['o1','o2']:tpl==='verst'?['v1']:[];
     H.ea={k,tpl,welt:H.ea_welt||'rakete',ziel:g('ziel'),own:!!H.ea_own,labels:xl.map(g).filter(Boolean),wq:tpl==='wissen'?g('wq'):'',wo:tpl==='wissen'?g('wo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4):[],ord:[],view:'bild',sel:null,names:false,t:(H.ea_t??EAD[k]??'').trim()||EAD[k]||'',fr:H.eaFr,q1:g('q1')||EAD.q1,q2:g('q2')||EAD.q2,mq:g('mq'),mo:g('mo').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4),pend:[],words:[],ans:{},v:{},kk:0,show:false};
+    if(k==='entry'){const q=enCur()||{x:ENQ[0][2][0][0],t:'text',a:'',b:'',cat:'🔙 Rückblick'};H.ea.t=q.x;H.ea.en={q,r:1,ans:{},ord:[],lock:false,hide:H.enHide!==false,revT:0,th:0,thk:0,pick:false,hist:[]};if(H.enTh)setTimeout(()=>{if(H.ph==='ea'&&H.ea.en){enThink();bcast()}},50)}
     if(k==='karte')H.ea.kq={max:H.ea_kn||3,cards:[],cols:(H.ea_kh||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8),lock:false};
     if(k==='fb'){const f=H.ea_fbf||'ziel',sel=fbS().sel[f];H.ea.t=g('fbt')||'Gruppe 1';H.ea.fb={form:f,crit:f==='ziel'?sel.slice(0,8):sel.map(fbPair).filter(Boolean).slice(0,10),hide0:H.ea_fbH!==false,hide:H.ea_fbH!==false,r:1,lock:false,votes:{},hist:[],revT:0}}}
   const eaNorm=w=>w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -1101,18 +1165,24 @@ function host(){
     if(E.k==='wolke'){o.np={};o.na={};E.pend.forEach(x=>o.np[x.id]=(o.np[x.id]||0)+1);E.words.forEach(x=>o.na[x.id]=(o.na[x.id]||0)+1)}
     if(E.k==='exit'){Object.assign(o,{tpl:E.tpl,welt:E.welt,ziel:E.ziel,own:E.own,labels:E.labels,wq:E.wq,wo:E.wo,done:Object.keys(E.ans)})}
     if(E.k==='ampel')o.v=E.v;
+    if(E.k==='entry'){const N=E.en;Object.assign(o,{q:N.q,r:N.r,lock:N.lock,thk:N.thk,th:Math.max(0,Math.ceil((N.th-Date.now())/1000)),done:Object.keys(N.ans)})}
     if(E.k==='karte'){const K=E.kq,km={};K.cards.forEach(c=>(km[c.id]=km[c.id]||[]).push([c.kk,c.x]));Object.assign(o,{max:K.max,lock:K.lock,km})}
     if(E.k==='fb'){const F=E.fb;Object.assign(o,{form:F.form,crit:F.crit,r:F.r,lock:F.lock,done:Object.keys(F.votes)})}s.ea=o}
   function eaPriv(){const E=H.ea,n=id=>(H.players[id]||{}).n||'?',o={k:E.k,t:E.t};
     if(E.k==='wolke')o.pend=E.pend.map(x=>[x.kk,x.n,x.w]);
     if(E.k==='exit'){o.labels=E.labels;o.wq=E.wq;o.list=E.ord.filter(id=>E.ans[id]).map(id=>{const a=E.ans[id];return [n(id),a.st,a.g||'',a.a,E.wq?[E.wo[a.mc]??'–',a.mc===0?1:0]:null]})}
     if(E.k==='ampel')o.list=Object.entries(E.v).map(([id,v])=>[n(id),v]);
+    if(E.k==='entry'){const N=E.en;Object.assign(o,{q:N.q,n:Object.keys(N.ans).length,hide:N.hide,lock:N.lock})}
     if(E.k==='karte'){const K=E.kq;Object.assign(o,{n:K.cards.length,np:new Set(K.cards.map(c=>c.id)).size,lock:K.lock,cols:K.cols.map((c,i)=>[c,K.cards.filter(x=>x.col===i).length]),pool:K.cards.filter(x=>x.col==null).length})}
     if(E.k==='fb'){const F=E.fb,st=fbStat(F);Object.assign(o,{form:F.form,crit:F.crit,n:st.n,avg:st.avg,hide:F.hide,lock:F.lock})}return o}
   function eaMsg(m){const E=H.ea,p=H.players[m.id];if(!E||!p)return;
     if(E.k==='wolke'&&typeof m.w==='string'){const w=m.w.replace(/\s+/g,' ').trim().slice(0,30);if(!w)return;const mine=E.pend.filter(x=>x.id===m.id).length+E.words.filter(x=>x.id===m.id).length;if(mine>=3)return;const it={kk:++E.kk,id:m.id,n:p.n,w};if(E.fr)E.pend.push(it);else E.words.push(it);SFX('pop')}
     else if(E.k==='exit'){if(!Number.isInteger(m.st)||m.st<0||m.st>3)return;const a=(Array.isArray(m.a)?m.a:[]).slice(0,E.labels.length).map(x=>String(x||'').slice(0,300).trim()),mc=Number.isInteger(m.mc)&&m.mc>=0&&m.mc<E.wo.length?m.mc:-1,g=E.own?String(m.g||'').slice(0,140).trim():'';if(!(m.id in E.ans)){SFX('whoosh');E.ord.push(m.id)}E.ans[m.id]={a,mc,st:m.st,g};E.last=m.id;E.lastT=Date.now()}
     else if(E.k==='ampel'&&[0,1,2].includes(m.v)){E.v[m.id]=m.v;SFX('tap')}
+    else if(E.k==='entry'){const N=E.en,t=N.q.t;if(m.r!==N.r||N.lock||Date.now()<N.th)return;let v=m.v;
+      if(t==='text'||t==='wort'){if(typeof v!=='string')return;v=v.replace(/\s+/g,' ').trim().slice(0,t==='wort'?30:200);if(t==='wort')v=v.split(' ')[0];if(!v)return}
+      else{const mx={ab:1,skala:10,stimmung:4}[t];if(!Number.isInteger(v)||v<0||v>mx)return}
+      if(!(m.id in N.ans)){N.ord.push(m.id);SFX('pop')}N.ans[m.id]=v}
     else if(E.k==='karte'){const K=E.kq;if(Number.isInteger(m.del)){K.cards=K.cards.filter(c=>!(c.kk===m.del&&c.id===m.id))}else{if(K.lock||typeof m.x!=='string')return;const x=m.x.replace(/\s+/g,' ').trim().slice(0,140);if(!x||K.cards.filter(c=>c.id===m.id).length>=K.max)return;K.cards.push({kk:++E.kk,id:m.id,x,col:null});SFX('pop')}if(H.kDrag){H.kPend=1;bcast();return}}
     else if(E.k==='fb'){const F=E.fb,lo=F.form==='ziel'?1:-3,hi=F.form==='ziel'?5:3;if(m.r!==F.r||F.lock||!Array.isArray(m.v)||m.v.length!==F.crit.length||!m.v.every(x=>Number.isInteger(x)&&x>=lo&&x<=hi))return;if(!(m.id in F.votes))SFX('pop');F.votes[m.id]=m.v.slice()}
     else return;eaHost();bcast()}
@@ -1122,6 +1192,14 @@ function host(){
     else if('eaall' in d){E.words.push(...E.pend);E.pend=[];SFX('right')}
     else if('eadel' in d){const n=d.eadel;E.words=E.words.filter(x=>eaNorm(x.w)!==n)}
     else if('eashow' in d)E.show=!E.show;
+    else if('eaenshow' in d){const N=E.en;if(!N)return false;N.hide=!N.hide;if(!N.hide){N.revT=Date.now();SFX('reveal')}}
+    else if('eaenlock' in d){const N=E.en;if(!N)return false;N.lock=!N.lock;SFX('tap')}
+    else if('eaenth2' in d){if(!E.en)return false;if(!H.enTh)H.enTh=30;enThink()}
+    else if('eaenpick' in d){if(!E.en)return false;E.en.pick=true}else if('eaenpx' in d){E.en.pick=false}
+    else if('eaenc' in d&&E.en){H.enCat=+d.eaenc}else if('eaent' in d&&E.en){enGrab();H.enOT=d.eaent}
+    else if(('eaenrand' in d||'eaenr' in d)&&E.en){const N=E.en,cat=H.enCat??0;if(N.ord.length)N.hist.push({q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])});enRand(cat);enNew(enCur())}
+    else if('eaenq' in d&&E.en){const N=E.en;if(N.ord.length)N.hist.push({q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])});H.enSel=d.eaenq.split(':').map(Number);H.enCat=H.enSel[0];enNew(enCur())}
+    else if('eaenown' in d&&E.en){enGrab();const N=E.en;H.enSel='own';const q=enCur();if(!q){toast('Bitte erst eine Frage eintippen');return true}if(N.ord.length)N.hist.push({q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])});H.enOX='';enNew(q)}
     else if('eaklock' in d){if(!E.kq)return false;E.kq.lock=!E.kq.lock;SFX('tap')}
     else if('eakadd' in d){const K=E.kq;if(!K||K.cols.length>=8)return true;K.cols.push('');H.kFocus=K.cols.length-1}
     else if('eakcdel' in d){const K=E.kq,i=+d.eakcdel;K.cols.splice(i,1);K.cards.forEach(c=>{if(c.col===i)c.col=null;else if(c.col>i)c.col--})}
@@ -1137,6 +1215,8 @@ function host(){
   function eaText(){const E=H.ea,n=id=>(H.players[id]||{}).n||'?';
     if(E.k==='wolke')return `Wortwolke: ${E.t}\n\n`+eaCloud().map(([w,c])=>`- ${w}${c>1?' ('+c+'×)':''}`).join('\n');
     if(E.k==='exit')return `Exit-Ticket${E.ziel?'\nZiel: '+E.ziel:''}\n\n`+E.ord.filter(id=>E.ans[id]).map(id=>{const a=E.ans[id];return `${n(id)} (${XLV[a.st]})${a.g?'\n  Eigenes Ziel: '+a.g:''}${E.labels.map((l,i)=>`\n  ${l} ${a.a[i]||'–'}`).join('')}${E.wq?`\n  ${E.wq} ${E.wo[a.mc]??'–'} ${a.mc===0?'✓':'✗'}`:''}`}).join('\n\n');
+    if(E.k==='entry'){const N=E.en,fm=(q,a)=>{const n=a.length;if(q.t==='text'||q.t==='wort')return a.map(x=>'  - '+x).join('\n');if(q.t==='ab')return `  ${q.a}: ${a.filter(x=>x===0).length}\n  ${q.b}: ${a.filter(x=>x===1).length}`;if(q.t==='skala')return `  Ø ${(a.reduce((s,x)=>s+x,0)/Math.max(1,n)).toFixed(1).replace('.',',')} (0–10)`;return ENMO.map((e,v)=>`  ${e} ${a.filter(x=>x===v).length}`).join('\n')};
+      return 'Entry-Ticket\n\n'+[...N.hist,{q:N.q,n:N.ord.length,a:N.ord.map(id=>N.ans[id])}].filter(h=>h.n).map(h=>`${h.q.x} (${h.n} Antworten)\n${fm(h.q,h.a)}`).join('\n\n')||'Noch keine Antworten.'}
     if(E.k==='karte'){const K=E.kq,L=c=>`  - ${c.x}`;return `Kartenabfrage: ${E.t}\n\n`+K.cols.map((h,i)=>`${h||'Überschrift '+(i+1)}\n`+(K.cards.filter(c=>c.col===i).map(L).join('\n')||'  –')).join('\n\n')+(K.cards.some(c=>c.col==null)?`\n\nNoch nicht zugeordnet\n`+K.cards.filter(c=>c.col==null).map(L).join('\n'):'')}
     if(E.k==='fb'){const F=E.fb,st=fbStat(F),all=[...F.hist,...(st.n?[{t:E.t,n:st.n,avg:st.avg}]:[])],cl=c=>F.form==='ziel'?c:c[0]+' – '+c[1],fm=a=>a==null?'–':(F.form==='prof'&&a>0?'+':'')+a.toFixed(1).replace('.',',');
       return `${FBN} (${FBF[F.form][1]}${F.form==='ziel'?', 1 bis 5':', −3 bis +3'})\n\n`+(all.map(h=>`${h.t} (${h.n} Bewertungen)\n`+F.crit.map((c,i)=>`  ${cl(c)}: Ø ${fm(h.avg[i])}`).join('\n')).join('\n\n')||'Noch keine Bewertungen.')}
@@ -1153,6 +1233,7 @@ function host(){
     if(E.k==='exit')return xHost(np,qr);
     if(E.k==='fb')return fbHost(np,qr);
     if(E.k==='karte')return kHost(np,qr);
+    if(E.k==='entry'){const ae=document.activeElement,fid=ae&&['enx','ena','enb'].includes(ae.id)?ae.id:null;enHost(np,qr);if(fid){const e=document.getElementById(fid);e&&e.focus()}return}
     app.innerHTML=`<div class="top"><span class="chip">${EAK[E.k][0]} ${EAK[E.k][1]}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="chip"><b>${np}</b> dabei</span><span class="sp"></span><button type="button" class="ghost" data-eacopy>📋 Text kopieren</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
     <div class="bsg"><div class="bsmain"><h1 class="bstopic">${esc(E.k==='exit'?'🚪 Exit-Ticket':E.t)}</h1>${main}</div><aside class="bsside"><div class="card bsqr"><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div><div class="dim small">PIN</div><div class="pin" style="font-size:40px">${H.pin}</div></div></div>${side}</aside></div>`}
   const KC=['#29d3ff','#3fd28a','#ff3ea5','#ffb020','#b57bff','#ff6b3d','#7cf0e0','#ffe14d'];
@@ -1173,6 +1254,42 @@ function host(){
         const b=bef&&+bef.dataset.kk!==kk?K.cards.findIndex(x=>x.kk===+bef.dataset.kk):-1;if(b>=0)K.cards.splice(b,0,c);else K.cards.push(c);SFX('pop')}}
       src=null;H.kPend=0;eaHost()};
     document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
+  function enCur(){const c=H.enCat??0,sel=H.enSel;if(sel==='own'){const t=H.enOT||'text',x=(H.enOX||'').trim();if(!x)return null;return {x,t,a:(H.enOA||'').trim()||'A',b:(H.enOB||'').trim()||'B',cat:'✍️ Eigene Frage'}}
+    const [ci,qi]=sel||[c,0],q=ENQ[ci][2][qi];return {x:q[0],t:q[1],a:q[2]||'',b:q[3]||'',cat:ENQ[ci][0]+' '+ENQ[ci][1]}}
+  function enRand(ci){const L=ENQ[ci][2],cur=H.enSel&&H.enSel!=='own'&&H.enSel[0]===ci?H.enSel[1]:-1;let i;do{i=Math.floor(Math.random()*L.length)}while(L.length>1&&i===cur);H.enSel=[ci,i]}
+  function enPicker(live){if(!H.enSel)H.enSel=[H.enCat??0,0];const c=H.enCat??0,sel=H.enSel,ot=H.enOT||'text';
+    return `<div class="encats">${ENQ.map(([i,l],j)=>`<button type="button" class="ghost" data-eaenc="${j}" aria-pressed="${c===j}">${i} ${esc(l)}</button>`).join('')}</div>
+    <div class="opts" style="justify-content:flex-start"><button type="button" class="btn" data-eaenr>🎲 Zufällig aus „${esc(ENQ[c][1])}“</button></div>
+    <div class="enql">${ENQ[c][2].map((q,i)=>`<button type="button" class="ghost" data-eaenq="${c}:${i}" aria-pressed="${!live&&Array.isArray(sel)&&sel[0]===c&&sel[1]===i}"><span class="ty">${ENT[q[1]][0]} ${ENT[q[1]][1]}</span>${esc(q[0])}${q[1]==='ab'?` <span class="dim small">(${esc(q[2])} / ${esc(q[3])})</span>`:''}</button>`).join('')}</div>
+    <div class="enown"><b>✍️ Eigene Frage</b><input id="enx" maxlength="140" value="${esc(H.enOX||'')}" placeholder="z. B. Was erwartest du von der Klassenfahrt?" autocomplete="off">
+    <div class="encats">${Object.entries(ENT).map(([k,[i,l]])=>`<button type="button" class="ghost" data-eaent="${k}" aria-pressed="${ot===k}">${i} ${l}</button>`).join('')}</div>
+    ${ot==='ab'?`<div style="display:flex;gap:8px"><input id="ena" maxlength="40" value="${esc(H.enOA||'')}" placeholder="Antwort A"><input id="enb" maxlength="40" value="${esc(H.enOB||'')}" placeholder="Antwort B"></div>`:''}
+    <button type="button" class="${live?'btn':'ghost'}" data-eaenown aria-pressed="${!live&&sel==='own'}" style="margin-top:6px">${live?'▶ Diese Frage stellen':'✓ Eigene Frage nehmen'}</button></div>`}
+  function enGrab(){const g=id=>{const e=document.getElementById(id);return e?e.value:null};const x=g('enx'),a=g('ena'),b=g('enb');if(x!=null)H.enOX=x;if(a!=null)H.enOA=a;if(b!=null)H.enOB=b}
+  function enNew(q){const E=H.ea,N=E.en;if(!q)return;N.q=q;N.r++;N.ans={};N.ord=[];N.lock=false;N.hide=H.enHide!==false;N.revT=0;N.th=0;N.pick=false;E.t=q.x;SFX('whoosh');if(H.enTh)enThink()}
+  function enThink(){const N=H.ea.en;N.th=Date.now()+(H.enTh||30)*1000;N.thk++;clearInterval(H.enTimer);H.enTimer=setInterval(()=>{if(H.ph!=='ea'||!H.ea.en||Date.now()>N.th+300){clearInterval(H.enTimer);if(H.ph==='ea'&&H.ea.en){SFX('reveal');eaHost();bcast()}return}eaHost()},250)}
+  function enHost(np,qr){const E=H.ea,N=E.en,q=N.q,A=N.ord.filter(id=>id in N.ans).map(id=>N.ans[id]),n=A.length,anim=Date.now()-N.revT<1500,ths=Math.max(0,Math.ceil((N.th-Date.now())/1000));
+    let body;
+    if(N.hide)body=`<div class="encov"><div class="stk"><span>?</span><span>?</span><span>?</span></div><div class="big">${n} ${n===1?'Ticket':'Tickets'} eingelöst</div><p class="dim" style="font-size:20px;margin:0">Noch verdeckt. Aufdecken, wenn alle fertig sind.</p><button type="button" class="btn big" data-eaenshow>👁 Aufdecken</button></div>`;
+    else if(!n)body='<div class="encov"><div class="big" style="font-size:36px">Noch keine Antworten …</div></div>';
+    else if(q.t==='text')body=`<div class="tks">${A.map((x,i)=>`<div class="tk" style="--c:${ENTC[i%8]};${anim?`animation-delay:${i*90}ms`:'animation:none'}"><div class="no">Nº${i+1}</div><div class="tx">${esc(x)}</div></div>`).join('')}</div>`;
+    else if(q.t==='wort'){const m={};A.forEach(w=>{const k=eaNorm(w);if(!k)return;if(!m[k])m[k]=[w,0];m[k][1]++});const cl=Object.values(m).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...cl.map(x=>x[1]));
+      body=`<div class="wolk" style="margin:auto">${cl.map(([w,c],i)=>`<span style="font-size:${Math.round(26+60*(c/mx))}px;color:${ENTC[i%8]};text-shadow:0 0 14px ${ENTC[i%8]}88${anim?`;animation:fbpop .5s ${i*60}ms both`:''}">${esc(w)}</span>`).join('')}</div>`}
+    else if(q.t==='ab'){const k=[0,1].map(v=>A.filter(x=>x===v).length);body=`<div class="enabw">${[q.a,q.b].map((l,v)=>`<div class="enab"><span>${v?'🅱':'🅰'} ${esc(l)}</span><div class="tr"><i style="width:${anim?0:Math.round(k[v]/n*100)}%;background:${v?'linear-gradient(90deg,#ff3ea5,#ff8a1f)':'linear-gradient(90deg,#29d3ff,#3fd28a)'}" data-w="${Math.round(k[v]/n*100)}"></i></div><span>${Math.round(k[v]/n*100)} %</span></div>`).join('')}<p class="dim" style="text-align:center;font-size:20px;margin:0">${k[0]} : ${k[1]} Stimmen</p></div>`}
+    else if(q.t==='skala'){const W=1000,X=v=>60+v*88,c=Array(11).fill(0),avg=A.reduce((a,b)=>a+b,0)/n;let dots='';A.forEach((v,i)=>{const y=300-c[v]*26;c[v]++;dots+=`<circle cx="${X(v)}" cy="${y}" r="11" fill="${ENTC[v%8]}" stroke="#0a0a22" stroke-width="2"${anim?` class="fbin" style="animation-delay:${i*50}ms;transform-origin:${X(v)}px ${y}px"`:''}/>`});
+      const top=Math.min(...c.map(k=>300-k*26))-90;body=`<div class="ensk"><svg viewBox="0 ${top} ${W} ${380-top}" style="width:100%;max-height:60vh"><line x1="40" y1="324" x2="${W-40}" y2="324" stroke="#8a6bd8" stroke-width="3"/>${[...Array(11).keys()].map(v=>`<text x="${X(v)}" y="360" text-anchor="middle" font-size="26" font-weight="900" fill="#c9b8ff">${v}</text>`).join('')}${dots}<g filter="url(#none)"><line x1="${X(avg)}" y1="${Math.min(...c.map(k=>300-k*26))-30}" x2="${X(avg)}" y2="324" stroke="#ffd34d" stroke-width="4" stroke-dasharray="8 6"/><text x="${X(avg)}" y="${Math.min(...c.map(k=>300-k*26))-40}" text-anchor="middle" font-size="34" font-weight="900" fill="#ffd34d">Ø ${avg.toFixed(1).replace('.',',')}</text></g></svg></div>`}
+    else{const k=[0,1,2,3,4].map(v=>A.filter(x=>x===v).length),mx=Math.max(1,...k);body=`<div class="enmo">${ENMO.map((e,v)=>`<div><span>${k[v]}</span><i style="height:${Math.round(k[v]/mx*100)}%"></i><b>${e}</b></div>`).join('')}</div>`}
+    const pk=N.pick?`<div class="enpk"><div class="card"><div class="hdr" style="display:flex;align-items:center"><h2 style="margin:0;flex:1">▶ Nächste Frage</h2><button type="button" class="ghost" data-eaenpx>✕</button></div>${enPicker(true)}</div></div>`:'';
+    app.innerHTML=`<div class="top"><span class="chip">🎟 PIN <b>${H.pin}</b></span><span class="chip">✋ <b>${n}</b> / ${np}</span>${N.lock?'<span class="chip" style="color:#ffd34d">⏹ zu</span>':''}<span class="sp"></span><button type="button" class="ghost" data-eaenshow>${N.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-eaenlock>${N.lock?'🔓 Öffnen':'⏹ Stopp'}</button><button type="button" class="ghost" data-eaenth2>⏳ Denkzeit</button><button type="button" class="ghost" data-eaenrand>🎲 Zufall</button><button type="button" class="btn" data-eaenpick>▶ Nächste Frage</button><button type="button" class="ghost" data-eacopy>📋</button><button type="button" class="ghost" data-eaend>Beenden</button></div>
+    <div class="enw"><div class="enm"><div class="enq"><div style="flex:1"><div class="cat">${esc(q.cat)} · ${ENT[q.t][0]} ${ENT[q.t][1]}</div><h1>${esc(q.x)}</h1>${q.t==='ab'?`<div class="dim" style="font-weight:800;font-size:20px">🅰 ${esc(q.a)} oder 🅱 ${esc(q.b)}</div>`:''}</div></div><div class="enb">${body}</div>${ths>0?`<div class="enth"><p>⏳ Denkzeit</p><div class="n">${ths}</div><p class="dim">Erst nachdenken, dann schreiben.</p></div>`:''}</div>
+    <aside class="enside"><div class="card fbqr" style="flex-direction:column;text-align:center"><div class="dim small" style="font-weight:800">Mitmachen</div><div class="qr" style="width:190px;height:190px">${qr.createSvgTag({scalable:true,margin:0})}</div><div><div class="dim small">PIN</div><div class="pin" style="font-size:44px;position:static">${H.pin}</div></div></div>
+    ${N.hist.length?`<div class="card"><div class="dim small" style="margin-bottom:6px">Schon gefragt</div>${N.hist.map(h=>`<div class="small" style="margin:3px 0">• ${esc(h.q.x)} <span class="dim">(${h.n})</span></div>`).join('')}</div>`:''}</aside></div>${pk}`;
+    if(anim&&q.t==='ab'&&!N.hide)setTimeout(()=>app.querySelectorAll('.enab i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),60);
+    if(N.pick){['enx','ena','enb'].forEach(id=>{const e=document.getElementById(id);e&&e.addEventListener('input',enGrab)})}}
+  function enSetClick(d){enGrab();
+    if('eaenc' in d){H.enCat=+d.eaenc}else if('eaenr' in d){enRand(H.enCat??0)}else if('eaenq' in d){H.enSel=d.eaenq.split(':').map(Number);H.enCat=H.enSel[0]}
+    else if('eaent' in d){H.enOT=d.eaent}else if('eaenown' in d){if(!(H.enOX||'').trim())return setup('Bitte erst eine eigene Frage eintippen.'),true;H.enSel='own'}
+    else if('eaenth' in d){H.enTh=+d.eaenth}else if('eaenh' in d){H.enHide=H.enHide===false}else return false;setup();return true}
   function fbStat(F){const V=Object.values(F.votes),n=V.length,k=F.form==='ziel'?5:7,lo=F.form==='ziel'?1:-3;
     return {n,avg:F.crit.map((_,i)=>n?V.reduce((a,v)=>a+v[i],0)/n:null),hist:F.crit.map((_,i)=>{const h=Array(k).fill(0);V.forEach(v=>h[v[i]-lo]++);return h})}}
   function fbNextName(t){const m=String(t).match(/^(.*?)(\d+)\s*$/);return m?m[1]+(+m[2]+1):t+' 2'}
@@ -1614,7 +1731,7 @@ function host(){
     if('bsopen' in d||'open' in d||'eago' in d)window.fsEnter&&window.fsEnter();
     if('bsopen' in d){H.bsT=(document.getElementById('bst')||{}).value||H.bsT;open();return}
     if(H.ph==='bs'){if(bsAct(d))return}
-    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){H.pf=d.pf;H.tip=null;setup()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if('eakn' in d){H.ea_kn=+d.eakn;setup()}else if(H.ph!=='ea'&&H.eak==='fb'&&('eafbadd' in d?(fbAdd(),1):fbClick(d))){}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
+    if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){H.pf=d.pf;H.tip=null;setup()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if('eakn' in d){H.ea_kn=+d.eakn;setup()}else if(H.eak==='entry'&&H.ph!=='ea'&&enSetClick(d)){}else if(H.ph!=='ea'&&H.eak==='fb'&&('eafbadd' in d?(fbAdd(),1):fbClick(d))){}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
     else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
@@ -1657,6 +1774,7 @@ function remote(){
   function eaRc(E){const C=['🟢','🟡','🔴'];
     if(E.k==='wolke')return E.pend?`<div class="card"><h2>📥 Begriffe freigeben ${E.pend.length}</h2>${E.pend.length>1?'<button type="button" class="ghost" data-eall style="width:100%;margin-top:6px">✓ Alle freigeben</button>':''}${E.pend.map(([k,n,w])=>`<div class="bsp"><div><div style="font-weight:800">${esc(w)}</div><div class="dim small">${esc(n)}</div></div><button type="button" class="ok" data-eok="${k}">✓</button><button type="button" class="no" data-eno="${k}">✕</button></div>`).join('')||'<p class="dim small">Neue Begriffe erscheinen hier.</p>'}</div>`:'';
     if(E.k==='exit')return `<div class="card"><h2>🚪 Exit-Tickets (${E.list.length})</h2>${E.list.map(([n,st,g,a,w])=>`<div class="st"><b>${esc(n)}</b> · ${XLV[st]}${g?`<div class="m">🎯 ${esc(g)}</div>`:''}${(E.labels||[]).map((l,i)=>`<div class="m">${esc(l)} ${esc(a[i]||'–')}</div>`).join('')}${w?`<div class="m">🧠 ${w[1]?'✅':'❌'} ${esc(w[0])}</div>`:''}</div>`).join('')||'<p class="dim small">Noch keine Abgaben.</p>'}</div>`;
+    if(E.k==='entry')return `<div class="card"><h2>🎟 ${esc(E.q.x)}</h2><p class="dim small">${E.n} Antworten${E.lock?' · beendet':''}${E.hide?' · am Beamer verdeckt':''}</p><div class="row" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn" data-ens>${E.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-enl>${E.lock?'🔓 Wieder öffnen':'⏹ Antworten beenden'}</button><button type="button" class="ghost" data-enr>🎲 Zufallsfrage</button></div><p class="dim small">Eine bestimmte Frage wählst du am Beamer-Gerät mit „▶ Nächste Frage“.</p></div>`;
     if(E.k==='karte')return `<div class="card"><h2>🗂 ${esc(E.t)}</h2><p class="dim small">${E.n} Karten von ${E.np} Geräten${E.lock?' · Einreichen beendet':''}</p>${(E.cols||[]).map(([h,n])=>`<div class="st">${esc(h||'(ohne Überschrift)')}: <b>${n}</b></div>`).join('')}<div class="st">Noch nicht sortiert: <b>${E.pool}</b></div><p class="dim small">Sortieren geht am Beamer-Gerät.</p><button type="button" class="btn" data-ekl style="margin-top:8px">${E.lock?'🔓 Einreichen öffnen':'⏹ Einreichen beenden'}</button></div>`;
     if(E.k==='fb'){const Z=E.form==='ziel',fm=a=>a==null?'–':(!Z&&a>0?'+':'')+a.toFixed(1).replace('.',',');return `<div class="card"><h2>🎯 ${esc(E.t)}</h2><p class="dim small">${E.n} Bewertungen${E.lock?' · Abgabe beendet':''}${E.hide?' · am Beamer verdeckt':''}</p>${(E.crit||[]).map((c,i)=>`<div class="st">${esc(Z?c:c[0]+' – '+c[1])}: <b>Ø ${fm(E.avg[i])}</b></div>`).join('')}<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button type="button" class="btn" data-efs>${E.hide?'👁 Aufdecken':'🙈 Verdecken'}</button><button type="button" class="ghost" data-efl>${E.lock?'🔓 Abgabe öffnen':'⏹ Abgabe beenden'}</button><button type="button" class="ghost" data-efn>▶ Nächste Präsentation</button></div></div>`}
     if(E.k==='ampel')return `<div class="card"><h2>🚦 ${esc(E.t)}</h2>${[0,1,2].map(v=>`<div class="st">${C[v]} ${E.list.filter(x=>x[1]===v).map(x=>esc(x[0])).join(', ')||'–'}</div>`).join('')}</div>`;return ''}
@@ -1672,7 +1790,7 @@ function remote(){
     if(keep&&keep[0]){const n=app.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
   app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if('ok' in d)snd({a:'bs',d:{bsok:d.ok}});else if('no' in d)snd({a:'bs',d:{bsno:d.no}});else if('all' in d)snd({a:'bs',d:{bsall:1}});else if('ph' in d)snd({a:'bs',d:{bsph:d.ph}});
-    else if('eok' in d)snd({a:'ea',d:{eaok:d.eok}});else if('eno' in d)snd({a:'ea',d:{eano:d.eno}});else if('eall' in d)snd({a:'ea',d:{eaall:1}});else if('efs' in d)snd({a:'ea',d:{eafbshow:1}});else if('ekl' in d)snd({a:'ea',d:{eaklock:1}});else if('efl' in d)snd({a:'ea',d:{eafblock:1}});else if('efn' in d)snd({a:'ea',d:{eafbnext:1}});
+    else if('eok' in d)snd({a:'ea',d:{eaok:d.eok}});else if('eno' in d)snd({a:'ea',d:{eano:d.eno}});else if('eall' in d)snd({a:'ea',d:{eaall:1}});else if('efs' in d)snd({a:'ea',d:{eafbshow:1}});else if('ekl' in d)snd({a:'ea',d:{eaklock:1}});else if('ens' in d)snd({a:'ea',d:{eaenshow:1}});else if('enl' in d)snd({a:'ea',d:{eaenlock:1}});else if('enr' in d)snd({a:'ea',d:{eaenrand:1}});else if('efl' in d)snd({a:'ea',d:{eafblock:1}});else if('efn' in d)snd({a:'ea',d:{eafbnext:1}});
     else if('down' in d)snd({a:'down',to:d.down});else if('ask' in d)snd({a:'ask'});else if('nx' in d)snd({a:'next'});else return;
     if(R.s&&R.s.bs&&('ok' in d||'no' in d)){R.s.bs.pend=R.s.bs.pend.filter(p=>String(p[0])!==(d.ok||d.no));draw()}});
   app.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input'),x=i.value.trim();if(!x)return;snd({a:'rep',to:f.dataset.to,x});i.value=''});
@@ -1913,6 +2031,26 @@ function player(){
         send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,a,mc:P.eaA.mc,st:P.eaA.st,g});P.eaEdit=0;SFX('whoosh');P.key='';
         const pl=document.createElement('div');pl.className='xplane';pl.innerHTML='<svg viewBox="0 0 40 28" width="90"><path d="M0 0l40 14-40 14 8-14z" fill="#fff" stroke="#99a" stroke-width="1.5"/></svg>';document.body.appendChild(pl);setTimeout(()=>pl.remove(),1300);
         setTimeout(()=>wait('✈️ Abgegeben',fin),700)});return}
+    if(E.k==='entry'){const q=E.q||{},done=(E.done||[]).includes(P.id);if(P.enR!==E.r){P.enR=E.r;P.enV=null;P.enEdit=0;P.enDraft=''}
+      if(E.thk!==P.enThk){P.enThk=E.thk;P.enEnd=E.th>0?Date.now()+E.th*1000:0}
+      P.enS=`${E.r}|${E.lock?1:0}|${done&&!P.enEdit?1:0}|${E.thk}`;clearInterval(P.enTm);
+      if(E.lock)return wait('⏹ Antworten beendet',done?'Danke! Dein Ticket ist angekommen. Schau nach vorne zum Beamer.':'Schau nach vorne zum Beamer.');
+      if(done&&!P.enEdit){wait('🎟 Ticket eingelöst!','Deine Antwort ist angekommen, ohne Namen. Schau nach vorne zum Beamer.<br><br><button type="button" class="ghost" id="ened">Nochmal ändern</button>');document.getElementById('ened').addEventListener('click',()=>{P.enEdit=1;eaPl(s)});return}
+      const left=()=>Math.max(0,Math.ceil((P.enEnd-Date.now())/1000));
+      if(left()>0){const draw=()=>{const l=left();if(!l){clearInterval(P.enTm);return eaPl(s)}app.innerHTML=`<div class="center"><div class="card enpl" style="text-align:center"><div class="dim small">🎟 Entry-Ticket</div><h2 class="bstp">${esc(q.x)}</h2><div style="font-family:var(--h);font-size:110px;font-weight:900;color:#29d3ff;line-height:1">${l}</div><p style="font-weight:800">⏳ Denkzeit: erst nachdenken, gleich kannst du antworten.</p></div></div>`};draw();P.enTm=setInterval(draw,300);return}
+      const v=P.enV;let inp='';
+      if(q.t==='text')inp=`<textarea class="f" id="env" rows="4" maxlength="200" placeholder="Deine Antwort …">${esc(P.enDraft||'')}</textarea>`;
+      else if(q.t==='wort')inp=`<input class="f" id="env" maxlength="30" placeholder="Ein Wort" value="${esc(P.enDraft||'')}" autocomplete="off" enterkeyhint="send">`;
+      else if(q.t==='ab')inp=`<div class="enabp">${[q.a,q.b].map((l,i)=>`<button type="button" data-env="${i}" class="${v===i?'on':''}">${i?'🅱':'🅰'} ${esc(l)}</button>`).join('')}</div>`;
+      else if(q.t==='skala')inp=`<div class="ensc">${[...Array(11).keys()].map(i=>`<button type="button" data-env="${i}" class="${v===i?'on':''}">${i}</button>`).join('')}</div><div class="fbsc"><span>0 = gar nicht</span><span>10 = total</span></div>`;
+      else inp=`<div class="enmop">${ENMO.map((e,i)=>`<button type="button" data-env="${i}" class="${v===i?'on':''}">${e}</button>`).join('')}</div>`;
+      app.innerHTML=`<div class="center" style="place-items:start center"><div class="card enpl"><div class="dim small">🎟 Entry-Ticket · ohne Namen</div><h2 class="bstp">${esc(q.x)}</h2>${inp}<button type="button" class="btn" data-engo style="width:100%;margin-top:12px">🎟 Ticket einlösen</button><p class="dim small">Am Beamer erscheint deine Antwort ohne Namen.</p></div></div>`;
+      const t=document.getElementById('env');if(t){t.addEventListener('input',()=>P.enDraft=t.value);if(q.t==='wort')t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})}
+      app.querySelectorAll('[data-env]').forEach(b=>b.addEventListener('click',()=>{P.enV=+b.dataset.env;app.querySelectorAll('[data-env]').forEach(x=>x.classList.toggle('on',x===b));SFX('tap')}));
+      function go(){let val;if(t){val=t.value.trim();if(!val)return t.focus()}else{val=P.enV;if(val==null)return ptoast('Bitte erst etwas antippen')}
+        send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,r:E.r,v:val});P.enEdit=0;P.enS=`${E.r}|0|1|${E.thk}`;SFX('whoosh');
+        wait('🎟 Ticket eingelöst!','Deine Antwort ist angekommen, ohne Namen. Schau nach vorne zum Beamer.<br><br><button type="button" class="ghost" id="ened">Nochmal ändern</button>');document.getElementById('ened').addEventListener('click',()=>{P.enEdit=1;eaPl(s)})}
+      app.querySelector('[data-engo]').addEventListener('click',go);return}
     if(E.k==='karte'){const mine=(E.km||{})[P.id]||[],left=(E.max||3)-mine.length;P.kS=JSON.stringify([mine.map(x=>x[0]),E.lock]);
       if(E.lock){app.innerHTML=`<div class="center"><div class="card kpl"><div class="big">⏹ Einreichen beendet</div><p class="dim">Schau nach vorne: Jetzt wird sortiert.</p>${mine.length?`<div class="kmine">${mine.map(([k,x])=>`<div class="kz">${esc(x)}</div>`).join('')}</div>`:''}</div></div>`;return}
       app.innerHTML=`<div class="center" style="place-items:start center"><div class="card kpl"><div class="dim small">🗂 Kartenabfrage · ohne Namen</div><h2 class="bstp">${esc(E.t||'')}</h2>
@@ -1936,6 +2074,7 @@ function player(){
         send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,r:E.r,v:P.fbV});P.fbEdit=0;SFX('whoosh');P.fbS=`${E.r}|0|1`;wait('🎯 Danke!','Deine Bewertung ist anonym angekommen. Niemand sieht, wer was gegeben hat.<br><br><button type="button" class="ghost" id="fbed">Nochmal ändern</button>');document.getElementById('fbed').addEventListener('click',()=>{P.fbEdit=1;eaPl(s)})});return}
     wait('Moment …','')}
   function eaUpd(s){const E=s.ea||{};
+    if(E.k==='entry'){const done=(E.done||[]).includes(P.id),k=`${E.r}|${E.lock?1:0}|${done&&!P.enEdit?1:0}|${E.thk}`;if(P.enR!==E.r||(k!==P.enS&&!(P.enS===`${E.r}|0|1|${E.thk}`&&!done)))eaPl(s);return}
     if(E.k==='karte'){const mine=(E.km||{})[P.id]||[];if(JSON.stringify([mine.map(x=>x[0]),E.lock])!==P.kS){const a=document.activeElement;const typing=a&&a.id==='kx';eaPl(s);if(typing){const t=document.getElementById('kx');t&&t.focus()}}return}
     if(E.k==='fb'){const done=(E.done||[]).includes(P.id),k=`${E.r}|${E.lock?1:0}|${done&&!P.fbEdit?1:0}`;if(P.fbR!==E.r||(k!==P.fbS&&!(P.fbS===`${E.r}|0|1`&&!done)))eaPl(s);return}
     if(E.k==='wolke'){const e=document.getElementById('eainfo');if(e){const np=(E.np||{})[P.id]|0,na=(E.na||{})[P.id]|0,n=np+na;e.textContent=`Du hast ${n} von 3 Begriffen geschickt`+(np?` · ${np} warten auf Freigabe`:'');const b=app.querySelector('[data-eaw]'),i=document.getElementById('eaw');if(b&&n>=3){b.disabled=true;i.disabled=true;b.textContent='Danke! Alle 3 geschickt'}}}
