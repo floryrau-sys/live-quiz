@@ -441,6 +441,38 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .ensc button.on,.enabp button.on,.enmop button.on{border-color:#fff;background:linear-gradient(135deg,#29d3ff,#3fd28a);color:#111;transform:scale(1.06)}
 .enabp{display:grid;gap:10px}.enabp button{min-height:72px;font-size:22px;font-weight:900;border-radius:16px;border:3px solid var(--line);background:var(--p2);color:inherit}
 .enmop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.enmop button{min-height:80px;font-size:44px;border-radius:16px;border:3px solid var(--line);background:var(--p2)}
+/* 🎬 Video */
+.vwrap [hidden]{display:none!important}
+.vwrap{background:#05060f;border:2px solid #2de2e6;border-radius:16px;overflow:hidden;box-shadow:0 0 18px #2de2e655}.vwrap.vfake{position:fixed;inset:0;z-index:90;border-radius:0;display:flex;flex-direction:column;justify-content:center}.vwrap:fullscreen{display:flex;flex-direction:column;justify-content:center;border:0;border-radius:0}.vwrap:-webkit-full-screen{display:flex;flex-direction:column;justify-content:center}
+.vfr{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 50% 45%,#1d2350,#05060f 70%);max-height:calc(100vh - 70px);margin:0 auto;width:100%}.vfr .vyt,.vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsh{position:absolute;inset:0;z-index:2;cursor:pointer}.vfr:not(.on) .vsh{pointer-events:none}
+.vpause,.vend,.vgate{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:14px}
+.vpause{background:#05060fd9;cursor:pointer}.vpause b,.vbig{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:#2de2e6;color:#05060f;border:3px solid #000;box-shadow:0 0 0 6px #2de2e655,0 0 30px #2de2e6;padding:0 0 0 6px}
+.vend{background:#05060ff2}.vend b{font-family:var(--h);font-size:clamp(30px,5vw,56px);color:#3fd28a;text-shadow:3px 3px 0 #000}.vend .ghost,.vend .btn{min-width:240px}
+.vgate{background:linear-gradient(160deg,#1a0f3a,#05060f 60%,#2a0c2c)}.vgate .vgt{font-family:var(--h);font-weight:900;font-size:clamp(22px,3.6vw,40px);color:#fff;text-shadow:0 0 12px #ff4fd8}.vgate p{max-width:520px;margin:0;font-size:14px;color:#a3add0;font-weight:600}
+.vhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;background:#ffd34d;color:#1b0f02;font-weight:900;padding:8px 16px;border-radius:12px;border:2px solid #000;pointer-events:none}
+.vpop{position:absolute;left:4%;right:4%;top:5%;z-index:5;background:#120a2ef2;border:3px solid #ffd34d;border-radius:14px;padding:10px 16px;font-size:clamp(17px,2.4vw,28px);font-weight:800;color:#fff;box-shadow:0 0 22px #ffd34d88;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;pointer-events:none}.vpop b{color:#ffd34d}.vpop em{font-size:13px;color:#a3add0;font-style:normal;margin-left:auto}
+.vctl{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#0d1028;flex-wrap:wrap}.vb{background:#1b2442;color:#fff;border:1px solid #2b3768;border-radius:10px;min-width:44px;height:40px;font-weight:900;font-size:15px;padding:0 8px}.vpp{background:#2de2e6;color:#05060f;border-color:#000;font-size:18px}
+.vtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:#cfd6f5;min-width:92px;text-align:center}.vbar{position:relative;flex:1 1 200px;height:40px;display:flex;align-items:center}.vseek{width:100%;accent-color:#2de2e6;position:relative;z-index:1}
+.vmk{position:absolute;inset:0;pointer-events:none}.vmk i{position:absolute;top:6px;width:4px;height:10px;margin-left:-2px;background:#ffd34d;border-radius:2px;box-shadow:0 0 6px #ffd34d}.vmk u{position:absolute;bottom:7px;height:4px;background:#ff4fd8;border-radius:2px;opacity:.85}
+.vctl select{background:#1b2442;color:#fff;border:1px solid #2b3768;border-radius:10px;height:40px;font-weight:800;padding:0 6px}.vvol{width:80px;accent-color:#2de2e6}
+@media(max-width:600px){.vvol{display:none}.vtime{min-width:0}}
+.vview{max-width:1100px;margin:0 auto;padding:12px clamp(8px,2vw,24px) 40px;display:flex;flex-direction:column;gap:12px}.vhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.vhead .logo{font-size:clamp(26px,4vw,40px);margin:0}.vhead>b{font-family:var(--h);font-size:clamp(20px,3vw,30px);color:#fff}.vtag{background:#ff4fd8;color:#000;font-weight:900;border-radius:10px;padding:3px 10px;font-size:13px}
+.vauf{background:#141b33;border-left:6px solid #ffd34d;border-radius:12px;padding:10px 16px}.vauf b{color:#ffd34d}.vauf p{margin:4px 0 0;font-size:clamp(17px,2.2vw,22px);font-weight:700;white-space:pre-wrap}
+.vtt{margin:0;font-family:var(--h);font-size:clamp(22px,3vw,32px)}.vclip{margin:-4px 0 0;font-weight:700;opacity:.85}
+.vlist{display:flex;flex-wrap:wrap;gap:8px}.vlist button{display:flex;align-items:center;gap:8px;text-align:left;max-width:100%;position:relative}.vlist button b{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:#2de2e6;color:#05060f}.vlist button[aria-pressed=true]{border-color:#2de2e6;box-shadow:0 0 12px #2de2e666}.vlist button:disabled{opacity:.5}.vlist button:disabled b{background:#555}.vlist em{font-size:12px;font-style:normal;opacity:.8}.vlist.ed i{font-style:normal;margin-left:4px;opacity:.6;padding:0 4px}.vlist.ed i:hover{opacity:1;color:#ff5a6a}.vadd{border-style:dashed}
+.vnote summary{cursor:pointer;font-weight:800}.vnote textarea{width:100%;min-height:120px;margin:8px 0;box-sizing:border-box;background:#0d1028;color:#fff;border:1px solid #2b3768;border-radius:12px;padding:10px;font:inherit}.vnote div{display:flex;gap:8px}
+.vedit .vin{width:100%;box-sizing:border-box;background:#0d1028;color:#fff;border:1px solid #2b3768;border-radius:12px;padding:10px 12px;font:inherit;font-weight:600;min-height:44px}.vedit .vrow{display:flex;gap:8px;margin:8px 0}.vedit .vrow .vtn{max-width:34%}
+.vegrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}@media(max-width:900px){.vegrid{grid-template-columns:1fr}}
+.vempty{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;border:2px dashed #2b3768;border-radius:16px;font-weight:800;color:#a3add0;font-size:18px;line-height:1.6}
+.vepan{background:#0d1028;border:1px solid #2b3768;border-radius:16px;padding:10px}.vtabs{display:flex;flex-wrap:wrap;gap:6px}.vtabs button{min-height:36px;padding:4px 10px;font-size:14px}.vtabs button[aria-pressed=true]{background:#2de2e6;color:#05060f;border-color:#2de2e6}.vpn{padding:6px 2px 0}.vpn .small{margin:6px 0}
+.vse{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vse label{font-weight:800;font-size:14px}.vse span{display:flex;gap:6px;margin-top:4px}.vse .ghost{min-height:44px;padding:6px 10px}
+.vck{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:0;color:inherit;padding:8px 0;width:100%;font:inherit}.vck i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #4b5aa0;display:grid;place-items:center;font-style:normal;font-weight:900;color:#05060f}.vck[aria-pressed=true] i{background:#2de2e6;border-color:#2de2e6}.vck[aria-pressed=true] i::after{content:'✓'}.vck span{display:flex;flex-direction:column;font-size:13px;color:#a3add0;font-weight:600}.vck b{font-size:16px;color:#fff}.vck:disabled{opacity:.45}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.vbtns .btn{min-height:46px;font-size:17px;padding:8px 16px}.vbtns.col{flex-direction:column}.vinfo{font-weight:800;color:#2de2e6}
+.vmr{display:flex;gap:6px;margin:6px 0;align-items:center}.vmr .vmt{width:78px;flex:none}.vmr .ghost{min-height:44px;padding:4px 10px}.vmr [data-vx=mk][aria-pressed=false]{opacity:.45}.vmr [data-vx=mload]{flex:1;text-align:left}
+.vlab{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px;margin:6px 0}.vlab textarea{resize:vertical}
+.vshare{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}.vshare .qr{background:#fff;padding:8px;border-radius:12px;width:150px;height:150px;box-sizing:border-box;margin:0}.vshare .qr svg{height:100%!important}.vmine .vrow .ghost{flex:none;white-space:nowrap}.vshare .qr svg,.vqrb svg{width:100%;height:auto;display:block}#rco .vqrb{width:min(70vh,520px);height:auto}
+.vmine{margin-top:12px;border-top:1px solid #2b3768;padding-top:10px}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -900,7 +932,7 @@ function host(){
     if(/welt/.test(t))return sv('<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-6 6-6 28 0 34M24 7c6 6 6 28 0 34M10 15h28M10 33h28"/>');
     if(/europa|topo|geo/.test(t))return sv('<path d="M3 38l12-18 7 9 7-12 16 21z"/><path d="M12 25l3-5 3 4M26 22l3-5 3 4"/>');
     return sv('<circle cx="24" cy="24" r="6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="12"/>')}
-  function setup(msg){scene(true,true);H.chat={};H.hands=new Set();H.unr=0;H.inOpen=false;setTimeout(inbox);if(H.sav){Object.assign(H,H.sav);H.sav=null}H.blitzW=false;if(H.area==='bs')return bsSetup(msg);if(H.area==='ea')return eaSetup(msg);
+  function setup(msg){scene(true,true);H.chat={};H.hands=new Set();H.unr=0;H.inOpen=false;setTimeout(inbox);if(H.sav){Object.assign(H,H.sav);H.sav=null}H.blitzW=false;if(H.area==='bs')return bsSetup(msg);if(H.area==='ea')return eaSetup(msg);if(H.area==='vid')return vidEdit(TABS);
     const L=H.list||[];const sel=L.find(x=>x.id===H.qid);const sub=sel&&sel.fach?sel.fach.split('·')[0].trim()+' Quiz':'Live-Quiz';
     const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';
     app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">${esc(sub)}</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
@@ -1095,7 +1127,7 @@ function host(){
     d.innerHTML=`<div class="hdr"><h3 class="sp">💬 Meldungen & Fragen</h3>${H.ph!=='bs'?`<button type="button" class="ghost sm" data-askoff aria-pressed="${H.askOn}">${H.askOn?'An':'Aus'}</button>`:''}<button type="button" class="ghost sm" data-inx>✕</button></div><p class="dim small" style="margin:0">Nur du siehst das hier. Antworten gehen nur an den jeweiligen Schüler.${!H.askOn&&H.ph!=='bs'?' <b>Fragen sind gerade ausgeschaltet.</b>':''}</p>`+
       (ids.map(id=>{const p=H.players[id],hd=H.hands.has(id);return`<div class="st${hd?' hd':''}"><div class="hdr">${av(p.av,30)}<span class="sp">${esc(p.n)}${hd?' ✋':''}</span>${hd?`<button type="button" class="ghost sm" data-down="${id}">Hand runter</button>`:''}</div>${(H.chat[id]||[]).slice(-8).map(([f,x])=>`<div class="m${f?' t':''}">${f?'Du: ':''}${esc(x)}</div>`).join('')}<form data-to="${id}"><input class="f" maxlength="200" placeholder="Antwort an ${esc(p.n)} …" autocomplete="off"><button class="btn sm">Senden</button></form></div>`}).join('')||'<p class="dim small">Noch keine Meldungen. Schüler tippen auf ihrem iPad unten links auf „✋ Frage“.</p>');
     if(keep&&keep[0]){const n=d.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
-  function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button></div>`}
+  function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button><button type="button" class="ghost" data-area="vid" aria-pressed="${a==='vid'}">🎬 Video</button></div>`}
   const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer'],fb:['🎯',FBN,'Präsentationen bewerten: Zielscheibe oder Profil'],karte:['🗂','Kartenabfrage','2–3 Zettel pro Kopf, am Beamer ordnen'],entry:['🎟','Entry-Ticket','Frage zum Stundenstart, verdeckt sammeln, aufdecken']};
   const EAD={wolke:'Was fällt dir zum Thema ein?',ampel:'Wie gut hast du das heute verstanden?',q1:'Das habe ich heute gelernt:',q2:'Das ist mir noch unklar:',mq:'Wie sicher fühlst du dich beim Thema?',mo:'😀 sicher\n🙂 geht so\n😕 unsicher',r1:'Heute habe ich gelernt, dass …',r2:'Besonders interessant fand ich …',r3:'Noch nicht verstanden habe ich …',o1:'Was hast du heute gelernt?',o2:'Welche Frage hast du noch?',v1:'Was war heute noch schwierig?',fbt:'Gruppe 1',karte:'Was gehört alles zu unserem Thema?',kh:'',wq:'',wo:'',ziel:''};
   function eaSetup(msg){const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>',L=H.list||[],k=H.eak;
@@ -2221,6 +2253,154 @@ function player(){
     o.innerHTML=`<div style="font-size:26px;font-weight:900">${ok?'✅ Richtig!':f>0?'🟡 Fast!':'❌ Leider falsch'}</div>${ok&&S.one==null?'':`<p style="margin:6px 0;font-weight:700">Lösung: ${esc(solG(q,v))}</p>`}<button type="button" class="btn" id="snx" style="width:100%;margin-top:6px">Weiter</button>`;
     document.body.appendChild(o);const nx=()=>{o.remove();soloQ()};document.getElementById('snx').addEventListener('click',nx);document.getElementById('snx').focus()}
 }
-(location.hash==='#lehrer'?host:/^#fern-/.test(location.hash)?remote:/^#vorschau-/.test(location.hash)?preview:player)();
+/* ===== 🎬 Klassen-Video: YouTube ohne Ablenkung ===== */
+const VID={
+  sp:[.25,.5,.75,1,1.25,1.5,2],
+  id(u){u=String(u||'').trim();if(/^[\w-]{11}$/.test(u))return u;const m=u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/|\/v\/)([\w-]{11})/);return m?m[1]:''},
+  tm(x){x=String(x??'').trim().replace(',','.');if(!x)return null;const p=x.split(':').map(Number);if(p.some(isNaN))return null;return p.reduce((a,b)=>a*60+b,0)},
+  ft(s){s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+c:m+':'+c},
+  enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s+'==='.slice((s.length+3)%4)))))}catch(e){return null}},
+  api:null,
+  load(){return VID.api||(VID.api=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();const pr=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{pr&&pr();ok()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{VID.api=null;no()};document.head.appendChild(s)}))},
+  toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)},
+  copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>VID.toast(msg||'📋 Kopiert'),()=>VID.toast('Bitte markieren und kopieren'))}
+};
+/* Player: box = Element, v = {id,s,e,h,l,m}, o = {cc,sp,lehrer,frei,gate,title,onEnd,onTitle} */
+function vPlayer(box,v,o){
+  const ui=document.createElement('div');ui.className='vwrap';
+  ui.innerHTML=`<div class="vfr"><div class="vyt"></div><div class="vsh"></div><div class="vpause" hidden><b>▶</b></div><div class="vpop" hidden></div><div class="vend" hidden></div><div class="vgate"><div class="vgt">${o.title?esc(o.title):'Video'}</div><button type="button" class="vbig" data-vp="go" aria-label="Video laden">▶</button><p>Das Video kommt von YouTube. Erst wenn du ▶ tippst, wird es geladen. Ohne Vorschläge, ohne Kommentare.</p></div><div class="vhint" hidden>Tippe einmal aufs Video ▶</div></div>
+  <div class="vctl"><button type="button" class="vb vpp" data-vp="pp" aria-label="Abspielen">▶</button><button type="button" class="vb" data-vp="b" aria-label="10 Sekunden zurück">↺10</button><button type="button" class="vb" data-vp="f" aria-label="10 Sekunden vor">10↻</button><span class="vtime">0:00</span><div class="vbar"><div class="vmk"></div><input type="range" class="vseek" min="0" max="100" step="0.1" value="0" aria-label="Zeit"></div>
+  <select class="vsp" aria-label="Tempo" ${o.sp===false?'disabled':''}>${VID.sp.map(x=>`<option value="${x}" ${x===1?'selected':''}>${String(x).replace('.',',')}×</option>`).join('')}</select><select class="vcc" aria-label="Untertitel"><option value="">UT aus</option><option value="de">UT Deutsch</option><option value="en">UT Englisch</option></select><input type="range" class="vvol" min="0" max="100" value="100" aria-label="Lautstärke"><button type="button" class="vb" data-vp="fs" aria-label="Vollbild">⛶</button></div>`;
+  box.innerHTML='';box.appendChild(ui);
+  const $=s=>ui.querySelector(s),fr=$('.vfr'),seek=$('.vseek'),A={v,o,p:null,ok:false,lt:0,popT:0,done:false};
+  $('.vcc').value=o.cc||'';
+  const lo=()=>(!A.o.frei&&A.v.h&&A.v.s)?A.v.s:0,hi=()=>{const d=A.p&&A.p.getDuration?A.p.getDuration()||0:0;return(!A.o.frei&&A.v.h&&A.v.e)?Math.min(A.v.e,d||A.v.e):d};
+  const ms=()=>(A.v.m||[]).filter(m=>A.o.lehrer||m[2]);
+  function marks(){const a=lo(),b=hi();$('.vmk').innerHTML=b>a?ms().filter(m=>m[0]>=a&&m[0]<=b).map(m=>`<i style="left:${(m[0]-a)/(b-a)*100}%" title="${esc(VID.ft(m[0])+' '+m[1])}"></i>`).join('')+(A.o.frei&&A.v.e?`<u style="left:${(A.v.s||0)/b*100}%;width:${(A.v.e-(A.v.s||0))/b*100}%"></u>`:''):''}
+  function pop(m){const p=$('.vpop');p.innerHTML=`<b>📍 ${esc(VID.ft(m[0]))}</b>${esc(m[1])}${!m[2]?'<em>nur du siehst das</em>':''}`;p.hidden=false;p.classList.remove('fbin');void p.offsetWidth;p.classList.add('fbin');clearTimeout(A.popT);A.popT=setTimeout(()=>p.hidden=true,7000);try{SFX('pop')}catch(e){}}
+  function end(){if(!A.p)return;A.p.pauseVideo();A.done=true;const e=$('.vend');e.innerHTML=`<b>✓ Geschafft</b><button type="button" class="ghost" data-vp="again">🔁 Nochmal ansehen</button>${o.next?`<button type="button" class="btn" data-vp="next">▶ Nächstes Video</button>`:''}`;e.hidden=false;$('.vpause').hidden=true;o.onEnd&&o.onEnd()}
+  function tick(){if(!ui.isConnected){clearInterval(A.iv);return}const p=A.p;if(!p||!p.getCurrentTime)return;let t=p.getCurrentTime()||0;const st=p.getPlayerState?p.getPlayerState():-1,a=lo(),b=hi();
+    if(!A.o.frei&&A.v.e&&t>=A.v.e-.08&&st===1){if(A.v.l){p.seekTo(A.v.s||0,true);t=A.v.s||0;A.lt=t-.01;if(!A.done){A.done=true;o.onEnd&&o.onEnd()}}else{end();t=A.v.e}}
+    if(!A.o.frei&&A.v.h&&A.v.s&&t<A.v.s-.6&&st===1){p.seekTo(A.v.s,true);t=A.v.s}
+    if(st===1&&t>A.lt&&t-A.lt<2)ms().forEach(m=>{if(m[0]>A.lt&&m[0]<=t)pop(m)});A.lt=t;
+    if(!A.drag){seek.min=a;seek.max=b||1;seek.value=t}
+    const rel=!A.o.frei&&A.v.h&&(A.v.s||A.v.e);$('.vtime').textContent=rel?VID.ft(t-a)+' / '+VID.ft(b-a):VID.ft(t)+' / '+VID.ft(b);
+    if(b&&!A.mk){A.mk=1;marks()}}
+  function state(s){const pp=$('.vpp');pp.textContent=s===1?'❚❚':'▶';pp.setAttribute('aria-label',s===1?'Pause':'Abspielen');
+    if(s===1){A.ok=true;fr.classList.add('on');$('.vhint').hidden=true;$('.vpause').hidden=true;$('.vend').hidden=true;$('.vsh').style.pointerEvents=''}
+    if(s===2&&$('.vend').hidden)$('.vpause').hidden=false;
+    if(s===0){if(A.o.frei)$('.vpause').hidden=false;else end()}}
+  function cc(l){const p=A.p;if(!p||!p.setOption)return;try{if(!l){p.unloadModule('captions');p.unloadModule('cc');return}p.loadModule('captions');const tl=p.getOption('captions','tracklist')||[];const has=tl.find(x=>(x.languageCode||'').startsWith(l));p.setOption('captions','track',has?{languageCode:has.languageCode}:tl.length?{languageCode:tl[0].languageCode,translationLanguage:{languageCode:l}}:{languageCode:l})}catch(e){}}
+  A.go=()=>{const g=$('.vgate');g.innerHTML='<div class="vgt">Video lädt …</div>';VID.load().then(()=>{const el=$('.vyt');A.p=new YT.Player(el,{host:'https://www.youtube-nocookie.com',videoId:A.v.id,playerVars:{controls:0,rel:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,cc_load_policy:o.cc?1:0,cc_lang_pref:o.cc||'de',hl:'de',start:Math.floor(A.v.s||0),autoplay:1,origin:location.origin},
+      events:{onReady(){g.remove();const d=A.p.getVideoData&&A.p.getVideoData();if(d&&d.title&&o.onTitle)o.onTitle(d.title);try{A.p.setPlaybackRate(+$('.vsp').value)}catch(e){}A.p.setVolume(+$('.vvol').value);if(A.v.s)A.p.seekTo(A.v.s,true);A.p.playVideo();setTimeout(()=>{if(!A.ok){$('.vsh').style.pointerEvents='none';$('.vhint').hidden=false}},1600);setTimeout(()=>cc($('.vcc').value),1200);A.iv=setInterval(tick,200)},
+      onStateChange(e){state(e.data)},onApiChange(){if($('.vcc').value)cc($('.vcc').value)},onError(){g.remove?.();$('.vfr').insertAdjacentHTML('beforeend','<div class="vgate"><div class="vgt">😕 Dieses Video lässt sich hier nicht abspielen.</div><p>Manche Videos erlauben das Einbetten nicht. Probier ein anderes.</p></div>')}}})}).catch(()=>{g.innerHTML='<div class="vgt">😕 YouTube ist gerade nicht erreichbar.</div><p>Vielleicht blockiert das Schulnetz YouTube. Später nochmal probieren.</p><button type="button" class="vbig" data-vp="go">↻</button>'})};
+  A.play=()=>{if(!A.p)return A.go();const st=A.p.getPlayerState();if(st===1)A.p.pauseVideo();else{const t=A.p.getCurrentTime(),b=hi();if(!A.o.frei&&A.v.e&&t>=A.v.e-.3)A.p.seekTo(A.v.s||0,true);else if(b&&t>=b-.3)A.p.seekTo(lo(),true);A.p.playVideo()}};
+  A.seek=t=>{if(!A.p)return;const a=lo(),b=hi()||t;t=Math.max(a,Math.min(b,t));A.p.seekTo(t,true);A.lt=t;seek.value=t;$('.vend').hidden=true};
+  A.t=()=>A.p&&A.p.getCurrentTime?A.p.getCurrentTime():0;
+  A.set=(v2,o2)=>{if(v2)A.v=v2;if(o2)Object.assign(A.o,o2);A.mk=0;marks()};
+  A.clip=()=>{A.o.frei=false;A.mk=0;marks();if(!A.p)return A.go();A.p.seekTo(A.v.s||0,true);A.p.playVideo()};
+  A.full=()=>{A.o.frei=true;A.mk=0;marks();if(A.p)A.p.playVideo()};
+  ui.addEventListener('click',e=>{const b=e.target.closest('[data-vp]');if(e.target.closest('.vsh')||e.target.closest('.vpause'))return A.play();if(!b)return;const k=b.dataset.vp;
+    if(k==='go')A.go();else if(k==='pp')A.play();else if(k==='b')A.seek(A.t()-10);else if(k==='f')A.seek(A.t()+10);else if(k==='again'){$('.vend').hidden=true;A.p.seekTo(A.v.s||0,true);A.p.playVideo()}else if(k==='next')o.next&&o.next();
+    else if(k==='fs'){const fs=document.fullscreenElement||document.webkitFullscreenElement;if(fs)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else if(ui.classList.contains('vfake'))ui.classList.remove('vfake');else{const r=ui.requestFullscreen||ui.webkitRequestFullscreen;if(r)Promise.resolve(r.call(ui)).catch(()=>ui.classList.add('vfake'));else ui.classList.add('vfake')}}});
+  seek.addEventListener('input',()=>{A.drag=true;$('.vtime').textContent=VID.ft(+seek.value)});seek.addEventListener('change',()=>{A.drag=false;A.seek(+seek.value)});
+  $('.vsp').addEventListener('change',e=>{try{A.p&&A.p.setPlaybackRate(+e.target.value)}catch(x){}});
+  $('.vcc').addEventListener('change',e=>cc(e.target.value));
+  $('.vvol').addEventListener('input',e=>{if(A.p){A.p.setVolume(+e.target.value);+e.target.value?A.p.unMute():A.p.mute()}});
+  if(o.gate===false)A.go();
+  return A}
+
+/* Schüler-/Beamer-Ansicht: #video-<daten>   (mit ! am Ende = Lehrer: alle Marken, nichts gesperrt) */
+function videoView(){scene(true,true);const raw=location.hash.slice(7),L=raw.endsWith('!'),D=VID.dec(L?raw.slice(0,-1):raw);
+  if(!D||!Array.isArray(D.v)||!D.v.length){app.innerHTML='<div class="center"><div class="card">Dieser Video-Link ist ungültig. Bitte den QR-Code nochmal scannen.</div></div>';return}
+  const key='gq-vd-'+Math.floor(xh(raw.replace(/!$/,''),7)*1e9),dn=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}},nk=key.replace('vd','vn');
+  let cur=0,P=null,started=false;
+  const free=i=>L||!D.r||i===0||dn().includes(i-1);
+  function draw(){const v=D.v[cur],d=dn();
+    app.innerHTML=`<div class="vview"><div class="vhead"><h1 class="logo">${LOGO}</h1><b>🎬 ${esc(D.T||'Video')}</b>${L?'<span class="vtag">Lehreransicht: alle Marken</span>':''}</div>
+    ${v.a?`<div class="vauf"><b>📝 Auftrag</b><p>${esc(v.a)}</p></div>`:''}
+    ${!D.nt&&v.t?`<h2 class="vtt">${D.v.length>1?(cur+1)+'. ':''}${esc(v.t)}</h2>`:''}
+    <div class="vbox"></div>
+    ${v.e||v.s?`<p class="small vclip">✂ Ausschnitt ${VID.ft(v.s||0)} bis ${v.e?VID.ft(v.e):'Schluss'}${v.l?' · 🔁 läuft in Schleife':''}</p>`:''}
+    ${D.v.length>1?`<div class="vlist">${D.v.map((x,i)=>{const ok=free(i);return `<button type="button" class="ghost" data-vv="${i}" aria-pressed="${i===cur}" ${ok?'':'disabled'}><b>${d.includes(i)?'✓':ok?i+1:'🔒'}</b><span>${!D.nt&&x.t?esc(x.t):'Video '+(i+1)}</span>${ok?'':'<em>erst nach Video '+i+'</em>'}</button>`}).join('')}</div>`:''}
+    <details class="vnote"><summary>🗒 Meine Notizen</summary><textarea maxlength="3000" placeholder="Was fällt dir auf? Notizen bleiben nur auf diesem Gerät.">${esc(localStorage.getItem(nk)||'')}</textarea><div><button type="button" class="ghost" data-vn="t">⏱ Zeit einfügen</button><button type="button" class="ghost" data-vn="c">📋 Kopieren</button></div></details></div>`;
+    P=vPlayer(app.querySelector('.vbox'),v,{cc:D.cc??'de',sp:D.sp!==0,lehrer:L,title:D.nt?'Video '+(cur+1):(v.t||D.T||'Video'),gate:started?false:undefined,
+      next:cur<D.v.length-1?()=>{cur++;draw()}:null,onEnd(){const a=dn();if(!a.includes(cur)){a.push(cur);localStorage.setItem(key,JSON.stringify(a))}if(D.v.length>1)app.querySelectorAll('[data-vv]').forEach((b,i)=>{const ok=free(i);b.disabled=!ok;b.querySelector('b').textContent=dn().includes(i)?'✓':ok?i+1:'🔒';const em=b.querySelector('em');if(ok&&em)em.remove()})}});
+    const g=P.go;P.go=()=>{started=true;g()};
+    const ta=app.querySelector('.vnote textarea');ta.addEventListener('input',()=>localStorage.setItem(nk,ta.value))}
+  app.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('vv' in b.dataset&&!b.disabled){cur=+b.dataset.vv;draw()}
+    if(b.dataset.vn==='t'){const ta=app.querySelector('.vnote textarea'),s='['+VID.ft(P.t())+'] ';ta.setRangeText(s,ta.selectionStart,ta.selectionEnd,'end');ta.focus();localStorage.setItem(nk,ta.value)}
+    if(b.dataset.vn==='c')VID.copy(app.querySelector('.vnote textarea').value,'📋 Notizen kopiert')};
+  draw()}
+
+/* Lehrer-Editor (Reiter 🎬 Video) */
+function vidEdit(TABS){scene(true,true);
+  const LS='gq-vid',LM='gq-vids',nv=()=>({id:'',u:'',t:'',a:'',s:0,e:0,h:1,l:0,m:[]});
+  let S;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!S||!Array.isArray(S.v)||!S.v.length)S={T:'',r:1,nt:0,cc:'de',sp:1,v:[nv()],c:0,tab:'cut'};
+  const save=()=>localStorage.setItem(LS,JSON.stringify(S)),mine=()=>{try{return JSON.parse(localStorage.getItem(LM)||'[]')}catch(e){return[]}};
+  let P=null;const V=()=>S.v[S.c]||(S.c=0,S.v[0]);
+  const pack=()=>{const o={T:S.T.trim(),v:S.v.filter(v=>v.id).map(v=>{const x={id:v.id};if(v.t)x.t=v.t;if(v.a.trim())x.a=v.a.trim();if(v.s)x.s=v.s;if(v.e)x.e=v.e;if(v.s||v.e){x.h=v.h?1:0;if(v.e&&v.l)x.l=1}if(v.m.length)x.m=v.m.filter(m=>m[1].trim()).map(m=>[m[0],m[1].trim(),m[2]?1:0]).sort((a,b)=>a[0]-b[0]);return x})};if(S.nt)o.nt=1;if(S.r&&o.v.length>1)o.r=1;if(S.cc!=='de')o.cc=S.cc;if(!S.sp)o.sp=0;return o};
+  const link=L=>location.href.split('#')[0]+'#video-'+VID.enc(pack())+(L?'!':'');
+  app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">🎬 Video für die Klasse</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div>
+  <div class="center" style="place-items:start center"><div class="card setup neon vedit"><p class="small" style="margin:0;text-align:center;font-weight:700">YouTube-Video ohne Ablenkung: keine Vorschläge, keine Kommentare, kein Wegklicken. Ausschnitt wählen, Marken setzen, per QR teilen.</p>${TABS()}
+  <div class="vel"></div><div class="veu"></div><div class="vegrid"><div class="vepl"></div><div class="vepan"></div></div></div></div>`;
+  const card=app.querySelector('.vedit'),$=s=>card.querySelector(s);
+  function list(){$('.vel').innerHTML=`<div class="vlist ed">${S.v.map((v,i)=>`<button type="button" class="ghost" data-vx="sel" data-i="${i}" aria-pressed="${i===S.c}"><b>${i+1}</b><span>${esc(v.t||(v.id?'Video '+(i+1):'Neues Video'))}</span>${S.v.length>1?`<i data-vx="rm" data-i="${i}" title="Entfernen">✕</i>`:''}</button>`).join('')}<button type="button" class="ghost vadd" data-vx="add" ${S.v.length>=8?'disabled':''}>＋ Video</button></div>`}
+  function url(){const v=V();$('.veu').innerHTML=`<div class="vrow"><input class="vin" data-vf="u" value="${esc(v.u||(v.id?'https://youtu.be/'+v.id:''))}" placeholder="YouTube-Link einfügen, z. B. https://youtu.be/…" autocomplete="off"><input class="vin vtn" data-vf="t" value="${esc(v.t)}" maxlength="80" placeholder="Titel (optional)"></div>`}
+  function player(){const v=V();P=null;if(!v.id){$('.vepl').innerHTML='<div class="vempty">🎬<br>Füge oben einen YouTube-Link ein.</div>';return}
+    P=vPlayer($('.vepl'),{...v,m:v.m},{cc:S.cc,lehrer:true,frei:true,title:v.t||'Vorschau',onTitle(t){if(!V().t){V().t=t;save();list();url()}}})}
+  const syncP=()=>{if(P)P.set({...V()})};
+  function pan(){const v=V(),tb=S.tab,T=[['cut','✂ Ausschnitt'],['mk','📍 Marken'],['auf','📝 Auftrag'],['set','⚙ Einstellungen'],['share','🔗 Teilen']];
+    let h=`<div class="vtabs">${T.map(([k,l])=>`<button type="button" class="ghost" data-vx="tab" data-k="${k}" aria-pressed="${tb===k}">${l}</button>`).join('')}</div><div class="vpn">`;
+    if(tb==='cut')h+=`<p class="small">Nur ein Stück zeigen: Start und Ende als Minute:Sekunde eintragen oder beim Abspielen an der passenden Stelle „Jetzt“ tippen.</p>
+      <div class="vse"><label>Start<span><input class="vin" data-vf="s" value="${v.s?VID.ft(v.s):''}" placeholder="0:00"><button type="button" class="ghost" data-vx="now" data-k="s">Jetzt</button></span></label><label>Ende<span><input class="vin" data-vf="e" value="${v.e?VID.ft(v.e):''}" placeholder="bis Schluss"><button type="button" class="ghost" data-vx="now" data-k="e">Jetzt</button></span></label></div>
+      <button type="button" class="vck" data-vx="ck" data-k="h" aria-pressed="${!!v.h}"><i></i><span><b>Im Ausschnitt halten</b>Vor- und Zurückspulen bleibt zwischen Start und Ende.</span></button>
+      <button type="button" class="vck" data-vx="ck" data-k="l" aria-pressed="${!!v.l}" ${v.e?'':'disabled'}><i></i><span><b>🔁 Ausschnitt wiederholen</b>Läuft am Ende wieder vom Start. Braucht ein Ende.</span></button>
+      <div class="vbtns"><button type="button" class="btn" data-vx="clip" ${v.id?'':'disabled'}>▶ Ausschnitt abspielen</button><button type="button" class="ghost" data-vx="full" ${v.id?'':'disabled'}>Ganzes Video</button></div>
+      ${v.s||v.e?`<p class="small vinfo">Ausschnitt: ${VID.ft(v.s)} bis ${v.e?VID.ft(v.e):'Schluss'}${v.e?' ('+VID.ft(v.e-v.s)+' lang)':''}</p>`:''}`;
+    if(tb==='mk')h+=`<p class="small">An einer Stelle blendet sich ein Hinweis ein, z. B. „Achte hier auf …“. Mit 👥 sieht ihn auch die Klasse, sonst nur du in der Lehreransicht.</p>
+      <div class="vmks">${v.m.map((m,i)=>`<div class="vmr"><input class="vin vmt" data-vm="t" data-i="${i}" value="${VID.ft(m[0])}"><input class="vin" data-vm="x" data-i="${i}" value="${esc(m[1])}" maxlength="140"><button type="button" class="ghost" data-vx="mk" data-i="${i}" aria-pressed="${!!m[2]}" title="Klasse sieht die Marke">👥</button><button type="button" class="ghost" data-vx="mdel" data-i="${i}" aria-label="Löschen">✕</button></div>`).join('')||'<p class="small" style="opacity:.7">Noch keine Marken.</p>'}</div>
+      <div class="vbtns"><button type="button" class="btn" data-vx="madd" ${v.id&&v.m.length<20?'':'disabled'}>📍 Marke jetzt setzen</button></div>`;
+    if(tb==='auf')h+=`<label class="vlab">Auftrag oder Hinweis über dem Video<textarea class="vin" data-vf="a" maxlength="500" rows="4" placeholder="z. B. Schau genau hin: Welche drei Antriebe werden genannt? Notiere sie.">${esc(v.a)}</textarea></label><p class="small">Gilt für dieses Video. Bis 500 Zeichen.</p>`;
+    if(tb==='set')h+=`<label class="vlab">Name der Videoreihe<input class="vin" data-vs="T" value="${esc(S.T)}" maxlength="60" placeholder="z. B. Antriebe der Zukunft"></label>
+      <button type="button" class="vck" data-vx="sk" data-k="nt" aria-pressed="${!!S.nt}"><i></i><span><b>Titel ausblenden</b>Die Klasse sieht nicht, wie das Video heißt (gut fürs Raten).</span></button>
+      <button type="button" class="vck" data-vx="sk" data-k="r" aria-pressed="${!!S.r}"><i></i><span><b>Der Reihe nach</b>Bei mehreren Videos geht das nächste erst auf, wenn das vorige zu Ende geschaut ist.</span></button>
+      <button type="button" class="vck" data-vx="sk" data-k="sp" aria-pressed="${!!S.sp}"><i></i><span><b>Tempo für die Klasse</b>Schüler dürfen langsamer (0,25×) oder schneller (2×) schauen.</span></button>
+      <label class="vlab">Untertitel am Anfang<select class="vin" data-vs="cc"><option value="de" ${S.cc==='de'?'selected':''}>Deutsch</option><option value="en" ${S.cc==='en'?'selected':''}>Englisch</option><option value="" ${!S.cc?'selected':''}>Aus</option></select></label>`;
+    if(tb==='share'){const ok=S.v.some(v=>v.id);if(!ok)h+='<p class="small">Füge zuerst einen YouTube-Link ein.</p>';else{const u=link(),qr=qrcode(0,u.length>900?'L':'M');qr.addData(u);qr.make();
+      h+=`<div class="vshare"><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div><p class="small"><b>Klasse scannt den QR-Code</b> und sieht nur das Video mit deinem Auftrag. Alles steckt im Link, nichts wird gespeichert, kein Konto.</p>
+      <div class="vbtns col"><button type="button" class="btn" data-vx="cp">📋 Link kopieren</button><button type="button" class="ghost" data-vx="big">🔍 QR groß zeigen</button><button type="button" class="ghost" data-vx="open">👀 Als Schüler ansehen</button><button type="button" class="ghost" data-vx="beam">🖥 Am Beamer zeigen (mit allen Marken)</button></div></div></div>`}
+      const M=mine();h+=`<div class="vmine"><b>⭐ Meine Videos</b> <span class="small">(nur auf diesem Gerät)</span><div class="vrow"><input class="vin" id="vmn" maxlength="60" placeholder="Name zum Speichern" value="${esc(S.T)}"><button type="button" class="ghost" data-vx="msave" ${ok?'':'disabled'}>💾 Speichern</button></div>${M.map((x,i)=>`<div class="vmr"><button type="button" class="ghost" data-vx="mload" data-i="${i}">📂 ${esc(x.n)} <span class="small">· ${x.s.v.length} Video${x.s.v.length>1?'s':''}</span></button><button type="button" class="ghost" data-vx="mrm" data-i="${i}" aria-label="Löschen">✕</button></div>`).join('')}<button type="button" class="ghost" data-vx="new" style="margin-top:6px">🆕 Neu anfangen</button></div>`}
+    $('.vepan').innerHTML=h+'</div>'}
+  function all(){list();url();player();pan()}
+  card.addEventListener('input',e=>{const t=e.target,v=V();
+    if(t.dataset.vf==='u'){v.u=t.value;const id=VID.id(t.value);if(id!==v.id){v.id=id;v.t='';$('.vtn').value='';save();list();player();pan()}else save()}
+    else if(t.dataset.vf==='t'){v.t=t.value;save();list()}else if(t.dataset.vf==='a'){v.a=t.value;save()}
+    else if(t.dataset.vs==='T'){S.T=t.value;save()}
+    else if(t.dataset.vm==='x'){v.m[+t.dataset.i][1]=t.value;save();syncP()}});
+  card.addEventListener('change',e=>{const t=e.target,v=V();
+    if(t.dataset.vf==='s'||t.dataset.vf==='e'){const x=VID.tm(t.value);v[t.dataset.vf]=x==null?0:x;if(v.e&&v.e<=v.s){v.e=0;VID.toast('Das Ende muss nach dem Start liegen')}if(!v.e)v.l=0;save();syncP();pan()}
+    else if(t.dataset.vm==='t'){const x=VID.tm(t.value);if(x!=null)v.m[+t.dataset.i][0]=x;save();syncP();pan()}
+    else if(t.dataset.vs==='cc'){S.cc=t.value;save();if(P)P.set(null,{cc:S.cc})}});
+  card.addEventListener('click',e=>{const b=e.target.closest('[data-vx]');if(!b||b.disabled)return;const k=b.dataset.vx,i=+b.dataset.i,v=V();
+    if(k==='rm'){e.stopPropagation();S.v.splice(i,1);if(S.c>=S.v.length)S.c=S.v.length-1;save();all();return}
+    if(k==='sel'){S.c=i;save();all()}else if(k==='add'){S.v.push(nv());S.c=S.v.length-1;save();all();card.querySelector('[data-vf="u"]').focus()}
+    else if(k==='tab'){S.tab=b.dataset.k;save();pan()}
+    else if(k==='now'){if(!P||!P.p)return VID.toast('Erst das Video abspielen');const t=Math.round(P.t()*10)/10;v[b.dataset.k]=t;if(v.e&&v.e<=v.s){if(b.dataset.k==='s')v.e=0;else{v.e=0;VID.toast('Das Ende muss nach dem Start liegen')}}save();syncP();pan()}
+    else if(k==='ck'){v[b.dataset.k]=v[b.dataset.k]?0:1;if(b.dataset.k==='l'&&v.l)v.h=1;save();syncP();pan()}
+    else if(k==='sk'){S[b.dataset.k]=S[b.dataset.k]?0:1;save();pan();if(b.dataset.k==='sp'&&P)P.set(null,{sp:!!S.sp})}
+    else if(k==='clip'){if(!P)return;P.set({...v});P.clip()}else if(k==='full'){if(P)P.full()}
+    else if(k==='madd'){const t=P&&P.p?Math.round(P.t()):0;v.m.push([t,'Achte hier auf …',1]);v.m.sort((a,b)=>a[0]-b[0]);save();syncP();pan();const ins=card.querySelectorAll('[data-vm="x"]'),j=v.m.findIndex(m=>m[0]===t);if(ins[j]){ins[j].focus();ins[j].select()}}
+    else if(k==='mk'){v.m[i][2]=v.m[i][2]?0:1;save();syncP();pan()}else if(k==='mdel'){v.m.splice(i,1);save();syncP();pan()}
+    else if(k==='cp')VID.copy(link(),'📋 Link kopiert');else if(k==='open')window.open(link(),'_blank');else if(k==='beam')window.open(link(true),'_blank');
+    else if(k==='big'){const u=link(),qr=qrcode(0,u.length>900?'L':'M');qr.addData(u);qr.make();const o=document.createElement('div');o.id='rco';o.innerHTML=`<div class="card"><h2 style="margin:0">🎬 ${esc(S.T||'Video für die Klasse')}</h2><p>Scannen und los. Nichts wird gespeichert.</p><div class="qr vqrb">${qr.createSvgTag({scalable:true,margin:0})}</div><button type="button" class="ghost" data-rcx>Schließen</button></div>`;o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-rcx]'))o.remove()});document.body.appendChild(o)}
+    else if(k==='msave'){const n=(card.querySelector('#vmn').value||S.T||'Video').trim().slice(0,60),M=mine().filter(x=>x.n!==n);M.unshift({n,s:JSON.parse(JSON.stringify({...S,c:0,tab:'cut'}))});localStorage.setItem(LM,JSON.stringify(M.slice(0,30)));VID.toast('💾 Gespeichert');pan()}
+    else if(k==='mload'){const x=mine()[i];if(x){S={...x.s,c:0,tab:'share'};save();all()}}
+    else if(k==='mrm'){const M=mine();M.splice(i,1);localStorage.setItem(LM,JSON.stringify(M));pan()}
+    else if(k==='new'){S={T:'',r:1,nt:0,cc:'de',sp:1,v:[nv()],c:0,tab:'cut'};save();all()}});
+  all()}
+
+(location.hash==='#lehrer'?host:/^#video-/.test(location.hash)?videoView:/^#fern-/.test(location.hash)?remote:/^#vorschau-/.test(location.hash)?preview:player)();
 }
 </script></body></html>

@@ -99,6 +99,17 @@ Reiter **⚡ Einstieg & Abschluss** auf der Startseite, dann eine Methode wähle
 - **🎯 Feedback-Radar (Präsentationen bewerten):** zwei Formen. 🎯 **Zielscheibe:** Kriterien antippen (z. B. verständlich, gut gegliedert, frei vorgetragen, anschaulich, Blickkontakt …) oder eigene dazuschreiben (2 bis 8), jeder vergibt 1 bis 5 Punkte, jedes Kriterium ist ein Stück der Scheibe, gute Werte landen in der Mitte, ◆ = Durchschnitt, rechts Ø und Verteilung. 📈 **Gegensatz-Profil:** Paare wie „leise – laut“ (2 bis 10, eigene mit Strich eingeben), −3 bis +3, Durchschnitt als Linie. Auswahl und eigene Kriterien merkt sich das Gerät. Ergebnis startet verdeckt (abschaltbar) → „👁 Aufdecken“ mit Animation, „⏹ Abgabe beenden“, „▶ Nächste Präsentation“ (Name wird hochgezählt, z. B. Gruppe 2), „📋 Text kopieren“ gibt alle Runden mit Durchschnitten. Anonym, auch über die 📱 Fernbedienung steuerbar.
 - **🗂 Kartenabfrage:** Frage stellen, jeder schickt 1 bis 5 Notizzettel (einstellbar, ohne Namen, „Zurückziehen“ möglich). Am Beamer landen die Zettel oben, du legst mit „＋ Überschrift“ farbige Spalten an (oder bereitest sie vorher vor) und ziehst die Zettel mit Finger oder Maus hinein, auch umsortieren. ✕ nimmt einen Zettel weg, „⏹ Einreichen beenden“, „↩ Alle zurück“, „📋 Text kopieren“ gibt die Spalten als Liste.
 - **🎟 Entry-Ticket (Stundenstart):** Frage aus der Sammlung (7 Kategorien: Rückblick, Neues Thema, Wie geht's?, Kennenlernen, Was wäre, wenn …, Entweder-oder, Nachdenken) antippen, 🎲 zufällig ziehen oder ✍️ eigene Frage schreiben. Antwortarten: ✍️ Text (bunte Tickets), ☁️ Ein Wort (Wortwolke), ⚖️ A oder B (Balken mit %), 📏 Skala 0–10 (Punkte + Durchschnitt), 😊 Stimmung (Emoji-Balken). Antworten werden verdeckt gesammelt („N Tickets eingelöst“) und mit „👁 Aufdecken“ animiert gezeigt. ⏳ Denkzeit (20 s / 30 s / 1 Min, sperrt die iPads mit Countdown), ⏹ Stopp, 🎲 Zufall, ▶ Nächste Frage, 📋 Text kopieren mit allen Fragen. Anonym, Fernbedienung kann Aufdecken/Stopp/Zufall.
+
+## 🎬 Video für die Klasse
+
+Reiter „🎬 Video“ auf der Lehrerseite. YouTube-Video ohne Ablenkung (keine Vorschläge, keine Kommentare, kein Wegklicken), eigene Steuerung.
+
+- **✂ Ausschnitt:** Start/Ende als m:ss oder beim Abspielen „Jetzt“ tippen. „Im Ausschnitt halten“ (Spulen bleibt drin), „🔁 Ausschnitt wiederholen“ (Schleife, braucht Ende).
+- **📍 Marken:** Hinweis blendet sich an einer Stelle ein („Achte hier auf …“). 👥 = Klasse sieht ihn, sonst nur die Lehreransicht.
+- **📝 Auftrag** über dem Video, bis 500 Zeichen. Bis 8 Videos pro Reihe, „Der Reihe nach“: nächstes erst nach dem vorigen.
+- **⚙ Einstellungen:** Titel ausblenden, Tempo 0,25×–2× für die Klasse, Untertitel Deutsch/Englisch/aus.
+- **🔗 Teilen:** Link + QR (`#video-<daten>`), alles steckt im Link, nichts wird gespeichert. „Am Beamer zeigen“ = Lehreransicht mit allen Marken (`!` am Ende). ⭐ Meine Videos speichert Reihen nur im Browser.
+- Schüler: YouTube lädt erst nach Tipp auf ▶ (youtube-nocookie). Notizen bleiben nur auf dem Gerät, mit ⏱ Zeitstempel und 📋 Kopieren.
 - **🚦 Verstanden-Ampel:** 🟢 / 🟡 / 🔴, jederzeit änderbar, am Beamer anonym als Balken.
 
 ## 🎁 Serien-Belohnung
