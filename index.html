@@ -599,7 +599,43 @@ function baumSVG(o,vals,marks){const W=600,H=420,N=[[40,210],[250,105],[250,315]
     g+=`<g transform="translate(${mx},${my-(y2<y1?14:-22)})"><rect x="-38" y="-20" width="76" height="34" rx="9" fill="${v==null?'#ff8a1f':'#1c2550'}" stroke="#000" stroke-width="2"/><text y="5" text-anchor="middle" fill="${v==null?'#1b0f02':'#fff'}" font-size="21" font-weight="800">${v==null?'①②③④⑤⑥'[i]:esc(v)}</text></g>`});
   N.forEach(([x,y],i)=>{if(!i){g+=`<circle cx="${x}" cy="${y}" r="10" fill="#fff"/>`;return}g+=`<circle cx="${x}" cy="${y}" r="28" fill="${i<3?'#16b3a4':'#3b78e7'}" stroke="#000" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="#fff" font-size="${nl[i].length>3?13:20}" font-weight="900">${esc(nl[i])}</text>`});
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block;background:#101833;border-radius:14px">${g}</svg>`}
-function netSVG(k){if(typeof k==='string'&&k.startsWith('flagge:'))return `<img src="img/flaggen/${k.slice(7).replace(/[^a-z]/g,'')}.svg" alt="Flagge" style="display:block;margin:0 auto;max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.45);background:#fff">`;const s=44,sq=(x,y,w=1,h=1)=>`<rect x="${x*s}" y="${y*s}" width="${w*s}" height="${h*s}"/>`,tri=pts=>`<polygon points="${pts.map(p=>p.map(v=>v*s).join(',')).join(' ')}"/>`;let g='',vb='0 0 220 176';
+function skSVG(o){const C='#3fe0ff',F='rgba(63,224,255,.18)',Y='#ffd34d',O='#ff8a1f',G='#8a93b8';
+  const ln=(x1,y1,x2,y2,c=C,w=3,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d?` stroke-dasharray="${d}"`:''}/>`,
+   pg=(p,f=F,c=C,d='')=>`<polygon points="${p.map(x=>x.join(',')).join(' ')}" fill="${f}" stroke="${c}" stroke-width="3" stroke-linejoin="round"${d?` stroke-dasharray="${d}"`:''}/>`,
+   tx=(x,y,t,c='#fff',a='middle',fs=18)=>t==null||t===''?'':`<text x="${x}" y="${y}" fill="${c}" font-size="${fs}" font-weight="800" text-anchor="${a}" paint-order="stroke" stroke="#0b1026" stroke-width="5" stroke-linejoin="round">${esc(t)}</text>`,
+   arc=(cx,cy,r,a0,a1,c=O)=>{const P=a=>[(cx+r*Math.cos(a*Math.PI/180)).toFixed(1),(cy-r*Math.sin(a*Math.PI/180)).toFixed(1)];return `<path d="M${P(a0)} A${r} ${r} 0 0 0 ${P(a1)}" fill="none" stroke="${c}" stroke-width="3"/>`},
+   ra=(x,y,dx,dy)=>`<path d="M${x+dx} ${y} L${x+dx} ${y+dy} L${x} ${y+dy}" fill="none" stroke="${C}" stroke-width="2"/>`,
+   dimH=(x1,x2,y,t,c='#fff')=>ln(x1,y,x2,y,G,2)+ln(x1,y-6,x1,y+6,G,2)+ln(x2,y-6,x2,y+6,G,2)+tx((x1+x2)/2,y+20,t,c),
+   dimV=(x,y1,y2,t,c='#fff',a='start')=>ln(x,y1,x,y2,G,2)+ln(x-6,y1,x+6,y1,G,2)+ln(x-6,y2,x+6,y2,G,2)+tx(a==='start'?x+10:x-10,(y1+y2)/2+6,t,c,a),
+   gr=(x1,x2,y)=>ln(x1,y,x2,y,G,3),
+   man=(x,y)=>`<g stroke="#cfd6ff" stroke-width="3" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y-62}" r="9"/><path d="M${x} ${y-53} L${x} ${y-24} M${x} ${y-24} L${x-9} ${y} M${x} ${y-24} L${x+9} ${y} M${x} ${y-45} L${x+12} ${y-36} M${x} ${y-45} L${x-11} ${y-34}"/></g>`;
+  const q=v=>v==null?'?':v;let g='',vb='-34 0 420 262';
+  const S={
+   leiter:()=>{g=gr(30,330,205)+`<rect x="280" y="30" width="18" height="175" fill="rgba(207,214,255,.15)" stroke="${G}" stroke-width="2"/>`+ra(268,193,12,0)+ln(268,193,268,205,C,2)+
+     ln(125,205,280,52,C,6);for(let i=1;i<8;i++){const t=i/8,x=125+155*t,y=205-153*t;g+=ln(x-7,y-7,x+7,y+7,C,2)}
+     g+=dimH(125,280,225,o.a)+tx(188,118,o.l,'#fff','end')+tx(310,128,'?',Y,'start',26)},
+   dach:()=>{g=pg([[60,175],[180,175],[180,225],[60,225]],'rgba(207,214,255,.10)','#cfd6ff')+pg([[180,175],[320,135],[320,185],[180,225]],'rgba(207,214,255,.06)','#cfd6ff')+
+     pg([[60,175],[120,105],[260,65],[200,135]])+pg([[120,105],[180,175],[320,135],[260,65]],'rgba(63,224,255,.30)')+
+     ln(120,175,120,105,Y,2,'6 5')+tx(112,150,o.h,'#fff','end')+tx(120,198,o.b,'#fff')+tx(262,226,o.L)},
+   tv:()=>{g=`<rect x="60" y="35" width="240" height="135" rx="6" fill="${F}" stroke="${C}" stroke-width="4"/>`+ln(160,170,150,190,'#cfd6ff',3)+ln(200,170,210,190,'#cfd6ff',3)+
+     ln(64,166,296,39,Y,3,'8 6')+dimH(60,300,205,o.b)+dimV(316,35,170,o.h)+tx(170,96,'?',Y,'middle',26)},
+   silo:()=>{g=`<path d="M120 105 L120 210 A60 14 0 0 0 240 210 L240 105" fill="${F}" stroke="${C}" stroke-width="3"/>`+`<path d="M120 210 A60 14 0 0 1 240 210" fill="none" stroke="${C}" stroke-width="2" stroke-dasharray="6 5"/>`+
+     pg([[120,105],[180,40],[240,105]],'rgba(63,224,255,.30)')+`<ellipse cx="180" cy="105" rx="60" ry="14" fill="none" stroke="${C}" stroke-width="2"/>`+
+     ln(120,105,240,105,Y,0)+ln(120,210,240,210,G,2,'3 4')+tx(180,204,o.d)+dimV(262,105,210,o.h)+dimV(262,40,105,o.k)},
+   pyramide:()=>{g=pg([[70,200],[230,200],[290,160],[130,160]],'rgba(207,214,255,.08)','#cfd6ff','6 5')+ln(130,160,180,40,C,2,'6 5')+
+     pg([[70,200],[230,200],[180,40]],'rgba(63,224,255,.30)')+pg([[230,200],[290,160],[180,40]],'rgba(63,224,255,.20)')+
+     ln(180,180,180,40,Y,2,'6 5')+`<circle cx="180" cy="180" r="3" fill="${Y}"/>`+tx(150,224,o.a)+tx(272,196,o.a,'#cfd6ff','start',15)+tx(190,124,o.h,'#fff','start')},
+   rampe:()=>{g=pg([[40,200],[320,200],[320,120]])+ra(308,188,12,0)+ln(308,188,308,200,C,2)+arc(40,200,70,0,15.9)+tx(126,194,'?',Y,'start',22)+dimH(40,320,222,o.l)+tx(332,166,o.h,'#fff','start')},
+   turm:()=>{g=gr(20,340,215)+`<rect x="265" y="35" width="40" height="180" fill="rgba(207,214,255,.12)" stroke="#cfd6ff" stroke-width="3"/>`+pg([[258,35],[285,8],[312,35]],'rgba(207,214,255,.12)','#cfd6ff')+man(70,215)+
+     ln(76,153,285,8,O,2)+ln(76,153,285,153,G,2,'6 5')+arc(76,153,58,0,34.7)+tx(140,147,o.w,O,'start')+dimH(70,285,233,o.e)+dimV(42,153,215,o.y||'1,6 m','#fff','end')+tx(322,118,'?',Y,'start',26)},
+   dreieck:()=>{g=pg([[50,200],[310,200],[140,60]])+arc(50,200,36,0,57.3)+tx(96,190,o.al,O,'start')+tx(180,224,o.c)+tx(84,124,o.b,'#fff','end')+tx(236,124,o.a||'a = ?',Y,'start')+
+     tx(38,214,'A','#cfd6ff','end',15)+tx(322,214,'B','#cfd6ff','start',15)+tx(140,50,'C','#cfd6ff','middle',15)},
+   drachen:()=>{g=gr(20,340,215)+man(60,215)+ln(72,174,292,62,'#cfd6ff',2)+ln(72,174,292,174,G,2,'6 5')+arc(72,174,60,0,27)+tx(138,168,o.w,O,'start')+tx(176,104,o.l,'#fff','end')+
+     pg([[292,22],[308,44],[292,66],[276,44]],'rgba(255,138,31,.45)',O)+`<path d="M292 66 q-8 14 4 24 q10 10 0 22" fill="none" stroke="${O}" stroke-width="2"/>`+
+     ln(318,62,318,215,Y,2,'6 5')+tx(328,144,'?',Y,'start',26)+dimV(36,174,215,o.y||'1 m','#fff','end')}};
+  (S[o.sk]||S.leiter)();
+  return `<svg viewBox="${vb}" style="width:100%;height:100%;display:block" font-family="inherit">${g}<text x="-30" y="258" fill="${G}" font-size="11">Skizze, nicht maßstäblich</text></svg>`}
+function netSVG(k){if(k&&typeof k==='object')return skSVG(k);if(typeof k==='string'&&k.startsWith('flagge:'))return `<img src="img/flaggen/${k.slice(7).replace(/[^a-z]/g,'')}.svg" alt="Flagge" style="display:block;margin:0 auto;max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.45);background:#fff">`;const s=44,sq=(x,y,w=1,h=1)=>`<rect x="${x*s}" y="${y*s}" width="${w*s}" height="${h*s}"/>`,tri=pts=>`<polygon points="${pts.map(p=>p.map(v=>v*s).join(',')).join(' ')}"/>`;let g='',vb='0 0 220 176';
   const C={'wuerfel':()=>{g=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].map(([x,y])=>sq(x,y)).join('');vb='-10 -10 196 152'},
    'wuerfel2':()=>{g=[[0,0],[0,1],[1,1],[2,1],[2,2],[3,2]].map(([x,y])=>sq(x,y)).join('');vb='-10 -10 196 152'},
    'wuerfel3':()=>{g=[[1,0],[1,1],[0,1],[2,1],[2,2],[3,2]].map(([x,y])=>sq(x,y)).join('');vb='-10 -10 196 152'},
@@ -1412,7 +1448,7 @@ function host(){
     <p class="dim" style="font-size:22px">Bisher im Schnitt: <b>${avg} %</b></p></div></div>`;bcast()}
   const TYPN={calc:'Rechnen',graph:'Graphen',kp:'Koordinaten',winkel:'Winkel',baum:'Baumdiagramm',mc:'Quiz',tf:'Richtig/Falsch',text:'Begriffe',multi:'Mehrfachwahl',order:'Reihenfolge',num:'Schätzen',map:'Karte'};
   function pwStart(){
-    const g={};Q.forEach((q,i)=>{const k=q.thema||(q.bild?'Körpernetze':TYPN[q.t]||'Quiz');(g[k]=g[k]||[]).push(i)});
+    const g={};Q.forEach((q,i)=>{const k=q.thema||(typeof q.bild==='string'?'Körpernetze':TYPN[q.t]||'Quiz');(g[k]=g[k]||[]).push(i)});
     let cats=Object.entries(g).sort((a,b)=>b[1].length-a[1].length);
     if(cats.length<3){const all=shuffle(Q.map((_,i)=>i));cats=[0,1,2,3,4].map(k=>['Runde '+(k+1),all.slice(k*5,k*5+5)]).filter(c=>c[1].length)}
     cats=cats.slice(0,5).map(([n,ix])=>[n,shuffle(ix.slice()).slice(0,5)]);
@@ -2091,7 +2127,7 @@ function player(){
       const hints={multi:'Alle richtigen antippen, dann abschicken.',order:'Tippe in der richtigen Reihenfolge.'};
       if(s.t==='map'){app.innerHTML=head+`<p class="dim small" style="margin:0 0 8px">Tippe auf die Karte, um deinen Punkt zu setzen. Du kannst ihn verschieben und zoomen.</p><div id="pm" class="lmap" style="height:58vh"></div><button type="button" class="btn" data-send style="width:100%;margin-top:10px" disabled>Abschicken</button>`;
         P.mp=null;P.map=null;mkMap(document.getElementById('pm'),s.karte,{zoom:true}).then(m=>{if(!m)return;P.map=m;let mk=null;m.on('click',e=>{if(P.picked!==null)return;P.mp=[+e.latlng.lat.toFixed(3),+e.latlng.lng.toFixed(3)];if(mk)mk.setLatLng(e.latlng);else mk=LF.circleMarker(e.latlng,{radius:10,color:'#000',weight:3,fillColor:'#ff8a1f',fillOpacity:1}).addTo(m);SFX('tap');const b=app.querySelector('[data-send]');if(b)b.disabled=false})});return;}
-      if(s.t==='calc'){app.innerHTML=head+`<form class="card" id="cf" style="margin-top:10px;text-align:center" autocomplete="off"><div class="dim">Ergebnis${s.unit?' in '+esc(s.unit):''}</div><input class="f" id="ci" inputmode="decimal" maxlength="14" placeholder="z. B. 12,5" aria-label="Ergebnis" style="font-size:40px;text-align:center;font-weight:800"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
+      if(s.t==='calc'){app.innerHTML=head+(s.bild?`<div class="pv" style="height:24vh;padding:6px">${netSVG(s.bild)}</div>`:'')+`<form class="card" id="cf" style="margin-top:10px;text-align:center" autocomplete="off"><div class="dim">Ergebnis${s.unit?' in '+esc(s.unit):''}</div><input class="f" id="ci" inputmode="decimal" maxlength="14" placeholder="z. B. 12,5" aria-label="Ergebnis" style="font-size:40px;text-align:center;font-weight:800"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
         const ci=document.getElementById('ci');setTimeout(()=>ci.focus(),50);document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const v=ci.value.trim().replace(',','.').replace('−','-');if(v!==''&&isFinite(+v)&&P.picked===null)submit(+v)});return;}
       if(s.t==='kp'||s.t==='graph'){const ax=Array.isArray(s.ax)?s.ax:AXD;
         app.innerHTML=head+`<div class="card" style="margin-top:6px;padding:8px"><div id="pk" style="aspect-ratio:${ax[4]?1.5:(ax[1]-ax[0])/(ax[3]-ax[2])};max-height:58vh;margin:0 auto"></div>
