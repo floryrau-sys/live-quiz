@@ -156,33 +156,3 @@ Hilfe-Knopf: Winkelmesser am Abschlag (halbe Punkte). Bahnen mit Spielbahn, Absc
 ## 🌍 Europa Klasse 6 (Geographie)
 7 Quizze unter Geographie → Klasse 6: Flaggen (Bild `"bild":"flagge:fr"`, Dateien img/flaggen/*.svg aus flag-icons, MIT), Hauptstädte (eintippen, Tippfehler werden toleriert), Länder auf der Karte (`"karte":"europa-grenzen","land":"FR"`: Tippen im Land = volle Punkte; umgekehrt `"zeig":{"land":"PL"}` lässt das Land blinken und zoomt hin), Großräume (nur eindeutige Länder; Baltikum, Griechenland, Slowenien weggelassen), Gebirge/Flüsse/Meere, Natur & Leben, Mix. Grenzen: lib/laender-europa.json (Natural Earth 50m, vereinfacht). Erzeugt mit europa6.py (Projektordner).
 
-## 🎞 Präsentation (eigener Bereich, ersetzt Keynote)
-
-Reiter **🎞 Präsentation** auf der Lehrerseite oder direkt `praesentation.html`. Präsentation wählen, **▶ Präsentation starten** (geht in den Vollbild-Modus).
-
-- **Am Laptop:** Weiter mit Pfeil rechts/unten, Leertaste, Enter, Bild ab (Presenter-Klicker). Zurück mit Pfeil links/oben, Bild auf. B oder . = schwarzer Bildschirm, F = Vollbild, O = Folienübersicht, Q = QR-Code für die Klasse, Zahl + Enter = zu Folie springen. Leiste unten erscheint, wenn man die Maus bewegt.
-- **📱 Handy/iPad als Fernbedienung:** In der Leiste 📱 antippen, Code mit dem eigenen Gerät scannen (gilt für ein Gerät). Zeigt aktuelle und nächste Folie, Moderationsnotizen, Uhr und Zeit seit Beginn, Weiter/Zurück, Schwarz, Folienliste zum Springen und bei Mitmach-Folien die Zahl der Antworten.
-- **🖥 Referentenansicht:** öffnet ein zweites Fenster mit Notizen und nächster Folie (für den Laptop, wenn der Beamer ein zweiter Bildschirm ist). Läuft ohne Internet.
-- **Schüler:** QR-Code (`praesentation.html#s<PIN>`) oder PIN auf der normalen Quiz-Seite (wird weitergeleitet). Anonym. Zwischen den Mitmach-Folien steht „Schau nach vorne“.
-- **👁 Folien und Notizen:** alle Folien mit Notizen untereinander, zum Durchsehen oder Drucken (`#notizen-<id>`).
-
-### Neue Präsentation anlegen
-Datei `praesentationen/<id>.json` mit `{"titel","fach","folien":[…]}` und Eintrag in `praesentationen/liste.json`. Jede Folie hat `typ`, optional `kicker` (gelbes Schild oben links), `bild` (Hintergrund), `dim` (Abdunklung 0–1), `heft:true` („Ins Heft!“-Sticker), `nacheinander:true` (Punkte erscheinen per Klick) und `notiz` (Moderationsnotiz).
-
-| typ | Felder |
-|---|---|
-| `titel` | `titel`, `unter` |
-| `ende` | `titel`, `unter`, `naechste` (Kasten „Nächste Mission“) |
-| `beitritt` | `titel`, `unter` (großer QR-Code + Zahl der Schüler) |
-| `karte` | `bild` (Karte), `titel`, `liste` ["11 Nil", …] (Namen kommen mit dem nächsten Klick), `farbe` pink/teal/ora/yel |
-| `text` | `titel`, `kasten`, `chips` [..], `punkte` [..], `fuss` |
-| `mindmap` | `mitte`, `aeste` [["Sozial","a · b · c","pink"], …] |
-| `vergleich` | `titel`, `spalten` [["Dharavi",["…"],"pink"], …], `kasten` |
-| `merke` | `punkte` [..], `farbe` |
-| `bild` | `bild`, `fit` cover/contain, `titel` |
-| `wolke` | 📲 `frage`, `max` (Begriffe je Schüler). Weiter-Klick beendet die Eingabe. |
-| `abst` | 📲 `frage`, `optionen` (bis 6), `richtig` (ab 0, optional), `bild`. Weiter-Klick löst auf. |
-| `zuord` | 📲 `frage`, `kategorien` [["Sozial","Untertitel","pink"],…], `karten` [["Text",0],…]. Schüler sortieren Karte für Karte; Auflösung zeigt je Karte % richtig. |
-| `waage` | 📲 `frage`, `links`/`rechts` ["Dafür","Untertitel",["Argument",…]], `eigene:true` (Schüler schicken eigene Argumente, erscheinen nach Freigabe). Schüler wiegen jedes Argument 0–3; Weiter-Klick lässt die Waage kippen. |
-
-Bilder für Präsentationen liegen in `img/praes/`.
