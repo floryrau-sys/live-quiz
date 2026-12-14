@@ -1,0 +1,80 @@
+{
+ "titel":"Flüsse-Check + Probleme in Großstädten",
+ "fach":"Geographie · Klasse 10",
+ "folien":[
+  {"typ":"titel","bild":"img/praes/fluesse.jpg","dim":0.35,"kicker":"Mission heute","titel":"Zwei Level","unter":"Level 1: Flüsse-Check · Level 2: Probleme in Großstädten",
+   "notiz":"Heute zwei Teile: Zuerst kurz die Flüsse von Afrika, Asien und Nordamerika wiederholen (die Klasse, die es noch nicht hatte, trägt sie jetzt ein). Dann neues Thema: Probleme in Großstädten."},
+
+  {"typ":"beitritt","bild":"img/praes/fluesse.jpg","dim":0.75,"kicker":"Alle rein","titel":"iPads raus!","unter":"QR-Code scannen. Wir brauchen die iPads gleich für den Flüsse-Check.",
+   "notiz":"Alle scannen jetzt den QR-Code. Oben rechts siehst du, wie viele schon drin sind. Wer auf der normalen Quiz-Seite die PIN eintippt, wird automatisch weitergeleitet."},
+
+  {"typ":"karte","kicker":"Level 1 · Flüsse-Check","titel":"Afrika","bild":"img/praes/k_afrika.jpg","farbe":"ora",
+   "liste":["11 Nil","12 Niger","13 Kongo","14 Sambesi"],
+   "notiz":"Erst nur die Karte zeigen: Wer weiß die Namen? Mit dem nächsten Klick kommt die Liste. Die Klasse, die es noch nicht hatte, trägt die Spalte Afrika (11–14) in den Hefter ein. Nil: längster Fluss der Erde, fließt nach Norden ins Mittelmeer. Niger: großer Bogen durch Westafrika. Kongo: wasserreichster Fluss Afrikas, quert den Äquator. Sambesi: Victoriafälle."},
+
+  {"typ":"karte","kicker":"Level 1 · Flüsse-Check","titel":"Asien","bild":"img/praes/k_asien.jpg","farbe":"pink",
+   "liste":["15 Ob","16 Irtysch","17 Jenissei","18 Lena","19 Amur","20 Huang He","21 Jangtsekiang","22 Mekong","23 Salween","24 Irrawaddy","25 Ganges","26 Indus","27 Euphrat","28 Tigris"],
+   "notiz":"Sibirien: Ob mit Nebenfluss Irtysch, Jenissei und Lena fließen nach Norden ins Nordpolarmeer. Amur: Grenze Russland und China. China: Huang He (Gelber Fluss) und Jangtsekiang (längster Fluss Asiens). Südostasien: Mekong, Salween, Irrawaddy. Indien und Pakistan: Ganges und Indus. Euphrat und Tigris: Zweistromland (Irak)."},
+
+  {"typ":"karte","kicker":"Level 1 · Flüsse-Check","titel":"Nordamerika","bild":"img/praes/k_nordamerika.jpg","farbe":"teal",
+   "liste":["29 Mississippi","30 Colorado River","31 Columbia River","32 St.-Lorenz-Strom"],
+   "notiz":"Mississippi: längster Fluss Nordamerikas, mündet in den Golf von Mexiko. Colorado River: Grand Canyon. Columbia River: Nordwesten, Pazifik. St.-Lorenz-Strom: verbindet die Großen Seen mit dem Atlantik."},
+
+  {"typ":"abst","kicker":"Flüsse-Check · 1/6","frage":"Welcher Fluss hat die Nummer 11?","bild":"img/praes/k_afrika.jpg","optionen":["Niger","Nil","Kongo","Sambesi"],"richtig":1,
+   "notiz":"Alle tippen am iPad. Mit dem nächsten Klick wird aufgelöst. Nil = längster Fluss der Erde."},
+  {"typ":"abst","kicker":"Flüsse-Check · 2/6","frage":"Welcher Fluss hat die Nummer 13?","bild":"img/praes/k_afrika.jpg","optionen":["Sambesi","Niger","Kongo","Nil"],"richtig":2,
+   "notiz":"Kongo: fließt zweimal über den Äquator."},
+  {"typ":"abst","kicker":"Flüsse-Check · 3/6","frage":"Welcher Fluss hat die Nummer 21?","bild":"img/praes/k_asien.jpg","optionen":["Huang He","Mekong","Ganges","Jangtsekiang"],"richtig":3,
+   "notiz":"Jangtsekiang: längster Fluss Asiens. Huang He ist Nummer 20, weiter nördlich."},
+  {"typ":"abst","kicker":"Flüsse-Check · 4/6","frage":"Welche Nummer hat der Ganges?","bild":"img/praes/k_asien.jpg","optionen":["24","25","26","22"],"richtig":1,
+   "notiz":"Ganges (25) fließt durch Indien nach Osten in den Golf von Bengalen. 26 ist der Indus."},
+  {"typ":"abst","kicker":"Flüsse-Check · 5/6","frage":"Welcher Fluss hat die Nummer 18?","bild":"img/praes/k_asien.jpg","optionen":["Ob","Lena","Jenissei","Amur"],"richtig":1,
+   "notiz":"Lena: ganz im Osten Sibiriens, fließt ins Nordpolarmeer."},
+  {"typ":"abst","kicker":"Flüsse-Check · 6/6","frage":"Welcher Fluss hat die Nummer 29?","bild":"img/praes/k_nordamerika.jpg","optionen":["Colorado River","St.-Lorenz-Strom","Mississippi","Columbia River"],"richtig":2,
+   "notiz":"Mississippi: mündet in den Golf von Mexiko. Danach geht es mit dem neuen Thema los."},
+
+  {"typ":"titel","bild":"img/praes/slum.jpg","dim":0.45,"kicker":"Level 1 geschafft","titel":"Level 2: Probleme in Großstädten","unter":"Ravi ist in Mumbai angekommen. Und jetzt?",
+   "notiz":"Brücke zur letzten Stunde: Ravi (18) ist wegen der Push- und Pull-Faktoren aus seinem Dorf nach Mumbai gezogen. Merksatz 4: Viele Pull-Faktoren sind nur Hoffnungen."},
+
+  {"typ":"wolke","kicker":"Einstieg","bild":"img/praes/mumbai.jpg","frage":"Ravi lebt jetzt in Mumbai. Was macht ihm dort das Leben schwer?","max":3,
+   "notiz":"Jeder schickt bis zu 3 Wörter (z. B. Stau, Müll, kein Job). Gleiche Wörter werden größer. Nicht bewerten, nur sammeln. Dann fragen: Welche Wörter gehören zusammen? Mit dem nächsten Klick wird die Eingabe beendet."},
+
+  {"typ":"text","kicker":"Level 2 · Großstädte","bild":"img/praes/mumbai.jpg","dim":0.66,"titel":"Jeden Tag kommen neue Menschen",
+   "kasten":"In Städte wie Mumbai oder Lagos ziehen jeden Tag Tausende Menschen wie Ravi und Amina. Was brauchen sie alle sofort?",
+   "chips":["Wohnung","Arbeit","Wasser","Toilette","Strom","Schule","Arzt","Bus und Bahn"],"nacheinander":true,
+   "fuss":"Partnerarbeit · 2 Min: Was passiert, wenn es das nicht für alle gibt?",
+   "notiz":"Die Kärtchen kommen einzeln (klicken). Kernfrage: Die Stadt kann gar nicht so schnell Wohnungen, Leitungen und Schulen bauen, wie Menschen kommen. Das ist die Ursache für alle Probleme."},
+
+  {"typ":"zuord","kicker":"Arbeitsphase","frage":"Ordne die Probleme in Mumbai den drei Bereichen zu!",
+   "kategorien":[["Sozial","Menschen und Zusammenleben","pink"],["Wirtschaft","Arbeit und Geld","ora"],["Umwelt","Luft, Wasser und Boden","teal"]],
+   "karten":[["Familien wohnen in Hütten aus Wellblech",0],["Sechs Menschen teilen sich ein Zimmer",0],["Viele Kinder gehen nicht zur Schule",0],["Nachts trauen sich viele nicht allein auf die Straße",0],
+             ["Ravi findet nur Tagesjobs ohne Vertrag",1],["Viele Jugendliche finden keine Arbeit",1],["Der Lohn reicht kaum für das Essen",1],["Wer krank wird, verdient nichts",1],
+             ["Die Luft ist grau vor Smog",2],["Müllberge am Straßenrand",2],["Abwasser fließt ungeklärt in den Fluss",2],["Felder werden für neue Häuser zubetoniert",2]],
+   "notiz":"Jeder sortiert am iPad 12 Kärtchen in die drei Bereiche (ca. 5 Min). Oben steht, wie viele fertig sind. Klick = Auflösung: Jede Karte zeigt, wie viel Prozent richtig lagen. Nur die roten und gelben besprechen. Strittig ist z. B. die Schule (sozial, aber auch Folge von Armut)."},
+
+  {"typ":"mindmap","kicker":"Tafelbild","heft":true,"titel":"Probleme in Großstädten","mitte":"Probleme in Großstädten",
+   "aeste":[["Sozial","Wohnungsnot und Slums · zu wenig Schulen und Ärzte · Kriminalität","pink"],
+            ["Wirtschaft","Arbeitslosigkeit · Tagesjobs ohne Vertrag · niedrige Löhne","ora"],
+            ["Umwelt","Smog und Stau · Müll und Abwasser · Flächen werden zubetoniert","teal"]],
+   "nacheinander":true,
+   "notiz":"Mindmap ins Heft. Die drei Äste kommen einzeln. Zusammenhang betonen: Alle Probleme kommen daher, dass die Stadt schneller wächst, als Wohnungen, Straßen, Leitungen und Arbeitsplätze entstehen können. Slum = Elendsviertel mit einfachen Hütten, oft ohne Wasser, Strom und Toiletten."},
+
+  {"typ":"vergleich","kicker":"Beispiel Mumbai","bild":"img/praes/slum.jpg","dim":0.62,"titel":"Dharavi: ein Slum in Mumbai",
+   "spalten":[["Dharavi",["etwa 2 km² groß","bis zu 1 Million Menschen","Hunderte teilen sich eine Toilette"],"pink"],["Schleiz",["etwa 80 km² groß","rund 8.500 Menschen","Wasser, Strom und Bad für alle"],"teal"]],
+   "kasten":"Aber: In Dharavi gibt es Tausende kleine Werkstätten. Die Menschen arbeiten hart und hoffen auf ein besseres Leben.",
+   "notiz":"Zahlen sind gerundet: Dharavi ca. 2,1 km², Schätzungen zwischen etwa 600.000 und 1 Million Einwohnern. Schleiz ca. 80 km², rund 8.500 Einwohner. In Dharavi leben auf einer etwa 40-mal kleineren Fläche rund hundertmal so viele Menschen. Wichtig: Slumbewohner sind nicht faul, viele arbeiten in Recycling, Töpferei und Nähereien."},
+
+  {"typ":"waage","kicker":"Wenn noch Zeit ist","bild":"img/praes/dorf.jpg","dim":0.8,"frage":"Lohnt sich der Umzug nach Mumbai für Ravi?",
+   "links":["Dafür","Hoffnung in der Stadt",["Arbeit auf dem Bau","Schule für seine Geschwister","Ärzte und Krankenhaus","Geld nach Hause schicken"]],
+   "rechts":["Dagegen","Probleme in der Stadt",["Wohnen in einer Hütte im Slum","Nur Tagesjobs ohne Vertrag","Smog, Müll und dreckiges Wasser","Familie und Freunde weit weg"]],
+   "eigene":true,
+   "notiz":"Optional, wenn Zeit bleibt (ca. 5 Min). Jeder legt Gewichte (0 bis 3) auf die Argumente: Wie wichtig ist das für Ravi? Eigene Argumente kommen erst nach deiner Freigabe auf die Waage. Klick = Waage kippt. Gesprächsanlass: Würdet ihr gehen? Es gibt kein richtig oder falsch."},
+
+  {"typ":"merke","kicker":"Level 2 · Großstädte","bild":"img/praes/mumbai.jpg","heft":true,"farbe":"pink",
+   "punkte":["Großstädte in Entwicklungs- und Schwellenländern wachsen sehr schnell, weil viele Menschen vom Land zuziehen.","Die Stadt kann nicht so schnell Wohnungen, Arbeit, Wasser und Schulen schaffen.","So entstehen soziale Probleme (z. B. Slums), wirtschaftliche Probleme (z. B. Arbeitslosigkeit) und Umweltprobleme (z. B. Smog, Müll)."],
+   "notiz":"Merksätze ins Heft."},
+
+  {"typ":"ende","bild":"img/praes/slum.jpg","dim":0.35,"titel":"Mission geschafft!","unter":"+ Flüsse der Welt  + Probleme in Großstädten","naechste":"Probleme in Entwicklungsländern",
+   "notiz":"Ausblick: Nächste Stunde geht es um Armut und Slums in Entwicklungsländern."}
+ ]
+}
