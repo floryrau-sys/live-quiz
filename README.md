@@ -134,16 +134,16 @@ Spielform **🏎️ Wettrennen**. Läuft wie der Solo-Modus (jeder am eigenen iP
 
 ## 🏫 Schulweg (Brettspiel)
 
-Spielform **🏫 Schulweg (Brettspiel)**. Läuft wie der Solo-Modus (jeder am eigenen iPad im eigenen Tempo, Zeit oben = pro Frage, alle Fragearten). Am Beamer ein Spielbrett: ein Weg schlängelt sich vom **🏠 Zuhause** (unten links) bis zur **Goetheschule** in der Mitte. Jedes Kind hat eine Figur mit seinem Avatar.
+Spielform **🏫 Schulweg (Brettspiel)** im „Goethe Quest“-Look (Brett img/schulweg/brett.webp, mit Nano Banana 3 in Flow nach Flos Entwurf gemalt). Läuft wie der Solo-Modus (jeder am eigenen iPad im eigenen Tempo, Zeit oben = pro Frage, alle Fragearten). Alle starten gleichzeitig im Kasten **🏠 Zuhause**; die Figuren sind runde Avatar-Steine (Einzel: eigene Farbe, Teams: Teamfarbe).
 
-- Richtig = 1 Feld vor, ab 3 richtigen in Folge 🔥 2 Felder. Falsch = Figur bleibt stehen (wackelt).
-- 🛴 **Roller-Felder** (3 Stück): wer darauf landet, fährt 2 Felder weiter.
-- 🚏 **Haltestellen** (jedes 6. Feld) und die ersten 3 Felder (grün) sind sicher.
-- **Rauskegeln:** Wer auf einem Feld mit einer fremden Figur landet, kegelt sie raus (bei mehreren die, die am längsten dort steht). Einstellbar: zurück nach Hause oder nur zur letzten Haltestelle. Der Gekegelte bekommt am iPad „💥 Mia hat dich rausgekegelt!“.
-- **Jeder für sich** oder **2/3/4 Teams** (Figuren in Teamfarbe, Teamkollegen kegeln sich nicht raus; gewonnen hat das Team, das zuerst komplett in der Schule ist, sonst zählt, wie viele angekommen sind und der Ø-Weg).
-- Weglänge: Kurz 24, Mittel 32, Lang 40 Felder. Gehen die Fragen aus, kommen sie gemischt nochmal, bis man in der Schule ist.
-- Rechts: Rangliste (Einzel) bzw. Teamwertung, darunter Ticker (Rauswürfe, Roller, Ankünfte). 🏆 Siegerehrung: Einzel nach Ankunft, Teams mit „Zuerst in der Schule“ und „Meiste Rauswürfe“.
-- Spielbrett komplett als SVG gezeichnet (Funktionen `bw…` in index.html), kein Bild nötig.
+- Richtige Antwort = das iPad würfelt 🎲 1–3 Felder, ab 3 richtigen in Folge +1. Falsch = Figur bleibt stehen (wackelt).
+- 49 Felder: äußerer Ring, dann über den Pfeil in den inneren Ring, danach in die Schule.
+- 🛴 **Roller-Felder**: +2 Felder. **H Haltestellen** und die ersten 3 Schild-Felder sind sicher.
+- **Rauskegeln:** Wer auf einem Feld mit einer fremden Figur landet, kegelt sie raus (bei mehreren die, die am längsten dort steht). Einstellbar: zurück nach Hause oder zur letzten Haltestelle. Am iPad: „💥 Mia hat dich rausgekegelt!“.
+- **Jeder für sich** oder **2/3/4 Teams** (mit Teamphase; Teamkollegen kegeln sich nicht raus; Sieger = zuerst komplett in der Schule).
+- Gehen die Fragen aus, kommen sie gemischt nochmal.
+- Die ersten 15 s sieht man rechts die gemalten Spielregeln, dann erscheinen darüber Rangliste bzw. Teamwertung und Ticker.
+- Feldpositionen stehen in `BWT` (index.html, Koordinaten im 2000×1125-Bild, Typ s/h/r). Neues Brett: Bild tauschen, Koordinaten neu messen.
 
 ## 🗺️ Territorium
 
