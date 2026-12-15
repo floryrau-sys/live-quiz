@@ -2024,29 +2024,34 @@ function player(){
   const rr=(g,x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
   function blocks(box){
     document.getElementById('gr').textContent=hiGet('blocks');
-    box.innerHTML=`<canvas id="gm" style="width:100%;aspect-ratio:1/1.32;border-radius:14px;background:#0d1328;border:2px solid var(--line);touch-action:none;display:block"></canvas><p class="dim small" style="margin:8px 0 0">Ziehe die Teile aufs Feld. Volle Reihen und Spalten verschwinden.</p>`;
+    box.innerHTML=`<canvas id="gm" style="width:100%;aspect-ratio:1/1.32;border-radius:14px;background:#0d1328;border:2px solid var(--line);touch-action:none;display:block"></canvas><p class="dim small" style="margin:8px 0 0">Ziehe die Teile aufs Feld. Volle Reihen verschwinden und alles darüber fällt nach unten. Volle Spalten verschwinden auch.</p>`;
     const cv=document.getElementById('gm'),g=cv.getContext('2d'),N=8,COL=['#ff8a1f','#16b3a4','#e83d6b','#3b78e7','#ffd34d','#9b6bff','#3fd28a'];
     const SH=[[[0,0]],[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[0,1],[1,1]],
       [[0,0],[0,1],[1,1]],[[1,0],[0,1],[1,1]],[[0,0],[1,0],[0,1]],[[0,0],[1,0],[1,1]],[[0,0],[1,0],[2,0],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[0,1]],
       [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],[[0,0],[1,0],[2,0],[3,0],[4,0]]];
-    let W,H,cell,ox,oy,ty,grid,tray,score,over,drag=null,flash=[];
+    let W,H,cell,ox,oy,ty,grid,tray,score,over,drag=null,fx=null;const FL=170,FA=260;
     const fit=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=cv.width=Math.round(r.width*d);H=cv.height=Math.round(r.width*1.32*d);cell=Math.floor(W*.92/N);ox=(W-cell*N)/2;oy=ox;ty=oy+cell*N+cell*.4};fit();
     const newPiece=()=>{const sh=SH[Math.floor(Math.random()*SH.length)];return{sh,c:COL[Math.floor(Math.random()*COL.length)],w:Math.max(...sh.map(p=>p[0]))+1,h:Math.max(...sh.map(p=>p[1]))+1}};
     const fits=(pc,x,y)=>pc.sh.every(([a,b])=>x+a>=0&&y+b>=0&&x+a<N&&y+b<N&&!grid[y+b][x+a]);
     const anyFit=pc=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(fits(pc,x,y))return true;return false};
-    const reset=()=>{grid=[...Array(N)].map(()=>Array(N).fill(null));tray=[newPiece(),newPiece(),newPiece()];score=0;over=false;document.getElementById('gs').textContent=0;draw()};
+    const reset=()=>{grid=[...Array(N)].map(()=>Array(N).fill(null));tray=[newPiece(),newPiece(),newPiece()];score=0;over=false;fx=null;document.getElementById('gs').textContent=0;draw()};
     const slot=i=>{const sw=W/3;return{x:sw*i,y:ty,w:sw,h:H-ty}};
     const trayCell=cell*.5;
     function piece(pc,x,y,c,alpha){g.globalAlpha=alpha||1;pc.sh.forEach(([a,b])=>{rr(g,x+a*c+1,y+b*c+1,c-2,c-2,c*.18,pc.c);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(x+a*c+c*.15,y+b*c+c*.12,c*.7,c*.12)});g.globalAlpha=1}
     function hover(){if(!drag)return null;const pc=tray[drag.i],x=Math.round((drag.x-pc.w*cell/2-ox)/cell),y=Math.round((drag.y-cell*1.6-pc.h*cell/2-oy)/cell);return fits(pc,x,y)?{x,y}:null}
     function draw(){g.clearRect(0,0,W,H);
-      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=grid[y][x];rr(g,ox+x*cell+1,oy+y*cell+1,cell-2,cell-2,cell*.18,v||'rgba(255,255,255,.05)');if(v){g.fillStyle='rgba(255,255,255,.18)';g.fillRect(ox+x*cell+cell*.15,oy+y*cell+cell*.12,cell*.7,cell*.12)}}
+      const now=performance.now(),el=fx?now-fx.t0:0;if(fx&&el>FL+FA)fx=null;
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++)rr(g,ox+x*cell+1,oy+y*cell+1,cell-2,cell-2,cell*.18,'rgba(255,255,255,.05)');
+      const G=fx&&el<FL?fx.mid:grid,p=fx&&el>=FL?Math.min(1,(el-FL)/FA):1,e=1-(1-p)*(1-p)*(1-p);
+      g.save();g.beginPath();g.rect(ox,oy,cell*N,cell*N);g.clip();
+      for(let y=0;y<N;y++){const dy=fx&&el>=FL?fx.off[y]*(1-e)*cell:0;for(let x=0;x<N;x++){const v=G[y][x];if(!v)continue;const X=ox+x*cell,Y=oy+y*cell-dy;rr(g,X+1,Y+1,cell-2,cell-2,cell*.18,v);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(X+cell*.15,Y+cell*.12,cell*.7,cell*.12)}}
+      g.restore();
       const hv=hover();if(hv)piece(tray[drag.i],ox+hv.x*cell,oy+hv.y*cell,cell,.35);
-      flash=flash.filter(f=>f.t>0);flash.forEach(f=>{g.fillStyle=`rgba(255,255,255,${f.t/10})`;f.cells.forEach(([x,y])=>g.fillRect(ox+x*cell,oy+y*cell,cell,cell));f.t--});
+      if(fx&&el<FL+FA*.5){g.fillStyle=`rgba(255,255,255,${.85*(1-el/(FL+FA*.5))})`;fx.cells.forEach(([x,y])=>g.fillRect(ox+x*cell,oy+y*cell,cell,cell))}
       tray.forEach((pc,i)=>{if(!pc||(drag&&drag.i===i))return;const s=slot(i);piece(pc,s.x+(s.w-pc.w*trayCell)/2,s.y+(s.h-pc.h*trayCell)/2,trayCell)});
       if(drag){const pc=tray[drag.i];piece(pc,drag.x-pc.w*cell/2,drag.y-cell*1.6-pc.h*cell/2,cell,.9)}
       if(over){g.fillStyle='rgba(11,16,32,.8)';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=`800 ${cell*1.1}px "Saira Condensed",sans-serif`;g.fillText('Kein Platz mehr!',W/2,H/2-cell*.6);g.font=`700 ${cell*.5}px Nunito,sans-serif`;g.fillText('Tippen für neue Runde',W/2,H/2+cell*.5)}
-      if(flash.length)requestAnimationFrame(draw)}
+      if(fx)requestAnimationFrame(draw)}
     const pos=e=>{const r=cv.getBoundingClientRect(),k=W/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
     cv.addEventListener('pointerdown',e=>{if(over){reset();return}const [x,y]=pos(e);if(y<ty-cell*.2)return;const i=Math.min(2,Math.floor(x/(W/3)));if(!tray[i])return;drag={i,x,y};try{cv.setPointerCapture(e.pointerId)}catch(_){}SFX('tap');draw()});
     cv.addEventListener('pointermove',e=>{if(!drag)return;[drag.x,drag.y]=pos(e);draw()});
@@ -2054,7 +2059,12 @@ function player(){
       if(hv){pc.sh.forEach(([a,b])=>grid[hv.y+b][hv.x+a]=pc.c);score+=pc.sh.length;tray[drag.i]=null;SFX('place');
         const rows=[],cols=[];for(let i=0;i<N;i++){if(grid[i].every(Boolean))rows.push(i);if(grid.every(r=>r[i]))cols.push(i)}
         const cl=[];rows.forEach(y=>{for(let x=0;x<N;x++)cl.push([x,y])});cols.forEach(x=>{for(let y=0;y<N;y++)cl.push([x,y])});
-        cl.forEach(([x,y])=>grid[y][x]=null);const L=rows.length+cols.length;if(L){score+=10*L*L;flash.push({cells:cl,t:10});SFX('clear')}
+        cl.forEach(([x,y])=>grid[y][x]=null);const L=rows.length+cols.length;
+        if(L){score+=10*L*L;SFX('clear');const mid=grid.map(r=>r.slice()),keep=[],src=[];
+          // Tetris-Prinzip: geräumte Reihen fallen weg, alles darüber rutscht nach unten
+          for(let y=0;y<N;y++)if(!rows.includes(y)){keep.push(grid[y]);src.push(y)}
+          while(keep.length<N){keep.unshift(Array(N).fill(null));src.unshift(0)}
+          grid=keep;const off=src.map((s,y)=>y-s);fx={t0:performance.now(),mid,off,cells:cl}}
         if(tray.every(t=>!t))tray=[newPiece(),newPiece(),newPiece()];
         document.getElementById('gs').textContent=score;hiSet('blocks',score);
         if(!tray.some(t=>t&&anyFit(t))){over=true;SFX('over')}}
