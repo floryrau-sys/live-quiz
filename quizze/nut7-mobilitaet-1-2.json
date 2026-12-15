@@ -1,0 +1,331 @@
+{
+ "titel": "Fortbewegung, Mobilität, Verkehrsmittel und Verkehrsträger",
+ "fach": "Natur und Technik · Klasse 7",
+ "fragen": [
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Was bedeutet Fortbewegung?",
+   "a": [
+    "Alle Wege, die man in einer Woche macht",
+    "Die Ortsveränderung eines Lebewesens oder Fahrzeugs",
+    "Mit dem Arm winken",
+    "Ein eigenes Auto besitzen"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Was verändert sich, wenn sich ein Vogel, ein Fahrrad oder ein Zug fortbewegt?",
+   "a": [
+    "Die Farbe",
+    "Das Gewicht",
+    "Der Ort",
+    "Die Größe"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "tf",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Wer mit dem Arm winkt, bewegt sich fort.",
+   "ok": false
+  },
+  {
+   "t": "multi",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Was ist Fortbewegung? (mehrere richtig)",
+   "a": [
+    "Ein Fisch schwimmt durch den Teich",
+    "Ein Schüler winkt seinem Freund zu",
+    "Ein Zug fährt von Schleiz nach Saalfeld",
+    "Eine Katze schläft auf dem Sofa"
+   ],
+   "ok": [
+    0,
+    2
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Welche drei Fragen gehören zur Mobilität?",
+   "a": [
+    "Wie schnell, wie laut, wie teuer?",
+    "Wie oft, wie weit, wozu?",
+    "Wer, wann, warum?",
+    "Wie groß, wie schwer, wie alt?"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Lisa sitzt gerade auf dem Sofa. Jeden Tag fährt sie mit dem Bus zur Schule, zum Training und zur Oma. Ist Lisa mobil?",
+   "a": [
+    "Nein, sie bewegt sich gerade nicht",
+    "Ja, weil sie im Alltag viel unterwegs ist",
+    "Nur, wenn sie ein eigenes Auto hat",
+    "Nur am Wochenende"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Wer oder was kann außer Menschen noch mobil sein?",
+   "a": [
+    "Häuser",
+    "Berge",
+    "Güter und Waren",
+    "Straßen"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Fortbewegung oder Mobilität? „Herr Rau fährt jeden Tag 25 km zur Arbeit.“",
+   "a": [
+    "Fortbewegung",
+    "Mobilität",
+    "Verkehrsträger",
+    "Gar nichts davon"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Fortbewegung oder Mobilität? „Ein Vogel fliegt zum Nest.“",
+   "a": [
+    "Fortbewegung",
+    "Mobilität",
+    "Verkehrsträger",
+    "Gar nichts davon"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Fortbewegung oder Mobilität? „Ein Paketdienst bringt jeden Tag Pakete in viele Orte.“",
+   "a": [
+    "Fortbewegung",
+    "Mobilität",
+    "Verkehrsträger",
+    "Gar nichts davon"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Welcher Satz stimmt?",
+   "a": [
+    "Fortbewegung und Mobilität sind dasselbe",
+    "Jede Mobilität setzt Fortbewegung voraus",
+    "Nur Menschen können mobil sein",
+    "Mobil ist man nur, wenn man sich gerade bewegt"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "tf",
+   "thema": "Fortbewegung & Mobilität",
+   "q": "Mobilität beschreibt unser gesamtes Wegeverhalten, nicht nur einen einzelnen Weg.",
+   "ok": true
+  },
+  {
+   "t": "mc",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Was ist ein Verkehrsmittel?",
+   "a": [
+    "Der Bereich, in dem ein Fahrzeug fährt",
+    "Ein Fahrzeug oder Gerät, mit dem Menschen oder Güter transportiert werden",
+    "Ein Fahrplan",
+    "Eine Ampel"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Was ist ein Verkehrsträger?",
+   "a": [
+    "Ein Fahrzeug, z. B. ein Bus",
+    "Ein Mensch, der Pakete trägt",
+    "Der Bereich, in dem sich ein Verkehrsmittel bewegt",
+    "Ein Fahrschein"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "multi",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Welche sind Verkehrsträger? (mehrere richtig)",
+   "a": [
+    "Straße",
+    "Bus",
+    "Schiene",
+    "Wasser",
+    "Fahrrad",
+    "Luft"
+   ],
+   "ok": [
+    0,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Welches ist KEIN Verkehrsmittel?",
+   "a": [
+    "Straßenbahn",
+    "Fähre",
+    "Schiene",
+    "Hubschrauber"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Ein ICE fährt von Berlin nach München. Auf welchem Verkehrsträger?",
+   "a": [
+    "Straße",
+    "Schiene",
+    "Wasser",
+    "Luft"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Auf welchem Verkehrsträger fährt die Straßenbahn?",
+   "a": [
+    "Straße",
+    "Schiene",
+    "Wasser",
+    "Luft"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Auf welchem Verkehrsträger ist eine Fähre unterwegs?",
+   "a": [
+    "Straße",
+    "Schiene",
+    "Wasser",
+    "Luft"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Auf welchem Verkehrsträger ist ein Hubschrauber unterwegs?",
+   "a": [
+    "Straße",
+    "Schiene",
+    "Wasser",
+    "Luft"
+   ],
+   "ok": 3
+  },
+  {
+   "t": "tf",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Das Fahrrad ist ein Verkehrsträger.",
+   "ok": false
+  },
+  {
+   "t": "text",
+   "thema": "Verkehrsmittel & Verkehrsträger",
+   "q": "Ergänze: Verkehrsmittel bewegen sich auf einem …",
+   "ok": [
+    "Verkehrsträger",
+    "Verkehrsträgern",
+    "Verkehrstraeger"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Personen- & Güterverkehr",
+   "q": "Ein Bus bringt Kinder zur Schule. Was ist das?",
+   "a": [
+    "Personenverkehr",
+    "Güterverkehr",
+    "Luftverkehr",
+    "Schiffsverkehr"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "thema": "Personen- & Güterverkehr",
+   "q": "Was bedeutet Güterverkehr?",
+   "a": [
+    "Beförderung von Menschen",
+    "Beförderung von Waren und Rohstoffen",
+    "Nur Verkehr mit guten Fahrzeugen",
+    "Verkehr auf der Autobahn"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "multi",
+   "thema": "Personen- & Güterverkehr",
+   "q": "Was gehört zum Güterverkehr? (mehrere richtig)",
+   "a": [
+    "Tanklaster",
+    "Kreuzfahrtschiff",
+    "Güterzug",
+    "Schulbus",
+    "Containerschiff"
+   ],
+   "ok": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Personen- & Güterverkehr",
+   "q": "Ein Güterzug bringt Kohle zum Kraftwerk. Was stimmt?",
+   "a": [
+    "Schiene · Personenverkehr",
+    "Straße · Güterverkehr",
+    "Schiene · Güterverkehr",
+    "Wasser · Güterverkehr"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Personen- & Güterverkehr",
+   "q": "Ein Kreuzfahrtschiff fährt über das Mittelmeer. Was stimmt?",
+   "a": [
+    "Wasser · Personenverkehr",
+    "Wasser · Güterverkehr",
+    "Luft · Personenverkehr",
+    "Schiene · Personenverkehr"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "tf",
+   "thema": "Personen- & Güterverkehr",
+   "q": "Ein Flugzeug kann Menschen und Pakete gleichzeitig transportieren.",
+   "ok": true
+  }
+ ]
+}
