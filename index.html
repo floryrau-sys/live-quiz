@@ -1049,7 +1049,7 @@ function host(){
         const used=new Set(Object.values(H.players).map(p=>p.n.toLowerCase()));let base=n,k=2;while(used.has(n.toLowerCase()))n=base.slice(0,12)+' '+k++;
         let crew=-1;if(H.mode){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});crew=c.indexOf(Math.min(...c))}
         H.players[m.id]={n,s:0,last:0,pr:0,av:pickAv(m.av),crew,used:''};SFX('pop');
-        if(H.ph==='lobby')lobby();if(H.ph==='bs')bsHost();if(H.ph==='pw')pwHost();if(H.ph==='ea')eaHost();if(H.ph==='tp'){tpJoin(m.id);tpHost();bcast()}if(H.ph==='golf')golfHost();if(H.ph==='so')soHost();
+        if(H.ph==='lobby')lobby();if(H.ph==='tm'){if(H.pf==='ter'&&H.players[m.id].crew<0){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});H.players[m.id].crew=c.indexOf(Math.min(...c))}tmAdd(m.id);tmHost()}if(H.ph==='bs')bsHost();if(H.ph==='pw')pwHost();if(H.ph==='ea')eaHost();if(H.ph==='tp'){tpJoin(m.id);tpHost();bcast()}if(H.ph==='golf')golfHost();if(H.ph==='so')soHost();
       }
       bcast();
     }else if(m.t==='funk'&&H.mode&&H.ph==='q'&&H.players[m.id]&&typeof m.x==='string'&&m.x.length<=20&&FUNK.includes(m.x)){
@@ -1106,6 +1106,7 @@ function host(){
     if(H.ph==='wheel'){s.wn=H.wh.n;s.wr=H.wh.done?H.wh.lab:null}
     if(H.ph==='bs'){const B=H.bs;s.i=B.ph;s.bs={t:B.t,m:B.m,ph:B.ph,ideas:B.ideas.map(i=>[i.k,i.x,i.c]),v:B.votes,np:{},na:{}};B.pend.forEach(i=>s.bs.np[i.id]=(s.bs.np[i.id]||0)+1);B.ideas.forEach(i=>s.bs.na[i.id]=(s.bs.na[i.id]||0)+1)}
     if(H.ph==='pw')s.pw=pwPub();
+    if(H.ph==='tm')s.tm=tmPub();
     if(H.ph==='ea')eaPub(s);
     if(H.ph==='tp'||H.ph==='tpend')s.tp=tpPub();
     if(H.ph==='golf')s.gf=H.gf.cfg;
@@ -1512,8 +1513,8 @@ function host(){
     <div class="opts">${[1,3,5].map(n=>b('tpr',n,n===1?'1 Runde':n+' Runden','Jede Runde ist ein neues Rennen. Für jede Runde gibt es Punkte nach Platz, am Ende gewinnt die Gesamtwertung.')).join('')}</div>`}
   function tpStart(){const pool=Q.map((q,i)=>i).filter(i=>(Q[i].t==='mc'&&Array.isArray(Q[i].a))||Q[i].t==='tf');
     if(pool.length<3){H.ph='lobby';toast('🧩 Dieses Quiz hat zu wenige Fragen mit Antwortauswahl für das Team-Puzzle.');return}
-    const ids=shuffle(Object.keys(H.players)),nt=Math.max(1,Math.round(ids.length/(H.tpSize||3))),teams=[...Array(Math.min(nt,TPN.length))].map((_,k)=>({k,ids:[],prog:0,done:false,place:0,ord:shuffle(pool.slice()),oi:0,lock:0,last:null,tot:0,rp:[]}));
-    ids.forEach((id,j)=>teams[j%teams.length].ids.push(id));
+    const tmT=(H.tmT||[]).map(t=>t.filter(id=>H.players[id])).filter(t=>t.length),ids=shuffle(Object.keys(H.players).filter(id=>!tmT.some(t=>t.includes(id)))),nt=tmT.length||Math.max(1,Math.round(ids.length/(H.tpSize||3))),teams=[...Array(Math.min(nt,TPN.length))].map((_,k)=>({k,ids:[],prog:0,done:false,place:0,ord:shuffle(pool.slice()),oi:0,lock:0,last:null,tot:0,rp:[]}));
+    tmT.forEach((t,k)=>{if(teams[k])teams[k].ids.push(...t)});ids.forEach(id=>teams.reduce((a,t)=>t.ids.length<a.ids.length?t:a,teams[0]).ids.push(id));H.tmT=null;
     H.tp={teams,goal:Math.min(H.tpGoal||10,pool.length*2),place:0,round:1,rounds:H.tpRounds||3,pause:false,dis:[...new Set(pool.filter(i=>Q[i].t==='mc').flatMap(i=>Q[i].a.map(String)))]};
     H.order=[0];H.i=0;H.gq={};H.v=view(cur());teams.forEach(tpNext);H.ph='tp';SFX('go');tpHost();bcast()}
   function tpJoin(id){const T=H.tp;if(!T||T.teams.some(t=>t.ids.includes(id)))return;const t=T.teams.filter(t=>!t.done).sort((a,b)=>a.ids.length-b.ids.length)[0]||T.teams[0];t.ids.push(id);tpNext(t)}
@@ -1779,7 +1780,22 @@ function host(){
       <div class="sp"></div><p class="small dim">Unpassenden Namen antippen = entfernen.</p>
       <button type="button" class="btn" data-go ${ps.length?'':'disabled'}>Los geht's</button></div></div>`;
   }
-  function begin(){H.sm=false;if(H.gm)return golfStart();if(H.pf==='solo'||H.pf==='race'||H.pf==='ter'||H.pf==='brett')return soStart();if(H.pf==='wand')return pwStart();if(H.pf==='puzzle')return tpStart();H.gq={};H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;H.bonus=new Set();H.betQ=new Set();const N=H.order.length,rnd=()=>2+Math.floor(Math.random()*(N-2));
+  function tmOn(){return !H.gm&&(H.pf==='ter'||H.pf==='puzzle'||((!H.pf||H.pf==='brett')&&H.mode>0))}
+  function tmTeams(){if(H.pf==='puzzle')return H.tmT.map((ids,k)=>({nm:'Team '+TPN[k][0],col:TPN[k][1],ids}));const n=H.mode;return [...Array(n).keys()].map(k=>({nm:CREWS[k][0],col:CREWS[k][1],ids:Object.keys(H.players).filter(id=>H.players[id].crew===k)}))}
+  function tmMix(){const ids=shuffle(Object.keys(H.players));
+    if(H.pf==='puzzle'){const nt=Math.min(TPN.length,Math.max(1,Math.round(ids.length/(H.tpSize||3))));H.tmT=[...Array(nt)].map(()=>[]);ids.forEach((id,j)=>H.tmT[j%nt].push(id));return}
+    if(H.pf==='ter'&&H.mode<2)H.mode=4;ids.forEach((id,j)=>H.players[id].crew=j%H.mode)}
+  function tmAdd(id){if(H.pf==='puzzle'){if(!H.tmT.length)H.tmT.push([]);H.tmT.reduce((a,t)=>t.length<a.length?t:a,H.tmT[0]).push(id)}}
+  function tmMove(id){if(!H.players[id])return;if(H.pf==='puzzle'){const i=H.tmT.findIndex(t=>t.includes(id));if(i<0)return;H.tmT[i]=H.tmT[i].filter(x=>x!==id);H.tmT[(i+1)%H.tmT.length].push(id)}else{const p=H.players[id];p.crew=((p.crew|0)+1)%H.mode}SFX('tap');tmHost();bcast()}
+  function tmStart(){if(H.pf==='puzzle'){const n=Q.filter(q=>(q.t==='mc'&&Array.isArray(q.a))||q.t==='tf').length;if(n<3){toast('🧩 Dieses Quiz hat zu wenige Fragen mit Antwortauswahl für das Team-Puzzle.');return}}
+    if(H.pf==='ter'&&!TW){twLoad().then(t=>{if(t)tmStart();else toast('Karten konnten nicht geladen werden.')});return}
+    tmMix();H.ph='tm';SFX('bonus');tmHost();bcast()}
+  function tmHost(){scene(true);const T=tmTeams();
+    app.innerHTML=`<div class="top"><span class="chip">👥 Teams finden</span><span class="chip">${esc(TITLE)}</span><span class="chip">PIN <b>${H.pin}</b></span><span class="sp"></span><button type="button" class="ghost" data-tmmix>🔀 Neu mischen</button><button type="button" class="btn" data-go>▶️ Spiel starten</button></div>
+    <div style="text-align:center;margin:6px 0 14px"><h2 style="font-size:40px;margin:0">Findet euer <em>Team!</em></h2><p style="font-weight:800;margin:6px 0 0">Schaut auf euer iPad, sucht eure Teammitglieder und setzt euch zusammen. Erst dann startet das Spiel.</p><p class="small dim" style="margin:4px 0 0">Name antippen = ins nächste Team schieben.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">${T.map((t,k)=>`<div class="card" style="border:4px solid ${t.col}"><h3 style="margin:0 0 10px;color:${t.col};font-size:30px">${esc(t.nm)} <span class="dim" style="font-size:20px">(${t.ids.length})</span></h3><div class="names">${t.ids.map(id=>{const p=H.players[id];return p?`<button type="button" data-tmv="${esc(id)}" style="text-decoration:none;border-color:${t.col};border-width:3px">${av(p.av,30)}${esc(p.n)}</button>`:''}).join('')||'<p class="dim">noch leer</p>'}</div></div>`).join('')}</div>`}
+  function tmPub(){const T=tmTeams();return T.map(t=>({nm:t.nm,col:t.col,ids:t.ids.map(id=>[id,(H.players[id]||{}).n||'?'])}))}
+  function begin(){H.sm=false;if(tmOn()&&H.ph==='lobby')return tmStart();if(H.gm)return golfStart();if(H.pf==='solo'||H.pf==='race'||H.pf==='ter'||H.pf==='brett')return soStart();if(H.pf==='wand')return pwStart();if(H.pf==='puzzle')return tpStart();H.gq={};H.order=(H.mix?shuffle(Q.map((_,i)=>i)):Q.map((_,i)=>i)).slice(0,H.cnt||Q.length);H.i=0;H.bonus=new Set();H.betQ=new Set();const N=H.order.length,rnd=()=>2+Math.floor(Math.random()*(N-2));
     if(H.x3On){const nb=N>=12?2:1;while(H.bonus.size<nb&&N>3)H.bonus.add(rnd())}
     if(H.betOn&&N>=6){const nw=N>=14?2:1;let g=0;while(H.betQ.size<nw&&g++<50){const k=rnd();if(!H.bonus.has(k))H.betQ.add(k)}}
     H.boss=null;if(H.bossOn&&N>=5){const nq=N>=10?3:2,ks=new Set();for(let k=N-nq;k<N;k++){ks.add(k);H.bonus.delete(k);H.betQ.delete(k)}const hp=Math.max(1,Object.keys(H.players).length)*nq*450;H.boss={q:ks,first:N-nq,last:N-1,hp,max:hp,dead:false}}
@@ -2012,6 +2028,7 @@ function host(){
     if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;H.terAuto=false;setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){if(d.pf==='ter'){if(!H.mode){H.mode=4;H.terAuto=true}twLoad()}else if(H.pf==='ter'&&H.terAuto){H.mode=0;H.terAuto=false}H.pf=d.pf;H.tip=null;setup()}else if('tw' in d){H.terW=+d.tw;setup()}else if('bwf' in d){H.bwF=+d.bwf;setup()}else if('bwk' in d){H.bwK=d.bwk;setup()}else if('tnext' in d){terNext(+d.tnext)}else if('tfin' in d){terFinal()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if('earn' in d){H.ea_rn=+d.earn;setup()}else if('eakn' in d){H.ea_kn=+d.eakn;setup()}else if(H.eak==='entry'&&H.ph!=='ea'&&enSetClick(d)){}else if(H.ph!=='ea'&&H.eak==='fb'&&('eafbadd' in d?(fbAdd(),1):fbClick(d))){}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
+    else if('tmv' in d)tmMove(d.tmv);else if('tmmix' in d){tmMix();SFX('tap');tmHost();bcast()}
     else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
     else if('again' in d){H.terWins=null;H.terTot=null;Object.values(H.players).forEach(p=>p.cq=0);H.terRank=null;H.terFin=null;H.terRound=1;H.ph='lobby';lobby();bcast()}
   });
@@ -2197,6 +2214,8 @@ function player(){
     P.joined=true;const name=me?me[1]:P.n;
     if(s.ph==='pw')return pwPl(s);P.pw=false;
     if(s.ph==='tp'||s.ph==='tpend')return tpPl(s);
+    if(s.ph==='tm'){const t=(s.tm||[]).find(t=>t.ids.some(x=>x[0]===P.id)),k='tm:'+JSON.stringify(t||0);if(P.key===k)return;P.key=k;if(!t)return wait('⏳ Gleich geht es los','Du wirst einem Team zugeteilt.');SFX('pop');scene(true);
+      app.innerHTML=`<div class="center"><div class="card" style="width:min(480px,100%);text-align:center;border:5px solid ${t.col}"><div class="dim" style="font-weight:800">Dein Team</div><h1 class="logo" style="font-size:52px;color:${t.col};margin:6px 0">${esc(t.nm)}</h1><p style="font-weight:800;font-size:20px;margin:8px 0">👥 Sucht euch und setzt euch zusammen!</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0">${t.ids.map(x=>`<span class="chip" style="border-color:${t.col};font-size:18px${x[0]===P.id?';background:'+t.col+';color:#111':''}">${esc(x[1])}</span>`).join('')}</div><p class="dim small">Das Spiel startet, wenn die Lehrkraft auf Start drückt.</p></div></div>`;return}
     if(s.ph==='golf'&&s.gf){if(P.gk!==s.gf.seed){P.gk=s.gf.seed;P.key='golf';golfPl(s.gf)}return}
     if(s.ph==='so'&&s.so){P.sr=s.so.rk[P.id]||null;P.sn=s.so.n;if(P.sk!==s.so.key){P.sk=s.so.key;P.key='so';soPl(s.so)}else{soRank();if(s.so.brett&&P.sr&&P.sp){const kc=P.sr[5]|0;if(P.sp.kc==null)P.sp.kc=kc;else if(kc>P.sp.kc){P.sp.kc=kc;SFX('wrong');ptoast(`💥 ${P.sr[6]||'Jemand'} hat dich rausgekegelt! ${P.sr[4]?'Zurück zur Haltestelle.':'Zurück nach Hause.'}`)}}if((s.so.race||s.so.brett)&&P.sr&&P.sr[2]&&P.sp&&!P.sp.fin){P.sp.fin=1;if(!document.querySelector('.sofb')){clearInterval(P.sT);soPQ()}}}return}
     if(P.sp&&s.ph!=='so'&&!/^so/.test(String(s.i))){P.sp=null;P.solo=false;clearInterval(P.sT);document.querySelectorAll('.sofb,#sotb').forEach(x=>x.remove())}
