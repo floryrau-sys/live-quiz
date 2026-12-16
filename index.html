@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GO!ETHE!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="lib/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--p1:#141b33;--p2:#1b2442;--line:#273158;--txt:#eef1fb;--dim:#a3add0;--or:#ff8a1f;--mint:#16b3a4;--pink:#e83d6b;--blue:#3b78e7;--ok:#3fd28a;--bad:#ff5a6a;--h:"Saira Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -2304,7 +2303,7 @@ function player(){
     if(B.ph==='write'){app.innerHTML=`<div class="center"><div class="card bspl"><div class="dim small">💡 Brainstorming</div><h2 class="bstp">${esc(B.t||'')}</h2>
       <textarea class="f" id="bsi" maxlength="100" rows="3" placeholder="Deine Idee (kurz!)"></textarea>
       ${B.m==='pc'?`<div class="bsbt"><button type="button" class="btn pro" data-bss="0">👍 Pro senden</button><button type="button" class="btn con" data-bss="1">👎 Contra senden</button></div>`:`<button type="button" class="btn" data-bss="0" style="width:100%">Idee senden</button>`}
-      <p class="dim small" id="bsinfo"></p><p class="dim small">Du kannst mehrere Ideen schicken. Herr Rau gibt sie frei, dann erscheinen sie am Beamer.</p></div></div>`;
+      <p class="dim small" id="bsinfo"></p><p class="dim small">Du kannst mehrere Ideen schicken. Deine Lehrkraft gibt sie frei, dann erscheinen sie am Beamer.</p></div></div>`;
       app.querySelectorAll('[data-bss]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('bsi'),x=i.value.trim();if(!x){i.focus();return}send(P.c,topic(P.pin)+'/p',{t:'idea',id:P.id,x,c:+b.dataset.bss});i.value='';SFX('pop');ptoast('✓ Gesendet! Wartet auf Freigabe.');i.focus()}));bsUpd(s);return}
     if(B.ph==='vote'){app.innerHTML=`<div class="center" style="place-items:start center"><div class="card bspl"><div class="dim small">🗳️ Abstimmen</div><h2 class="bstp">${esc(B.t||'')}</h2><p style="font-weight:800">Was ist am wichtigsten? Noch <b id="bsleft">3</b> von 3 Punkten frei.</p><div id="bsvl" class="bsvl"></div></div></div>`;
       document.getElementById('bsvl').addEventListener('click',e=>{const b=e.target.closest('[data-bv]');if(!b)return;send(P.c,topic(P.pin)+'/p',{t:'vote',id:P.id,k:+b.dataset.bv});SFX('tap')});bsUpd(s);return}
@@ -2332,14 +2331,14 @@ function player(){
       app.querySelector('[data-eaw]').addEventListener('click',go);document.getElementById('eaw').addEventListener('keydown',e=>{if(e.key==='Enter')go()});eaUpd(s);return}
     if(E.k==='ampel'){app.innerHTML=`<div class="center"><div class="card eapl"><div class="dim small">🚦 Ampel</div><h2 class="bstp">${esc(E.t||'')}</h2><div class="amp"><button type="button" data-eav="0" style="background:#1f8a5b">🟢 Verstanden</button><button type="button" data-eav="1" style="background:#a07a10">🟡 Geht so</button><button type="button" data-eav="2" style="background:#8a1f3a">🔴 Noch nicht</button></div><p class="dim small">Du kannst deine Wahl jederzeit ändern. Am Beamer ist es anonym.</p></div></div>`;
       app.querySelectorAll('[data-eav]').forEach(b=>b.addEventListener('click',()=>{P.eav=+b.dataset.eav;send(P.c,topic(P.pin)+'/p',{t:'ea',id:P.id,v:P.eav});SFX('tap');app.querySelectorAll('[data-eav]').forEach(x=>x.classList.toggle('on',+x.dataset.eav===P.eav))}));eaUpd(s);return}
-    if(E.k==='exit'){const done=(E.done||[]).includes(P.id),fin='Danke! Dein Exit-Ticket ist bei Herrn Rau.';if(done&&!P.eaEdit){wait('✈️ Abgegeben',fin+'<br><br><button type="button" class="ghost" id="eaed">Nochmal ändern</button>');document.getElementById('eaed').addEventListener('click',()=>{P.eaEdit=1;eaPl(s)});return}
+    if(E.k==='exit'){const done=(E.done||[]).includes(P.id),fin='Danke! Dein Exit-Ticket ist bei deiner Lehrkraft.';if(done&&!P.eaEdit){wait('✈️ Abgegeben',fin+'<br><br><button type="button" class="ghost" id="eaed">Nochmal ändern</button>');document.getElementById('eaed').addEventListener('click',()=>{P.eaEdit=1;eaPl(s)});return}
       const L=E.labels||[],ex=P.eaA||{a:L.map(()=>''),mc:-1,st:-1,g:''},w=E.welt||'rakete',ord=(E.wo||[]).map((o,j)=>j).sort((x,y)=>xh(P.id,x)-xh(P.id,y));
       app.innerHTML=`<div class="center" style="place-items:start center"><div class="card eapl xpl"><div class="dim small">🚪 Exit-Ticket</div>${E.ziel?`<div class="xpz">🎯 <b>Unser Ziel:</b> ${esc(E.ziel)}</div>`:''}
       ${E.own?`<label style="font-weight:800">✍️ Mein eigenes Ziel (freiwillig)</label><input class="f" id="eag" maxlength="140" value="${esc(ex.g||'')}" placeholder="Ich möchte …" autocomplete="off">`:''}
       ${L.map((l,i)=>`<label style="font-weight:800">${esc(l)}</label><textarea class="f" data-eai="${i}" rows="2" maxlength="300">${esc(ex.a[i]||'')}</textarea>`).join('')}
       ${E.wq?`<label style="font-weight:800">🧠 ${esc(E.wq)}</label><div class="mco">${ord.map(j=>`<button type="button" class="ghost${ex.mc===j?' on':''}" data-mc="${j}">${esc(E.wo[j])}</button>`).join('')}</div>`:''}
       <label style="font-weight:800">Wie gut kannst du das schon?</label><div class="xlv">${XLV.map((t,l)=>`<button type="button" class="ghost${ex.st===l?' on':''}" data-st="${l}">${xIcon(w,l)}<span>${t}</span></button>`).join('')}</div>
-      <button type="button" class="btn" data-eaex style="width:100%;margin-top:8px">✈️ Abgeben</button><p class="dim small">Nur Herr Rau sieht deine Antworten. Am Beamer erscheinst du ohne Namen als ${{Zielscheibe:'Pfeil',Berg:'Bergsteiger'}[XW[w][1]]||XW[w][1]}.</p></div></div>`;
+      <button type="button" class="btn" data-eaex style="width:100%;margin-top:8px">✈️ Abgeben</button><p class="dim small">Nur deine Lehrkraft sieht deine Antworten. Am Beamer erscheinst du ohne Namen als ${{Zielscheibe:'Pfeil',Berg:'Bergsteiger'}[XW[w][1]]||XW[w][1]}.</p></div></div>`;
       P.eaA=ex;const pick=(sel,key)=>app.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{P.eaA[key]=+b.dataset[key==='mc'?'mc':'st'];app.querySelectorAll(sel).forEach(x=>x.classList.toggle('on',x===b));SFX('tap')}));pick('[data-mc]','mc');pick('[data-st]','st');
       app.querySelector('[data-eaex]').addEventListener('click',()=>{const a=L.map((_,i)=>app.querySelector(`[data-eai="${i}"]`).value.trim()),g=E.own?document.getElementById('eag').value.trim():'';P.eaA.a=a;P.eaA.g=g;
         if(E.wq&&P.eaA.mc<0)return ptoast('Bitte die Wissensfrage ankreuzen');if(P.eaA.st<0)return ptoast('Bitte schätze dich noch ein');
@@ -2513,7 +2512,7 @@ function player(){
     menu()}
   /* ---------- Solo-Modus (Spieler) ---------- */
   async function soPl(cfg){P.solo=true;scene(true,true);wait(cfg.race?'🏎️ Wettrennen':cfg.ter?'🗺️ Territorium':cfg.brett?'🏫 Schulweg':'🏃 Solo-Modus','Fragen werden geladen …');let d;
-    try{const r=await fetch('quizze/'+encodeURIComponent(cfg.id)+'.json',{cache:'no-store'});d=await r.json()}catch(e){return wait('Quiz nicht gefunden','Bitte Herrn Rau Bescheid sagen.')}
+    try{const r=await fetch('quizze/'+encodeURIComponent(cfg.id)+'.json',{cache:'no-store'});d=await r.json()}catch(e){return wait('Quiz nicht gefunden','Bitte deiner Lehrkraft Bescheid sagen.')}
     const all=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x);
     P.sp={Q:cfg.o.map(i=>all[i]).filter(Boolean),k:0,s:0,ok:0,st:0,t:cfg.t||30,seq:0,race:!!cfg.race,ter:!!cfg.ter,brett:!!cfg.brett};P.sp.Q0=P.sp.Q.slice();P.so=null;soPQ()}
   function soRk(){if(P.sp&&P.sp.brett&&P.sr&&P.sr.length>7){const t=P.sr[3]>=0?`<b style="color:${CREWS[P.sr[3]][1]}">${CREWS[P.sr[3]][0]}</b> · `:'';return t+(P.sr[2]?'🏫 in der Schule':`🏫 Feld <b>${P.sr[4]}</b> / ${P.sr[7]}`)}if(P.sp&&P.sp.ter&&P.sr&&P.sr[3]>=0)return `<b style="color:${CREWS[P.sr[3]][1]}">${CREWS[P.sr[3]][0]}</b> · 🗺️ ${P.sr[4]|0} Gebiete`;return P.sr?`Platz <b>${P.sr[0]}</b> von ${P.sn}`+(P.sp&&P.sp.race&&P.sr.length>4?` · 🏁 ${P.sr[4]} %`:''):''}
