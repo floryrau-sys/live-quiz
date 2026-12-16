@@ -19,7 +19,7 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 ## Spielmodi und Extras (Lehrer stellt vor dem Start ein)
 - **Jeder für sich** oder **Team** mit 2, 3 oder 4 Crews (Crews werden automatisch gleich groß verteilt, Crew-Wertung = Durchschnitt).
 - **Joker** (je einmal pro Spiel): 50:50 (nur bei Auswahlfragen), Doppelt oder nichts, Freeze (alle anderen 3 s gesperrt), Enthalten (Frage aussetzen, 0 Punkte, keine Minuspunkte durch Wette oder Doppelt).
-- **Zeit**: 10/20/30 s oder 1/2/3 Min. Jede Frage kann mit `"zeit":180` (Sekunden) eine eigene Zeit haben. Haben alle abgegeben, wird sofort aufgelöst.
+- **Zeit**: 10/20/30 s oder 1/2/3 Min. Jede Frage kann mit `"zeit":180` (Sekunden) eine eigene Zeit haben. Haben alle abgegeben, wird sofort aufgelöst. iPads, die seit 16 s nichts mehr gesendet haben (gesperrt, WLAN weg, Seite zu), zählen dabei nicht mit.
 - **Bonus-Blitz**: Bei Fragen ab 1 Min bekommt, wer abgegeben hat, Kopfrechenaufgaben (Mathe-Quizze) bzw. Hauptstädte (andere Quizze): +20 Punkte je richtige, höchstens 25.
 - **Rangliste**: alle Spieler (1–3 Spalten), ▲/▼ mit Sprüchen, 🔥 ab 3 richtigen in Folge, 👑 Champion ab 3 Runden auf Platz 1.
 - **Wettrunden**: vor 1 Frage (ab 14 Fragen: 2) setzen alle 0, 25, 50 oder 100 % ihrer Punkte.
@@ -44,10 +44,11 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - `mc`/`tf` mit `"bild":"kegel"` zeigt ein Körpernetz (wuerfel, wuerfel2, wuerfel3, falsch1–3, quader, pyramide, tetraeder, prisma, zylinder, kegel).
 - `mc` mit `"karte":"europa","zeig":{"punkt":[…]}` (oder punkte/r/fluss/linie): umgekehrte Kartenfrage, das Gebiet blinkt. Erzeugt mit umgekehrt.py (nach make.py/afrika.py/amerika.py laufen lassen).
 - **Boss-Finale** (Schalter beim Start): die letzten 2–3 Fragen spielt die Klasse gemeinsam gegen einen Drachen (Lebenspunkte = Spieler × Fragen × 450). Jede richtige Antwort macht Schaden; besiegt = +300 für alle.
-- Rangliste: Schalter „alle / Top 10“ (beim Start und auf der Rangliste). Karten-Auflösung animiert. Rangliste kommt nach 4 s.
+- Rangliste: Schalter „alle / Top 10“ (beim Start und auf der Rangliste). Karten-Auflösung animiert. Rangliste kommt nach 3 s.
 - Startseite: Auswahl in Schritten Fach → Klasse → Quiz. Fach und Klasse kommen aus `fach` in liste.json („Geographie · Klasse 10“). Einstellungen erscheinen erst, wenn ein Quiz gewählt ist.
 
 ## Extras (Schalter auf der Startseite)
+- **⏩ Automatisch weiter** (Standard: an): Auf der Rangliste (und in der Blitz-Wiederholung) zählt der Beamer groß 3, 2, 1 runter und startet dann die nächste Frage bzw. die Siegerehrung. „⏸ Anhalten“ oben stoppt den Countdown für diese Frage, dann wie gewohnt mit „Nächste Frage“.
 - **Joker** (je 1× pro Spiel): 50:50 (Auswahl), Doppelt oder nichts, Enthalten, Zoom-Joker (Karte springt in die Region), Heiß/Kalt (nach dem Setzen des Punktes, man darf dann noch verschieben), Zweiter Versuch (Rechnen).
 - **⚔️ Angriffe + Schild** (je 1× pro Spiel): Freeze (alle 3 s), Nebel (5 s unscharf), Karte drehen (5 s auf dem Kopf), Herausfordern (wer bei der Frage mehr Punkte holt, bekommt bis zu 200 vom anderen). Angriffe treffen den Spieler direkt vor einem in der Rangliste (der Erste trifft den Zweiten). 🛡️ Schild: für 3 richtige in Folge oder vom Glücksrad; wehrt den nächsten Angriff ab.
 - **📻 Crew-Funk** (Team-Modus, 1× pro Spiel): kurzer Tipp an die eigene Crew (Norden!, A!, Größer! …).
