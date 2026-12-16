@@ -20,7 +20,7 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - **Jeder für sich** oder **Team** mit 2, 3 oder 4 Crews (Crews werden automatisch gleich groß verteilt, Crew-Wertung = Durchschnitt).
 - **Joker** (je einmal pro Spiel): 50:50 (nur bei Auswahlfragen), Doppelt oder nichts, Freeze (alle anderen 3 s gesperrt), Enthalten (Frage aussetzen, 0 Punkte, keine Minuspunkte durch Wette oder Doppelt).
 - **Zeit**: 10/20/30 s oder 1/2/3 Min. Jede Frage kann mit `"zeit":180` (Sekunden) eine eigene Zeit haben. Haben alle abgegeben, wird sofort aufgelöst. iPads, die seit 16 s nichts mehr gesendet haben (gesperrt, WLAN weg, Seite zu), zählen dabei nicht mit.
-- **Bonus-Blitz**: Bei Fragen ab 1 Min bekommt, wer abgegeben hat, Kopfrechenaufgaben (Mathe-Quizze) bzw. Hauptstädte (andere Quizze): +20 Punkte je richtige, höchstens 25.
+- **⚡ Bonus-Blitz** (Schalter, Standard an): Wer abgegeben hat, bekommt am iPad schnelle Zusatzfragen, solange die anderen noch überlegen (ab 5 s Restzeit): Rekorde (höchster Berg, größter See …), ⚔️ Rekord-Duelle (Was ist länger/höher/größer?), Hauptstädte; bei Natur und Technik auch Mobilitäts-Fragen, bei Mathe Kopfrechnen. Nach jeder Antwort steht kurz die Lösung da. +20 je richtige, höchstens 25 pro Frage. Fragen-Pools: `BXREK`, `BXMOB`, `BXDU`, `BXDUM` in index.html.
 - **Rangliste**: alle Spieler (1–3 Spalten), ▲/▼ mit Sprüchen, 🔥 ab 3 richtigen in Folge, 👑 Champion ab 3 Runden auf Platz 1.
 - **Wettrunden**: vor 1 Frage (ab 14 Fragen: 2) setzen alle 0, 25, 50 oder 100 % ihrer Punkte.
 - **Avatare**: 48 Bilder in img/av/0.jpg bis 47.jpg (Google Flow). Mehr Avatare: Dateien ergänzen und `AVN` in index.html erhöhen.
@@ -55,6 +55,7 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - **🎯 Klassen-Ziel**: haben mindestens 80 % Punkte geholt, gibt es +100 für alle.
 - **🎡 Glücksrad**: vor jeder 4. Frage dreht ein zufälliger Schüler (Schild, +300, +150, Joker zurück, −100, +100 für alle).
 - **💰 Kopfgeld**: wer 3 Fragen lang vorne ist, bekommt ein Kopfgeld; wer ihn überholt, bekommt +300.
+- **🥊 Playoff der Letzten 3** (Schalter, Standard an, ab 6 Spielern, nur „Jeder für sich“): vor der Siegerehrung spielen die letzten 3 der Rangliste 3 Blitzfragen (12 s, richtig = 100 bis 150 Punkte je nach Tempo, Sieger +200). Fragen: noch nicht gespielte Auswahl-/Richtig-Falsch-Fragen des Quiz, sonst Bonus-Blitz-Fragen. Alle anderen feuern am iPad an (📣 zählt am Beamer mit).
 - **📊 Auswertung** (nach der Siegerehrung): alle Fragen sortiert nach Fehlerquote, mit Knopf „Die 5 schwersten nochmal“ (Wiederholungsrunde).
 
 ## 💡 Brainstorming (eigener Bereich)
