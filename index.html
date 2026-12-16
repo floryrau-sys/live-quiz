@@ -189,6 +189,7 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 @media (max-width:900px){.setup .qz{grid-template-columns:1fr 1fr}.st-fox{display:none}}
 
 .bh{font-size:clamp(34px,5vw,64px);margin:0}
+.acd{position:fixed;left:50%;bottom:clamp(20px,6vh,70px);transform:translateX(-50%);z-index:45;display:flex;flex-direction:column;align-items:center;pointer-events:none;font-family:var(--h);font-weight:800;color:#fff;text-shadow:3px 3px 0 #000}.acd small{font-size:clamp(20px,2.4vw,32px);letter-spacing:.04em}.acd b{display:grid;place-items:center;width:clamp(110px,13vw,170px);height:clamp(110px,13vw,170px);border-radius:50%;background:#ffd34d;color:#111;-webkit-text-stroke:0;text-shadow:none;border:5px solid #000;box-shadow:6px 6px 0 #000,0 0 50px rgba(255,211,77,.6);font-size:clamp(70px,9vw,120px);font-style:italic;animation:acdp 1s ease-out}@keyframes acdp{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}85%{transform:scale(.92)}}
 .lead{min-height:40px;font-weight:800;color:#ffd34d;font-size:clamp(20px,2.4vw,30px);opacity:0;transform:scale(.6);transition:all .5s cubic-bezier(.3,1.6,.5,1)}.lead.on{opacity:1;transform:none}
 .rk{position:relative;max-width:900px;margin:10px auto 12px;width:100%}.rk.two{max-width:1500px}
 .rk .it{height:calc(var(--rh) - 8px);width:100%;padding:0 18px;font-size:clamp(15px,calc(var(--rh) * .38),48px);text-align:left;background:linear-gradient(90deg,rgba(24,18,60,.92),rgba(16,21,42,.88));border:2px solid rgba(140,150,255,.25)}
@@ -930,7 +931,7 @@ function host(){
    document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!/INPUT|TEXTAREA/.test(e.target.tagName))tg()});document.body.appendChild(mb);
    {const go=e=>{if(e.target&&e.target.closest&&e.target.closest('#mus'))return;MUS.resume();document.removeEventListener('pointerdown',go);document.removeEventListener('keydown',go)};document.addEventListener('pointerdown',go);document.addEventListener('keydown',go)}
    setInterval(()=>{const ph=H.ph;MUS.mood(ph==='q'?'q':ph==='end'?'end':(ph==='rev'||ph==='board'||ph==='bet'||ph==='bonus')?'calm':'lobby')},400)}
-  const H={strkOn:true,turbo:{},rw:{},eak:'',eaFr:true,pf:'',pwSeq:1000,rid:null,rk:'',askOn:true,chat:{},hands:new Set(),unr:0,mode:0,jkOn:true,betOn:true,x3On:true,rkAll:false,bossOn:false,atkOn:true,goalOn:false,wheelOn:false,bountyOn:false,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
+  const H={strkOn:true,turbo:{},rw:{},eak:'',eaFr:true,pf:'',pwSeq:1000,rid:null,rk:'',askOn:true,chat:{},hands:new Set(),unr:0,mode:0,jkOn:true,betOn:true,x3On:true,rkAll:false,autoOn:true,bossOn:false,atkOn:true,goalOn:false,wheelOn:false,bountyOn:false,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
   app.classList.add('host');document.body.classList.add('host');
   const site=location.href.split('#')[0];
   // ===== Brainstorming =====
@@ -1006,7 +1007,7 @@ function host(){
     <div class="opts"><button type="button" class="ghost" data-pf="" data-tip="Klassen-Quiz: Alle beantworten dieselbe Frage am Beamer, mit Rangliste und allen Extras." aria-pressed="${!H.pf}">🎮 Klassen-Quiz</button><button type="button" class="ghost" data-pf="solo" data-tip="Solo-Modus: Jeder spielt die Fragen im eigenen Tempo am iPad. Am Beamer läuft live die Rangliste mit, die Plätze wechseln ständig. Gut auch für Mathe mit Rechenaufgaben." aria-pressed="${H.pf==='solo'}">🏃 Solo-Modus (eigenes Tempo)</button><button type="button" class="ghost" data-pf="race" data-tip="Wettrennen: Jeder fährt ein eigenes Neon-Auto auf der Rennstrecke am Beamer. Jede richtige Antwort am iPad bringt das Auto nach vorn, ab 3 richtigen in Folge mit Turbo. Wer zuerst im Ziel ist, gewinnt. Klappt mit allen Fragearten, auch Mathe." aria-pressed="${H.pf==='race'}">🏎️ Wettrennen</button><button type="button" class="ghost" data-pf="ter" data-tip="Territorium: Die Klasse spielt in 2–4 Teams um eine Insel am Beamer. Jede richtige Antwort am iPad erobert ein Gebiet für das eigene Team, später greift sie Nachbargebiete an. Mehrere Runden auf verschiedenen Welten." aria-pressed="${H.pf==='ter'}">🗺️ Territorium</button><button type="button" class="ghost" data-pf="brett" data-tip="Schulweg: Brettspiel mit Figuren, Ziel ist die Goetheschule in der Mitte. Nach jeder richtigen Antwort am iPad wird 1 bis 3 Felder gewürfelt, ab 3 richtigen in Folge +1. Wer auf einem besetzten Feld landet, kegelt die andere Figur raus. Einzeln oder in Teams." aria-pressed="${H.pf==='brett'}">🏫 Schulweg (Brettspiel)</button><button type="button" class="ghost" data-pf="wand" data-tip="Punkte-Wand: Teams spielen gegeneinander direkt auf den iPads (z. B. 2 gegen 2: je 2 Schüler an einem iPad). Wer dran ist, wählt Kategorie und Punkte (100–500). Richtig = volle Punkte, der Gegner kann mit halben Punkten klauen. 2 Joker-Felder zählen doppelt." aria-pressed="${H.pf==='wand'}">🧱 Punkte-Wand (Teams gegeneinander)</button><button type="button" class="ghost" data-pf="puzzle" data-tip="Team-Puzzle: Teams zu 2, 3 oder 4, jeder sieht nur einen Teil der Antworten. Nur einer hat die richtige, also müssen sie reden. Am Beamer läuft ein Autorennen über mehrere Runden." aria-pressed="${H.pf==='puzzle'}">🧩 Team-Puzzle</button><button type="button" class="ghost" data-solo data-tip="Üben allein: Link und QR-Code für dieses Quiz. Die Schüler üben im eigenen Tempo, auch zu Hause, falsche Fragen kommen am Ende nochmal.">🏠 Üben-Link</button></div>
     ${H.pf==='brett'?`<p class="small" style="text-align:center;margin:0;font-weight:700">🏫 Jeder spielt am eigenen iPad im eigenen Tempo, die Zeit oben gilt pro Frage. Nach jeder richtigen Antwort würfelt das iPad 🎲 1 bis 3 Felder, ab 3 richtigen in Folge 🔥 +1. 🛴 Roller-Felder schieben 2 weiter, auf 🚏 Haltestellen und den ersten 3 Feldern ist man sicher. Wer auf einem besetzten Feld landet, kegelt die andere Figur raus. Ziel: die Goetheschule in der Mitte. Gehen die Fragen aus, kommen sie gemischt nochmal.</p><div class="st-sep big"><span>Wer spielt?</span></div><div class="opts">${[0,2,3,4].map(n=>`<button type="button" class="ghost" data-md="${n}" data-tip="${n?'Teams: Die Klasse wird in '+n+' Teams eingeteilt, jede Figur hat die Teamfarbe. Teamkollegen kegeln sich nicht raus. Gewonnen hat das Team, das zuerst komplett in der Schule ist.':'Jeder für sich: Jeder hat eine eigene Figur. Wer zuerst in der Schule ist, gewinnt.'}" aria-pressed="${n===(H.mode|0)}">${n?n+' Teams':'Jeder für sich'}</button>`).join('')}</div><div class="st-sep big"><span>Rausgekegelt</span></div><div class="opts"><button type="button" class="ghost" data-bwk="start" data-tip="Wer rausgekegelt wird, muss wieder ganz von vorn (Zuhause) starten." aria-pressed="${H.bwK!=='stop'}">🏠 zurück nach Hause</button><button type="button" class="ghost" data-bwk="stop" data-tip="Milder: Wer rausgekegelt wird, muss nur zur letzten Haltestelle zurück." aria-pressed="${H.bwK==='stop'}">🚏 zur letzten Haltestelle</button></div><!--`:H.pf==='ter'?`<p class="small" style="text-align:center;margin:0;font-weight:700">🗺️ Jeder spielt am eigenen iPad im eigenen Tempo, die Zeit oben gilt pro Frage. Jede richtige Antwort erobert ein freies Gebiet für das Team. Sind alle Gebiete verteilt, verstärkt jede richtige Antwort die eigene Grenze und greift das schwächste Nachbargebiet an. Ab 3 richtigen in Folge gibt es einen 🔥 Doppelschlag. Am Ende gewinnt das Team mit den meisten Gebieten.</p><div class="st-sep big"><span>Teams</span></div><div class="opts">${[2,3,4].map(n=>`<button type="button" class="ghost" data-md="${n}" aria-pressed="${n===H.mode}">${n} Teams</button>`).join('')}</div><div class="st-sep big"><span>Welt für Runde 1</span></div><div class="opts">${[['insel','🌴 Palmeninsel'],['vulkan','🌋 Vulkaninseln'],['winter','❄️ Winterland']].map(([k,l],i)=>`<button type="button" class="ghost" data-tw="${i}" aria-pressed="${(H.terW|0)===i}">${l}</button>`).join('')}</div><p class="small dim" style="text-align:center;margin:0">Nach jeder Runde geht es auf der nächsten Welt weiter. Wer die meisten Runden gewinnt, steht in der Siegerehrung oben.</p><!--`:H.pf==='wand'?'<p class="small" style="text-align:center;margin:0;font-weight:700">🧱 Je 2 Schüler an ein iPad, Teamname als Spitzname. Die iPads werden automatisch paarweise gegeneinander gelost. Zeit pro Frage = oben gewählte Zeit.</p><!--':H.pf==='puzzle'?tpSet()+'<!--':H.pf==='race'?'<p class="small" style="text-align:center;margin:0;font-weight:700">🏎️ Jeder spielt am eigenen iPad im eigenen Tempo, die Zeit oben gilt pro Frage. Richtig = das Auto fährt vor, ab 3 richtigen in Folge mit 🔥 Turbo, falsch = es bleibt stehen. Das Ziel liegt kurz vor der letzten Frage: Wer zuerst ankommt, gewinnt.</p><!--':H.pf==='solo'?'<p class="small" style="text-align:center;margin:0;font-weight:700">🏃 Jeder spielt am eigenen iPad im eigenen Tempo, die Zeit oben gilt pro Frage. Schnell und richtig = mehr Punkte. Am Beamer siehst du live, wer vorne liegt. Joker und Extras gibt es hier nicht.</p><!--':''}<div class="st-sep big"><span>Spielmodus</span></div>
     <div class="opts">${[0,2,3,4].map(n=>`<button type="button" class="ghost" data-md="${n}" data-tip="${n?'Team-Modus: Die Klasse wird automatisch in '+n+' Crews eingeteilt. Gezählt wird der Durchschnitt jeder Crew; dazu gibt es den Crew-Funk.':'Jeder für sich: Jeder Schüler spielt allein um Platz 1.'}" aria-pressed="${n===H.mode}">${n?n+' Crews (Team)':'Jeder für sich'}</button>`).join('')}</div>
-    <div class="opts"><button type="button" class="ghost" data-tg="jkOn" data-tip="Joker, je einmal pro Spiel: 50:50, Doppelt oder nichts, Enthalten, Zoom und Heiß/Kalt bei Karten, Zweiter Versuch beim Rechnen." aria-pressed="${H.jkOn}">Joker</button><button type="button" class="ghost" data-tg="betOn" data-tip="Wettrunden: Vor 1–2 zufälligen Fragen setzen alle einen Teil ihrer Punkte. Richtig = Einsatz dazu, falsch = Einsatz weg." aria-pressed="${H.betOn}">Wettrunden</button><button type="button" class="ghost" data-tg="x3On" data-tip="3× Bonus: 1–2 zufällige Fragen zählen dreifach. Da kann sich die Rangliste komplett drehen." aria-pressed="${H.x3On}">3× Bonus</button><button type="button" class="ghost" data-tg="atkOn" data-tip="Angriffe (je 1×): Freeze, Nebel, Karte drehen, Herausfordern. Sie treffen immer den Spieler direkt davor. Ein Schild (für 3 richtige in Folge) wehrt einen Angriff ab." aria-pressed="${H.atkOn}">⚔️ Angriffe + Schild</button><button type="button" class="ghost" data-tg="goalOn" data-tip="Klassen-Ziel: Holen mindestens 80 % der Klasse Punkte, bekommen alle +100. Fördert den Zusammenhalt." aria-pressed="${H.goalOn}">🎯 Klassen-Ziel</button><button type="button" class="ghost" data-tg="wheelOn" data-tip="Glücksrad: Vor jeder 4. Frage dreht ein zufälliger Schüler: Schild, +300, +150, Joker zurück, −100 oder +100 für alle." aria-pressed="${H.wheelOn}">🎡 Glücksrad</button><button type="button" class="ghost" data-tg="bountyOn" data-tip="Kopfgeld: Wer 3 Fragen lang Erster ist, bekommt ein Kopfgeld. Wer ihn überholt, kassiert +300." aria-pressed="${H.bountyOn}">💰 Kopfgeld</button><button type="button" class="ghost" data-tg="strkOn" data-tip="Serien-Belohnung: Wer 5 Fragen in Folge richtig hat, bekommt zufällig ⚡ Turbo (nächste Frage doppelt), 💎 +250 Punkte oder 🔄 einen verbrauchten Joker zurück." aria-pressed="${H.strkOn}">🎁 Serien-Belohnung</button><button type="button" class="ghost" data-tg="bossOn" data-tip="Boss-Finale: Die letzten 2–3 Fragen spielt die ganze Klasse gemeinsam gegen einen Drachen. Besiegt = +300 für alle." aria-pressed="${H.bossOn}">🐉 Boss-Finale</button><button type="button" class="ghost" data-tg="askOn" data-tip="Melden & Fragen: Schüler können sich am iPad melden (✋) oder dir eine Frage schreiben. Nur du siehst sie unten rechts unter 💬 Fragen und kannst privat antworten." aria-pressed="${H.askOn}">✋ Melden & Fragen</button><button type="button" class="ghost" data-tg="rkAll" data-tip="Rangliste: alle Spieler zeigen oder nur die Top 10 (lässt sich auch später direkt auf der Rangliste umschalten)." aria-pressed="${H.rkAll}">Rangliste: ${H.rkAll?'alle':'Top 10'}</button></div>${H.pf?'-->':''}
+    <div class="opts"><button type="button" class="ghost" data-tg="jkOn" data-tip="Joker, je einmal pro Spiel: 50:50, Doppelt oder nichts, Enthalten, Zoom und Heiß/Kalt bei Karten, Zweiter Versuch beim Rechnen." aria-pressed="${H.jkOn}">Joker</button><button type="button" class="ghost" data-tg="betOn" data-tip="Wettrunden: Vor 1–2 zufälligen Fragen setzen alle einen Teil ihrer Punkte. Richtig = Einsatz dazu, falsch = Einsatz weg." aria-pressed="${H.betOn}">Wettrunden</button><button type="button" class="ghost" data-tg="x3On" data-tip="3× Bonus: 1–2 zufällige Fragen zählen dreifach. Da kann sich die Rangliste komplett drehen." aria-pressed="${H.x3On}">3× Bonus</button><button type="button" class="ghost" data-tg="atkOn" data-tip="Angriffe (je 1×): Freeze, Nebel, Karte drehen, Herausfordern. Sie treffen immer den Spieler direkt davor. Ein Schild (für 3 richtige in Folge) wehrt einen Angriff ab." aria-pressed="${H.atkOn}">⚔️ Angriffe + Schild</button><button type="button" class="ghost" data-tg="goalOn" data-tip="Klassen-Ziel: Holen mindestens 80 % der Klasse Punkte, bekommen alle +100. Fördert den Zusammenhalt." aria-pressed="${H.goalOn}">🎯 Klassen-Ziel</button><button type="button" class="ghost" data-tg="wheelOn" data-tip="Glücksrad: Vor jeder 4. Frage dreht ein zufälliger Schüler: Schild, +300, +150, Joker zurück, −100 oder +100 für alle." aria-pressed="${H.wheelOn}">🎡 Glücksrad</button><button type="button" class="ghost" data-tg="bountyOn" data-tip="Kopfgeld: Wer 3 Fragen lang Erster ist, bekommt ein Kopfgeld. Wer ihn überholt, kassiert +300." aria-pressed="${H.bountyOn}">💰 Kopfgeld</button><button type="button" class="ghost" data-tg="strkOn" data-tip="Serien-Belohnung: Wer 5 Fragen in Folge richtig hat, bekommt zufällig ⚡ Turbo (nächste Frage doppelt), 💎 +250 Punkte oder 🔄 einen verbrauchten Joker zurück." aria-pressed="${H.strkOn}">🎁 Serien-Belohnung</button><button type="button" class="ghost" data-tg="bossOn" data-tip="Boss-Finale: Die letzten 2–3 Fragen spielt die ganze Klasse gemeinsam gegen einen Drachen. Besiegt = +300 für alle." aria-pressed="${H.bossOn}">🐉 Boss-Finale</button><button type="button" class="ghost" data-tg="askOn" data-tip="Melden & Fragen: Schüler können sich am iPad melden (✋) oder dir eine Frage schreiben. Nur du siehst sie unten rechts unter 💬 Fragen und kannst privat antworten." aria-pressed="${H.askOn}">✋ Melden & Fragen</button><button type="button" class="ghost" data-tg="rkAll" data-tip="Rangliste: alle Spieler zeigen oder nur die Top 10 (lässt sich auch später direkt auf der Rangliste umschalten)." aria-pressed="${H.rkAll}">Rangliste: ${H.rkAll?'alle':'Top 10'}</button><button type="button" class="ghost" data-tg="autoOn" data-tip="Automatisch weiter: Haben alle abgestimmt, kommt sofort die Auflösung. Auf der Rangliste zählt der Beamer 3, 2, 1 runter und startet die nächste Frage (mit ⏸ anhalten)." aria-pressed="${H.autoOn}">⏩ Automatisch weiter</button></div>${H.pf?'-->':''}
 `:''}
     ${H.qid&&!H.pickOpen?`<p class="tipbar" id="tipbar">ℹ️ ${H.tip?esc(H.tip):'Fahr mit der Maus über einen Knopf (oder tippe ihn an), dann steht hier, was er macht.'}</p>`:''}
     <p class="err">${msg?esc(msg):''}</p>
@@ -1038,6 +1039,7 @@ function host(){
   }
   function onMsg(m){
     if(!m||typeof m.id!=='string'||m.id.length>20)return;
+    if(H.players[m.id]){H.players[m.id].seen=Date.now();if(m.t==='hb'){H.players[m.id].hb=1;if(H.ph==='q'&&allIn())reveal();return}}else if(m.t==='hb')return;
     if(m.t==='rc')return rcMsg(m);
     if(H.ph==='pw'&&(m.t==='pwpick'||m.t==='ans'))return pwMsg(m);
     if(H.ph==='ea'&&m.t==='ea')return eaMsg(m);
@@ -1072,19 +1074,22 @@ function host(){
       if(m.k==='skip'){H.ans[m.id]={skip:1,ms:Date.now()-H.start};delete H.dbl[m.id];const el=document.getElementById('cnt');if(el)el.firstChild.textContent=Object.keys(H.ans).length}
       if(m.k==='frz'){if(H.frz&&H.frz.until>Date.now())return;const imm=[];Object.entries(H.players).forEach(([id,o])=>{if(id!==m.id&&o.sh){o.sh=0;imm.push(id)}});H.frz={by:m.id,until:Date.now()+3000,imm};if(imm.length)evt(`🛡️ Schild schützt ${imm.map(i=>H.players[i].n).join(', ')} vor Freeze`)}
       p.used+=m.k+',';if(['zoom','hk','try2'].includes(m.k)){SFX('joker');bcast();return}toast(m.k==='skip'?`🙈 ${p.n} enthält sich`:m.k==='frz'?`❄ ${p.n} friert alle ein!`:m.k==='x2'?`🎲 ${p.n}: Doppelt oder nichts!`:`✂ ${p.n} nimmt 50:50`);SFX(m.k==='frz'?'freeze':'joker');bcast();
-      if(m.k==='skip'&&Object.keys(H.ans).length>=Object.keys(H.players).length)reveal();
+      if(m.k==='skip'&&allIn())reveal();
     }else if(m.t==='bet'&&H.ph==='bet'&&H.players[m.id]&&[0,.25,.5,1].includes(m.v)){
       const p=H.players[m.id];H.bets[m.id]=Math.round(Math.max(0,p.s)*m.v);const el=document.getElementById('bc');if(el)el.textContent=Object.keys(H.bets).length;
-      if(Object.keys(H.bets).length>=Object.keys(H.players).length){clearTimeout(H.auto);ask2()}
+      if(Object.keys(H.players).filter(id=>id in H.bets||online(id)).every(id=>id in H.bets)){clearTimeout(H.auto);ask2()}
     }else if(m.t==='bx'&&H.ph==='q'&&H.players[m.id]&&m.q===H.i&&H.ans[m.id]&&!H.ans[m.id].skip&&H.qt>=60){
       const a=H.ans[m.id],now=Date.now();if((a.bx||0)<25&&now-(a.bt||0)>1500){a.bx=(a.bx||0)+1;a.bt=now}
     }else if(m.t==='ans'&&H.ph==='q'&&H.players[m.id]&&m.q===H.i&&!(m.id in H.ans)&&valid(m.a)){
       if(H.r2[m.id]===1&&cur().t==='calc'&&!calcOk(cur(),m.a)){H.r2[m.id]=2;H.retry[m.id]=1;bcast();return}
       H.ans[m.id]={a:m.a,ms:Date.now()-H.start};
       const el=document.getElementById('cnt');if(el)el.firstChild.textContent=Object.keys(H.ans).length;
-      if(Object.keys(H.ans).length>=Object.keys(H.players).length)reveal();
+      if(allIn())reveal();
     }
   }
+  // Wer seit 16 s nichts gesendet hat (iPad gesperrt, WLAN weg), zählt beim „alle haben abgestimmt“ nicht mit
+  function online(id){const p=H.players[id];return !!p&&(!p.hb||Date.now()-p.seen<16000)}
+  function allIn(){const ids=Object.keys(H.players),n=ids.filter(id=>id in H.ans).length;return n>0&&ids.every(id=>id in H.ans||!online(id))}
   function cur(){if(!H.gq)H.gq={};const k=H.i;if(!H.gq[k])H.gq[k]=mat(Q[H.order[k]]);return H.gq[k]}
   function valid(a){
     const q=cur(),n=H.v.a.length,isI=x=>Number.isInteger(x)&&x>=0&&x<n;
@@ -1465,7 +1470,7 @@ function host(){
     app.innerHTML=`<div class="top"><span class="chip">🔁 Blitz-Wiederholung</span><span class="chip">Frage <b>${H.i+1}</b> / ${H.order.length}</span><span class="sp"></span><button type="button" class="btn" data-next>${last?'📊 Ergebnis':'▶ Nächste Frage'}</button></div>
     <div class="center"><div style="width:min(900px,100%);text-align:center"><p class="eabig">${pc} %</p><p style="font-size:26px;font-weight:800;margin:0">der Klasse lagen richtig (${x.ok} von ${x.n})</p>
     <div class="eabar" style="grid-template-columns:1fr;margin:24px 0"><div class="tr"><i style="width:${pc}%;background:${col}"></i></div></div>
-    <p class="dim" style="font-size:22px">Bisher im Schnitt: <b>${avg} %</b></p></div></div>`;bcast()}
+    <p class="dim" style="font-size:22px">Bisher im Schnitt: <b>${avg} %</b></p></div></div>`;bcast();autoNext(4000)}
   const TYPN={calc:'Rechnen',graph:'Graphen',kp:'Koordinaten',winkel:'Winkel',baum:'Baumdiagramm',mc:'Quiz',tf:'Richtig/Falsch',text:'Begriffe',multi:'Mehrfachwahl',order:'Reihenfolge',num:'Schätzen',map:'Karte'};
   function pwStart(){
     const g={};Q.forEach((q,i)=>{const k=q.thema||(q.bild?'Körpernetze':TYPN[q.t]||'Quiz');(g[k]=g[k]||[]).push(i)});
@@ -1855,7 +1860,7 @@ function host(){
     if(q.bild)document.getElementById('hv').innerHTML=netSVG(q.bild);
     if(q.zeig)showZeig(document.getElementById('hv'),q);
     bcast();clearInterval(H.timer);
-    H.timer=setInterval(()=>{const left=H.qt-(Date.now()-H.start)/1000;const fb=document.getElementById('fb'),tm=document.getElementById('tm');if(fb)fb.style.transform=`scaleX(${Math.max(0,left/H.qt)})`;const sec=Math.max(0,Math.ceil(left));if(tm&&tm.textContent!=mmss(sec)){tm.textContent=mmss(sec);if(sec<=5&&sec>0)SFX(sec<=3?'tickHi':'tick')}if(left<=0)reveal()},250);
+    H.timer=setInterval(()=>{const left=H.qt-(Date.now()-H.start)/1000;const fb=document.getElementById('fb'),tm=document.getElementById('tm');if(fb)fb.style.transform=`scaleX(${Math.max(0,left/H.qt)})`;const sec=Math.max(0,Math.ceil(left));if(tm&&tm.textContent!=mmss(sec)){tm.textContent=mmss(sec);if(sec<=5&&sec>0)SFX(sec<=3?'tickHi':'tick')}if(left<=0||allIn())reveal()},250);
   }
   function fin(id,p){
     p.last*=H.m||1;if(H.turbo&&H.turbo[id]===H.i)p.last*=2;
@@ -1942,8 +1947,8 @@ function host(){
       H.mapAnim=tEnd;
     })}
     const last=H.i===H.order.length-1;
-    document.querySelector('.row').innerHTML=`<span class="dim">Lösung: <b>${esc(sol())}</b></span><span class="sp"></span><button type="button" class="btn" data-board>${H.blitzW?'Weiter':'Rangliste'} <span id="ac">(4)</span></button>`;
-    bcast();clearInterval(H.auto);let ac=4;const go=()=>{clearInterval(H.auto);H.auto=setInterval(()=>{ac--;const e=document.getElementById('ac');if(e)e.textContent='('+ac+')';if(ac<=0){clearInterval(H.auto);if(H.ph==='rev'&&document.querySelector('[data-board]'))board()}},1000)};if(q.t==='map'){H.auto=setTimeout(go,3600)}else go();
+    document.querySelector('.row').innerHTML=`<span class="dim">Lösung: <b>${esc(sol())}</b></span><span class="sp"></span><button type="button" class="btn" data-board>${H.blitzW?'Weiter':'Rangliste'} <span id="ac">(3)</span></button>`;
+    bcast();clearInterval(H.auto);let ac=3;const go=()=>{clearInterval(H.auto);H.auto=setInterval(()=>{ac--;const e=document.getElementById('ac');if(e)e.textContent='('+ac+')';if(ac<=0){clearInterval(H.auto);if(H.ph==='rev'&&document.querySelector('[data-board]'))board()}},1000)};if(q.t==='map'){H.auto=setTimeout(go,3600)}else go();
   }
   function board(){clearInterval(H.auto);if(H.blitzW)return blitzBoard();scene(true);
     const all=ranking(),last=H.i===H.order.length-1,N=all.length;
@@ -1961,6 +1966,7 @@ function host(){
       const st=first?newRank.get(id):(p.pr||TOP+1),ps=pos(Math.min(st,TOP+1));
       return `<div class="it" data-id="${esc(id)}" style="top:${ps.top}px;left:${ps.left};${first?'':'opacity:'+(st<=TOP?1:0)+';transform:none'}"><span class="pl">${st<=TOP?st+'.':''}</span>${av(p.av,Math.round(RH*.62))}<span class="nm"><b>${esc(p.n)}</b><i class="say"></i></span><span class="mv"></span><span class="sc"><small class="gain${p.last<0?' neg':''}">${p.last<0?'−'+Math.abs(p.last):'+'+p.last}</small><span class="cnt-up">${p.s-p.last}</span></span></div>`}).join('')}</div>
         <button type="button" class="btn" data-next>${last?'Siegerehrung':'Nächste Frage'}</button></div></div>`;
+    H.bdI=H.i;
     const el=id=>document.querySelector(`#rk .it[data-id="${CSS.escape(id)}"]`);
     const count=()=>show.forEach(([id,p])=>{const e=el(id);if(!e)return;const c=e.querySelector('.cnt-up'),a=p.s-p.last,b=p.s,t0=performance.now();if(p.last)e.querySelector('.gain').style.opacity=1;
       const run=t=>{const f=Math.min(1,(t-t0)/800);c.textContent=Math.round(a+(b-a)*f);if(f<1)requestAnimationFrame(run)};requestAnimationFrame(run)});
@@ -1968,9 +1974,9 @@ function host(){
       const its=show.map(([id])=>el(id));if(its.length>2)SFX('drum');
       its.forEach((e,k)=>{if(k<3)e.classList.add('p'+(k+1))});const fast=its.length>8;
       its.slice().reverse().forEach((e,j)=>{const k=its.length-1-j;setTimeout(()=>{e.classList.add('in');e.style.transform='translateX(0)';SFX(k===0?'fanfare':k<3?'rankUp':'whoosh')},300+j*(fast?160:400)+(k<3?(3-k)*500:0))});
-      setTimeout(count,600+its.length*(fast?160:400)+1500);return;
+      setTimeout(count,600+its.length*(fast?160:400)+1500);autoNext(600+its.length*(fast?160:400)+3300);return;
     }
-    setTimeout(count,700);
+    setTimeout(count,700);autoNext(3600);
     setTimeout(()=>{let up=false,best=null;
       show.forEach(([id,p])=>{const e=el(id);if(!e)return;const nr=newRank.get(id),mv=(p.pr||N)-nr,ps=pos(Math.min(nr,TOP+1));
         e.style.transition='top 1s cubic-bezier(.3,1.3,.5,1),left 1s cubic-bezier(.3,1.3,.5,1),opacity .6s';
@@ -1990,10 +1996,18 @@ function host(){
       else if(best&&best[1]>=2){ld.textContent=`🚀 ${best[0]} springt ${best[1]} Plätze nach oben!`;ld.classList.add('on')}
     },1900);
   }
+  // 3-2-1 auf der Rangliste, danach automatisch die nächste Frage
+  function autoNext(ms){clearInterval(H.auto);document.getElementById('acd')?.remove();if(!H.autoOn||H.hold===H.i)return;const q=H.i,last=H.i===H.order.length-1;
+    const top=app.querySelector('.top');if(top&&!top.querySelector('[data-hold]'))top.querySelector('.sp')?.insertAdjacentHTML('afterend','<button type="button" class="ghost" data-hold style="padding:6px 14px">⏸ Anhalten</button>');
+    H.auto=setTimeout(()=>{if(H.i!==q||!app.querySelector('[data-next]'))return;let n=3;
+      document.body.insertAdjacentHTML('beforeend',`<div id="acd" class="acd"><small>${last?'Siegerehrung':'Nächste Frage'} in</small><b>3</b></div>`);SFX('tickHi');
+      H.auto=setInterval(()=>{n--;const e=document.getElementById('acd');if(!e||H.i!==q||!app.querySelector('[data-next]')){clearInterval(H.auto);e&&e.remove();return}
+        if(n<=0){clearInterval(H.auto);e.remove();next();return}const b=e.querySelector('b');b.textContent=n;b.style.animation='none';void b.offsetWidth;b.style.animation='';SFX('tickHi')},1000)},ms)}
+  function holdAuto(){H.hold=H.i;clearInterval(H.auto);document.getElementById('acd')?.remove();app.querySelector('[data-hold]')?.remove();toast('⏸ Angehalten, weiter mit „Nächste Frage“')}
   function crewBars(){const cs=crewScores(),mx=Math.max(1,...cs.map(c=>c.v));
     setTimeout(()=>document.querySelectorAll('.cb i').forEach(e=>e.style.width=e.dataset.w+'%'),300);
     return `<div class="cbs">${cs.map((c,k)=>`<div class="cb"><span class="cn" style="color:${CREWS[c.k][1]}">${k+1}. ${CREWS[c.k][0]}</span><span class="tr"><i data-w="${Math.max(3,Math.round(c.v/mx*100))}" style="background:${CREWS[c.k][1]}"></i></span><b>${c.v}</b></div>`).join('')}</div>`}
-  function next(){if(H.i<H.order.length-1){H.i++;ask()}else end()}
+  function next(){clearInterval(H.auto);document.getElementById('acd')?.remove();if(H.i<H.order.length-1){H.i++;ask()}else end()}
   function end(){
     if(H.blitzW){H.ph='end';clearInterval(H.timer);clearInterval(H.auto);bcast();SFX('fanfare');return analysis()}
     H.ph='end';clearInterval(H.timer);clearInterval(H.auto);scene(true);const r=ranking();bcast();
@@ -2029,7 +2043,7 @@ function host(){
     else if('open' in d)open();
     else if('kick' in d){H.kicked.add(d.kick);delete H.players[d.kick];lobby();bcast()}
     else if('tmv' in d)tmMove(d.tmv);else if('tmmix' in d){tmMix();SFX('tap');tmHost();bcast()}
-    else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
+    else if('betgo' in d)ask2();else if('go' in d)begin();else if('skip' in d)reveal();else if('board' in d)board();else if('ana' in d)analysis();else if('redo' in d)redo();else if('hold' in d)holdAuto();else if('rkt' in d){H.rkAll=!H.rkAll;board()}else if('next' in d)next();
     else if('again' in d){H.terWins=null;H.terTot=null;Object.values(H.players).forEach(p=>p.cq=0);H.terRank=null;H.terFin=null;H.terRound=1;H.ph='lobby';lobby();bcast()}
   });
   document.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!==' ')return;if(e.target.closest&&e.target.closest('button,input,textarea,select,[contenteditable]'))return;e.preventDefault();if(H.ph==='q')reveal();else if(H.ph==='rev'){if(document.querySelector('[data-board]'))board();else next()}});
@@ -2203,6 +2217,7 @@ function player(){
     wait('Verbinde …');
     if(P.c)P.c.end(true);
     const c=connect(+pin[0]-1);P.c=c;let seen=false;
+    clearInterval(P.hbI);const hb=()=>{if(P.c===c&&c.connected&&document.visibilityState!=='hidden')send(c,topic(pin)+'/p',{t:'hb',id:P.id})};P.hbI=setInterval(hb,5000);if(!P.hbV){P.hbV=1;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P.hbI)setTimeout(()=>{if(P.c&&P.c.connected)send(P.c,topic(P.pin)+'/p',{t:'hb',id:P.id})},300)})}
     c.on('connect',()=>{c.subscribe(topic(pin)+'/h');send(c,topic(pin)+'/p',{t:'join',id:P.id,n:P.n,av:P.av})});
     c.on('message',(t,m)=>{let s;try{s=JSON.parse(m.toString())}catch(e){return}seen=true;if(s&&s.t==='rep'){if(s.to===P.id)gotRep(s);return}onState(s)});
     setTimeout(()=>{if(!seen)form('Kein Spiel mit dieser PIN gefunden. PIN prüfen.')},9000);
