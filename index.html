@@ -2116,11 +2116,11 @@ function player(){
     app.innerHTML=`<div class="center"><div class="card" style="width:min(460px,100%);padding:14px">
     <div style="font-family:var(--h);font-size:30px;font-weight:800;text-transform:uppercase">Du bist dabei!</div>
     <p class="dim small" style="margin:2px 0 8px">Als <b>${esc(name)}</b>. Bis alle da sind, kannst du spielen. Das Quiz startet automatisch.</p>
-    <div class="tabs"><button type="button" class="ghost" data-gm="blocks" aria-pressed="${mode==='blocks'}">Block-Coup</button><button type="button" class="ghost" data-gm="snake" aria-pressed="${mode==='snake'}">Akku-Jagd</button></div>
+    <div class="tabs"><button type="button" class="ghost" data-gm="blocks" aria-pressed="${mode==='blocks'}">Block-Coup</button><button type="button" class="ghost" data-gm="snake" aria-pressed="${mode==='snake'}">Akku-Jagd</button><button type="button" class="ghost" data-gm="sturz" aria-pressed="${mode==='sturz'}">Stein-Sturz</button></div>
     <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px"><span>Punkte <span id="gs">0</span></span><span class="dim">Rekord <span id="gr">0</span></span></div>
     <div id="gw"></div></div></div>`;
     app.querySelectorAll('[data-gm]').forEach(b=>b.addEventListener('click',()=>{ss.set('nq-game',b.dataset.gm);SFX('tap');game(name)}));
-    (mode==='snake'?snake:blocks)(document.getElementById('gw'));
+    ({snake,sturz}[mode]||blocks)(document.getElementById('gw'));
   }
   const hiGet=k=>+(ss.get('nq-hi-'+k)||0),hiSet=(k,v)=>{if(v>hiGet(k)){ss.set('nq-hi-'+k,v);document.getElementById('gr').textContent=v}};
   const rr=(g,x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
@@ -2173,6 +2173,70 @@ function player(){
       drag=null;draw()};
     cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',()=>{drag=null;draw()});
     reset();
+  }
+  function sturz(box){
+    document.getElementById('gr').textContent=hiGet('sturz');
+    const C=10,R=16,TOP=1.5,RAT=(R+TOP)/C;
+    box.innerHTML=`<canvas id="gm" style="width:min(100%,calc(58vh / ${RAT}));aspect-ratio:1/${RAT};margin:0 auto;border-radius:14px;background:#0d1328;border:2px solid var(--line);touch-action:none;display:block"></canvas>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"><button type="button" class="ghost" data-sz="l" aria-label="links">◀</button><button type="button" class="ghost" data-sz="r" aria-label="drehen">⟳</button><button type="button" class="ghost" data-sz="d" aria-label="fallen lassen">⤓</button><button type="button" class="ghost" data-sz="g" aria-label="rechts">▶</button></div>
+    <p class="dim small" style="margin:8px 0 0">Tippen = drehen. Wischen = schieben. Schnell nach unten wischen = fallen lassen. Volle Reihen verschwinden, alles darüber rutscht nach.</p>`;
+    const cv=document.getElementById('gm'),g=cv.getContext('2d'),COL=['#ff8a1f','#16b3a4','#e83d6b','#3b78e7','#ffd34d','#9b6bff','#3fd28a'];
+    const P=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
+    let W,H,cell,oy,grid,cur,nxt,score,lines,over,fx,acc,last,bag=[];const FL=170,FA=260;
+    const fit=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=cv.width=Math.round(r.width*d);cell=W/C;oy=cell*TOP;H=cv.height=Math.round(oy+cell*R)};fit();
+    const mk=()=>{if(!bag.length)bag=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);const i=bag.pop();return{m:P[i],c:COL[i]}};
+    const rot=m=>m[0].map((_,x)=>m.map(r=>r[x]).reverse());
+    const hit=(m,x,y)=>m.some((r,b)=>r.some((v,a)=>v&&(x+a<0||x+a>=C||y+b>=R||(y+b>=0&&grid[y+b][x+a]))));
+    const spawn=()=>{cur={...nxt,x:Math.floor((C-nxt.m[0].length)/2),y:-1};nxt=mk();if(hit(cur.m,cur.x,cur.y+1)){over=true;cur=null;SFX('over');hiSet('sturz',score)}};
+    const level=()=>Math.floor(lines/5),speed=()=>Math.max(110,650-level()*60);
+    const reset=()=>{grid=[...Array(R)].map(()=>Array(C).fill(null));score=0;lines=0;over=false;fx=null;acc=0;nxt=mk();spawn();document.getElementById('gs').textContent=0};
+    const mv=(dx,dy)=>{if(!cur||over)return false;if(hit(cur.m,cur.x+dx,cur.y+dy))return false;cur.x+=dx;cur.y+=dy;return true};
+    const turn=()=>{if(!cur||over)return;const m=rot(cur.m);for(const k of [0,-1,1,-2,2])if(!hit(m,cur.x+k,cur.y)){cur.m=m;cur.x+=k;SFX('tap');return}};
+    function lock(){let out=false;cur.m.forEach((r,b)=>r.forEach((v,a)=>{if(!v)return;if(cur.y+b<0)out=true;else grid[cur.y+b][cur.x+a]=cur.c}));cur=null;score+=1;SFX('place');
+      if(out){over=true;SFX('over');hiSet('sturz',score);return}
+      const rows=[];for(let y=0;y<R;y++)if(grid[y].every(Boolean))rows.push(y);
+      if(rows.length){const mid=grid.map(r=>r.slice()),cells=[];rows.forEach(y=>{for(let x=0;x<C;x++){mid[y][x]=null;cells.push([x,y])}});
+        // volle Reihen weg, alles darüber rutscht nach unten
+        const keep=[],src=[];for(let y=0;y<R;y++)if(!rows.includes(y)){keep.push(grid[y]);src.push(y)}
+        while(keep.length<R){keep.unshift(Array(C).fill(null));src.unshift(0)}
+        grid=keep;fx={t0:performance.now(),mid,off:src.map((s,y)=>y-s),cells};lines+=rows.length;score+=[0,10,30,60,100][rows.length]*(level()+1);SFX('clear')}
+      document.getElementById('gs').textContent=score;hiSet('sturz',score)}
+    const drop=()=>{if(!cur||over)return;while(mv(0,1));lock();acc=0};
+    const blk=(x,y,s,c,a)=>{g.globalAlpha=a||1;rr(g,x+1,y+1,s-2,s-2,s*.18,c);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(x+s*.15,y+s*.12,s*.7,s*.12);g.globalAlpha=1};
+    function draw(now){g.clearRect(0,0,W,H);const el=fx?now-fx.t0:0;
+      g.fillStyle='#fff';g.textBaseline='middle';g.textAlign='left';g.font=`800 ${cell*.62}px "Saira Condensed",sans-serif`;g.fillText('NÄCHSTER',cell*.3,oy/2);
+      const s=cell*.42,m=nxt.m;m.forEach((r,b)=>r.forEach((v,a)=>v&&blk(cell*3.2+a*s,oy/2-m.length*s/2+b*s,s,nxt.c)));
+      g.textAlign='right';g.fillStyle='#ffd34d';g.fillText(`REIHEN ${lines} · LEVEL ${level()+1}`,W-cell*.3,oy/2);
+      for(let y=0;y<R;y++)for(let x=0;x<C;x++)rr(g,x*cell+1,oy+y*cell+1,cell-2,cell-2,cell*.18,'rgba(255,255,255,.04)');
+      const G=fx&&el<FL?fx.mid:grid,p=fx&&el>=FL?Math.min(1,(el-FL)/FA):1,e=1-(1-p)**3;
+      g.save();g.beginPath();g.rect(0,oy,W,cell*R);g.clip();
+      for(let y=0;y<R;y++){const dy=fx&&el>=FL?fx.off[y]*(1-e)*cell:0;for(let x=0;x<C;x++)if(G[y][x])blk(x*cell,oy+y*cell-dy,cell,G[y][x])}
+      if(fx&&el<FL+FA*.5){g.fillStyle=`rgba(255,255,255,${.85*(1-el/(FL+FA*.5))})`;fx.cells.forEach(([x,y])=>g.fillRect(x*cell,oy+y*cell,cell,cell))}
+      if(cur){let gy=cur.y;while(!hit(cur.m,cur.x,gy+1))gy++;
+        cur.m.forEach((r,b)=>r.forEach((v,a)=>{if(!v)return;if(gy+b>=0){g.strokeStyle=cur.c;g.lineWidth=2;g.globalAlpha=.55;g.beginPath();g.roundRect(( cur.x+a)*cell+3,oy+(gy+b)*cell+3,cell-6,cell-6,cell*.18);g.stroke();g.globalAlpha=1}
+          if(cur.y+b>=0)blk((cur.x+a)*cell,oy+(cur.y+b)*cell,cell,cur.c)}))}
+      g.restore();
+      if(over){g.fillStyle='rgba(11,16,32,.8)';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.textAlign='center';g.font=`800 ${cell*1.2}px "Saira Condensed",sans-serif`;g.fillText('Bis oben voll!',W/2,H/2-cell*.7);g.font=`700 ${cell*.55}px Nunito,sans-serif`;g.fillText('Tippen für neue Runde',W/2,H/2+cell*.5)}}
+    function loop(now){if(!document.body.contains(cv)){document.removeEventListener('keydown',kd);return}
+      const dt=Math.min(100,now-(last||now));last=now;
+      if(fx&&now-fx.t0>FL+FA){fx=null;if(!over)spawn()}
+      if(!over&&!fx){if(!cur)spawn();acc+=dt;if(acc>=speed()){acc=0;if(!mv(0,1))lock()}}
+      draw(now);requestAnimationFrame(loop)}
+    const act=k=>{if(over){reset();return}if(k==='l'&&mv(-1,0))SFX('tap');if(k==='g'&&mv(1,0))SFX('tap');if(k==='r')turn();if(k==='d')drop();if(k==='s'&&mv(0,1))acc=0};
+    box.querySelectorAll('[data-sz]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.sz)));
+    let tp=null;const cpx=()=>cv.getBoundingClientRect().width/C;
+    cv.addEventListener('pointerdown',e=>{tp={x:e.clientX,y:e.clientY,t:performance.now(),sx:0,sy:0,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+    cv.addEventListener('pointermove',e=>{if(!tp||over)return;const c=cpx(),dx=e.clientX-tp.x,dy=e.clientY-tp.y;
+      const tx=Math.trunc(dx/c);while(tp.sx<tx&&mv(1,0)){tp.sx++;tp.moved=true}while(tp.sx>tx&&mv(-1,0)){tp.sx--;tp.moved=true}
+      if(dy>c&&Math.abs(dy)>Math.abs(dx)){const ty=Math.trunc(dy/c);while(tp.sy<ty&&mv(0,1)){tp.sy++;acc=0;tp.moved=true}}
+      if(Math.abs(dx)>12||Math.abs(dy)>12)tp.moved=true});
+    cv.addEventListener('pointerup',e=>{if(!tp)return;const dt=performance.now()-tp.t,dx=e.clientX-tp.x,dy=e.clientY-tp.y,m=tp.moved;tp=null;
+      if(over){reset();return}
+      if(!m&&dt<350)turn();else if(dy>cpx()*2.5&&dy>Math.abs(dx)*1.5&&dy/dt>.9)drop()});
+    cv.addEventListener('pointercancel',()=>{tp=null});
+    const kd=e=>{const k={ArrowLeft:'l',ArrowRight:'g',ArrowUp:'r',ArrowDown:'s',' ':'d'}[e.key];if(k){e.preventDefault();act(k)}};
+    document.addEventListener('keydown',kd);
+    reset();requestAnimationFrame(loop);
   }
   function snake(box){
     document.getElementById('gr').textContent=hiGet('snake');
