@@ -132,6 +132,19 @@ Spielform **🏃 Solo-Modus**. Jeder spielt die Fragen des Quiz am eigenen iPad 
 
 Spielform **🏎️ Wettrennen**. Läuft wie der Solo-Modus (jeder am eigenen iPad im eigenen Tempo, Zeit oben = pro Frage, alle Fragearten), aber am Beamer fährt jedes Kind ein eigenes Neon-Auto auf einer Rennstrecke (Sonnenuntergang, Palmen, Neon-Gitter). Jede richtige Antwort = ein Stück vor, ab 3 richtigen in Folge 🔥 **Turbo** (1,5-fach, mit Flammen), falsch = das Auto schlingert und bleibt stehen. Das Ziel liegt bei 90 % der Fragen: Wer zuerst ankommt, gewinnt (🥇🥈🥉 am Auto), danach zählt die gefahrene Strecke. Wer im Ziel ist, bekommt am iPad „Im Ziel! Platz X“. Das iPad zeigt oben das eigene Auto, den Platz und die Strecke in %. Siegerehrung zeigt Zielzeit bzw. % der Strecke. Die 8 Autos (img/race/*.webp, je 6 Bilder mit drehenden Rädern) sind in Blender gebaut und gerendert.
 
+## 🏫 Schulweg (Brettspiel)
+
+Spielform **🏫 Schulweg (Brettspiel)** im „Goethe Quest“-Look (Brett img/schulweg/brett.webp, mit Nano Banana 3 in Flow nach Flos Entwurf gemalt). Läuft wie der Solo-Modus (jeder am eigenen iPad im eigenen Tempo, Zeit oben = pro Frage, alle Fragearten). Alle starten gleichzeitig im Kasten **🏠 Zuhause**; die Figuren sind runde Avatar-Steine (Einzel: eigene Farbe, Teams: Teamfarbe).
+
+- Richtige Antwort = das iPad würfelt 🎲 1–3 Felder, ab 3 richtigen in Folge +1. Falsch = Figur bleibt stehen (wackelt).
+- 49 Felder: äußerer Ring, dann über den Pfeil in den inneren Ring, danach in die Schule.
+- 🛴 **Roller-Felder**: +2 Felder. **H Haltestellen** und die ersten 3 Schild-Felder sind sicher.
+- **Rauskegeln:** Wer auf einem Feld mit einer fremden Figur landet, kegelt sie raus (bei mehreren die, die am längsten dort steht). Einstellbar: zurück nach Hause oder zur letzten Haltestelle. Am iPad: „💥 Mia hat dich rausgekegelt!“.
+- **Jeder für sich** oder **2/3/4 Teams** (mit Teamphase; Teamkollegen kegeln sich nicht raus; Sieger = zuerst komplett in der Schule).
+- Gehen die Fragen aus, kommen sie gemischt nochmal.
+- Die ersten 15 s sieht man rechts die gemalten Spielregeln, dann erscheinen darüber Rangliste bzw. Teamwertung und Ticker.
+- Feldpositionen stehen in `BWT` (index.html, Koordinaten im 2000×1125-Bild, Typ s/h/r). Neues Brett: Bild tauschen, Koordinaten neu messen.
+
 ## 🗺️ Territorium
 
 Spielform **🗺️ Territorium** (Eroberungs-Brettspiel). Läuft wie der Solo-Modus (jeder am eigenen iPad im eigenen Tempo, Zeit oben = pro Frage, alle Fragearten), aber die Klasse spielt in **2–4 Teams** (Crews, beim Beitreten automatisch gleich groß verteilt) um eine Insel am Beamer. Am Anfang sind alle 20 Gebiete grau. Jede richtige Antwort besetzt ein freies Nachbargebiet für das eigene Team (Fahne in Teamfarbe mit dem Avatar des Kindes, Truppenzahl darunter). Sind keine freien Nachbargebiete mehr da, verstärkt jede richtige Antwort ein eigenes Grenzgebiet (+1) und greift ein schwaches Nachbargebiet an (−1, Angriffspfeil + Einschlag); fällt es auf 0, wechselt es den Besitzer (startet mit 2 Truppen). Ab 3 richtigen in Folge gibt es einen 🔥 Doppelschlag (2 Aktionen). Rechts die Gebietswertung, darunter ein Ticker („Mia erobert Canyon von Crew Pink!“). „🏁 Runde beenden“ zeigt den Rundensieger (meiste Gebiete, bei Gleichstand Truppen) und bietet „🌍 Nächste Runde“ auf der nächsten Welt oder die Siegerehrung (zuerst gewonnene Runden, dann Gebiete insgesamt, dazu „Beste Eroberung“).
