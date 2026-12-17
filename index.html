@@ -564,7 +564,7 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 /* 🌍 Länder erobern */
 .lnbox{grid-template-columns:1fr clamp(260px,24vw,400px)}
 .lnsvg .lnc{fill:rgba(190,215,235,.22);stroke:rgba(255,255,255,.55);stroke-width:1.3;stroke-linejoin:round;transition:fill .5s}
-.lnsvg .lnc.own{stroke:#fff;stroke-width:1.8}.lnsvg .lnd{fill:rgba(120,130,150,.25);stroke:rgba(255,255,255,.2);stroke-width:.8}
+.lnsvg .lnc.own{stroke:#fff;stroke-width:1.8}.lnsvg .lnd{fill:rgba(20,30,50,.55);stroke:rgba(255,255,255,.12);stroke-width:.6}
 .lnsvg .lnc.hot{animation:lnhot .9s ease-in-out infinite alternate}@keyframes lnhot{to{fill:#fff}}
 .lnsvg text{font-weight:900;font-family:var(--h);fill:#fff;paint-order:stroke;stroke:#000b;stroke-width:3.5px;text-anchor:middle;pointer-events:none}
 .lnsvg .lnfl{opacity:0;animation:tfl 1.2s ease-out}
@@ -574,7 +574,7 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .lnor{display:flex;align-items:center;gap:8px;margin:6px 0;padding:6px 8px;border-radius:10px;border-left:6px solid var(--c);background:#ffffff10;font-weight:800;font-size:clamp(14px,1.3vw,19px)}.lnor.on{background:#ffffff26;box-shadow:0 0 14px var(--c)}.lnor.no{opacity:.5}.lnor small{margin-left:auto;font-weight:700;opacity:.8}
 .lnclk{font:900 40px var(--h);color:#ffe35a;text-align:center}
 .lnpl{position:relative;width:calc(100% - 20px);margin:0 10px;height:calc(100vh - 230px);min-height:300px;border-radius:18px;border:2px solid rgba(255,80,200,.45);background:radial-gradient(circle at 40% 50%,#0b4a63,#04182a 75%);box-sizing:border-box;padding:6px}.lnpl svg{width:100%;height:100%}
-.lnpl .lnc.ok{cursor:pointer}.lnpl .lnc.no{opacity:.35}.lnpl .lnc.sel{fill:#ffe35a!important;stroke:#000;stroke-width:2.5}
+.lnpl .lnc.ok{cursor:pointer;fill:rgba(200,230,250,.4)}.lnpl .lnc.no{opacity:.35}.lnpl .lnc.sel{fill:#ffe35a!important;stroke:#000;stroke-width:2.5}
 .lnpick{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;min-height:64px}.lnpick b{font:900 30px var(--h)}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
@@ -687,7 +687,7 @@ function gErr(typ,a,ok,ax){const f=gFn(typ,a),g=gFn(typ,ok);let s=0;for(let i=0;
 const AXD=[-8,8,-8,8];
 function targetDist(q,pt){if(q.land&&inLand(q.land,pt))return 0;let d=1e9;const ps=tPts(q);if(ps)for(const x of ps)d=Math.min(d,kmDist(pt,x));else for(const ln of tLines(q))for(let i=1;i<ln.length;i++)d=Math.min(d,segDist(pt,ln[i-1],ln[i]));return Math.max(0,d-(q.r||0))}
 // 🌍 Länder-Karten für „Länder erobern“ (lib/laender-*.json, aus Natural Earth, gemeinfrei)
-const lnTx=c=>{const f=Math.round(Math.max(16,Math.min(30,Math.sqrt(c.a)/5)));return `<text x="${c.l[0]}" y="${c.l[1]+f/3}" style="font-size:${f}px;stroke-width:${f/4}px">${c.s.replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';')}</text>`},LNG={},LNMAPS=[['afrika','🌍 Afrika'],['nordamerika','🌎 Nord- & Mittelamerika'],['amerika','🌎 Ganz Amerika']];
+const lnTx=(c,G)=>{const w=G&&G.id==='welt',f=Math.round(w?Math.max(8,Math.min(20,Math.sqrt(c.a)/4)):Math.max(16,Math.min(30,Math.sqrt(c.a)/5)));return `<text x="${c.l[0]}" y="${c.l[1]+f/3}" style="font-size:${f}px;stroke-width:${f/4}px">${c.s.replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';')}</text>`},LNG={},LNMAPS=[['welt','🗺️ Welt'],['afrika','🌍 Afrika'],['nordamerika','🌎 Nord- & Mittelamerika'],['amerika','🌎 Ganz Amerika']];
 const lnLoad=async m=>{if(!LNG[m]){try{LNG[m]=await (await fetch('lib/laender-'+m+'.json')).json()}catch(e){return null}}return LNG[m]};
 const CREWS=[['Crew Orange','#ff8a1f'],['Crew Türkis','#16b3a4'],['Crew Pink','#e83d6b'],['Crew Blau','#3b78e7']];
 const RCC=['pink','cyan','gelb','orange','lila','gruen','blau','rot'],RCH=['#ff2d95','#19d3ff','#ffd21a','#ff7a1a','#9b5cff','#2dff7a','#3b6bff','#ff3344'];const AVN=48;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg?v=2" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
@@ -1103,7 +1103,7 @@ function host(){
     <p class="err">${msg?esc(msg):''}</p>
     ${H.qid&&!H.pickOpen?'':'<!--'}<div class="st-go">${bolt}<button type="button" class="btn st-open" data-open ${H.qid?'':'disabled'}><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Spiel eröffnen</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div>${H.qid&&!H.pickOpen?'':'-->'}</div></div>`;
   }
-  function lnSet(){if(H.pf||H.gm)return'';return `<div class="st-sep big"><span>🌍 Länder erobern (Crews)</span></div><div class="opts"><button type="button" class="ghost" data-lnm="" aria-pressed="${!H.lnMap}">Aus</button>${LNMAPS.map(([k,l])=>`<button type="button" class="ghost" data-lnm="${k}" data-tip="Länder erobern: Nach jeder Frage zeigt der Beamer die Karte ${k==='afrika'?'von Afrika':k==='amerika'?'von ganz Amerika':'von Nord- und Mittelamerika'}. Jede Crew, bei der mindestens die Hälfte richtig lag, erobert ein Land. Die schnellste richtige Antwort wählt am iPad, die schnellste Crew zuerst und sie darf sogar ein Land vom Gegner klauen. Am Ende gewinnt die Crew mit den meisten Ländern. Nur größere Länder." aria-pressed="${H.lnMap===k}">${l}</button>`).join('')}</div>`}
+  function lnSet(){if(H.pf||H.gm)return'';return `<div class="st-sep big"><span>🌍 Länder erobern (Crews)</span></div><div class="opts"><button type="button" class="ghost" data-lnm="" aria-pressed="${!H.lnMap}">Aus</button>${LNMAPS.map(([k,l])=>`<button type="button" class="ghost" data-lnm="${k}" data-tip="Länder erobern: Nach jeder Frage zeigt der Beamer die Karte ${k==='welt'?'der Welt (73 größere Länder)':k==='afrika'?'von Afrika':k==='amerika'?'von ganz Amerika':'von Nord- und Mittelamerika'}. Jede Crew, bei der mindestens die Hälfte richtig lag, erobert ein Land. Die schnellste richtige Antwort wählt am iPad, die schnellste Crew zuerst und sie darf sogar ein Land vom Gegner klauen. Am Ende gewinnt die Crew mit den meisten Ländern. Nur größere Länder." aria-pressed="${H.lnMap===k}">${l}</button>`).join('')}</div>`}
   function golfSet(){const lv=H.glv|0,n=H.gn||6;return `<div class="st-sep big"><span>Schwierigkeit</span></div>
     <div class="opts">${GLV.map((L,i)=>`<button type="button" class="ghost" data-glv="${i}" data-tip="${L.n}: ${L.d}." aria-pressed="${i===lv}">${['🟢','🟡','🔴'][i]} ${L.n}</button>`).join('')}</div>
     <p class="small" style="text-align:center;margin:0;font-weight:700">${GLV[lv].d}${lv===2?' (mit überstumpfen Winkeln)':''}.</p>
@@ -1111,7 +1111,7 @@ function host(){
     <p class="small" style="text-align:center;margin:0;font-weight:700">⛳ Jeder spielt an seinem iPad dieselben Bahnen im eigenen Tempo: Winkelart antippen, Gradzahl eingeben, abschlagen. Je genauer, desto mehr Punkte. Der Beamer zeigt live die Rangliste.</p>
     <div class="opts"><button type="button" class="ghost" data-tg="askOn" data-tip="Melden & Fragen: Schüler können sich melden oder dir eine Frage schicken." aria-pressed="${H.askOn}">✋ Melden & Fragen</button></div>`}
   async function loadList(){try{const r=await fetch('quizze/liste.json',{cache:'no-store'});H.list=await r.json();setup()}catch(e){setup('Quiz-Liste konnte nicht geladen werden.')}}
-  async function pick(id){try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});const d=await r.json();H.gm=d.modus==='golf';if(H.gm){Q=[];H.qAllN=0;TITLE=d.titel;H.qid=id;return setup()}const all=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x),ex=exGet(id);all.forEach((x,i)=>x.__i=i);Q=all.filter((_,i)=>!ex.has(i));if(!Q.length)Q=all;H.qAllN=all.length;TITLE=d.titel;H.qid=id;if(H.lnMap){const km=/afrika/i.test(id)?'afrika':/amerika/i.test(id)?'nordamerika':'';if(km&&!(km==='nordamerika'&&H.lnMap==='amerika'))H.lnMap=km;lnLoad(H.lnMap)}setup()}catch(e){setup('Dieses Quiz konnte nicht geladen werden.')}}
+  async function pick(id){try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});const d=await r.json();H.gm=d.modus==='golf';if(H.gm){Q=[];H.qAllN=0;TITLE=d.titel;H.qid=id;return setup()}const all=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x),ex=exGet(id);all.forEach((x,i)=>x.__i=i);Q=all.filter((_,i)=>!ex.has(i));if(!Q.length)Q=all;H.qAllN=all.length;TITLE=d.titel;H.qid=id;if(H.lnMap){const km=/afrika/i.test(id)?'afrika':/amerika/i.test(id)?'nordamerika':/welt/i.test(id)?'welt':'';if(km&&!(km==='nordamerika'&&H.lnMap==='amerika'))H.lnMap=km;lnLoad(H.lnMap)}setup()}catch(e){setup('Dieses Quiz konnte nicht geladen werden.')}}
   async function open(){
     app.innerHTML=`<div class="center"><p class="dim">Verbinde mit dem Quiz-Server …</p></div>`;
     for(let i=0;i<BROKERS.length;i++){
@@ -2155,7 +2155,7 @@ function host(){
   function lnFinish(){const L=H.ln,q=H.i;L.busy=0;if(L.ord.length)L.ban=null;lnHost();bcast();if(H.autoOn&&H.hold!==H.i)setTimeout(()=>{if(H.ph==='land'&&H.i===q&&H.lnQ===q&&app.querySelector('[data-board]'))board()},L.ord.length?2600:3000)}
   function lnHost(){const L=H.ln,G=LNG[L.m];if(!G)return;scene(true);const o=L.ord[L.cur],cs=crewScores(),N=G.c.length,fr=lnFree(L).length;
     const cells=G.c.map((c,i)=>{const w=L.own[i];return `<path class="lnc${w>=0?' own':''}${L.ban&&L.ban.c===i?' hot':''}" d="${c.p}" style="${w>=0?'fill:'+CREWS[w][1]:''}"/>`}).join('');
-    const lab=G.c.map((c,i)=>L.own[i]>=0?lnTx(c):'').join('');
+    const lab=G.c.map((c,i)=>L.own[i]>=0?lnTx(c,G):'').join('');
     const flash=L.ban&&L.ban.c!=null&&L.busy?`<path class="lnfl" d="${G.c[L.ban.c].p}" style="fill:#fff"/>`:'';
     const row=(x,j)=>{const p=H.players[x.pid];return `<div class="lnor${!L.done&&j===L.cur?' on':''}" style="--c:${CREWS[x.k][1]}">${j+1}. ${CREWS[x.k][0]}<small>${x.c>=0?(x.from>=0?'💥 ':'🚩 ')+esc(G.c[x.c].s):j===L.cur&&!L.done?'🙋 '+esc(p?p.n:'?'):'⏳'}</small></div>`};
     app.innerHTML=`<div class="top"><span class="chip">🌍 Länder erobern · ${esc(G.n)}</span><span class="chip">Nach Frage <b>${H.i+1}</b> / ${H.order.length}</span><span class="chip">${fr} von ${N} Ländern frei</span><span class="sp"></span>${L.done?`<button type="button" class="btn" data-board>${H.i===H.order.length-1?'Siegerehrung':'Rangliste'}</button>`:'<button type="button" class="ghost" data-lnskip style="padding:6px 14px">⏭ Zufällig wählen</button>'}</div>
@@ -2810,7 +2810,7 @@ function player(){
     if(last&&P.lnk!==s.i){P.lnk=s.i;SFX(last[0]===crew?'bonus':last[3]===crew?'wrong':'pop')}
     const ok=i=>mine&&L.own[i]!==crew&&!lk.includes(i)&&(L.own[i]<0||L.st);
     const cells=G.c.map((c,i)=>{const w=L.own[i];return `<path class="lnc${w>=0?' own':''}${mine?(ok(i)?' ok':' no'):''}" data-c="${i}" d="${c.p}" style="${w>=0?'fill:'+CREWS[w][1]:''}"/>`}).join('');
-    const lab=G.c.map((c,i)=>L.own[i]>=0?lnTx(c):'').join('');
+    const lab=G.c.map((c,i)=>L.own[i]>=0?lnTx(c,G):'').join('');
     let msg='';const pos=ord.findIndex(o=>o[0]===crew),miss=(L.miss||[]).find(m=>m[0]===crew);
     if(mine)msg=`<b style="color:${col}">🚩 Du wählst für ${CREWS[crew][0]}!</b><br>Tippe ein Land an${L.st?', du darfst auch ein Land vom Gegner klauen 💥':' (nur freie Länder)'}.`;
     else if(last){const C=G.c[last[2]];msg=`<b style="color:${CREWS[last[0]][1]}">${CREWS[last[0]][0]} ${last[3]>=0?'klaut':'erobert'} ${esc(C.n)}!</b><br>🏛 Hauptstadt: ${esc(C.hs)}${last[3]===crew&&crew>=0?'<br>💥 Das war euer Land!':''}`}
