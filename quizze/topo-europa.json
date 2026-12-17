@@ -265,6 +265,126 @@
    "zeig": {
     "fluss": "Elbe"
    }
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Berge nach ihrer Höhe!",
+   "a": [
+    "Mont Blanc",
+    "Großglockner",
+    "Zugspitze",
+    "Brocken"
+   ],
+   "w": [
+    "4.806 m",
+    "3.798 m",
+    "2.962 m",
+    "1.141 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Flüsse nach ihrer Länge!",
+   "a": [
+    "Wolga",
+    "Donau",
+    "Rhein",
+    "Elbe"
+   ],
+   "w": [
+    "3.530 km",
+    "2.850 km",
+    "1.233 km",
+    "1.094 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Seen nach ihrer Fläche!",
+   "a": [
+    "Ladogasee",
+    "Vänern",
+    "Bodensee",
+    "Müritz"
+   ],
+   "w": [
+    "17.700 km²",
+    "5.650 km²",
+    "536 km²",
+    "113 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Inseln nach ihrer Fläche!",
+   "a": [
+    "Großbritannien",
+    "Island",
+    "Sizilien",
+    "Rügen"
+   ],
+   "w": [
+    "219.000 km²",
+    "103.000 km²",
+    "25.700 km²",
+    "926 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Hauptstädte von Norden nach Süden!",
+   "a": [
+    "Oslo",
+    "Kopenhagen",
+    "Berlin",
+    "Rom"
+   ],
+   "w": [
+    "60° N",
+    "56° N",
+    "52° N",
+    "42° N"
+   ],
+   "oben": "ganz im Norden",
+   "unten": "ganz im Süden",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Hauptstädte von Westen nach Osten!",
+   "a": [
+    "Lissabon",
+    "Paris",
+    "Berlin",
+    "Warschau"
+   ],
+   "w": [
+    "9° W",
+    "2° O",
+    "13° O",
+    "21° O"
+   ],
+   "oben": "ganz im Westen",
+   "unten": "ganz im Osten",
+   "zeit": 40
   }
  ]
 }

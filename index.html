@@ -53,6 +53,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 .rev .a.no{opacity:.25;transform:scale(.97)}
 .rev .a.yes{outline:5px solid #fff;outline-offset:-5px}
 .rev .a .n{display:block}
+.ordl{display:flex;flex-direction:column;gap:10px;position:relative;user-select:none;-webkit-user-select:none}
+.ordl .a.ordi{min-height:74px;flex:none;font-size:clamp(18px,3.6vw,26px);flex-direction:row;align-items:center;justify-content:flex-start;touch-action:none;cursor:grab;padding:10px 10px 10px 14px;transition:box-shadow .15s,opacity .3s}
+.ordi.drag{z-index:5;transition:none;box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 -6px 0 rgba(0,0,0,.25);cursor:grabbing;scale:1.03}
+.ordi .ordt{flex:1}
+.ordb{display:flex;flex-direction:column;gap:4px;margin-left:auto}.ordb button{width:44px;height:30px;border-radius:9px;border:0;background:rgba(0,0,0,.25);color:inherit;font-size:15px;cursor:pointer}.ordb button:disabled{opacity:.4}
+.ordh{font-weight:900;color:#ffd34d;font-size:15px;letter-spacing:.04em;padding:0 4px}
+.ordr{display:flex;flex-direction:column;gap:10px;flex:1}.ordr .a{min-height:0;flex:1;padding:10px 20px}.ordr .ordh{font-size:clamp(16px,1.6vw,22px)}
+.ordr .ordw{margin-left:auto;font-family:var(--h);background:rgba(0,0,0,.28);border-radius:12px;padding:4px 14px;font-size:.85em;white-space:nowrap}
+.ordr .ordp small{display:block;font-size:.5em;font-family:Nunito;opacity:.85}.ordr .ordp{min-width:4.2em;text-align:right;line-height:1;font-family:var(--h);font-size:.9em}.ordr .ordw+.ordp{margin-left:10px}.ordr .ordp.ml{margin-left:auto}
+.ordx{font-weight:800;font-size:clamp(16px,1.6vw,22px);text-align:center}
 .rank{display:grid;gap:10px;max-width:640px;margin:16px auto;width:100%}
 .rank div{display:flex;justify-content:space-between;gap:12px;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800;font-size:clamp(20px,2.4vw,28px)}
 .rank div:first-child{border-color:var(--or)}
@@ -923,14 +933,14 @@ function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av
     if(q.t==='mc')return{a:sh.map(o=>q.a[o]),ok:sh.indexOf(q.ok)};
     if(q.t==='tf')return{a:['Richtig','Falsch'],ok:q.ok?0:1};
     if(q.t==='multi')return{a:sh.map(o=>q.a[o]),ok:q.ok.map(o=>sh.indexOf(o)).sort()};
-    if(q.t==='order')return{a:sh.map(o=>q.a[o]),ok:[...Array(n).keys()].map(i=>sh.indexOf(i))};
+    if(q.t==='order'){while(n>1&&sh.every((o,i)=>o===i))shuffle(sh);return{a:sh.map(o=>q.a[o]),ok:[...Array(n).keys()].map(i=>sh.indexOf(i))}}
     return{a:[],ok:q.ok};
   }
   const de=x=>String(x).replace('.',',');
   const nz=x=>String(x).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/₂/g,'2').replace(/[^a-z0-9]/g,'');
   function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
   function match(a,oks){const x=nz(a);return oks.some(o=>{const y=nz(o);if(!y)return false;if(x===y)return true;const tol=y.length>=9?2:y.length>=5?1:0;return lev(x,y)<=tol})}
-  function qx(s,q){if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''});if(q.t==='map')s.karte=q.karte||'europa';if(q.t==='calc')s.unit=q.unit||'';if(q.t==='kp'||q.t==='graph'){s.ax=q.achsen||AXD;s.f=q.f||null;s.pk=q.pk||[];s.snap=q.raster||.5}if(q.t==='graph'){s.typ=q.typ;s.rg=q.regler||(q.typ==='quad'?{a:[-3,3,.5],d:[-6,6,.5],e:[-6,6,.5]}:q.typ==='sin'?{a:[.5,3,.5],b:[.5,4,.5]}:{m:[-4,4,.5],b:[-6,6,.5]})}if(q.t==='winkel'){s.anz=!!q.anzeige;s.skala=!!q.skala}if(q.t==='baum'){s.baum={l:q.l,v:q.okS.map((x,i)=>(q.gegeben||[]).includes(i)?x:null)}}if(q.bild)s.bild=q.bild;if(q.zeig){s.zeig=q.zeig;s.karte=q.karte||'europa'}}
+  function qx(s,q){if(q.t==='order'){if(q.oben)s.ob=q.oben;if(q.unten)s.un=q.unten}if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''});if(q.t==='map')s.karte=q.karte||'europa';if(q.t==='calc')s.unit=q.unit||'';if(q.t==='kp'||q.t==='graph'){s.ax=q.achsen||AXD;s.f=q.f||null;s.pk=q.pk||[];s.snap=q.raster||.5}if(q.t==='graph'){s.typ=q.typ;s.rg=q.regler||(q.typ==='quad'?{a:[-3,3,.5],d:[-6,6,.5],e:[-6,6,.5]}:q.typ==='sin'?{a:[.5,3,.5],b:[.5,4,.5]}:{m:[-4,4,.5],b:[-6,6,.5]})}if(q.t==='winkel'){s.anz=!!q.anzeige;s.skala=!!q.skala}if(q.t==='baum'){s.baum={l:q.l,v:q.okS.map((x,i)=>(q.gegeben||[]).includes(i)?x:null)}}if(q.bild)s.bild=q.bild;if(q.zeig){s.zeig=q.zeig;s.karte=q.karte||'europa'}}
   function calcOk(q,a){const x=+String(a).replace(',','.').replace('−','-'),tol=q.tol!=null?q.tol:(Number.isInteger(q.ok)?1e-6:Math.max(0.051,Math.abs(q.ok)*0.01));return isFinite(x)&&Math.abs(x-q.ok)<=tol+1e-9}
   function pwGrade(q,v,a){try{
     if(q.t==='mc'||q.t==='tf')return a===v.ok?1:0;
@@ -947,7 +957,7 @@ function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av
   function solG(q,v){
     if(q.t==='mc'||q.t==='tf')return L[v.ok]+' · '+v.a[v.ok];
     if(q.t==='multi')return v.ok.map(k=>L[k]+' '+v.a[k]).join(', ');
-    if(q.t==='order')return v.ok.map(k=>v.a[k]).join(' → ');
+    if(q.t==='order')return v.ok.map((k,i)=>v.a[k]+(q.w&&q.w[i]!=null?' ('+q.w[i]+')':'')).join(' → ');
     if(q.t==='text')return q.ok[0];
     if(q.t==='map')return q.name||'';
     if(q.t==='calc')return fmt(q.ok)+(q.unit?' '+q.unit:'');
@@ -1150,7 +1160,7 @@ function host(){
     return false;
   }
   function sol(q,v){return solG(q||cur(),v||H.v)}
-  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:'Tippe die Antworten in der richtigen Reihenfolge an.',text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',calc:'Rechne und tippe das Ergebnis ein. Je schneller richtig, desto mehr Punkte!',kp:'Tippe am iPad den Punkt im Koordinatensystem an.',graph:'Stelle am iPad mit den Reglern den Graphen ein.',winkel:'Stelle am iPad den Winkel ein: Zeiger ziehen.',baum:'Trage am iPad die fehlenden Wahrscheinlichkeiten an den Ästen ein (z. B. 3/5 oder 0,6).',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
+  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:`Zieh am iPad die Karten in die richtige Reihenfolge${q.oben?' (oben: '+q.oben+')':''}. Jede richtige Stelle gibt Punkte.`,text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',calc:'Rechne und tippe das Ergebnis ein. Je schneller richtig, desto mehr Punkte!',kp:'Tippe am iPad den Punkt im Koordinatensystem an.',graph:'Stelle am iPad mit den Reglern den Graphen ein.',winkel:'Stelle am iPad den Winkel ein: Zeiger ziehen.',baum:'Trage am iPad die fehlenden Wahrscheinlichkeiten an den Ästen ein (z. B. 3/5 oder 0,6).',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
   function ranking(){const R=H.sm&&H.so&&H.so.race,BW=H.sm&&H.so&&H.so.brett;if(BW){const f=id=>{const i=BW.fin.indexOf(id);return i<0?1e9:i};return Object.entries(H.players).sort((a,b)=>f(a[0])-f(b[0])||(BW.pos[b[0]]|0)-(BW.pos[a[0]]|0)||b[1].s-a[1].s)}if(R){const f=id=>{const i=R.fin.indexOf(id);return i<0?1e9:i};return Object.entries(H.players).sort((a,b)=>f(a[0])-f(b[0])||(R.d[b[0]]||0)-(R.d[a[0]]||0)||b[1].s-a[1].s)}return Object.entries(H.players).sort((a,b)=>b[1].s-a[1].s)}
   function state(){
     const s={ph:H.ph,title:TITLE,mode:H.mode,jk:H.jkOn,atk:H.atkOn,ask:(H.askOn||H.ph==='bs')?1:0,hd:[...H.hands],pl:Object.entries(H.players).map(([id,p])=>[id,p.n,p.av,p.crew,p.used,p.sh?1:0])};
@@ -1858,6 +1868,7 @@ function host(){
     if(q.t==='calc')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtiges Ergebnis</div><div class="pin" style="font-size:clamp(56px,8vw,120px)">${esc(fmt(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div style="margin-top:12px;font-weight:800;font-size:22px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(44px,6vw,84px)">🧮 Rechnen!</div><p class="dim" style="font-size:20px">Ergebnis am iPad eintippen${q.unit?' (in '+esc(q.unit)+')':''}. Kommazahlen mit Komma.</p>`}</div></div>`;
     if(q.t==='text')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(q.ok[0])}</div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(40px,6vw,80px)">✎ Antwort eintippen</div>`}</div></div>`;
     if(q.t==='num')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin">${esc(de(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(de(q.min))} … ${esc(de(q.max))}</div><div class="dim">${esc(q.unit||'')}</div>`}</div></div>`;
+    if(q.t==='order'&&rev){const oc=H.oc||[],np=H.ocN||0;return `<div class="ordr">${q.oben?`<div class="ordh">⬆ ${esc(q.oben)}</div>`:''}${v.ok.map((k,i)=>`<div class="a c${k} yes"><span class="k">${i+1}</span><span>${esc(v.a[k])}</span>${q.w&&q.w[i]!=null?`<span class="ordw">${esc(q.w[i])}</span>`:''}<span class="ordp${q.w&&q.w[i]!=null?'':' ml'}">${np?Math.round((oc[k]||0)/np*100)+' %<small>richtig</small>':''}</span></div>`).join('')}${q.unten?`<div class="ordh">⬇ ${esc(q.unten)}</div>`:''}<div class="ordx">${cnt}</div></div>`}
     const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
     return `<div class="ans ${rev?'rev':''}" id="st" style="${q.t==='tf'?'grid-template-columns:1fr 1fr':''}">${v.a.map((t,k)=>`<div class="a c${k} ${isOk(k)?'yes':'no'}"><span class="k">${rev&&q.t==='order'?v.ok.indexOf(k)+1:L[k]}</span><span>${esc(t)}</span><span class="n">${rev&&q.t!=='order'?cnt[k]:''}</span></div>`).join('')}</div>`;
   }
@@ -1924,7 +1935,7 @@ function host(){
       const a=an.a,base=Math.round(1000-500*Math.min(1,an.ms/T));
       if(q.t==='mc'||q.t==='tf'){cnt[a]++;if(a===v.ok){p.last=base;p.st=2}else p.st=0}
       else if(q.t==='multi'){a.forEach(k=>cnt[k]++);const ok=a.slice().sort().join()===v.ok.join();p.last=ok?base:0;p.st=ok?2:0}
-      else if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
+      else if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;a.forEach((k,i)=>{if(k===v.ok[i])cnt[k]++});nums.push(c);p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
       else if(q.t==='text'){const ok=match(a,q.ok);p.last=ok?base:0;p.st=ok?2:0;nums.push([a,ok])}
       else if(q.t==='calc'){const x=+String(a).replace(',','.').replace('−','-'),tol=q.tol!=null?q.tol:(Number.isInteger(q.ok)?1e-6:Math.max(0.051,Math.abs(q.ok)*0.01)),ok=isFinite(x)&&Math.abs(x-q.ok)<=tol+1e-9;p.last=ok?Math.round(1000-700*Math.min(1,an.ms/T)):0;p.st=ok?2:0;nums.push([p.n,x,ok,an.ms])}
       else if(q.t==='kp'){const d=Math.hypot(a[0]-q.ziel[0],a[1]-q.ziel[1]),tol=q.tol||2;p.last=Math.round(base*Math.max(0,1-d/tol));p.st=d<.3?2:p.last?1:0;if(d<.3)p.last=base;nums.push([p.n,a,d])}
@@ -1955,6 +1966,7 @@ function host(){
     // Statistik
     {const ps=Object.entries(H.players).filter(([id])=>!(H.ans[id]&&H.ans[id].skip)),ok=ps.filter(([,p])=>p.st===2).length,part=ps.filter(([,p])=>p.st>=1).length;H.stat=H.stat||[];H.stat=H.stat.filter(x=>x.i!==H.i);H.stat.push({i:H.i,o:H.order[H.i],q:q.name?q.name:q.q,sol:sol(),ok,part,n:ps.length})}
     let extra=cnt;
+    if(q.t==='order'){H.oc=cnt;H.ocN=nums.length;const n=v.a.length,full=nums.filter(c=>c===n).length,part=nums.filter(c=>c>0&&c<n).length;extra=nums.length?`✅ ${full} von ${nums.length} komplett richtig${part?` · 🟡 ${part} teilweise`:''}`:'Keine Antworten'}
     if(q.t==='calc'){const r=nums.filter(x=>x[2]).sort((a,b)=>a[3]-b[3]);extra=`${r.length} von ${nums.length} richtig`+(r.length?`<br>⚡ Am schnellsten: ${r.slice(0,3).map(x=>esc(x[0])+' ('+fmt(Math.round(x[3]/100)/10)+' s)').join(', ')}`:'')}
     if(q.t==='kp'||q.t==='graph'){nums.sort((x,y)=>x[2]-y[2]);const r=nums.filter(x=>x[2]<(q.t==='kp'?.3:.05)).length;extra=`${r} von ${nums.length} genau richtig`+(nums.length?`<br><span class="dim">Am nächsten: ${nums.slice(0,3).map(x=>esc(x[0])).join(', ')}</span>`:'')}
     if(q.t==='text'){const r=nums.filter(x=>x[1]).length,wr=[...new Set(nums.filter(x=>!x[1]).map(x=>x[0].trim()))].slice(0,6);extra=`${r} von ${nums.length} richtig`+(wr.length?' · Auch getippt: '+wr.map(esc).join(', '):'')}
@@ -2135,7 +2147,7 @@ async function preview(){scene(true,true);const id=decodeURIComponent(location.h
   const EX=exGet(id),Q=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x),grp=q=>q.thema||TN[q.t]||q.t,themes=[...new Set(Q.map(grp))];
   const one=(raw,i)=>{const q=mat(raw),v={a:(q.a||[]).map(String),ok:q.t==='tf'?(q.ok?0:1):q.ok};if(q.t==='tf')v.a=['Richtig','Falsch'];if(q.t==='order')v.ok=v.a.map((_,k)=>k);
     let body='';if(q.t==='mc'||q.t==='tf'||q.t==='multi')body=`<ol class="pvo" type="A">${v.a.map((x,k)=>`<li class="${(Array.isArray(v.ok)?v.ok.includes(k):v.ok===k)?'ok':''}">${esc(x)}</li>`).join('')}</ol>`;
-    if(q.t==='order')body=`<ol class="pvo">${v.a.map(x=>`<li class="ok">${esc(x)}</li>`).join('')}</ol><div class="dim small">Richtige Reihenfolge (am iPad gemischt)</div>`;
+    if(q.t==='order')body=`${q.oben?`<div class="dim small">⬆ ${esc(q.oben)}</div>`:''}<ol class="pvo">${v.a.map((x,i)=>`<li class="ok">${esc(x)}${q.w&&q.w[i]!=null?` <span class="dim">(${esc(q.w[i])})</span>`:''}</li>`).join('')}</ol><div class="dim small">${q.unten?`⬇ ${esc(q.unten)} · `:''}Richtige Reihenfolge (am iPad gemischt, wird gezogen)</div>`;
     let so='';try{so=q.t==='baum'?q.okS.map((x,k)=>'①②③④⑤⑥'[k]+' '+x).join(' · '):q.t==='text'?q.ok.join(' / '):solG(q,v)}catch(e){}
     const out=EX.has(i);return `<div class="card pvq${out?' pvx':''}"><div class="pvh"><b>${i+1}</b><span class="chip">${TN[q.t]||q.t}</span>${q.thema?`<span class="chip">${esc(q.thema)}</span>`:''}${q.zeit?`<span class="chip">⏱ ${q.zeit>=60?q.zeit/60+' Min':q.zeit+' s'}</span>`:''}${raw.vars?'<span class="chip">🎲 Zufallszahlen</span>':''}<span style="flex:1"></span><button type="button" class="btn" data-try="${i}" style="padding:6px 14px;font-size:15px">▶ Ausprobieren</button><button type="button" class="ghost" data-ex="${i}" style="padding:6px 12px;font-size:15px">${out?'↩ Wieder rein':'✕ Rausnehmen'}</button></div>${out?'<div class="pvxl">Abgewählt: kommt im Spiel nicht vor</div>':''}
       <div class="pvt">${esc(q.q)}</div>${q.bild?`<div class="pvb">${netSVG(q.bild)}</div>`:''}${q.zeig?`<div class="dim small">Am iPad blinkt ein Gebiet auf der Karte (${esc(q.karte||'')}).</div>`:''}${body}${so&&!(q.t==='mc'||q.t==='multi'||q.t==='order')?`<div class="pvs">✅ ${esc(so)}${q.unit&&q.t==='calc'?'':''}</div>`:''}</div>`};
@@ -2436,6 +2448,7 @@ function player(){
         <div class="bin">${v.map((x,i)=>x==null?`<label><b>${'①②③④⑤⑥'[i]}</b><input class="f" data-bi="${i}" inputmode="text" maxlength="8" placeholder="z. B. 3/5" autocomplete="off"></label>`:'').join('')}</div><button type="button" class="btn" data-send style="width:100%;margin-top:8px">Abschicken</button></div>`;return;}
       if(s.t==='text'){app.innerHTML=head+`<form class="card" id="tf" style="margin-top:10px" autocomplete="off"><input class="f" id="ti" maxlength="40" placeholder="Deine Antwort" aria-label="Antwort" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
         document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('ti').value.trim();if(v&&P.picked===null)submit(v)});return;}
+      if(s.t==='order'){app.innerHTML=head+`<p class="dim small" style="margin:0 0 8px">Halte eine Karte fest und zieh sie nach oben oder unten. Oben ist Platz 1. Dann abschicken.</p><div class="ordl" id="ordl">${s.ob?`<div class="ordh">⬆ ${esc(s.ob)}</div>`:''}${a.map((t,k)=>`<div class="a c${k} ordi" data-o="${k}"><span class="k">${k+1}</span><span class="ordt">${esc(t)}</span><span class="ordb"><button type="button" data-om="-1" aria-label="nach oben">▲</button><button type="button" data-om="1" aria-label="nach unten">▼</button></span></div>`).join('')}${s.un?`<div class="ordh">⬇ ${esc(s.un)}</div>`:''}</div><button type="button" class="btn" data-send style="width:100%;margin-top:12px">Abschicken</button>`;ordDrag(document.getElementById('ordl'));return;}
       if(s.t==='num'){const mn=+s.min||0,mx=+s.max||10,st=+s.step||1;
         app.innerHTML=head+`<div class="card" style="text-align:center;margin-top:10px"><div class="big" id="nv">${esc(String(mn).replace('.',','))}</div><div class="dim">${esc(s.unit||'')}</div>
         <input type="range" id="nr" min="${mn}" max="${mx}" step="${st}" value="${mn}" style="width:100%;margin:22px 0;accent-color:#ff8a1f;height:40px" aria-label="Schätzung">
@@ -2621,8 +2634,18 @@ function player(){
     const h=s.hide&&s.hide[P.id];if(Array.isArray(h))h.forEach(k=>{const b=app.querySelector(`[data-a="${k|0}"]`);if(b)b.style.visibility='hidden'});
     if(s.frz&&s.frz[0]!==P.id&&P.fzq!==P.qi&&Array.isArray(s.frz[2])&&s.frz[2].includes(P.id)){P.fzq=P.qi;ptoast('🛡️ Dein Schild hat den Freeze abgewehrt!')}
     if(s.frz&&s.frz[0]!==P.id&&P.fzq!==P.qi){P.fzq=P.qi;const ms=Math.min(3000,s.frz[1]|0);P.fz=Date.now()+ms;SFX('freeze');
-      const box=app.querySelector('.ans')||app.querySelector('#pm')||app.querySelector('.card');if(box){box.style.position='relative';const o=document.createElement('div');o.className='frz';o.textContent='❄ Eingefroren!';box.appendChild(o);setTimeout(()=>o.remove(),ms)}}
+      const box=app.querySelector('.ans')||app.querySelector('.ordl')||app.querySelector('#pm')||app.querySelector('.card');if(box){box.style.position='relative';const o=document.createElement('div');o.className='frz';o.textContent='❄ Eingefroren!';box.appendChild(o);setTimeout(()=>o.remove(),ms)}}
   }
+  function ordNum(){app.querySelectorAll('.ordi').forEach((x,i)=>{x.querySelector('.k').textContent=i+1})}
+  function ordDrag(box){if(!box)return;let d=null;
+    box.addEventListener('pointerdown',e=>{const it=e.target.closest('.ordi');if(!it||e.target.closest('button')||P.picked!==null||Date.now()<(P.fz||0))return;e.preventDefault();d={it,y0:e.clientY,id:e.pointerId};try{it.setPointerCapture(e.pointerId)}catch(_){}it.classList.add('drag')});
+    box.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const it=d.it;it.style.transform=`translateY(${e.clientY-d.y0}px)`;const r=it.getBoundingClientRect(),mid=r.top+r.height/2;
+      const nx=it.nextElementSibling,pv=it.previousElementSibling;let sw=null;
+      if(nx&&nx.classList.contains('ordi')){const q=nx.getBoundingClientRect();if(mid>q.top+q.height/2)sw=()=>nx.after(it)}
+      if(!sw&&pv&&pv.classList.contains('ordi')){const q=pv.getBoundingClientRect();if(mid<q.top+q.height/2)sw=()=>pv.before(it)}
+      if(sw){sw();it.style.transform='';const nat=it.getBoundingClientRect().top,dy=r.top-nat;d.y0=e.clientY-dy;it.style.transform=`translateY(${dy}px)`;ordNum();if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}});
+    const up=e=>{if(!d||e.pointerId!==d.id)return;const it=d.it;d=null;it.classList.remove('drag');it.style.transform='';SFX('tap')};
+    box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up)}
   function submit(a){
     if(P.solo){if(P.picked!==null)return;P.picked=a;app.querySelectorAll('button,input').forEach(x=>x.disabled=true);return P.sp?soPAns(a):soloAns(a)}
     P.picked=a;send(P.c,topic(P.pin)+'/p',{t:'ans',id:P.id,q:+(P.key.split(':')[1]),a});
@@ -2660,7 +2683,9 @@ function player(){
       if(P.t==='graph'&&P.gp)return submit(P.gp);
       if(P.t==='winkel'&&P.wk!=null)return submit(P.wk);
       if(P.t==='baum'){const a=[null,null,null,null,null,null];let bad=false;app.querySelectorAll('[data-bi]').forEach(x=>{const v=parseP(x.value);if(v==null){bad=true;x.classList.add('shk');setTimeout(()=>x.classList.remove('shk'),400)}else a[+x.dataset.bi]=v});if(!bad)return submit(a);return}
-      if(P.t==='multi'&&P.sel.length)return submit(P.sel.slice());return;}
+      if(P.t==='multi'&&P.sel.length)return submit(P.sel.slice());
+      if(P.t==='order'){const o=[...app.querySelectorAll('.ordi')].map(x=>+x.dataset.o);if(o.length)return submit(o)}return;}
+    const om=e.target.closest('[data-om]');if(om&&P.t==='order'){const it=om.closest('.ordi'),d=+om.dataset.om,sib=d<0?it.previousElementSibling:it.nextElementSibling;if(sib&&sib.classList.contains('ordi')){if(d<0)sib.before(it);else sib.after(it);ordNum();SFX('tap')}return}
     if(e.target.closest('[data-reset]')){P.sel=[];app.querySelectorAll('[data-a]').forEach(x=>{x.classList.remove('pick');x.querySelector('.k').textContent=L[+x.dataset.a]});return}
     const b=e.target.closest('[data-a]');if(!b)return;const k=+b.dataset.a;
     if(P.t==='multi'){const i=P.sel.indexOf(k);if(i<0)P.sel.push(k);else P.sel.splice(i,1);b.classList.toggle('pick',i<0);return}

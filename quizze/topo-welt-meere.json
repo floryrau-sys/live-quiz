@@ -757,6 +757,44 @@
     "r": 250
    },
    "thema": "Meere"
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Ozeane nach ihrer Fläche!",
+   "a": [
+    "Pazifik",
+    "Atlantik",
+    "Indischer Ozean",
+    "Arktischer Ozean"
+   ],
+   "w": [
+    "≈ 166 Mio. km²",
+    "≈ 106 Mio. km²",
+    "≈ 71 Mio. km²",
+    "≈ 14 Mio. km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Meere nach ihrer Fläche!",
+   "a": [
+    "Mittelmeer",
+    "Nordsee",
+    "Ostsee"
+   ],
+   "w": [
+    "2,5 Mio. km²",
+    "575.000 km²",
+    "413.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
   }
  ]
 }

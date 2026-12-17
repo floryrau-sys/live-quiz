@@ -729,6 +729,124 @@
     "r": 12
    },
    "thema": "Städte"
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Länder Afrikas nach ihrer Fläche!",
+   "a": [
+    "Algerien",
+    "Ägypten",
+    "Kenia",
+    "Ruanda"
+   ],
+   "w": [
+    "2,4 Mio. km²",
+    "1,0 Mio. km²",
+    "580.000 km²",
+    "26.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Länder Afrikas nach ihrer Einwohnerzahl!",
+   "a": [
+    "Nigeria",
+    "Ägypten",
+    "Südafrika",
+    "Namibia"
+   ],
+   "w": [
+    "≈ 230 Mio.",
+    "≈ 115 Mio.",
+    "≈ 64 Mio.",
+    "≈ 3 Mio."
+   ],
+   "oben": "die meisten",
+   "unten": "die wenigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Berge Afrikas nach ihrer Höhe!",
+   "a": [
+    "Kilimandscharo",
+    "Mount Kenya",
+    "Toubkal (Atlas)",
+    "Tafelberg"
+   ],
+   "w": [
+    "5.895 m",
+    "5.199 m",
+    "4.167 m",
+    "1.085 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Flüsse Afrikas nach ihrer Länge!",
+   "a": [
+    "Nil",
+    "Kongo",
+    "Niger",
+    "Sambesi"
+   ],
+   "w": [
+    "6.650 km",
+    "4.700 km",
+    "4.180 km",
+    "2.570 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Seen Afrikas nach ihrer Fläche!",
+   "a": [
+    "Victoriasee",
+    "Tanganjikasee",
+    "Turkanasee"
+   ],
+   "w": [
+    "68.800 km²",
+    "32.900 km²",
+    "6.400 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Städte von Norden nach Süden!",
+   "a": [
+    "Tunis",
+    "Lagos",
+    "Nairobi",
+    "Kapstadt"
+   ],
+   "w": [
+    "37° N",
+    "6° N",
+    "1° S",
+    "34° S"
+   ],
+   "oben": "ganz im Norden",
+   "unten": "ganz im Süden",
+   "zeit": 40
   }
  ]
 }
