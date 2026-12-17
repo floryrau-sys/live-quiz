@@ -120,6 +120,10 @@ Reiter „🎬 Video“ auf der Lehrerseite. YouTube-Video ohne Ablenkung (keine
 - Schüler: YouTube lädt erst nach Tipp auf ▶ (youtube-nocookie). Notizen bleiben nur auf dem Gerät, mit ⏱ Zeitstempel und 📋 Kopieren.
 - **🚦 Verstanden-Ampel:** 🟢 / 🟡 / 🔴, jederzeit änderbar, am Beamer anonym als Balken.
 
+## 🔥 Streak-Flammen
+
+Schalter bei den Extras (Standard: an), nur im Klassen-Quiz. Wie bei Snapchat: Ab 3 richtigen Antworten in Folge brennt neben dem Namen eine Flamme mit Zähler (z. B. **4🔥**), in der Rangliste am Beamer und oben am iPad. Bonus pro Frage: +50 bei 3 in Folge, +100 bei 4, +150 ab 5 (zählt nicht dreifach). Eine falsche Antwort oder „Zu spät“ löscht die Flamme (💨 „Flamme aus!“), „Enthalten“ nicht. Bei 2 in Folge zeigt das iPad: „Noch 1 richtige, dann brennt deine Flamme!“
+
 ## 🎁 Serien-Belohnung
 
 Schalter bei den Extras (Standard: an). Wer 5 Fragen in Folge richtig hat (auch 10, 15 …), bekommt zufällig: ⚡ Turbo (nächste Frage zählt doppelt), 💎 +250 Punkte oder 🔄 einen verbrauchten Joker zurück. Der Schüler sieht es auf dem iPad, der Beamer meldet es im Ticker.
