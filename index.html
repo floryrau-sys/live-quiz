@@ -940,6 +940,7 @@ function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av
   return `<div class="gf-sum"><div><b>${G.tot}</b><span>Punkte</span></div><div><b>${hit}/${n}</b><span>eingelocht</span></div><div><b>${av}°</b><span>im Schnitt daneben</span></div><div><b>${art}/${n}</b><span>Winkelart richtig</span></div></div>`}
 
 /* ---- reine Hilfsfunktionen (Lehrer + Üben allein) ---- */
+  const ONCE=['frz','dreh']; // Freeze und Karte drehen: nur 1× pro Spiel, kommen auch über Glücksrad/Serie nicht zurück
   const ZC=['#ff8a1f','#16b3a4','#e83d6b','#3b78e7','#a35cf0','#f2c230'];
   function view(q){
     const n=(q.a||[]).length,sh=shuffle([...Array(n).keys()]);
@@ -1898,7 +1899,7 @@ function host(){
     app.innerHTML=`<div class="center"><div style="text-align:center"><h1 class="logo" style="font-size:clamp(44px,6vw,84px)">Glücks<em>rad</em></h1><p style="font-size:26px;font-weight:800">${av(p.av,56)} <b>${esc(p.n)}</b> dreht …</p>
       <div class="whl"><div class="wptr">▼</div><svg id="wsv" viewBox="0 0 300 300" width="380" height="380">${sl}<circle cx="150" cy="150" r="18" fill="#fff" stroke="#000" stroke-width="3"/></svg></div><p id="wres" class="wres"></p></div></div>`;
     bcast();const rot=360*5+(360-(k+.5)*seg);requestAnimationFrame(()=>setTimeout(()=>{const w=document.getElementById('wsv');if(w){w.style.transition='transform 4s cubic-bezier(.2,.8,.2,1)';w.style.transform=`rotate(${rot}deg)`}},50));
-    H.auto=setTimeout(()=>{const pr=PRIZES[k][1];if(pr==='sh')p.sh=1;else if(pr==='jk')p.used='';else if(pr==='all')Object.values(H.players).forEach(o=>o.s+=100);else p.s=Math.max(0,p.s+pr);
+    H.auto=setTimeout(()=>{const pr=PRIZES[k][1];if(pr==='sh')p.sh=1;else if(pr==='jk')p.used=(p.used||'').split(',').filter(x=>ONCE.includes(x)).map(x=>x+',').join('');else if(pr==='all')Object.values(H.players).forEach(o=>o.s+=100);else p.s=Math.max(0,p.s+pr);
       H.wh.done=true;const e=document.getElementById('wres');if(e)e.textContent=`${p.n}: ${PRIZES[k][0]}!`;SFX(pr===-100?'wrong':'fanfare');bcast();H.auto=setTimeout(()=>{H.whDone=H.i;ask()},3000)},4400)}
   function ask(){
     clearInterval(H.auto);
@@ -1972,8 +1973,8 @@ function host(){
     // Duelle
     (H.duel||[]).forEach(([A,T])=>{const a=H.players[A],t=H.players[T];if(!a||!t)return;if(a.last>t.last){const st=Math.min(200,Math.max(0,t.s));t.s-=st;t.last-=st;a.s+=st;a.last+=st;evt(`⚔️ ${a.n} gewinnt das Duell gegen ${t.n}: +${st}`)}else if(a.last<t.last){const st=Math.min(200,Math.max(0,a.s));a.s-=st;a.last-=st;t.s+=st;t.last+=st;evt(`⚔️ ${t.n} gewinnt das Duell gegen ${a.n}: +${st}`)}else evt(`⚔️ Duell ${a.n} gegen ${t.n}: unentschieden`)});
     // Serien-Belohnung bei 5 in Folge
-    if(H.strkOn)Object.entries(H.players).forEach(([id,p])=>{if(p.st===2&&p.sk&&p.sk%5===0){const us=(p.used||'').split(',').filter(Boolean);let r=['tb','pk','jk'][Math.floor(Math.random()*3)];if(r==='jk'&&(!H.jkOn||!us.length))r='pk';if(r==='tb'&&H.i>=H.order.length-1)r='pk';
-      const lab=r==='tb'?'⚡ Turbo: Die nächste Frage zählt doppelt!':r==='pk'?'💎 +250 Bonuspunkte!':'🔄 Ein Joker ist zurück!';if(r==='tb')H.turbo[id]=H.i+1;if(r==='pk'){p.s+=250;p.last+=250}if(r==='jk')p.used=us.slice(0,-1).map(x=>x+',').join('');
+    if(H.strkOn)Object.entries(H.players).forEach(([id,p])=>{if(p.st===2&&p.sk&&p.sk%5===0){const us=(p.used||'').split(',').filter(x=>x&&!ONCE.includes(x));let r=['tb','pk','jk'][Math.floor(Math.random()*3)];if(r==='jk'&&(!H.jkOn||!us.length))r='pk';if(r==='tb'&&H.i>=H.order.length-1)r='pk';
+      const lab=r==='tb'?'⚡ Turbo: Die nächste Frage zählt doppelt!':r==='pk'?'💎 +250 Bonuspunkte!':'🔄 Ein Joker ist zurück!';if(r==='tb')H.turbo[id]=H.i+1;if(r==='pk'){p.s+=250;p.last+=250}if(r==='jk'){const out=us[us.length-1];p.used=(p.used||'').split(',').filter(Boolean).filter((x,j,A)=>!(x===out&&A.lastIndexOf(out)===j)).map(x=>x+',').join('')}
       H.rw[id]=lab;evt(`🎁 ${p.n} hat 5 in Folge: ${lab}`);SFX('bonus')}});
     // Schild für 3 richtige in Folge
     if(H.atkOn)Object.values(H.players).forEach(p=>{if(p.sk&&p.sk%3===0&&p.st===2&&!p.sh){p.sh=1;evt(`🛡️ ${p.n} hat 3 in Folge und bekommt ein Schild`)}});
@@ -2134,7 +2135,7 @@ function host(){
     <div class="card ana"><table><thead><tr><th>Frage</th><th>Lösung</th><th>Richtig</th></tr></thead><tbody>${st.map(x=>{const pc=Math.round(x.ok/Math.max(1,x.n)*100);return `<tr><td>${esc(x.q)}</td><td>${esc(x.sol)}</td><td><div class="abar"><i style="width:${pc}%;background:${pc<40?'#ff5a6e':pc<70?'#ffb020':'#3fd28a'}"></i><b>${pc} %</b></div><span class="dim small">${x.ok} von ${x.n}${x.part>x.ok?` · ${x.part-x.ok} teilweise`:''}</span></td></tr>`}).join('')}</tbody></table></div>`}
   function redo(){const st=(H.stat||[]).slice().sort((a,b)=>a.ok/Math.max(1,a.n)-b.ok/Math.max(1,b.n)).slice(0,5);if(!st.length)return;
     H.order=st.map(x=>x.o);H.gq={};H.i=0;H.bonus=new Set();H.betQ=new Set();H.boss=null;H.whDone=-1;H.poDone=true;
-    Object.values(H.players).forEach(p=>{p.s=0;p.last=0;p.pr=0;p.used='';p.bt=0;p.sh=0;p.sk=0});H.stat=[];H.bounty=null;H.leadId=null;H.leadN=0;toast('🔁 Wiederholungsrunde: die schwersten Fragen');ask()}
+    Object.values(H.players).forEach(p=>{p.s=0;p.last=0;p.pr=0;p.used=(p.used||'').split(',').filter(x=>ONCE.includes(x)).map(x=>x+',').join('');p.bt=0;p.sh=0;p.sk=0});H.stat=[];H.bounty=null;H.leadId=null;H.leadN=0;toast('🔁 Wiederholungsrunde: die schwersten Fragen');ask()}
   function confetti(){
     const cv=document.getElementById('cf');if(!cv)return;const g=cv.getContext('2d'),d=window.devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;
     const C=['#ff8a1f','#ffd34d','#16b3a4','#e83d6b','#3b78e7','#fff'],P=[...Array(220)].map(()=>({x:cv.width/2+(Math.random()-.5)*cv.width*.3,y:cv.height*.45,vx:(Math.random()-.5)*18*d,vy:(-Math.random()*16-6)*d,s:(4+Math.random()*7)*d,c:C[Math.floor(Math.random()*C.length)],r:Math.random()*6,vr:(Math.random()-.5)*.3}));
