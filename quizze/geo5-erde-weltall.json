@@ -1,0 +1,478 @@
+{
+ "titel": "🌍 Erde, Weltall & Deutschland",
+ "fach": "Geographie · Klasse 5",
+ "fragen": [
+  {
+   "t": "mc",
+   "thema": "Kontinente",
+   "q": "Wie viele Kontinente gibt es auf der Erde?",
+   "a": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "map",
+   "q": "Zeige Afrika!",
+   "karte": "welt",
+   "name": "Afrika",
+   "thema": "Kontinente",
+   "r": 1600,
+   "punkte": [
+    [
+     5,
+     20
+    ],
+    [
+     -12,
+     25
+    ],
+    [
+     20,
+     12
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Südamerika!",
+   "karte": "welt",
+   "name": "Südamerika",
+   "thema": "Kontinente",
+   "r": 1200,
+   "punkte": [
+    [
+     -8,
+     -60
+    ],
+    [
+     -28,
+     -64
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Australien!",
+   "karte": "welt",
+   "name": "Australien",
+   "thema": "Kontinente",
+   "r": 1300,
+   "punkt": [
+    -25,
+    134
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Nordamerika!",
+   "karte": "welt",
+   "name": "Nordamerika",
+   "thema": "Kontinente",
+   "r": 1300,
+   "punkte": [
+    [
+     45,
+     -100
+    ],
+    [
+     60,
+     -110
+    ]
+   ]
+  },
+  {
+   "t": "text",
+   "thema": "Kontinente",
+   "q": "Welcher Kontinent ist der größte?",
+   "ok": [
+    "Asien"
+   ]
+  },
+  {
+   "t": "order",
+   "thema": "Kontinente",
+   "q": "Ordne die Kontinente nach Größe: vom größten zum kleinsten!",
+   "a": [
+    "Asien",
+    "Afrika",
+    "Nordamerika",
+    "Europa"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Kontinente",
+   "q": "Welcher Kontinent liegt am Südpol und ist fast ganz mit Eis bedeckt?",
+   "a": [
+    "Arktis",
+    "Antarktis",
+    "Australien",
+    "Grönland"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Ozeane",
+   "q": "Welcher Ozean ist der größte?",
+   "a": [
+    "Atlantischer Ozean",
+    "Indischer Ozean",
+    "Pazifischer Ozean",
+    "Arktischer Ozean"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Atlantischen Ozean!",
+   "karte": "welt",
+   "name": "Atlantischer Ozean",
+   "thema": "Ozeane",
+   "r": 1300,
+   "punkte": [
+    [
+     30,
+     -40
+    ],
+    [
+     0,
+     -25
+    ],
+    [
+     -30,
+     -15
+    ],
+    [
+     45,
+     -30
+    ]
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Indischen Ozean!",
+   "karte": "welt",
+   "name": "Indischer Ozean",
+   "thema": "Ozeane",
+   "r": 1400,
+   "punkte": [
+    [
+     -15,
+     75
+    ],
+    [
+     -35,
+     90
+    ],
+    [
+     -5,
+     65
+    ]
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Ozeane",
+   "q": "Welcher Ozean liegt zwischen Europa/Afrika und Amerika?",
+   "a": [
+    "Pazifischer Ozean",
+    "Atlantischer Ozean",
+    "Indischer Ozean",
+    "Mittelmeer"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Planeten",
+   "q": "Welcher Planet ist der Sonne am nächsten?",
+   "a": [
+    "Venus",
+    "Mars",
+    "Merkur",
+    "Erde"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "order",
+   "thema": "Planeten",
+   "q": "Ordne die Planeten: von der Sonne aus nach außen!",
+   "a": [
+    "Merkur",
+    "Venus",
+    "Erde",
+    "Mars"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Planeten",
+   "q": "Welcher Planet ist der größte in unserem Sonnensystem?",
+   "a": [
+    "Saturn",
+    "Jupiter",
+    "Neptun",
+    "Erde"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Planeten",
+   "q": "Welcher Planet wird „der Rote Planet“ genannt?",
+   "a": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Merkur"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "thema": "Planeten",
+   "q": "Welcher Planet ist berühmt für seine großen, hellen Ringe?",
+   "a": [
+    "Uranus",
+    "Mars",
+    "Saturn",
+    "Merkur"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "num",
+   "thema": "Planeten",
+   "q": "Wie viele Planeten kreisen um unsere Sonne?",
+   "ok": 8,
+   "min": 0,
+   "max": 15,
+   "step": 1,
+   "unit": "Planeten",
+   "tol": 3
+  },
+  {
+   "t": "tf",
+   "thema": "Planeten",
+   "q": "Der Mond ist ein Planet.",
+   "ok": false
+  },
+  {
+   "t": "tf",
+   "thema": "Planeten",
+   "q": "Die Erde ist der dritte Planet von der Sonne aus.",
+   "ok": true
+  },
+  {
+   "t": "order",
+   "thema": "Großlandschaften",
+   "q": "Ordne die Großlandschaften Deutschlands von Norden nach Süden!",
+   "a": [
+    "Norddeutsches Tiefland",
+    "Mittelgebirge",
+    "Alpenvorland",
+    "Alpen"
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige das Norddeutsche Tiefland!",
+   "karte": "deutschland",
+   "name": "Norddeutsches Tiefland",
+   "thema": "Großlandschaften",
+   "r": 50,
+   "punkte": [
+    [
+     53.3,
+     8.2
+    ],
+    [
+     53.0,
+     9.9
+    ],
+    [
+     52.4,
+     9.7
+    ],
+    [
+     52.6,
+     11.8
+    ],
+    [
+     52.5,
+     13.4
+    ],
+    [
+     53.5,
+     12.8
+    ],
+    [
+     54.3,
+     9.8
+    ],
+    [
+     52.4,
+     7.5
+    ]
+   ],
+   "tol": 150
+  },
+  {
+   "t": "map",
+   "q": "Zeige die Alpen (in Deutschland)!",
+   "karte": "deutschland",
+   "name": "Alpen",
+   "thema": "Großlandschaften",
+   "r": 25,
+   "punkte": [
+    [
+     47.5,
+     10.3
+    ],
+    [
+     47.5,
+     11.2
+    ],
+    [
+     47.6,
+     12.95
+    ]
+   ],
+   "tol": 130
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "thema": "Großlandschaften",
+   "q": "Welche Großlandschaft ist hier markiert?",
+   "a": [
+    "Alpenvorland",
+    "Norddeutsches Tiefland",
+    "Alpen",
+    "Mittelgebirge"
+   ],
+   "ok": 0,
+   "karte": "deutschland",
+   "zeig": {
+    "punkte": [
+     [
+      48.1,
+      10.3
+     ],
+     [
+      48.2,
+      11.5
+     ],
+     [
+      48.3,
+      12.6
+     ]
+    ],
+    "r": 35
+   }
+  },
+  {
+   "t": "mc",
+   "thema": "Großlandschaften",
+   "q": "Der Thüringer Wald, der Harz und das Erzgebirge gehören zu welcher Großlandschaft?",
+   "a": [
+    "Alpen",
+    "Mittelgebirge",
+    "Norddeutsches Tiefland",
+    "Alpenvorland"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "tf",
+   "thema": "Großlandschaften",
+   "q": "Das Norddeutsche Tiefland ist flach und grenzt an Nordsee und Ostsee.",
+   "ok": true
+  },
+  {
+   "t": "mc",
+   "thema": "Zugspitze",
+   "q": "Wie heißt der höchste Berg Deutschlands?",
+   "a": [
+    "Brocken",
+    "Feldberg",
+    "Fichtelberg",
+    "Zugspitze"
+   ],
+   "ok": 3
+  },
+  {
+   "t": "num",
+   "thema": "Zugspitze",
+   "q": "Wie hoch ist die Zugspitze ungefähr? Schätze!",
+   "ok": 2962,
+   "min": 1000,
+   "max": 5000,
+   "step": 50,
+   "unit": "m",
+   "tol": 800
+  },
+  {
+   "t": "map",
+   "q": "Zeige, wo die Zugspitze liegt!",
+   "karte": "deutschland",
+   "name": "Zugspitze",
+   "thema": "Zugspitze",
+   "r": 8,
+   "punkt": [
+    47.421,
+    10.985
+   ],
+   "tol": 150
+  },
+  {
+   "t": "mc",
+   "thema": "Orientierung",
+   "q": "In welcher Himmelsrichtung geht die Sonne auf?",
+   "a": [
+    "Norden",
+    "Osten",
+    "Süden",
+    "Westen"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "text",
+   "thema": "Orientierung",
+   "q": "Wie heißt die gedachte Linie, die die Erde in Nord- und Südhalbkugel teilt?",
+   "ok": [
+    "Äquator",
+    "Aequator",
+    "Equator"
+   ]
+  },
+  {
+   "t": "text",
+   "thema": "Thüringen",
+   "q": "Wie heißt die Hauptstadt von Thüringen?",
+   "ok": [
+    "Erfurt"
+   ]
+  },
+  {
+   "t": "map",
+   "q": "Zeige Thüringens Hauptstadt Erfurt!",
+   "karte": "deutschland",
+   "name": "Erfurt",
+   "thema": "Thüringen",
+   "r": 6,
+   "punkt": [
+    50.98,
+    11.03
+   ],
+   "tol": 120
+  }
+ ]
+}
