@@ -82,7 +82,7 @@ textarea.f{width:100%;background:var(--p2);border:2px solid var(--line);border-r
 .pod .who{text-align:center;margin-bottom:10px;opacity:0;transform:translateY(30px) scale(.8);transition:all .7s cubic-bezier(.2,1.5,.4,1)}
 .pod .nm{font-family:var(--h);font-weight:800;font-size:clamp(24px,3.4vw,46px);line-height:1;text-shadow:3px 3px 0 #000;overflow-wrap:anywhere}
 .pod .pt{font-weight:800;color:var(--or)}
-.pod .blk{border-radius:16px 16px 0 0;display:grid;place-items:start center;padding-top:12px;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,1.2,.4,1);box-shadow:inset 0 -12px 0 rgba(0,0,0,.25)}
+.pod .blk{flex-shrink:0;border-radius:16px 16px 0 0;display:grid;place-items:start center;padding-top:12px;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,1.2,.4,1);box-shadow:inset 0 -12px 0 rgba(0,0,0,.25)}
 .pod .blk span{font-family:var(--h);font-weight:800;font-size:clamp(48px,7vw,96px);color:#fff;-webkit-text-stroke:3px #000;text-shadow:4px 4px 0 #000}
 .pod .p1 .blk{background:linear-gradient(#ffd34d,#d9a400)}.pod .p2 .blk{background:linear-gradient(#e6ecf5,#9aa7bd)}.pod .p3 .blk{background:linear-gradient(#e4a26a,#a8622b)}
 .pod .p1 .nm{color:#ffd34d}
@@ -2111,7 +2111,7 @@ function host(){
     if(poWant())return poStart();
     if(H.blitzW){H.ph='end';clearInterval(H.timer);clearInterval(H.auto);bcast();SFX('fanfare');return analysis()}
     H.ph='end';clearInterval(H.timer);clearInterval(H.auto);scene(true);const r=ranking();bcast();
-    let top=[r[1],r[0],r[2]];const hts=[62,86,48],cls=['p2','p1','p3'],plc=[2,1,3];
+    let top=[r[1],r[0],r[2]];const hts=[36,50,26],cls=['p2','p1','p3'],plc=[2,1,3];
     let mvp='';if(H.terFin){const cs=H.terFin;top=[cs[1],cs[0],cs[2]].map(c=>c?[null,{n:CREWS[c.k][0],s:c.v,crew:c.k,lbl:(c.w?c.w+' '+(c.w>1?'Runden':'Runde')+' gewonnen · ':'')+c.v+' Gebiete'}]:null);const bq=Object.values(H.players).sort((a,b)=>(b.cq|0)-(a.cq|0))[0];mvp=bq&&bq.cq?`<p style="font-size:22px;font-weight:800">⭐ Beste Eroberung: ${esc(bq.n)} hat ${bq.cq|0} Gebiete für ${CREWS[bq.crew]?CREWS[bq.crew][0]:'das Team'} geholt</p>`:''}else if(H.mode&&bwOn()){const cs=bwTeams();top=[cs[1],cs[0],cs[2]].map(c=>c?[null,{n:CREWS[c.k][0],s:0,crew:c.k,lbl:(c.t>=0?'🏆 komplett in der Schule · ':'')+c.f+' von '+c.m+' in der Schule'}]:null);const bk=Object.values(H.players).sort((a,b)=>(b.cq|0)-(a.cq|0))[0];mvp=r[0]&&H.so.brett.fin.length?`<p style="font-size:22px;font-weight:800">🏫 Zuerst in der Schule: ${esc(r[0][1].n)}</p>`:'';if(bk&&bk.cq)mvp+=`<p style="font-size:20px;font-weight:800">💥 Meiste Rauswürfe: ${esc(bk.n)} (${bk.cq|0})</p>`}else if(H.mode){const cs=crewScores();top=[cs[1],cs[0],cs[2]].map(c=>c?[null,{n:CREWS[c.k][0],s:c.v,crew:c.k}]:null);mvp=r[0]?`<p style="font-size:22px;font-weight:800">⭐ Bester Spieler: ${esc(r[0][1].n)} (${r[0][1].s} Punkte)</p>`:''}
     app.innerHTML=`<canvas id="cf" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
     <div class="center"><div style="width:100%"><h1 class="logo" style="font-size:clamp(44px,7vw,96px)">Sieger<em>ehrung</em></h1>
