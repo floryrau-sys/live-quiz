@@ -1265,6 +1265,65 @@
    "oben": "ganz im Norden",
    "unten": "ganz im Süden",
    "zeit": 40
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Länder dem richtigen Teil Amerikas zu!",
+   "k": [
+    "Nordamerika",
+    "Mittelamerika",
+    "Südamerika"
+   ],
+   "a": [
+    "Kanada",
+    "USA",
+    "Panama",
+    "Costa Rica",
+    "Guatemala",
+    "Brasilien",
+    "Argentinien",
+    "Kolumbien"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "In welchen Ozean fließt der Fluss (auch über ein Nebenmeer)?",
+   "k": [
+    "Atlantik",
+    "Pazifik"
+   ],
+   "a": [
+    "Amazonas",
+    "Orinoco",
+    "Paraná",
+    "Mississippi",
+    "Yukon",
+    "Columbia",
+    "Colorado"
+   ],
+   "ok": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "zeit": 60
   }
  ]
 }

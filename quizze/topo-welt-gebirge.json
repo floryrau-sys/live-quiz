@@ -960,6 +960,38 @@
    "oben": "am höchsten",
    "unten": "am niedrigsten",
    "zeit": 40
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Berge dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Mont Blanc",
+    "Zugspitze",
+    "Kilimandscharo",
+    "Mount Kenya",
+    "Mount Everest",
+    "K2",
+    "Aconcagua",
+    "Denali"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
   }
  ]
 }

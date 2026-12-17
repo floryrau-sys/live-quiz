@@ -847,6 +847,67 @@
    "oben": "ganz im Norden",
    "unten": "ganz im Süden",
    "zeit": 40
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Wohin fließt der Fluss?",
+   "k": [
+    "Mittelmeer",
+    "Atlantik",
+    "Indischer Ozean"
+   ],
+   "a": [
+    "Nil",
+    "Kongo",
+    "Niger",
+    "Oranje",
+    "Senegal",
+    "Sambesi",
+    "Limpopo"
+   ],
+   "ok": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Länder dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Norwegen",
+    "Polen",
+    "Ägypten",
+    "Kenia",
+    "Japan",
+    "Indien",
+    "Peru",
+    "Kanada"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
   }
  ]
 }

@@ -62,6 +62,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
 .ordr{display:flex;flex-direction:column;gap:10px;flex:1}.ordr .a{min-height:0;flex:1;padding:10px 20px}.ordr .ordh{font-size:clamp(16px,1.6vw,22px)}
 .ordr .ordw{margin-left:auto;font-family:var(--h);background:rgba(0,0,0,.28);border-radius:12px;padding:4px 14px;font-size:.85em;white-space:nowrap}
 .ordr .ordp small{display:block;font-size:.5em;font-family:Nunito;opacity:.85}.ordr .ordp{min-width:4.2em;text-align:right;line-height:1;font-family:var(--h);font-size:.9em}.ordr .ordw+.ordp{margin-left:10px}.ordr .ordp.ml{margin-left:auto}
+.zuw{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.zpool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:8px;border-radius:16px;border:2px dashed var(--line)}
+.zi{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:10px 16px;background:#eef1fb;color:#0b1020;font:800 clamp(17px,2vw,26px) Nunito,sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);cursor:pointer}
+.zi small{font-family:var(--h);font-size:.8em;background:rgba(0,0,0,.12);border-radius:8px;padding:0 6px}
+.zi.sel{outline:4px solid #ffd34d;transform:scale(1.06)}
+.zub{display:grid;gap:12px;flex:1}
+.zb{border:3px solid var(--zc);border-radius:18px;background:color-mix(in srgb,var(--zc) 16%,var(--p1));padding:10px;display:flex;flex-direction:column;gap:8px;min-height:110px;transition:box-shadow .2s}
+.zb>b{font-family:var(--h);font-size:clamp(20px,2.4vw,34px);color:var(--zc);text-transform:uppercase;letter-spacing:.02em}
+.zb.hot{box-shadow:0 0 0 4px rgba(255,211,77,.5);cursor:pointer}
+.zin{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;flex:1}
+.pl-zu .zi{font-size:18px;padding:10px 14px}.pl-zu .zb{min-height:120px}.pl-zu .zb>b{font-size:22px}
+.pvz{display:flex;flex-direction:column;gap:4px;margin:6px 0}
 .ordx{font-weight:800;font-size:clamp(16px,1.6vw,22px);text-align:center}
 .rank{display:grid;gap:10px;max-width:640px;margin:16px auto;width:100%}
 .rank div{display:flex;justify-content:space-between;gap:12px;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800;font-size:clamp(20px,2.4vw,28px)}
@@ -928,11 +940,13 @@ function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av
   return `<div class="gf-sum"><div><b>${G.tot}</b><span>Punkte</span></div><div><b>${hit}/${n}</b><span>eingelocht</span></div><div><b>${av}°</b><span>im Schnitt daneben</span></div><div><b>${art}/${n}</b><span>Winkelart richtig</span></div></div>`}
 
 /* ---- reine Hilfsfunktionen (Lehrer + Üben allein) ---- */
+  const ZC=['#ff8a1f','#16b3a4','#e83d6b','#3b78e7','#a35cf0','#f2c230'];
   function view(q){
     const n=(q.a||[]).length,sh=shuffle([...Array(n).keys()]);
     if(q.t==='mc')return{a:sh.map(o=>q.a[o]),ok:sh.indexOf(q.ok)};
     if(q.t==='tf')return{a:['Richtig','Falsch'],ok:q.ok?0:1};
     if(q.t==='multi')return{a:sh.map(o=>q.a[o]),ok:q.ok.map(o=>sh.indexOf(o)).sort()};
+    if(q.t==='zu')return{a:sh.map(o=>q.a[o]),ok:sh.map(o=>q.ok[o])};
     if(q.t==='order'){while(n>1&&sh.every((o,i)=>o===i))shuffle(sh);return{a:sh.map(o=>q.a[o]),ok:[...Array(n).keys()].map(i=>sh.indexOf(i))}}
     return{a:[],ok:q.ok};
   }
@@ -940,12 +954,12 @@ function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av
   const nz=x=>String(x).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/₂/g,'2').replace(/[^a-z0-9]/g,'');
   function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
   function match(a,oks){const x=nz(a);return oks.some(o=>{const y=nz(o);if(!y)return false;if(x===y)return true;const tol=y.length>=9?2:y.length>=5?1:0;return lev(x,y)<=tol})}
-  function qx(s,q){if(q.t==='order'){if(q.oben)s.ob=q.oben;if(q.unten)s.un=q.unten}if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''});if(q.t==='map')s.karte=q.karte||'europa';if(q.t==='calc')s.unit=q.unit||'';if(q.t==='kp'||q.t==='graph'){s.ax=q.achsen||AXD;s.f=q.f||null;s.pk=q.pk||[];s.snap=q.raster||.5}if(q.t==='graph'){s.typ=q.typ;s.rg=q.regler||(q.typ==='quad'?{a:[-3,3,.5],d:[-6,6,.5],e:[-6,6,.5]}:q.typ==='sin'?{a:[.5,3,.5],b:[.5,4,.5]}:{m:[-4,4,.5],b:[-6,6,.5]})}if(q.t==='winkel'){s.anz=!!q.anzeige;s.skala=!!q.skala}if(q.t==='baum'){s.baum={l:q.l,v:q.okS.map((x,i)=>(q.gegeben||[]).includes(i)?x:null)}}if(q.bild)s.bild=q.bild;if(q.zeig){s.zeig=q.zeig;s.karte=q.karte||'europa'}}
+  function qx(s,q){if(q.t==='zu')s.k=q.k;if(q.t==='order'){if(q.oben)s.ob=q.oben;if(q.unten)s.un=q.unten}if(q.t==='num')Object.assign(s,{min:q.min,max:q.max,step:q.step,unit:q.unit||''});if(q.t==='map')s.karte=q.karte||'europa';if(q.t==='calc')s.unit=q.unit||'';if(q.t==='kp'||q.t==='graph'){s.ax=q.achsen||AXD;s.f=q.f||null;s.pk=q.pk||[];s.snap=q.raster||.5}if(q.t==='graph'){s.typ=q.typ;s.rg=q.regler||(q.typ==='quad'?{a:[-3,3,.5],d:[-6,6,.5],e:[-6,6,.5]}:q.typ==='sin'?{a:[.5,3,.5],b:[.5,4,.5]}:{m:[-4,4,.5],b:[-6,6,.5]})}if(q.t==='winkel'){s.anz=!!q.anzeige;s.skala=!!q.skala}if(q.t==='baum'){s.baum={l:q.l,v:q.okS.map((x,i)=>(q.gegeben||[]).includes(i)?x:null)}}if(q.bild)s.bild=q.bild;if(q.zeig){s.zeig=q.zeig;s.karte=q.karte||'europa'}}
   function calcOk(q,a){const x=+String(a).replace(',','.').replace('−','-'),tol=q.tol!=null?q.tol:(Number.isInteger(q.ok)?1e-6:Math.max(0.051,Math.abs(q.ok)*0.01));return isFinite(x)&&Math.abs(x-q.ok)<=tol+1e-9}
   function pwGrade(q,v,a){try{
     if(q.t==='mc'||q.t==='tf')return a===v.ok?1:0;
     if(q.t==='multi')return a.slice().sort().join()===v.ok.slice().sort().join()?1:0;
-    if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;return c/a.length}
+    if(q.t==='order'||q.t==='zu'){const c=a.filter((k,i)=>k===v.ok[i]).length;return c/a.length}
     if(q.t==='text')return match(a,q.ok)?1:0;
     if(q.t==='calc')return calcOk(q,a)?1:0;
     if(q.t==='kp'){const d=Math.hypot(a[0]-q.ziel[0],a[1]-q.ziel[1]);return d<.3?1:Math.max(0,1-d/(q.tol||2))}
@@ -957,6 +971,7 @@ function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av
   function solG(q,v){
     if(q.t==='mc'||q.t==='tf')return L[v.ok]+' · '+v.a[v.ok];
     if(q.t==='multi')return v.ok.map(k=>L[k]+' '+v.a[k]).join(', ');
+    if(q.t==='zu')return (q.k||[]).map((c,j)=>c+': '+v.a.filter((_,i)=>v.ok[i]===j).join(', ')).join(' · ');
     if(q.t==='order')return v.ok.map((k,i)=>v.a[k]+(q.w&&q.w[i]!=null?' ('+q.w[i]+')':'')).join(' → ');
     if(q.t==='text')return q.ok[0];
     if(q.t==='map')return q.name||'';
@@ -1149,6 +1164,7 @@ function host(){
     if(q.t==='mc'||q.t==='tf')return isI(a);
     if(q.t==='multi')return Array.isArray(a)&&a.length<=n&&a.every(isI)&&new Set(a).size===a.length;
     if(q.t==='order')return Array.isArray(a)&&a.length===n&&a.every(isI)&&new Set(a).size===n;
+    if(q.t==='zu')return Array.isArray(a)&&a.length===n&&a.every(x=>Number.isInteger(x)&&x>=0&&x<(q.k||[]).length);
     if(q.t==='num')return typeof a==='number'&&isFinite(a)&&a>=q.min&&a<=q.max;
     if(q.t==='text')return typeof a==='string'&&a.trim().length>0&&a.length<=40;
     if(q.t==='map')return Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='number'&&isFinite(x))&&Math.abs(a[0])<=90&&Math.abs(a[1])<=200;
@@ -1160,7 +1176,7 @@ function host(){
     return false;
   }
   function sol(q,v){return solG(q||cur(),v||H.v)}
-  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',order:`Zieh am iPad die Karten in die richtige Reihenfolge${q.oben?' (oben: '+q.oben+')':''}. Jede richtige Stelle gibt Punkte.`,text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',calc:'Rechne und tippe das Ergebnis ein. Je schneller richtig, desto mehr Punkte!',kp:'Tippe am iPad den Punkt im Koordinatensystem an.',graph:'Stelle am iPad mit den Reglern den Graphen ein.',winkel:'Stelle am iPad den Winkel ein: Zeiger ziehen.',baum:'Trage am iPad die fehlenden Wahrscheinlichkeiten an den Ästen ein (z. B. 3/5 oder 0,6).',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
+  function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',zu:'Ordne am iPad jeden Begriff dem richtigen Kasten zu: erst Begriff antippen, dann Kasten. Jeder richtige gibt Punkte.',order:`Zieh am iPad die Karten in die richtige Reihenfolge${q.oben?' (oben: '+q.oben+')':''}. Jede richtige Stelle gibt Punkte.`,text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',calc:'Rechne und tippe das Ergebnis ein. Je schneller richtig, desto mehr Punkte!',kp:'Tippe am iPad den Punkt im Koordinatensystem an.',graph:'Stelle am iPad mit den Reglern den Graphen ein.',winkel:'Stelle am iPad den Winkel ein: Zeiger ziehen.',baum:'Trage am iPad die fehlenden Wahrscheinlichkeiten an den Ästen ein (z. B. 3/5 oder 0,6).',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
   function ranking(){const R=H.sm&&H.so&&H.so.race,BW=H.sm&&H.so&&H.so.brett;if(BW){const f=id=>{const i=BW.fin.indexOf(id);return i<0?1e9:i};return Object.entries(H.players).sort((a,b)=>f(a[0])-f(b[0])||(BW.pos[b[0]]|0)-(BW.pos[a[0]]|0)||b[1].s-a[1].s)}if(R){const f=id=>{const i=R.fin.indexOf(id);return i<0?1e9:i};return Object.entries(H.players).sort((a,b)=>f(a[0])-f(b[0])||(R.d[b[0]]||0)-(R.d[a[0]]||0)||b[1].s-a[1].s)}return Object.entries(H.players).sort((a,b)=>b[1].s-a[1].s)}
   function state(){
     const s={ph:H.ph,title:TITLE,mode:H.mode,jk:H.jkOn,atk:H.atkOn,ask:(H.askOn||H.ph==='bs')?1:0,hd:[...H.hands],pl:Object.entries(H.players).map(([id,p])=>[id,p.n,p.av,p.crew,p.used,p.sh?1:0])};
@@ -1525,7 +1541,7 @@ function host(){
     <div class="center"><div style="width:min(900px,100%);text-align:center"><p class="eabig">${pc} %</p><p style="font-size:26px;font-weight:800;margin:0">der Klasse lagen richtig (${x.ok} von ${x.n})</p>
     <div class="eabar" style="grid-template-columns:1fr;margin:24px 0"><div class="tr"><i style="width:${pc}%;background:${col}"></i></div></div>
     <p class="dim" style="font-size:22px">Bisher im Schnitt: <b>${avg} %</b></p></div></div>`;bcast();autoNext(4000)}
-  const TYPN={calc:'Rechnen',graph:'Graphen',kp:'Koordinaten',winkel:'Winkel',baum:'Baumdiagramm',mc:'Quiz',tf:'Richtig/Falsch',text:'Begriffe',multi:'Mehrfachwahl',order:'Reihenfolge',num:'Schätzen',map:'Karte'};
+  const TYPN={calc:'Rechnen',graph:'Graphen',kp:'Koordinaten',winkel:'Winkel',baum:'Baumdiagramm',mc:'Quiz',tf:'Richtig/Falsch',text:'Begriffe',multi:'Mehrfachwahl',order:'Reihenfolge',zu:'Zuordnen',num:'Schätzen',map:'Karte'};
   function pwStart(){
     const g={};Q.forEach((q,i)=>{const k=q.thema||(q.bild?'Körpernetze':TYPN[q.t]||'Quiz');(g[k]=g[k]||[]).push(i)});
     let cats=Object.entries(g).sort((a,b)=>b[1].length-a[1].length);
@@ -1543,7 +1559,7 @@ function host(){
     ms.forEach(tm=>H.pwM.push({k:H.pwM.length,tm,turn:0,used:{},ph:'pick',cell:null,seq:0,ans:{},res:null}))}
   function pwMatch(id){return H.pwM.find(M=>M.tm.includes(id))}
   function pwValid(q,v,a){const n=(v.a||[]).length,isI=x=>Number.isInteger(x)&&x>=0&&x<n,isN=x=>typeof x==='number'&&isFinite(x);
-    if(q.t==='mc'||q.t==='tf')return isI(a);if(q.t==='multi')return Array.isArray(a)&&a.length<=n&&a.every(isI);if(q.t==='order')return Array.isArray(a)&&a.length===n&&a.every(isI);
+    if(q.t==='mc'||q.t==='tf')return isI(a);if(q.t==='multi')return Array.isArray(a)&&a.length<=n&&a.every(isI);if(q.t==='order')return Array.isArray(a)&&a.length===n&&a.every(isI);if(q.t==='zu')return Array.isArray(a)&&a.length===n&&a.every(x=>Number.isInteger(x)&&x>=0&&x<(q.k||[]).length);
     if(q.t==='text'||q.t==='calc')return (typeof a==='string'||isN(a))&&String(a).length<=40;if(q.t==='map'||q.t==='kp')return Array.isArray(a)&&a.length===2&&a.every(isN);
     if(q.t==='graph')return a&&typeof a==='object';if(q.t==='baum')return Array.isArray(a)&&a.length<=6;return isN(a)}
   function pwMsg(m){const M=pwMatch(m.id);if(!M)return;const W=H.pw;
@@ -1868,6 +1884,8 @@ function host(){
     if(q.t==='calc')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtiges Ergebnis</div><div class="pin" style="font-size:clamp(56px,8vw,120px)">${esc(fmt(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div style="margin-top:12px;font-weight:800;font-size:22px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(44px,6vw,84px)">🧮 Rechnen!</div><p class="dim" style="font-size:20px">Ergebnis am iPad eintippen${q.unit?' (in '+esc(q.unit)+')':''}. Kommazahlen mit Komma.</p>`}</div></div>`;
     if(q.t==='text')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(q.ok[0])}</div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(40px,6vw,80px)">✎ Antwort eintippen</div>`}</div></div>`;
     if(q.t==='num')return `<div class="card" style="flex:1;display:grid;place-items:center;text-align:center"><div>${rev?`<div class="dim">Richtige Antwort</div><div class="pin">${esc(de(q.ok))} <span style="font-size:.4em">${esc(q.unit||'')}</span></div><div class="dim" style="margin-top:12px">${cnt}</div>`:`<div class="pin" style="font-size:clamp(48px,7vw,96px)">${esc(de(q.min))} … ${esc(de(q.max))}</div><div class="dim">${esc(q.unit||'')}</div>`}</div></div>`;
+    if(q.t==='zu'){const oc=H.oc||[],np=H.ocN||0,K=q.k||[];
+      return `<div class="zuw">${rev?'':`<div class="zpool">${v.a.map(t=>`<span class="zi">${esc(t)}</span>`).join('')}</div>`}<div class="zub" style="grid-template-columns:repeat(${Math.min(K.length,4)},minmax(0,1fr))">${K.map((c,j)=>`<div class="zb" style="--zc:${ZC[j%ZC.length]}"><b>${esc(c)}</b><div class="zin">${rev?v.a.map((t,i)=>v.ok[i]===j?`<span class="zi ok">${esc(t)}${np?`<small>${Math.round((oc[i]||0)/np*100)} %</small>`:''}</span>`:'').join(''):''}</div></div>`).join('')}</div>${rev?`<div class="ordx">${cnt}</div>`:''}</div>`}
     if(q.t==='order'&&rev){const oc=H.oc||[],np=H.ocN||0;return `<div class="ordr">${q.oben?`<div class="ordh">⬆ ${esc(q.oben)}</div>`:''}${v.ok.map((k,i)=>`<div class="a c${k} yes"><span class="k">${i+1}</span><span>${esc(v.a[k])}</span>${q.w&&q.w[i]!=null?`<span class="ordw">${esc(q.w[i])}</span>`:''}<span class="ordp${q.w&&q.w[i]!=null?'':' ml'}">${np?Math.round((oc[k]||0)/np*100)+' %<small>richtig</small>':''}</span></div>`).join('')}${q.unten?`<div class="ordh">⬇ ${esc(q.unten)}</div>`:''}<div class="ordx">${cnt}</div></div>`}
     const isOk=k=>q.t==='multi'?v.ok.includes(k):q.t==='order'?true:k===v.ok;
     return `<div class="ans ${rev?'rev':''}" id="st" style="${q.t==='tf'?'grid-template-columns:1fr 1fr':''}">${v.a.map((t,k)=>`<div class="a c${k} ${isOk(k)?'yes':'no'}"><span class="k">${rev&&q.t==='order'?v.ok.indexOf(k)+1:L[k]}</span><span>${esc(t)}</span><span class="n">${rev&&q.t!=='order'?cnt[k]:''}</span></div>`).join('')}</div>`;
@@ -1935,6 +1953,7 @@ function host(){
       const a=an.a,base=Math.round(1000-500*Math.min(1,an.ms/T));
       if(q.t==='mc'||q.t==='tf'){cnt[a]++;if(a===v.ok){p.last=base;p.st=2}else p.st=0}
       else if(q.t==='multi'){a.forEach(k=>cnt[k]++);const ok=a.slice().sort().join()===v.ok.join();p.last=ok?base:0;p.st=ok?2:0}
+      else if(q.t==='zu'){const c=a.filter((k,i)=>k===v.ok[i]).length;a.forEach((k,i)=>{if(k===v.ok[i])cnt[i]++});nums.push(c);p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
       else if(q.t==='order'){const c=a.filter((k,i)=>k===v.ok[i]).length;a.forEach((k,i)=>{if(k===v.ok[i])cnt[k]++});nums.push(c);p.last=Math.round(base*c/a.length);p.st=c===a.length?2:c?1:0}
       else if(q.t==='text'){const ok=match(a,q.ok);p.last=ok?base:0;p.st=ok?2:0;nums.push([a,ok])}
       else if(q.t==='calc'){const x=+String(a).replace(',','.').replace('−','-'),tol=q.tol!=null?q.tol:(Number.isInteger(q.ok)?1e-6:Math.max(0.051,Math.abs(q.ok)*0.01)),ok=isFinite(x)&&Math.abs(x-q.ok)<=tol+1e-9;p.last=ok?Math.round(1000-700*Math.min(1,an.ms/T)):0;p.st=ok?2:0;nums.push([p.n,x,ok,an.ms])}
@@ -1966,7 +1985,7 @@ function host(){
     // Statistik
     {const ps=Object.entries(H.players).filter(([id])=>!(H.ans[id]&&H.ans[id].skip)),ok=ps.filter(([,p])=>p.st===2).length,part=ps.filter(([,p])=>p.st>=1).length;H.stat=H.stat||[];H.stat=H.stat.filter(x=>x.i!==H.i);H.stat.push({i:H.i,o:H.order[H.i],q:q.name?q.name:q.q,sol:sol(),ok,part,n:ps.length})}
     let extra=cnt;
-    if(q.t==='order'){H.oc=cnt;H.ocN=nums.length;const n=v.a.length,full=nums.filter(c=>c===n).length,part=nums.filter(c=>c>0&&c<n).length;extra=nums.length?`✅ ${full} von ${nums.length} komplett richtig${part?` · 🟡 ${part} teilweise`:''}`:'Keine Antworten'}
+    if(q.t==='order'||q.t==='zu'){H.oc=cnt;H.ocN=nums.length;const n=v.a.length,full=nums.filter(c=>c===n).length,part=nums.filter(c=>c>0&&c<n).length;extra=nums.length?`✅ ${full} von ${nums.length} komplett richtig${part?` · 🟡 ${part} teilweise`:''}`:'Keine Antworten'}
     if(q.t==='calc'){const r=nums.filter(x=>x[2]).sort((a,b)=>a[3]-b[3]);extra=`${r.length} von ${nums.length} richtig`+(r.length?`<br>⚡ Am schnellsten: ${r.slice(0,3).map(x=>esc(x[0])+' ('+fmt(Math.round(x[3]/100)/10)+' s)').join(', ')}`:'')}
     if(q.t==='kp'||q.t==='graph'){nums.sort((x,y)=>x[2]-y[2]);const r=nums.filter(x=>x[2]<(q.t==='kp'?.3:.05)).length;extra=`${r} von ${nums.length} genau richtig`+(nums.length?`<br><span class="dim">Am nächsten: ${nums.slice(0,3).map(x=>esc(x[0])).join(', ')}</span>`:'')}
     if(q.t==='text'){const r=nums.filter(x=>x[1]).length,wr=[...new Set(nums.filter(x=>!x[1]).map(x=>x[0].trim()))].slice(0,6);extra=`${r} von ${nums.length} richtig`+(wr.length?' · Auch getippt: '+wr.map(esc).join(', '):'')}
@@ -2143,14 +2162,15 @@ function host(){
 /* ============ LEHRER-VORSCHAU ============ */
 async function preview(){scene(true,true);const id=decodeURIComponent(location.hash.slice(10));let d;
   try{const r=await fetch('quizze/'+encodeURIComponent(id)+'.json',{cache:'no-store'});d=await r.json()}catch(e){app.innerHTML='<div class="center"><div class="card">Quiz nicht gefunden.</div></div>';return}
-  const TN={mc:'Auswahl',tf:'Richtig/Falsch',multi:'Mehrfachauswahl',order:'Reihenfolge',text:'Freitext',num:'Schätzen',map:'Karte antippen',calc:'Rechnen',kp:'Punkt im Koordinatensystem',graph:'Graph einstellen',winkel:'Winkel einstellen',baum:'Baumdiagramm'};
+  const TN={mc:'Auswahl',tf:'Richtig/Falsch',multi:'Mehrfachauswahl',order:'Reihenfolge',zu:'Zuordnen',text:'Freitext',num:'Schätzen',map:'Karte antippen',calc:'Rechnen',kp:'Punkt im Koordinatensystem',graph:'Graph einstellen',winkel:'Winkel einstellen',baum:'Baumdiagramm'};
   const EX=exGet(id),Q=d.fragen.map(x=>Array.isArray(x)?{t:'mc',q:x[0],a:x[1],ok:x[2]-1}:x),grp=q=>q.thema||TN[q.t]||q.t,themes=[...new Set(Q.map(grp))];
   const one=(raw,i)=>{const q=mat(raw),v={a:(q.a||[]).map(String),ok:q.t==='tf'?(q.ok?0:1):q.ok};if(q.t==='tf')v.a=['Richtig','Falsch'];if(q.t==='order')v.ok=v.a.map((_,k)=>k);
     let body='';if(q.t==='mc'||q.t==='tf'||q.t==='multi')body=`<ol class="pvo" type="A">${v.a.map((x,k)=>`<li class="${(Array.isArray(v.ok)?v.ok.includes(k):v.ok===k)?'ok':''}">${esc(x)}</li>`).join('')}</ol>`;
+    if(q.t==='zu')body=`<div class="pvz">${(q.k||[]).map((c,j)=>`<div><b style="color:${ZC[j%ZC.length]}">${esc(c)}</b>: ${v.a.filter((_,i)=>q.ok[i]===j).map(esc).join(', ')}</div>`).join('')}</div><div class="dim small">Am iPad gemischt, wird per Antippen zugeordnet</div>`;
     if(q.t==='order')body=`${q.oben?`<div class="dim small">⬆ ${esc(q.oben)}</div>`:''}<ol class="pvo">${v.a.map((x,i)=>`<li class="ok">${esc(x)}${q.w&&q.w[i]!=null?` <span class="dim">(${esc(q.w[i])})</span>`:''}</li>`).join('')}</ol><div class="dim small">${q.unten?`⬇ ${esc(q.unten)} · `:''}Richtige Reihenfolge (am iPad gemischt, wird gezogen)</div>`;
     let so='';try{so=q.t==='baum'?q.okS.map((x,k)=>'①②③④⑤⑥'[k]+' '+x).join(' · '):q.t==='text'?q.ok.join(' / '):solG(q,v)}catch(e){}
     const out=EX.has(i);return `<div class="card pvq${out?' pvx':''}"><div class="pvh"><b>${i+1}</b><span class="chip">${TN[q.t]||q.t}</span>${q.thema?`<span class="chip">${esc(q.thema)}</span>`:''}${q.zeit?`<span class="chip">⏱ ${q.zeit>=60?q.zeit/60+' Min':q.zeit+' s'}</span>`:''}${raw.vars?'<span class="chip">🎲 Zufallszahlen</span>':''}<span style="flex:1"></span><button type="button" class="btn" data-try="${i}" style="padding:6px 14px;font-size:15px">▶ Ausprobieren</button><button type="button" class="ghost" data-ex="${i}" style="padding:6px 12px;font-size:15px">${out?'↩ Wieder rein':'✕ Rausnehmen'}</button></div>${out?'<div class="pvxl">Abgewählt: kommt im Spiel nicht vor</div>':''}
-      <div class="pvt">${esc(q.q)}</div>${q.bild?`<div class="pvb">${netSVG(q.bild)}</div>`:''}${q.zeig?`<div class="dim small">Am iPad blinkt ein Gebiet auf der Karte (${esc(q.karte||'')}).</div>`:''}${body}${so&&!(q.t==='mc'||q.t==='multi'||q.t==='order')?`<div class="pvs">✅ ${esc(so)}${q.unit&&q.t==='calc'?'':''}</div>`:''}</div>`};
+      <div class="pvt">${esc(q.q)}</div>${q.bild?`<div class="pvb">${netSVG(q.bild)}</div>`:''}${q.zeig?`<div class="dim small">Am iPad blinkt ein Gebiet auf der Karte (${esc(q.karte||'')}).</div>`:''}${body}${so&&!(q.t==='mc'||q.t==='multi'||q.t==='order'||q.t==='zu')?`<div class="pvs">✅ ${esc(so)}${q.unit&&q.t==='calc'?'':''}</div>`:''}</div>`};
   const draw=()=>{const f=P0.f;app.innerHTML=`<div class="pvw"><div class="card" style="text-align:center"><h1 class="logo" style="font-size:44px;transform:rotate(-3deg)">${LOGO}</h1><div class="dim">🧪 Testmodus für Lehrer</div><h2 style="margin:4px 0">${esc(d.titel||'')}</h2><p style="margin:4px 0;font-weight:800"><span id="pvc">${Q.length-EX.size}</span> von ${Q.length} Fragen im Spiel</p><p class="dim small" style="margin:0">Richtige Antworten sind grün. „▶ Ausprobieren“ = Aufgabe selbst lösen. Mit „✕ Rausnehmen“ wählst du zu schwere Aufgaben ab: Das gilt auf diesem Gerät für deine nächsten Spiele (Startseite zeigt „… abgewählt“). Bei 🎲 werden die Zahlen bei jedem Spiel neu gewürfelt.</p>
     <div class="row" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap">${themes.length>1?['',...themes].map(t=>`<button type="button" class="ghost" data-pf="${esc(t)}" aria-pressed="${f===t}">${t?esc(t):'Alle'}</button>`).join(''):''}<button type="button" class="ghost" data-pn>🎲 Neue Beispielzahlen</button><a class="ghost" style="padding:8px 14px;border-radius:12px;text-decoration:none;color:inherit;border:1px solid var(--line)" href="#ueben-${encodeURIComponent(id)}" target="_blank">🏠 Selbst durchspielen</a><button type="button" class="ghost" data-pp>🖨 Drucken</button>${EX.size?'<button type="button" class="ghost" data-pall>↩ Alle wieder rein</button>':''}</div></div>
     ${Q.map((q,i)=>[q,i]).filter(([q])=>!f||grp(q)===f).map(([q,i])=>one(q,i)).join('')}</div>`};
@@ -2448,6 +2468,7 @@ function player(){
         <div class="bin">${v.map((x,i)=>x==null?`<label><b>${'①②③④⑤⑥'[i]}</b><input class="f" data-bi="${i}" inputmode="text" maxlength="8" placeholder="z. B. 3/5" autocomplete="off"></label>`:'').join('')}</div><button type="button" class="btn" data-send style="width:100%;margin-top:8px">Abschicken</button></div>`;return;}
       if(s.t==='text'){app.innerHTML=head+`<form class="card" id="tf" style="margin-top:10px" autocomplete="off"><input class="f" id="ti" maxlength="40" placeholder="Deine Antwort" aria-label="Antwort" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" style="width:100%;margin-top:8px">Abschicken</button></form>`;
         document.getElementById('tf').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('ti').value.trim();if(v&&P.picked===null)submit(v)});return;}
+      if(s.t==='zu'){const K=Array.isArray(s.k)?s.k:[];P.zs=a.map(()=>-1);P.zsel=-1;app.innerHTML=head+`<p class="dim small" style="margin:0 0 8px">Tippe einen Begriff an und dann den richtigen Kasten. Zum Ändern einfach nochmal antippen.</p><div class="zuw pl-zu"><div class="zpool" data-zb="-1">${a.map((t,i)=>`<button type="button" class="zi" data-zi="${i}">${esc(t)}</button>`).join('')}</div><div class="zub" style="grid-template-columns:repeat(${K.length>4?3:2},minmax(0,1fr))">${K.map((c,j)=>`<div class="zb" data-zb="${j}" style="--zc:${ZC[j%ZC.length]}"><b>${esc(c)}</b><div class="zin"></div></div>`).join('')}</div></div><button type="button" class="btn" data-send style="width:100%;margin-top:12px" disabled>Abschicken</button>`;return;}
       if(s.t==='order'){app.innerHTML=head+`<p class="dim small" style="margin:0 0 8px">Halte eine Karte fest und zieh sie nach oben oder unten. Oben ist Platz 1. Dann abschicken.</p><div class="ordl" id="ordl">${s.ob?`<div class="ordh">⬆ ${esc(s.ob)}</div>`:''}${a.map((t,k)=>`<div class="a c${k} ordi" data-o="${k}"><span class="k">${k+1}</span><span class="ordt">${esc(t)}</span><span class="ordb"><button type="button" data-om="-1" aria-label="nach oben">▲</button><button type="button" data-om="1" aria-label="nach unten">▼</button></span></div>`).join('')}${s.un?`<div class="ordh">⬇ ${esc(s.un)}</div>`:''}</div><button type="button" class="btn" data-send style="width:100%;margin-top:12px">Abschicken</button>`;ordDrag(document.getElementById('ordl'));return;}
       if(s.t==='num'){const mn=+s.min||0,mx=+s.max||10,st=+s.step||1;
         app.innerHTML=head+`<div class="card" style="text-align:center;margin-top:10px"><div class="big" id="nv">${esc(String(mn).replace('.',','))}</div><div class="dim">${esc(s.unit||'')}</div>
@@ -2634,7 +2655,7 @@ function player(){
     const h=s.hide&&s.hide[P.id];if(Array.isArray(h))h.forEach(k=>{const b=app.querySelector(`[data-a="${k|0}"]`);if(b)b.style.visibility='hidden'});
     if(s.frz&&s.frz[0]!==P.id&&P.fzq!==P.qi&&Array.isArray(s.frz[2])&&s.frz[2].includes(P.id)){P.fzq=P.qi;ptoast('🛡️ Dein Schild hat den Freeze abgewehrt!')}
     if(s.frz&&s.frz[0]!==P.id&&P.fzq!==P.qi){P.fzq=P.qi;const ms=Math.min(3000,s.frz[1]|0);P.fz=Date.now()+ms;SFX('freeze');
-      const box=app.querySelector('.ans')||app.querySelector('.ordl')||app.querySelector('#pm')||app.querySelector('.card');if(box){box.style.position='relative';const o=document.createElement('div');o.className='frz';o.textContent='❄ Eingefroren!';box.appendChild(o);setTimeout(()=>o.remove(),ms)}}
+      const box=app.querySelector('.ans')||app.querySelector('.ordl')||app.querySelector('.zuw')||app.querySelector('#pm')||app.querySelector('.card');if(box){box.style.position='relative';const o=document.createElement('div');o.className='frz';o.textContent='❄ Eingefroren!';box.appendChild(o);setTimeout(()=>o.remove(),ms)}}
   }
   function ordNum(){app.querySelectorAll('.ordi').forEach((x,i)=>{x.querySelector('.k').textContent=i+1})}
   function ordDrag(box){if(!box)return;let d=null;
@@ -2684,7 +2705,10 @@ function player(){
       if(P.t==='winkel'&&P.wk!=null)return submit(P.wk);
       if(P.t==='baum'){const a=[null,null,null,null,null,null];let bad=false;app.querySelectorAll('[data-bi]').forEach(x=>{const v=parseP(x.value);if(v==null){bad=true;x.classList.add('shk');setTimeout(()=>x.classList.remove('shk'),400)}else a[+x.dataset.bi]=v});if(!bad)return submit(a);return}
       if(P.t==='multi'&&P.sel.length)return submit(P.sel.slice());
+      if(P.t==='zu'&&P.zs&&P.zs.every(x=>x>=0))return submit(P.zs.slice());
       if(P.t==='order'){const o=[...app.querySelectorAll('.ordi')].map(x=>+x.dataset.o);if(o.length)return submit(o)}return;}
+    if(P.t==='zu'&&P.zs){const zi=e.target.closest('[data-zi]');if(zi){const i=+zi.dataset.zi;P.zsel=P.zsel===i?-1:i;app.querySelectorAll('[data-zi]').forEach(x=>x.classList.toggle('sel',+x.dataset.zi===P.zsel));app.querySelectorAll('[data-zb]').forEach(x=>x.classList.toggle('hot',P.zsel>=0));SFX('tap');return}
+      const zb=e.target.closest('[data-zb]');if(zb&&P.zsel>=0){const j=+zb.dataset.zb,el=app.querySelector(`[data-zi="${P.zsel}"]`);P.zs[P.zsel]=j;(j<0?zb:zb.querySelector('.zin')).appendChild(el);el.classList.remove('sel');P.zsel=-1;app.querySelectorAll('[data-zb]').forEach(x=>x.classList.remove('hot'));SFX('pop');const sb=app.querySelector('[data-send]');if(sb)sb.disabled=!P.zs.every(x=>x>=0)}return}
     const om=e.target.closest('[data-om]');if(om&&P.t==='order'){const it=om.closest('.ordi'),d=+om.dataset.om,sib=d<0?it.previousElementSibling:it.nextElementSibling;if(sib&&sib.classList.contains('ordi')){if(d<0)sib.before(it);else sib.after(it);ordNum();SFX('tap')}return}
     if(e.target.closest('[data-reset]')){P.sel=[];app.querySelectorAll('[data-a]').forEach(x=>{x.classList.remove('pick');x.querySelector('.k').textContent=L[+x.dataset.a]});return}
     const b=e.target.closest('[data-a]');if(!b)return;const k=+b.dataset.a;
