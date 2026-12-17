@@ -444,6 +444,18 @@
    "ok": 1
   },
   {
+   "t": "mc",
+   "thema": "Orientierung",
+   "q": "In welcher Himmelsrichtung geht die Sonne unter?",
+   "a": [
+    "Norden",
+    "Osten",
+    "Süden",
+    "Westen"
+   ],
+   "ok": 3
+  },
+  {
    "t": "text",
    "thema": "Orientierung",
    "q": "Wie heißt die gedachte Linie, die die Erde in Nord- und Südhalbkugel teilt?",
