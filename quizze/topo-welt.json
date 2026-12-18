@@ -2004,6 +2004,114 @@
    "thema": "Flüsse"
   },
   {
+   "t": "map",
+   "q": "Zeige den Nil!",
+   "karte": "afrika",
+   "name": "Nil",
+   "fluss": [
+    "Nile",
+    "Victoria Nile",
+    "Albert Nile"
+   ],
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Niger!",
+   "karte": "afrika",
+   "name": "Niger",
+   "fluss": "Niger",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Kongo!",
+   "karte": "afrika",
+   "name": "Kongo",
+   "fluss": "Congo",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Sambesi!",
+   "karte": "afrika",
+   "name": "Sambesi",
+   "fluss": "Zambezi",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Oranje!",
+   "karte": "afrika",
+   "name": "Oranje",
+   "fluss": "Orange",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Limpopo!",
+   "karte": "afrika",
+   "name": "Limpopo",
+   "fluss": "Limpopo",
+   "tol": 700,
+   "thema": "Flüsse"
+  },
+  {
+   "t": "map",
+   "q": "Zeige den Senegal (Fluss)!",
+   "karte": "afrika",
+   "name": "Senegal",
+   "linie": [
+    [
+     10.6,
+     -12.1
+    ],
+    [
+     12.5,
+     -11.1
+    ],
+    [
+     13.8,
+     -10.83
+    ],
+    [
+     14.45,
+     -11.44
+    ],
+    [
+     14.9,
+     -12.46
+    ],
+    [
+     15.65,
+     -13.25
+    ],
+    [
+     16.2,
+     -14.2
+    ],
+    [
+     16.65,
+     -14.96
+    ],
+    [
+     16.5,
+     -15.8
+    ],
+    [
+     15.95,
+     -16.5
+    ]
+   ],
+   "tol": 600,
+   "thema": "Flüsse"
+  },
+  {
    "t": "mc",
    "rev": 1,
    "q": "Was ist hier markiert?",
@@ -2770,6 +2878,74 @@
     "r": 150
    },
    "thema": "Gebirge"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Kongo",
+    "Niger",
+    "Sambesi",
+    "Nil"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "fluss": "Congo"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Sambesi",
+    "Limpopo",
+    "Oranje",
+    "Kongo"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "fluss": "Zambezi"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Niger",
+    "Senegal",
+    "Nil",
+    "Kongo"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "fluss": "Niger"
+   },
+   "thema": "Flüsse"
+  },
+  {
+   "t": "mc",
+   "rev": 1,
+   "q": "Was ist hier markiert?",
+   "a": [
+    "Oranje",
+    "Limpopo",
+    "Sambesi",
+    "Senegal"
+   ],
+   "ok": 0,
+   "karte": "afrika",
+   "zeig": {
+    "fluss": "Orange"
+   },
+   "thema": "Flüsse"
   }
  ]
 }
