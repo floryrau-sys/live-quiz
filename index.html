@@ -1075,6 +1075,7 @@ function host(){
   const showTip=e=>{const b=e.target.closest&&e.target.closest('[data-tip]');const t=document.getElementById('tipbar');if(b){H.tip=b.dataset.tip;if(t)t.textContent='ℹ️ '+H.tip}};document.addEventListener('pointerover',showTip);document.addEventListener('focusin',showTip);
   function qIcon(x){const t=(x.titel+' '+(x.fach||'')).toLowerCase();
     const sv=b=>`<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+    if(/film|serie|kino|freizeit/.test(t))return sv('<rect x="5" y="16" width="38" height="26" rx="3"/><path d="M5 16l4-9 34 0-4 9"/><path d="M15 7l-4 9M25 7l-4 9M35 7l-4 9"/><path d="M20 24v10l9-5z"/>');
     if(/flagge/.test(t))return sv('<path d="M10 44V5"/><path d="M10 7h28l-6 8 6 8H10"/>');
     if(/golf/.test(t))return sv('<path d="M16 42V6l18 7-18 7"/><ellipse cx="22" cy="42" rx="14" ry="3"/><circle cx="34" cy="36" r="3"/>');
     if(/mathe/.test(t))return sv('<rect x="9" y="5" width="30" height="38" rx="5"/><rect x="14" y="10" width="20" height="8" rx="2"/><path d="M16 26h4M18 24v4M28 26h4M16 36h4M28 34l4 4M32 34l-4 4"/>');
