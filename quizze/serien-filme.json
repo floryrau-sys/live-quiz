@@ -1,0 +1,373 @@
+{
+ "titel": "🎬 Serien & Filme",
+ "fach": "Freizeit · Klasse 5–10",
+ "fragen": [
+  {
+   "t": "mc",
+   "thema": "Harry Potter",
+   "q": "Wie heißt die Zauberschule, die Harry Potter besucht?",
+   "a": [
+    "Hogwarts",
+    "Nevermore",
+    "Durmstrang",
+    "Beauxbatons"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "text",
+   "thema": "Harry Potter",
+   "q": "Wie heißt Harry Potters weiße Eule?",
+   "ok": [
+    "Hedwig"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Harry Potter",
+   "q": "In welches Haus kommt Harry beim Sprechenden Hut?",
+   "a": [
+    "Slytherin",
+    "Hufflepuff",
+    "Gryffindor",
+    "Ravenclaw"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "num",
+   "thema": "Harry Potter",
+   "q": "In welchem Jahr kam der erste Harry-Potter-Film ins Kino? Schätze!",
+   "ok": 2001,
+   "min": 1980,
+   "max": 2020,
+   "step": 1,
+   "unit": "",
+   "tol": 8
+  },
+  {
+   "t": "text",
+   "thema": "Disney",
+   "q": "Wie heißt der lustige Schneemann in „Die Eiskönigin“?",
+   "ok": [
+    "Olaf"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Disney",
+   "q": "Wie heißt das Königreich von Elsa und Anna?",
+   "a": [
+    "Arendelle",
+    "Agrabah",
+    "Atlantis",
+    "Corona"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "thema": "Disney",
+   "q": "Wie heißt der junge Löwe in „Der König der Löwen“?",
+   "a": [
+    "Mufasa",
+    "Simba",
+    "Scar",
+    "Nala"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Disney",
+   "q": "Welche zwei Freunde singen „Hakuna Matata“ mit Simba?",
+   "a": [
+    "Timon und Pumbaa",
+    "Chip und Chap",
+    "Tick und Trick",
+    "Woody und Buzz"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "thema": "Disney",
+   "q": "Über wen spricht man in „Encanto“ nicht?",
+   "a": [
+    "Mirabel",
+    "Luisa",
+    "Bruno",
+    "Isabela"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Disney",
+   "q": "Wie heißt der Halbgott, mit dem Vaiana über das Meer segelt?",
+   "a": [
+    "Hercules",
+    "Maui",
+    "Kekoa",
+    "Tamatoa"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Pixar",
+   "q": "Was für ein Fisch ist Nemo?",
+   "a": [
+    "Haifisch",
+    "Goldfisch",
+    "Clownfisch",
+    "Kugelfisch"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Pixar",
+   "q": "Woody aus „Toy Story“ ist ein …",
+   "a": [
+    "Astronaut",
+    "Cowboy",
+    "Pirat",
+    "Dinosaurier"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Pixar",
+   "q": "Womit fliegt das Haus in „Oben“ davon?",
+   "a": [
+    "mit einem Propeller",
+    "mit Luftballons",
+    "mit Raketen",
+    "mit einem Drachen"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Pixar",
+   "q": "Welche Startnummer hat Lightning McQueen in „Cars“?",
+   "a": [
+    "1",
+    "43",
+    "95",
+    "100"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "tf",
+   "thema": "Pixar",
+   "q": "In „Ratatouille“ kocht eine Ratte in einem Restaurant in Paris.",
+   "ok": true
+  },
+  {
+   "t": "mc",
+   "thema": "Pixar",
+   "q": "Welche Farbe hat „Wut“ in „Alles steht Kopf“?",
+   "a": [
+    "Blau",
+    "Grün",
+    "Gelb",
+    "Rot"
+   ],
+   "ok": 3
+  },
+  {
+   "t": "order",
+   "thema": "Pixar & Disney",
+   "q": "Ordne die Filme nach dem Jahr, in dem sie ins Kino kamen: vom ältesten zum neuesten!",
+   "a": [
+    "Toy Story",
+    "Findet Nemo",
+    "Die Eiskönigin",
+    "Encanto"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Animation",
+   "q": "Welche Farbe haben die Minions?",
+   "a": [
+    "Blau",
+    "Grün",
+    "Gelb",
+    "Orange"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "text",
+   "thema": "Animation",
+   "q": "Wie heißt der grüne Oger, der in einem Sumpf wohnt?",
+   "ok": [
+    "Shrek"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Animation",
+   "q": "Welches Tier ist Po in „Kung Fu Panda“?",
+   "a": [
+    "Tiger",
+    "Panda",
+    "Affe",
+    "Kranich"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "text",
+   "thema": "Animation",
+   "q": "Wie heißt Marios Bruder im Super-Mario-Film?",
+   "ok": [
+    "Luigi"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Serien",
+   "q": "Wo wohnt SpongeBob Schwammkopf?",
+   "a": [
+    "in einem Stein",
+    "in einer Ananas",
+    "in einer Muschel",
+    "in einem Schiffswrack"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Serien",
+   "q": "Was für ein Tier ist SpongeBobs bester Freund Patrick?",
+   "a": [
+    "Krabbe",
+    "Tintenfisch",
+    "Seestern",
+    "Eichhörnchen"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "num",
+   "thema": "Serien",
+   "q": "Wie viele Kinder haben Homer und Marge Simpson?",
+   "ok": 3,
+   "min": 0,
+   "max": 10,
+   "step": 1,
+   "unit": "Kinder",
+   "tol": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Serien",
+   "q": "Zu welcher Familie gehört Wednesday?",
+   "a": [
+    "Simpson",
+    "Addams",
+    "Munster",
+    "Griffin"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "text",
+   "thema": "Serien",
+   "q": "Welches gelbe Elektro-Pokémon begleitet Ash?",
+   "ok": [
+    "Pikachu"
+   ]
+  },
+  {
+   "t": "mc",
+   "thema": "Superhelden",
+   "q": "Wie heißt Spider-Man mit richtigem Namen?",
+   "a": [
+    "Tony Stark",
+    "Bruce Wayne",
+    "Peter Parker",
+    "Clark Kent"
+   ],
+   "ok": 2
+  },
+  {
+   "t": "mc",
+   "thema": "Superhelden",
+   "q": "Welcher Held kämpft mit dem Hammer Mjölnir?",
+   "a": [
+    "Thor",
+    "Hulk",
+    "Iron Man",
+    "Captain America"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "thema": "Superhelden",
+   "q": "Wer ist der bekannteste Gegner von Batman?",
+   "a": [
+    "Der Joker",
+    "Thanos",
+    "Lord Voldemort",
+    "Darth Vader"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "tf",
+   "thema": "Star Wars",
+   "q": "Darth Vader ist der Vater von Luke Skywalker.",
+   "ok": true
+  },
+  {
+   "t": "mc",
+   "thema": "Star Wars",
+   "q": "Wie heißt der kleine, grüne Jedi-Meister?",
+   "a": [
+    "Yoda",
+    "Chewbacca",
+    "R2-D2",
+    "Obi-Wan"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "mc",
+   "thema": "Deutsch",
+   "q": "In welcher Stadt ermitteln „Die drei ???“?",
+   "a": [
+    "Berlin",
+    "Rocky Beach",
+    "Entenhausen",
+    "New York"
+   ],
+   "ok": 1
+  },
+  {
+   "t": "mc",
+   "thema": "Deutsch",
+   "q": "Was für ein Tier ist Idas magisches Tier in „Die Schule der magischen Tiere“?",
+   "a": [
+    "ein Fuchs",
+    "eine Schildkröte",
+    "ein Pinguin",
+    "eine Eule"
+   ],
+   "ok": 0
+  },
+  {
+   "t": "tf",
+   "thema": "Deutsch",
+   "q": "Bibi Blocksberg ist eine kleine Hexe.",
+   "ok": true
+  }
+ ]
+}
