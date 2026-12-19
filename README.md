@@ -23,6 +23,7 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - **Joker** (je einmal pro Spiel): 50:50 (nur bei Auswahlfragen), Doppelt oder nichts, Freeze (alle anderen 3 s gesperrt), Enthalten (Frage aussetzen, 0 Punkte, keine Minuspunkte durch Wette oder Doppelt).
 - **Zeit**: 10/20/30 s oder 1/2/3 Min. Jede Frage kann mit `"zeit":180` (Sekunden) eine eigene Zeit haben. Haben alle abgegeben, wird sofort aufgelöst. iPads, die seit 16 s nichts mehr gesendet haben (gesperrt, WLAN weg, Seite zu), zählen dabei nicht mit.
 - **⚡ Bonus-Blitz** (Schalter, Standard an): Wer abgegeben hat, bekommt am iPad schnelle Zusatzfragen, solange die anderen noch überlegen (ab 5 s Restzeit): Rekorde (höchster Berg, größter See …), ⚔️ Rekord-Duelle (Was ist länger/höher/größer?), Hauptstädte; bei Natur und Technik auch Mobilitäts-Fragen, bei Mathe Kopfrechnen. Rekorde und Hauptstädte werden eingetippt (+30, Groß/klein, Umlaute und kleine Tippfehler egal, Aliasse wie „Everest“ zählen); „Auswahl zeigen“ als Notlösung (+10); Duelle anklicken (+20), Kopfrechnen +20. Nach jeder Antwort steht kurz die Lösung da.
+- **Bonus-Blitz-Extras**: 📍 Karten-Bonus bei Geo und Natur und Technik (Ort antippen: bis 150 km +30, 400 km +20, 800 km +10; Orte in `BXMAP`/`BXMAPM`). 🔁 Fehler-Wiederholung: Auswahl- und Begriffsfragen, die jemand falsch hatte, kommen im Blitz nochmal (+20, Reihenfolge neu gemischt). ⚡ Blitz-König: wer die meisten Bonuspunkte hat, bekommt bei der Siegerehrung +100 und wird am Beamer genannt.
 - **Kartenfragen**: Nach dem Abschicken kann man mit „📍 Nadel nochmal ändern“ neu setzen, solange die Frage läuft (gewertet wird die letzte Nadel). Fragen-Pools: `BXREK`, `BXMOB`, `BXDU`, `BXDUM` in index.html.
 - **Rangliste**: alle Spieler (1–3 Spalten), ▲/▼ mit Sprüchen, 🔥 ab 3 richtigen in Folge, 👑 Champion ab 3 Runden auf Platz 1.
 - **Wettrunden**: vor 1 Frage (ab 14 Fragen: 2) setzen alle 0, 25, 50 oder 100 % ihrer Punkte.
@@ -56,6 +57,7 @@ Eigenes Live-Quiz für den Unterricht (wie ein Klassen-Quizspiel). Lehrkraft öf
 - **⚔️ Angriffe + Schild** (je 1× pro Spiel; Freeze und Karte drehen kommen auch über Glücksrad, Serien-Belohnung oder Wiederholungsrunde nicht zurück): Freeze (alle 3 s), Nebel (5 s unscharf), Karte drehen (5 s auf dem Kopf), Herausfordern (wer bei der Frage mehr Punkte holt, bekommt bis zu 200 vom anderen). Angriffe treffen den Spieler direkt vor einem in der Rangliste (der Erste trifft den Zweiten). 🛡️ Schild: für 3 richtige in Folge oder vom Glücksrad; wehrt den nächsten Angriff ab.
 - **📻 Crew-Funk** (Team-Modus, 1× pro Spiel): kurzer Tipp an die eigene Crew (Norden!, A!, Größer! …).
 - **🎯 Klassen-Ziel**: haben mindestens 80 % Punkte geholt, gibt es +100 für alle.
+- **🃏 Lehrer-Joker** (Standard an, nur Klassen-Quiz): Oben in der Leiste (bei der Frage, der Auflösung und der Rangliste) gibt es den Knopf „🃏 Lehrer-Joker“. Ein Klick, und die nächste Frage zählt doppelt: große Ansage mit Sound am Beamer und auf allen iPads, vor der Frage nochmal ein 2×-Bildschirm. Trifft er eine 3×-Frage, zählt sie 6×. Beliebig oft, aber höchstens einmal pro Frage; nicht bei der letzten Frage und nicht im Boss-Finale.
 - **🎡 Glücksrad**: vor jeder 4. Frage dreht ein zufälliger Schüler (Schild, +300, +150, Joker zurück, −100, +100 für alle).
 - **💰 Kopfgeld**: wer 3 Fragen lang vorne ist, bekommt ein Kopfgeld; wer ihn überholt, bekommt +300.
 - **🥊 Playoff der Letzten 3** (Schalter, Standard an, ab 6 Spielern, nur „Jeder für sich“): vor der Siegerehrung spielen die letzten 3 der Rangliste 3 Blitzfragen (12 s, richtig = 100 bis 150 Punkte je nach Tempo, Sieger +200). Fragen: noch nicht gespielte Auswahl-/Richtig-Falsch-Fragen des Quiz, sonst Bonus-Blitz-Fragen. Alle anderen feuern am iPad an (📣 zählt am Beamer mit).
@@ -120,6 +122,10 @@ Reiter „🎬 Video“ auf der Lehrerseite. YouTube-Video ohne Ablenkung (keine
 - Schüler: YouTube lädt erst nach Tipp auf ▶ (youtube-nocookie). Notizen bleiben nur auf dem Gerät, mit ⏱ Zeitstempel und 📋 Kopieren.
 - **🚦 Verstanden-Ampel:** 🟢 / 🟡 / 🔴, jederzeit änderbar, am Beamer anonym als Balken.
 
+## 🔥 Streak-Flammen
+
+Schalter bei den Extras (Standard: an), nur im Klassen-Quiz. Wie bei Snapchat: Ab 3 richtigen Antworten in Folge brennt neben dem Namen eine Flamme mit Zähler (z. B. **4🔥**), in der Rangliste am Beamer und oben am iPad. Bonus pro Frage: +50 bei 3 in Folge, +100 bei 4, +150 ab 5 (zählt nicht dreifach). Eine falsche Antwort oder „Zu spät“ löscht die Flamme (💨 „Flamme aus!“), „Enthalten“ nicht. Bei 2 in Folge zeigt das iPad: „Noch 1 richtige, dann brennt deine Flamme!“
+
 ## 🎁 Serien-Belohnung
 
 Schalter bei den Extras (Standard: an). Wer 5 Fragen in Folge richtig hat (auch 10, 15 …), bekommt zufällig: ⚡ Turbo (nächste Frage zählt doppelt), 💎 +250 Punkte oder 🔄 einen verbrauchten Joker zurück. Der Schüler sieht es auf dem iPad, der Beamer meldet es im Ticker.
@@ -175,3 +181,6 @@ Hilfe-Knopf: Winkelmesser am Abschlag (halbe Punkte). Bahnen mit Spielbahn, Absc
 ## 🌍 Europa Klasse 6 (Geographie)
 7 Quizze unter Geographie → Klasse 6: Flaggen (Bild `"bild":"flagge:fr"`, Dateien img/flaggen/*.svg aus flag-icons, MIT), Hauptstädte (eintippen, Tippfehler werden toleriert), Länder auf der Karte (`"karte":"europa-grenzen","land":"FR"`: Tippen im Land = volle Punkte; umgekehrt `"zeig":{"land":"PL"}` lässt das Land blinken und zoomt hin), Großräume (nur eindeutige Länder; Baltikum, Griechenland, Slowenien weggelassen), Gebirge/Flüsse/Meere, Natur & Leben, Mix. Grenzen: lib/laender-europa.json (Natural Earth 50m, vereinfacht). Erzeugt mit europa6.py (Projektordner).
 
+
+## 🌍 Länder erobern (Klassen-Quiz mit Crews)
+Einstellung „🌍 Länder erobern (Crews)“: Welt (73 größere Länder, Equal-Earth-Projektion, z. B. für Klasse 10), Afrika (41 Länder), Nord- & Mittelamerika (12) oder ganz Amerika (24). Kleinstaaten (z. B. Gambia, Ruanda, El Salvador, Jamaika, Inselstaaten) sind grau und nicht wählbar. Nach jeder Frage, vor der Rangliste, zeigt der Beamer die Karte. Jede Crew, bei der mindestens die Hälfte richtig lag, erobert ein Land; gewählt wird am iPad von der schnellsten richtigen Antwort der Crew (12 s, sonst automatisch). Die schnellste Crew wählt zuerst und darf auch ein Land vom Gegner klauen; sind keine Länder mehr frei, dürfen alle klauen. Beim Erobern erscheinen Name und Hauptstadt. Am Ende gewinnt die Crew mit den meisten Ländern. Karten: lib/laender-welt.json, lib/laender-afrika.json, lib/laender-nordamerika.json, lib/laender-amerika.json (Natural Earth 50m, gemeinfrei, Lambert-Projektion), erzeugt mit laender-karten.py (Projektordner).

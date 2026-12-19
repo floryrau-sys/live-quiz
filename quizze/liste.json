@@ -25,6 +25,16 @@
   "fach": "Mathematik · Klasse 10 · 2–3 Min"
  },
  {
+  "id": "geo5-erde-weltall",
+  "titel": "🌍 Erde, Weltall & Deutschland",
+  "fach": "Geographie · Klasse 5"
+ },
+ {
+  "id": "serien-filme",
+  "titel": "🎬 Serien & Filme",
+  "fach": "Freizeit · Klasse 5–10"
+ },
+ {
   "id": "europa6-flaggen",
   "titel": "Europa: Flaggen",
   "fach": "Geographie · Klasse 6"
