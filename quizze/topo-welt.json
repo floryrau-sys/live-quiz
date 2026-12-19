@@ -2946,6 +2946,374 @@
     "fluss": "Orange"
    },
    "thema": "Flüsse"
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Kontinente nach ihrer Fläche!",
+   "a": [
+    "Asien",
+    "Afrika",
+    "Nordamerika",
+    "Europa"
+   ],
+   "w": [
+    "44,6 Mio. km²",
+    "30,3 Mio. km²",
+    "24,7 Mio. km²",
+    "10,5 Mio. km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Ozeane nach ihrer Fläche!",
+   "a": [
+    "Pazifik",
+    "Atlantik",
+    "Indischer Ozean",
+    "Arktischer Ozean"
+   ],
+   "w": [
+    "≈ 166 Mio. km²",
+    "≈ 106 Mio. km²",
+    "≈ 71 Mio. km²",
+    "≈ 14 Mio. km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Meere nach ihrer Fläche!",
+   "a": [
+    "Mittelmeer",
+    "Nordsee",
+    "Ostsee"
+   ],
+   "w": [
+    "2,5 Mio. km²",
+    "575.000 km²",
+    "413.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Berge nach ihrer Höhe!",
+   "a": [
+    "Mount Everest",
+    "Aconcagua",
+    "Kilimandscharo",
+    "Mont Blanc"
+   ],
+   "w": [
+    "8.849 m",
+    "6.961 m",
+    "5.895 m",
+    "4.806 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Gebirge nach ihrem höchsten Gipfel!",
+   "a": [
+    "Himalaya",
+    "Anden",
+    "Alpen",
+    "Ural"
+   ],
+   "w": [
+    "8.849 m",
+    "6.961 m",
+    "4.806 m",
+    "1.895 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Flüsse nach ihrer Länge!",
+   "a": [
+    "Nil",
+    "Jangtsekiang",
+    "Wolga",
+    "Rhein"
+   ],
+   "w": [
+    "6.650 km",
+    "6.300 km",
+    "3.530 km",
+    "1.233 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Inseln nach ihrer Fläche!",
+   "a": [
+    "Grönland",
+    "Madagaskar",
+    "Großbritannien",
+    "Island"
+   ],
+   "w": [
+    "2,17 Mio. km²",
+    "587.000 km²",
+    "219.000 km²",
+    "103.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Länder nach ihrer Fläche!",
+   "a": [
+    "Russland",
+    "Kanada",
+    "Brasilien",
+    "Indien"
+   ],
+   "w": [
+    "17,1 Mio. km²",
+    "9,98 Mio. km²",
+    "8,5 Mio. km²",
+    "3,3 Mio. km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Länder nach ihrer Einwohnerzahl!",
+   "a": [
+    "Indien",
+    "USA",
+    "Brasilien",
+    "Deutschland"
+   ],
+   "w": [
+    "≈ 1,45 Mrd.",
+    "≈ 340 Mio.",
+    "≈ 212 Mio.",
+    "≈ 84 Mio."
+   ],
+   "oben": "die meisten",
+   "unten": "die wenigsten",
+   "zeit": 40
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Länder dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Norwegen",
+    "Polen",
+    "Ägypten",
+    "Kenia",
+    "Japan",
+    "Indien",
+    "Peru",
+    "Kanada"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Berge dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Mont Blanc",
+    "Zugspitze",
+    "Kilimandscharo",
+    "Mount Kenya",
+    "Mount Everest",
+    "K2",
+    "Aconcagua",
+    "Denali"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Flüsse dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Donau",
+    "Rhein",
+    "Nil",
+    "Kongo",
+    "Jangtsekiang",
+    "Ganges",
+    "Amazonas",
+    "Mississippi"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Städte dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Madrid",
+    "Warschau",
+    "Kairo",
+    "Nairobi",
+    "Tokio",
+    "Peking",
+    "New York",
+    "Rio de Janeiro"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Zu welchem Ozean gehört das Meer?",
+   "k": [
+    "Atlantik",
+    "Pazifik",
+    "Indischer Ozean"
+   ],
+   "a": [
+    "Nordsee",
+    "Mittelmeer",
+    "Karibisches Meer",
+    "Beringmeer",
+    "Japanisches Meer",
+    "Südchinesisches Meer",
+    "Rotes Meer",
+    "Arabisches Meer"
+   ],
+   "ok": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "In welchem Ozean liegt die Insel?",
+   "k": [
+    "Atlantik",
+    "Pazifik",
+    "Indischer Ozean"
+   ],
+   "a": [
+    "Island",
+    "Kanarische Inseln",
+    "Hawaii",
+    "Neuseeland",
+    "Japan",
+    "Madagaskar",
+    "Sri Lanka",
+    "Malediven"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "zeit": 60
   }
  ]
 }

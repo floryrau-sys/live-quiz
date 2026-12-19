@@ -1096,6 +1096,78 @@
     "fluss": "Orange"
    },
    "thema": "Flüsse"
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Berge nach ihrer Höhe!",
+   "a": [
+    "Mount Everest",
+    "Aconcagua",
+    "Kilimandscharo",
+    "Mont Blanc"
+   ],
+   "w": [
+    "8.849 m",
+    "6.961 m",
+    "5.895 m",
+    "4.806 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Gebirge nach ihrem höchsten Gipfel!",
+   "a": [
+    "Himalaya",
+    "Anden",
+    "Alpen",
+    "Ural"
+   ],
+   "w": [
+    "8.849 m",
+    "6.961 m",
+    "4.806 m",
+    "1.895 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Berge dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Mont Blanc",
+    "Zugspitze",
+    "Kilimandscharo",
+    "Mount Kenya",
+    "Mount Everest",
+    "K2",
+    "Aconcagua",
+    "Denali"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
   }
  ]
 }

@@ -1,0 +1,602 @@
+{
+ "titel": "🔢 Geo-Reihenfolgen: Rekorde sortieren",
+ "fach": "Geographie · Klasse 6–10",
+ "fragen": [
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Berge nach ihrer Höhe!",
+   "a": [
+    "Mont Blanc",
+    "Großglockner",
+    "Zugspitze",
+    "Brocken"
+   ],
+   "w": [
+    "4.806 m",
+    "3.798 m",
+    "2.962 m",
+    "1.141 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Gebirge nach ihrem höchsten Gipfel!",
+   "a": [
+    "Alpen",
+    "Pyrenäen",
+    "Karpaten",
+    "Harz"
+   ],
+   "w": [
+    "4.806 m",
+    "3.404 m",
+    "2.655 m",
+    "1.141 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Flüsse nach ihrer Länge!",
+   "a": [
+    "Wolga",
+    "Donau",
+    "Rhein",
+    "Elbe"
+   ],
+   "w": [
+    "3.530 km",
+    "2.850 km",
+    "1.233 km",
+    "1.094 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Seen nach ihrer Fläche!",
+   "a": [
+    "Ladogasee",
+    "Vänern",
+    "Bodensee",
+    "Müritz"
+   ],
+   "w": [
+    "17.700 km²",
+    "5.650 km²",
+    "536 km²",
+    "113 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Inseln nach ihrer Fläche!",
+   "a": [
+    "Großbritannien",
+    "Island",
+    "Sizilien",
+    "Rügen"
+   ],
+   "w": [
+    "219.000 km²",
+    "103.000 km²",
+    "25.700 km²",
+    "926 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Länder nach ihrer Fläche!",
+   "a": [
+    "Frankreich",
+    "Spanien",
+    "Deutschland",
+    "Österreich"
+   ],
+   "w": [
+    "544.000 km²",
+    "506.000 km²",
+    "358.000 km²",
+    "84.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Länder nach ihrer Einwohnerzahl!",
+   "a": [
+    "Deutschland",
+    "Frankreich",
+    "Italien",
+    "Polen"
+   ],
+   "w": [
+    "84 Mio.",
+    "68 Mio.",
+    "59 Mio.",
+    "37 Mio."
+   ],
+   "oben": "die meisten",
+   "unten": "die wenigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Hauptstädte nach ihrer Einwohnerzahl!",
+   "a": [
+    "London",
+    "Berlin",
+    "Wien",
+    "Bern"
+   ],
+   "w": [
+    "8,9 Mio.",
+    "3,8 Mio.",
+    "2,0 Mio.",
+    "0,14 Mio."
+   ],
+   "oben": "die meisten",
+   "unten": "die wenigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Hauptstädte von Norden nach Süden!",
+   "a": [
+    "Oslo",
+    "Kopenhagen",
+    "Berlin",
+    "Rom"
+   ],
+   "w": [
+    "60° N",
+    "56° N",
+    "52° N",
+    "42° N"
+   ],
+   "oben": "ganz im Norden",
+   "unten": "ganz im Süden",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Europa",
+   "q": "Sortiere die Hauptstädte von Westen nach Osten!",
+   "a": [
+    "Lissabon",
+    "Paris",
+    "Berlin",
+    "Warschau"
+   ],
+   "w": [
+    "9° W",
+    "2° O",
+    "13° O",
+    "21° O"
+   ],
+   "oben": "ganz im Westen",
+   "unten": "ganz im Osten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Afrika",
+   "q": "Sortiere die Länder Afrikas nach ihrer Fläche!",
+   "a": [
+    "Algerien",
+    "Ägypten",
+    "Kenia",
+    "Ruanda"
+   ],
+   "w": [
+    "2,4 Mio. km²",
+    "1,0 Mio. km²",
+    "580.000 km²",
+    "26.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Afrika",
+   "q": "Sortiere die Länder Afrikas nach ihrer Einwohnerzahl!",
+   "a": [
+    "Nigeria",
+    "Ägypten",
+    "Südafrika",
+    "Namibia"
+   ],
+   "w": [
+    "≈ 230 Mio.",
+    "≈ 115 Mio.",
+    "≈ 64 Mio.",
+    "≈ 3 Mio."
+   ],
+   "oben": "die meisten",
+   "unten": "die wenigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Afrika",
+   "q": "Sortiere die Berge Afrikas nach ihrer Höhe!",
+   "a": [
+    "Kilimandscharo",
+    "Mount Kenya",
+    "Toubkal (Atlas)",
+    "Tafelberg"
+   ],
+   "w": [
+    "5.895 m",
+    "5.199 m",
+    "4.167 m",
+    "1.085 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Afrika",
+   "q": "Sortiere die Flüsse Afrikas nach ihrer Länge!",
+   "a": [
+    "Nil",
+    "Kongo",
+    "Niger",
+    "Sambesi"
+   ],
+   "w": [
+    "6.650 km",
+    "4.700 km",
+    "4.180 km",
+    "2.570 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Afrika",
+   "q": "Sortiere die Seen Afrikas nach ihrer Fläche!",
+   "a": [
+    "Victoriasee",
+    "Tanganjikasee",
+    "Turkanasee"
+   ],
+   "w": [
+    "68.800 km²",
+    "32.900 km²",
+    "6.400 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Afrika",
+   "q": "Sortiere die Städte von Norden nach Süden!",
+   "a": [
+    "Tunis",
+    "Lagos",
+    "Nairobi",
+    "Kapstadt"
+   ],
+   "w": [
+    "37° N",
+    "6° N",
+    "1° S",
+    "34° S"
+   ],
+   "oben": "ganz im Norden",
+   "unten": "ganz im Süden",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Amerika",
+   "q": "Sortiere die Berge Amerikas nach ihrer Höhe!",
+   "a": [
+    "Aconcagua",
+    "Denali",
+    "Pico de Orizaba",
+    "Mount Whitney"
+   ],
+   "w": [
+    "6.961 m",
+    "6.190 m",
+    "5.636 m",
+    "4.421 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Amerika",
+   "q": "Sortiere die Flüsse Amerikas nach ihrer Länge!",
+   "a": [
+    "Amazonas",
+    "Paraná",
+    "Mississippi",
+    "Colorado"
+   ],
+   "w": [
+    "≈ 6.400 km",
+    "4.880 km",
+    "3.770 km",
+    "2.330 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Amerika",
+   "q": "Sortiere die Länder Amerikas nach ihrer Fläche!",
+   "a": [
+    "Kanada",
+    "Brasilien",
+    "Mexiko",
+    "Kuba"
+   ],
+   "w": [
+    "9,98 Mio. km²",
+    "8,5 Mio. km²",
+    "1,96 Mio. km²",
+    "110.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Amerika",
+   "q": "Sortiere die Seen nach ihrer Fläche!",
+   "a": [
+    "Oberer See",
+    "Huronsee",
+    "Eriesee",
+    "Titicacasee"
+   ],
+   "w": [
+    "82.100 km²",
+    "59.600 km²",
+    "25.700 km²",
+    "8.300 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Amerika",
+   "q": "Sortiere die Städte von Norden nach Süden!",
+   "a": [
+    "Anchorage",
+    "New York",
+    "Panama-Stadt",
+    "Buenos Aires"
+   ],
+   "w": [
+    "61° N",
+    "41° N",
+    "9° N",
+    "35° S"
+   ],
+   "oben": "ganz im Norden",
+   "unten": "ganz im Süden",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Kontinente nach ihrer Fläche!",
+   "a": [
+    "Asien",
+    "Afrika",
+    "Nordamerika",
+    "Europa"
+   ],
+   "w": [
+    "44,6 Mio. km²",
+    "30,3 Mio. km²",
+    "24,7 Mio. km²",
+    "10,5 Mio. km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Ozeane nach ihrer Fläche!",
+   "a": [
+    "Pazifik",
+    "Atlantik",
+    "Indischer Ozean",
+    "Arktischer Ozean"
+   ],
+   "w": [
+    "≈ 166 Mio. km²",
+    "≈ 106 Mio. km²",
+    "≈ 71 Mio. km²",
+    "≈ 14 Mio. km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Meere nach ihrer Fläche!",
+   "a": [
+    "Mittelmeer",
+    "Nordsee",
+    "Ostsee"
+   ],
+   "w": [
+    "2,5 Mio. km²",
+    "575.000 km²",
+    "413.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Berge nach ihrer Höhe!",
+   "a": [
+    "Mount Everest",
+    "Aconcagua",
+    "Kilimandscharo",
+    "Mont Blanc"
+   ],
+   "w": [
+    "8.849 m",
+    "6.961 m",
+    "5.895 m",
+    "4.806 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Gebirge nach ihrem höchsten Gipfel!",
+   "a": [
+    "Himalaya",
+    "Anden",
+    "Alpen",
+    "Ural"
+   ],
+   "w": [
+    "8.849 m",
+    "6.961 m",
+    "4.806 m",
+    "1.895 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Flüsse nach ihrer Länge!",
+   "a": [
+    "Nil",
+    "Jangtsekiang",
+    "Wolga",
+    "Rhein"
+   ],
+   "w": [
+    "6.650 km",
+    "6.300 km",
+    "3.530 km",
+    "1.233 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Inseln nach ihrer Fläche!",
+   "a": [
+    "Grönland",
+    "Madagaskar",
+    "Großbritannien",
+    "Island"
+   ],
+   "w": [
+    "2,17 Mio. km²",
+    "587.000 km²",
+    "219.000 km²",
+    "103.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Länder nach ihrer Fläche!",
+   "a": [
+    "Russland",
+    "Kanada",
+    "Brasilien",
+    "Indien"
+   ],
+   "w": [
+    "17,1 Mio. km²",
+    "9,98 Mio. km²",
+    "8,5 Mio. km²",
+    "3,3 Mio. km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Welt",
+   "q": "Sortiere die Länder nach ihrer Einwohnerzahl!",
+   "a": [
+    "Indien",
+    "USA",
+    "Brasilien",
+    "Deutschland"
+   ],
+   "w": [
+    "≈ 1,45 Mrd.",
+    "≈ 340 Mio.",
+    "≈ 212 Mio.",
+    "≈ 84 Mio."
+   ],
+   "oben": "die meisten",
+   "unten": "die wenigsten",
+   "zeit": 40
+  }
+ ]
+}
