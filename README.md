@@ -196,7 +196,7 @@ Einstellung „🎭 Spielvariante“ (nur ohne Crews/Länder):
 Schalter „🪑 Heißer Stuhl“ (Standard an) → Knopf oben in der Leiste. Die Lehrkraft wählt einen Schüler. Vor der nächsten Frage wettet die Klasse am iPad, ob er richtig liegt (50/100/200). Richtig = doppelte Punkte für den Schüler auf dem heißen Stuhl, die Wetten werden gewonnen oder verloren.
 
 ## 😂 Spruch-Battle (eigener Bereich)
-Eigenes Schreibspiel: Ein Bild (Tier-Avatar oder Auswahl aus 4 Bildern) + eine Situation („Ich, wenn …“). Jeder schreibt am iPad seinen Spruch (max. 80 Zeichen), dann stimmt die Klasse ab (eigener Spruch nicht wählbar). Punkte: 50 fürs Mitmachen, +100 pro Stimme, +200 für den Sieger, +25 fürs Abstimmen. Situationen: Schule, Mobilität, frei; die Lehrkraft kann auch eine eigene eintippen. Namen der Autoren auf dem Beamer abschaltbar.
+Eigenes Schreibspiel: Ein Bild (Tier-Avatar oder Auswahl aus 4 Bildern) + eine Situation („Ich, wenn …“). Jeder schreibt am iPad seinen Spruch (max. 80 Zeichen), dann stimmt die Klasse ab (eigener Spruch nicht wählbar). Punkte: 50 fürs Mitmachen, +100 pro Stimme, +200 für den Sieger, +25 fürs Abstimmen. Situationen: Schule, Unterwegs, frei oder „Nur Bild“ (ohne Vorgabe, wie echte Memes); die Lehrkraft kann auch eine eigene eintippen. Namen der Autoren auf dem Beamer abschaltbar.
 Sicherheit gegen Chaoten:
 - **Lehrkraft prüft zuerst:** Nach dem Schreiben sieht der Beamer nur „Lehrkraft prüft …“. Die Sprüche sind verschwommen (👁 kurz ansehen), ✓ freigeben oder ✕ ausblenden. Mit Fernbedienung passiert das nur auf dem Handy.
 - **Wortfilter:** Schimpfwörter und Links werden sofort blockiert (der Schüler muss neu schreiben), harmlose Grenzfälle bekommen eine ⚠️ Warnung.
