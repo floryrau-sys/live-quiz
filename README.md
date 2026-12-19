@@ -182,3 +182,20 @@ Hilfe-Knopf: Winkelmesser am Abschlag (halbe Punkte). Bahnen mit Spielbahn, Absc
 
 ## 🌍 Länder erobern (Klassen-Quiz mit Crews)
 Einstellung „🌍 Länder erobern (Crews)“: Welt (73 größere Länder, Equal-Earth-Projektion, z. B. für Klasse 10), Afrika (41 Länder), Nord- & Mittelamerika (12) oder ganz Amerika (24). Kleinstaaten (z. B. Gambia, Ruanda, El Salvador, Jamaika, Inselstaaten) sind grau und nicht wählbar. Nach jeder Frage, vor der Rangliste, zeigt der Beamer die Karte. Jede Crew, bei der mindestens die Hälfte richtig lag, erobert ein Land; gewählt wird am iPad von der schnellsten richtigen Antwort der Crew (12 s, sonst automatisch). Die schnellste Crew wählt zuerst und darf auch ein Land vom Gegner klauen; sind keine Länder mehr frei, dürfen alle klauen. Beim Erobern erscheinen Name und Hauptstadt. Am Ende gewinnt die Crew mit den meisten Ländern. Karten: lib/laender-welt.json, lib/laender-afrika.json, lib/laender-nordamerika.json, lib/laender-amerika.json (Natural Earth 50m, gemeinfrei, Lambert-Projektion), erzeugt mit laender-karten.py (Projektordner).
+
+## 🎭 Spielvarianten (Klassen-Quiz)
+Einstellung „🎭 Spielvariante“ (nur ohne Crews/Länder):
+- **🐉 Bosskampf:** Die ganze Klasse kämpft gegen 1–3 Bosse (Drache, T-Rex, Hai …). Richtige Antworten machen Schaden (schnell = mehr, ab 3 in Folge kritisch ×1,5). Falsche Antworten lassen den Boss zurückschlagen (Klassen-Leben). Sind die Klassen-Leben leer, heilt sich der Boss um 20 % und die Klasse startet wieder mit 60 Leben. Besiegt = +250 für alle. Ist der letzte Boss zu früh tot, kommt ein Bonus-Boss.
+- **💣 Bombe weitergeben:** 1 Bombe (ab 12 Spielern 2, ab 24 Spielern 3) mit Zündschnur von 3–5 Fragen. Wer sie hat und richtig antwortet, gibt sie an jemanden weiter, der falsch lag. Explodiert sie, verliert der Halter bis zu 300 Punkte, dann kommt eine neue Bombe.
+- **👑 Battle Royale:** Jeder hat 1–3 Leben, falsch oder zu spät kostet eins. Liegen alle falsch, verliert niemand. Wer raus ist, spielt als Geist weiter und darf Lebende sabotieren (Wackeln, Nebel, Drehen, Einfrieren; höchstens 2 pro Ziel und Frage). Gewonnen hat, wer zuletzt übrig ist.
+- **💰 Goldrausch:** Nach jeder Frage dürfen die Richtigen eine Schatztruhe öffnen (10 s): Gold, Jackpot, Dieb (klaut bei jemandem), Falle oder Schild. Am Ende zählt das Gold. Bonus und Wetten sind dabei aus.
+
+## 🪑 Heißer Stuhl
+Schalter „🪑 Heißer Stuhl“ (Standard an) → Knopf oben in der Leiste. Die Lehrkraft wählt einen Schüler. Vor der nächsten Frage wettet die Klasse am iPad, ob er richtig liegt (50/100/200). Richtig = doppelte Punkte für den Schüler auf dem heißen Stuhl, die Wetten werden gewonnen oder verloren.
+
+## 😂 Spruch-Battle (eigener Bereich)
+Eigenes Schreibspiel: Ein Bild (Tier-Avatar oder Auswahl aus 4 Bildern) + eine Situation („Ich, wenn …“). Jeder schreibt am iPad seinen Spruch (max. 80 Zeichen), dann stimmt die Klasse ab (eigener Spruch nicht wählbar). Punkte: 50 fürs Mitmachen, +100 pro Stimme, +200 für den Sieger, +25 fürs Abstimmen. Situationen: Schule, Mobilität, frei; die Lehrkraft kann auch eine eigene eintippen. Namen der Autoren auf dem Beamer abschaltbar.
+Sicherheit gegen Chaoten:
+- **Lehrkraft prüft zuerst:** Nach dem Schreiben sieht der Beamer nur „Lehrkraft prüft …“. Die Sprüche sind verschwommen (👁 kurz ansehen), ✓ freigeben oder ✕ ausblenden. Mit Fernbedienung passiert das nur auf dem Handy.
+- **Wortfilter:** Schimpfwörter und Links werden sofort blockiert (der Schüler muss neu schreiben), harmlose Grenzfälle bekommen eine ⚠️ Warnung.
+- **Namen von Mitschülern:** Spitznamen der Mitspieler und eigene Tabu-Wörter (z. B. echte Vornamen der Klasse, nur in diesem Browser gespeichert) werden markiert, damit keiner bloßgestellt wird. Nur freigegebene Sprüche kommen in die Abstimmung.
