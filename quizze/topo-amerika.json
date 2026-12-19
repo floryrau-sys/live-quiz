@@ -1165,6 +1165,165 @@
     "r": 200
    },
    "thema": "Halbinseln"
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Berge Amerikas nach ihrer Höhe!",
+   "a": [
+    "Aconcagua",
+    "Denali",
+    "Pico de Orizaba",
+    "Mount Whitney"
+   ],
+   "w": [
+    "6.961 m",
+    "6.190 m",
+    "5.636 m",
+    "4.421 m"
+   ],
+   "oben": "am höchsten",
+   "unten": "am niedrigsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Flüsse Amerikas nach ihrer Länge!",
+   "a": [
+    "Amazonas",
+    "Paraná",
+    "Mississippi",
+    "Colorado"
+   ],
+   "w": [
+    "≈ 6.400 km",
+    "4.880 km",
+    "3.770 km",
+    "2.330 km"
+   ],
+   "oben": "am längsten",
+   "unten": "am kürzesten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Länder Amerikas nach ihrer Fläche!",
+   "a": [
+    "Kanada",
+    "Brasilien",
+    "Mexiko",
+    "Kuba"
+   ],
+   "w": [
+    "9,98 Mio. km²",
+    "8,5 Mio. km²",
+    "1,96 Mio. km²",
+    "110.000 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Seen nach ihrer Fläche!",
+   "a": [
+    "Oberer See",
+    "Huronsee",
+    "Eriesee",
+    "Titicacasee"
+   ],
+   "w": [
+    "82.100 km²",
+    "59.600 km²",
+    "25.700 km²",
+    "8.300 km²"
+   ],
+   "oben": "am größten",
+   "unten": "am kleinsten",
+   "zeit": 40
+  },
+  {
+   "t": "order",
+   "thema": "Reihenfolge",
+   "q": "Sortiere die Städte von Norden nach Süden!",
+   "a": [
+    "Anchorage",
+    "New York",
+    "Panama-Stadt",
+    "Buenos Aires"
+   ],
+   "w": [
+    "61° N",
+    "41° N",
+    "9° N",
+    "35° S"
+   ],
+   "oben": "ganz im Norden",
+   "unten": "ganz im Süden",
+   "zeit": 40
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Länder dem richtigen Teil Amerikas zu!",
+   "k": [
+    "Nordamerika",
+    "Mittelamerika",
+    "Südamerika"
+   ],
+   "a": [
+    "Kanada",
+    "USA",
+    "Panama",
+    "Costa Rica",
+    "Guatemala",
+    "Brasilien",
+    "Argentinien",
+    "Kolumbien"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "In welchen Ozean fließt der Fluss (auch über ein Nebenmeer)?",
+   "k": [
+    "Atlantik",
+    "Pazifik"
+   ],
+   "a": [
+    "Amazonas",
+    "Orinoco",
+    "Paraná",
+    "Mississippi",
+    "Yukon",
+    "Columbia",
+    "Colorado"
+   ],
+   "ok": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "zeit": 60
   }
  ]
 }

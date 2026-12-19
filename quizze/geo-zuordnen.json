@@ -1,0 +1,345 @@
+{
+ "titel": "🌍 Geo: Zuordnen (Kontinente, Ozeane, Meere)",
+ "fach": "Geographie · Klasse 6–10",
+ "fragen": [
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Länder dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Norwegen",
+    "Polen",
+    "Ägypten",
+    "Kenia",
+    "Japan",
+    "Indien",
+    "Peru",
+    "Kanada"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Berge dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Mont Blanc",
+    "Zugspitze",
+    "Kilimandscharo",
+    "Mount Kenya",
+    "Mount Everest",
+    "K2",
+    "Aconcagua",
+    "Denali"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Flüsse dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Donau",
+    "Rhein",
+    "Nil",
+    "Kongo",
+    "Jangtsekiang",
+    "Ganges",
+    "Amazonas",
+    "Mississippi"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Städte dem richtigen Kontinent zu!",
+   "k": [
+    "Europa",
+    "Afrika",
+    "Asien",
+    "Amerika"
+   ],
+   "a": [
+    "Madrid",
+    "Warschau",
+    "Kairo",
+    "Nairobi",
+    "Tokio",
+    "Peking",
+    "New York",
+    "Rio de Janeiro"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Zu welchem Ozean gehört das Meer?",
+   "k": [
+    "Atlantik",
+    "Pazifik",
+    "Indischer Ozean"
+   ],
+   "a": [
+    "Nordsee",
+    "Mittelmeer",
+    "Karibisches Meer",
+    "Beringmeer",
+    "Japanisches Meer",
+    "Südchinesisches Meer",
+    "Rotes Meer",
+    "Arabisches Meer"
+   ],
+   "ok": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "In welchem Ozean liegt die Insel?",
+   "k": [
+    "Atlantik",
+    "Pazifik",
+    "Indischer Ozean"
+   ],
+   "a": [
+    "Island",
+    "Kanarische Inseln",
+    "Hawaii",
+    "Neuseeland",
+    "Japan",
+    "Madagaskar",
+    "Sri Lanka",
+    "Malediven"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "In welches Meer mündet der Fluss?",
+   "k": [
+    "Nordsee",
+    "Ostsee",
+    "Mittelmeer",
+    "Schwarzes Meer"
+   ],
+   "a": [
+    "Rhein",
+    "Elbe",
+    "Oder",
+    "Weichsel",
+    "Rhône",
+    "Po",
+    "Donau",
+    "Dnepr"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "In welchem Meer liegt die Insel?",
+   "k": [
+    "Nordsee",
+    "Ostsee",
+    "Mittelmeer"
+   ],
+   "a": [
+    "Sylt",
+    "Helgoland",
+    "Rügen",
+    "Gotland",
+    "Sizilien",
+    "Kreta",
+    "Mallorca"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Wohin fließt der Fluss?",
+   "k": [
+    "Mittelmeer",
+    "Atlantik",
+    "Indischer Ozean"
+   ],
+   "a": [
+    "Nil",
+    "Kongo",
+    "Niger",
+    "Oranje",
+    "Senegal",
+    "Sambesi",
+    "Limpopo"
+   ],
+   "ok": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "Ordne die Länder dem richtigen Teil Amerikas zu!",
+   "k": [
+    "Nordamerika",
+    "Mittelamerika",
+    "Südamerika"
+   ],
+   "a": [
+    "Kanada",
+    "USA",
+    "Panama",
+    "Costa Rica",
+    "Guatemala",
+    "Brasilien",
+    "Argentinien",
+    "Kolumbien"
+   ],
+   "ok": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "zeit": 60
+  },
+  {
+   "t": "zu",
+   "thema": "Zuordnen",
+   "q": "In welchen Ozean fließt der Fluss (auch über ein Nebenmeer)?",
+   "k": [
+    "Atlantik",
+    "Pazifik"
+   ],
+   "a": [
+    "Amazonas",
+    "Orinoco",
+    "Paraná",
+    "Mississippi",
+    "Yukon",
+    "Columbia",
+    "Colorado"
+   ],
+   "ok": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "zeit": 60
+  }
+ ]
+}
