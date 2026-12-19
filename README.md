@@ -201,3 +201,6 @@ Sicherheit gegen Chaoten:
 - **Lehrkraft prüft zuerst:** Nach dem Schreiben sieht der Beamer nur „Lehrkraft prüft …“. Die Sprüche sind verschwommen (👁 kurz ansehen), ✓ freigeben oder ✕ ausblenden. Mit Fernbedienung passiert das nur auf dem Handy.
 - **Wortfilter:** Schimpfwörter und Links werden sofort blockiert (der Schüler muss neu schreiben), harmlose Grenzfälle bekommen eine ⚠️ Warnung.
 - **Namen von Mitschülern:** Spitznamen der Mitspieler und eigene Tabu-Wörter (z. B. echte Vornamen der Klasse, nur in diesem Browser gespeichert) werden markiert, damit keiner bloßgestellt wird. Nur freigegebene Sprüche kommen in die Abstimmung.
+
+## 😂 Meme-Pause (im Klassen-Quiz)
+Einstellung „😂 Meme-Pause“: Aus / alle 3 / alle 5 / alle 7 Fragen. Nach jeder X-ten Frage (nicht nach der letzten) kommt vor dem Zwischenstand eine kurze Spruch-Runde: ein Bild + Situation, 50 s schreiben, Lehrkraft prüft (wie im Spruch-Battle), Klasse stimmt ab. Die Punkte (50 + 100 pro Stimme + 200 für den Sieger + 25 fürs Abstimmen) zählen fürs Quiz und erscheinen im Zwischenstand. „Überspringen“ bzw. „▶ Weiter im Quiz“ führt zurück, auch über die Fernbedienung. Nicht bei Solo, Wettrennen, Territorium usw. und nicht bei Battle Royale.
