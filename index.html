@@ -635,6 +635,42 @@ body.scene.title.host{background:linear-gradient(180deg,rgba(20,6,40,.05) 0,rgba
 .spplw{max-width:640px;margin:0 auto;padding:8px}.sppv{width:min(100%,44vh);margin:6px auto}.spplw textarea{width:100%;font-size:22px;font-weight:800;resize:none}.spplw .row{display:flex;align-items:center;gap:8px;margin-top:6px}
 .spvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:6px}.spvb{position:relative;padding:0;border:none;background:none;border-radius:16px}.spvb .spht{position:absolute;right:6px;top:6px;font-size:30px;opacity:.25;transition:all .2s}.spvb[aria-pressed=true] .mm{outline:5px solid #ff2d55}.spvb[aria-pressed=true] .spht{opacity:1;transform:scale(1.3)}.spip{padding:0;border:none;background:none}.spip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:4px solid #000}
 @media(max-width:900px){.spw,.spchk{grid-template-columns:1fr}.mm.big{width:min(90vw,520px);margin:0 auto}}
+/* 🌍 Länderjagd */
+.ljflag{width:1.6em;height:1.2em;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px #0006;vertical-align:-.2em;margin-right:.35em;flex:none}.ljflag.sm{width:1.3em;height:.98em}.ljflag.big{width:100%;height:auto;aspect-ratio:4/3;margin:0;border-radius:8px}
+.ljclkc{font-size:20px}.ljclkc b{font-family:var(--h);font-size:1.3em;color:#ffd34d}.ljclkc.hot b,#ljclk.hot{color:#ff5a6a;animation:ljblink 1s infinite}@keyframes ljblink{50%{opacity:.45}}
+.ljstage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;flex:1;align-items:start}@media(max-width:900px){.ljstage{grid-template-columns:1fr}}
+.ljrace{padding:18px}.ljrh{font-size:clamp(22px,2.4vw,34px);margin-bottom:10px}
+.ljrows{position:relative;--rh:46px}.ljrow{position:absolute;left:0;right:0;height:calc(var(--rh) - 6px);display:flex;align-items:center;gap:10px;transition:top .7s cubic-bezier(.3,1.3,.5,1);font-weight:800}
+.ljrows.zw .ljrow{height:40px;background:var(--p2);border-radius:12px;padding:0 12px;transition:top 1.2s cubic-bezier(.3,1.2,.5,1)}
+.ljrk{width:2.1em;text-align:right;font-family:var(--h);font-size:1.25em;color:var(--dim)}.ljrow:nth-child(n) .av{flex:none}
+.ljnm{width:min(22vw,230px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(16px,1.6vw,22px)}
+.ljbar{flex:1;height:62%;background:#0d1328;border-radius:999px;position:relative;overflow:hidden;border:1px solid var(--line)}.ljbar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;transition:width .6s}.ljbar .b1{background:#ffd34d}.ljbar .b2{background:linear-gradient(90deg,#ff8a1f,#ff5a3d)}
+.ljv{width:9.5em;white-space:nowrap}.ljv b{font-family:var(--h);font-size:1.5em;color:#fff}.ljv small{color:var(--dim);font-size:.8em}
+.ljplus{margin-left:auto;color:var(--ok);font-family:var(--h);font-size:1.3em;opacity:0;transition:opacity .4s}.ljrow.go .ljplus{opacity:1}.ljpt{width:4em;text-align:right;font-family:var(--h);font-size:1.5em;color:#ffd34d}
+.ljside{display:flex;flex-direction:column;gap:14px}.ljbig{text-align:center}.ljnum{font-family:var(--h);font-size:clamp(60px,8vw,120px);line-height:1;color:#ffd34d;font-weight:800}
+.ljlet{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:12px 0}.ljlet>div{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;line-height:1.1;box-shadow:inset 0 -4px 0 #0004;transition:background .3s}
+.ljlet b{display:block;font-family:var(--h);font-size:26px}.ljlet small{font-size:13px;color:var(--dim);font-weight:800}.ljlet .some{border-color:#ffd34d77}.ljlet .full{background:var(--ok);color:#04211e}.ljlet .full small{color:#04211e}.ljlet .flash{animation:ljfl .8s}@keyframes ljfl{0%{transform:scale(1.25);background:#ffd34d;color:#1b0f02}}
+.ljletb{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:0}.ljletb>div{background:linear-gradient(0deg,#ff8a1f88 var(--p),var(--p2) var(--p))}.ljletb b{font-size:22px}.ljletb small{font-size:12px}
+.ljfeed{display:flex;flex-direction:column;gap:6px;font-weight:800;min-height:120px}.ljfeed>div:first-child:not(.dim){color:#ffd34d;animation:ljin .5s}@keyframes ljin{from{transform:translateX(30px);opacity:0}}
+.ljfact{display:flex;flex-direction:column;gap:6px;padding:16px}.ljfact b{font-size:20px}.ljfact span{font-weight:700}
+.ljrounds{display:flex;flex-direction:column;gap:8px}.ljrounds>div{display:flex;align-items:center;gap:12px;background:var(--p2);border-radius:14px;padding:8px 12px}.ljrounds>div>b{font-family:var(--h);font-size:26px;color:var(--or);width:1em}.ljrounds>div>span{font-size:28px}.ljrounds small{display:block;color:var(--dim);font-weight:700}
+.ljnone{max-width:1100px;margin:16px auto 0;text-align:left}
+.ljchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ljchip{display:inline-flex;align-items:center;background:var(--p2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:16px}.ljchips.sm .ljchip{font-size:14px;padding:3px 10px}.ljchip.on{background:#ffd34d;color:#1b0f02;border-color:#ffd34d}
+.ljpl{width:min(680px,100%);margin:0 auto;display:flex;flex-direction:column;gap:12px}.ljpl .top{margin-bottom:0}
+.ljin h2{font-size:30px;margin-bottom:6px}.ljrowin{display:flex;gap:8px;align-items:center}.ljrowin input.f{flex:1;text-align:left;margin:0;font-size:22px}.ljrowin .btn{min-width:84px}
+.ljmsg{margin:8px 0;font-weight:800;font-size:20px;min-height:1.5em}.ljmsg.ok{color:var(--ok)}.ljmsg.warn{color:#ffd34d}.ljmsg.bad{color:var(--bad)}.ljmsg.pop{animation:ljpop .35s}@keyframes ljpop{0%{transform:scale(1.15)}}
+.ljoff{opacity:.5}
+.ljdet summary{cursor:pointer;font-weight:800;font-size:18px}.ljdet h4{margin:10px 0 0}
+.ljbonus{display:flex;flex-direction:column;gap:8px}.ljbsum{font-weight:800;font-size:20px;text-align:center}.ljbsum b{font-family:var(--h);font-size:1.6em;color:#ffd34d}
+.ljbx{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.ljbx>div:first-child{display:flex;justify-content:space-between;gap:8px}.ljbx>div:first-child span{color:#ffd34d;font-weight:900}.ljbx small{color:var(--dim);font-weight:700}.ljbx.on{border-color:var(--ok);box-shadow:0 0 0 2px #3fd28a55}.ljbx.on>div:first-child b::after{content:' ✓';color:var(--ok)}
+.ljprog{height:12px;background:#0d1328;border-radius:999px;overflow:hidden;margin:8px 0 4px}.ljprog i{display:block;height:100%;background:linear-gradient(90deg,#ff8a1f,#ffd34d);border-radius:999px;transition:width .5s}
+.ljq{text-align:center}.ljqp{height:10px;background:#0d1328;border-radius:999px;overflow:hidden;margin-bottom:12px}.ljqp i{display:block;height:100%;background:var(--or)}.ljqq{margin:0;font-size:20px;font-weight:700}.ljqn{font-size:clamp(36px,8vw,56px);margin:6px 0}
+.ljbo{display:inline-block;background:#ffd34d;color:#1b0f02;border-radius:999px;padding:3px 14px;font-weight:900;margin-bottom:6px}
+.ljopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ljopts.kon.n7 .ljo:last-child{grid-column:1/-1}.ljopts.kon.n3{grid-template-columns:1fr}
+.ljo{background:var(--p2);border:2px solid var(--line);border-radius:16px;padding:16px 10px;min-height:72px;font-weight:800;font-size:clamp(18px,4vw,24px);box-shadow:inset 0 -5px 0 #0005;transition:background .2s,transform .2s}.ljopts.fl .ljo{padding:10px}
+.ljo.right{background:var(--ok);border-color:var(--ok);color:#04211e}.ljo.wrong{background:var(--bad);border-color:var(--bad);color:#fff;animation:ljsh .4s}.ljo.pick.right{transform:scale(1.04)}@keyframes ljsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ljres{text-align:center}.ljbigp{font-family:var(--h);font-size:64px;font-weight:800;color:#ffd34d;margin:6px 0;line-height:1}.ljh{margin:16px 0 4px;font-size:20px}.ljres .ljchips{justify-content:center}.ljres .ljdet{text-align:left;margin-top:8px}
+.ljwr{display:flex;flex-direction:column;gap:6px;text-align:left}.ljwr>div{background:var(--p2);border-radius:12px;padding:8px 12px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 </style></head><body>
 <div class="app" id="app"><div class="center"><p class="dim">Lädt …</p></div></div>
 <script src="lib/mqtt.min.js"></script>
@@ -1028,6 +1064,42 @@ function golfGame(box,cfg,onHole,onDone){
 function golfSum(G,HS){const n=G.res.length,hit=G.res.filter(r=>r.hit).length,av=n?Math.round(G.res.reduce((a,r)=>a+Math.abs(r.est-r.th),0)/n):0,art=G.res.filter(r=>r.artOk).length;
   return `<div class="gf-sum"><div><b>${G.tot}</b><span>Punkte</span></div><div><b>${hit}/${n}</b><span>eingelocht</span></div><div><b>${av}°</b><span>im Schnitt daneben</span></div><div><b>${art}/${n}</b><span>Winkelart richtig</span></div></div>`}
 
+/* ---------- 🌍 Länderjagd (global: Daten, Prüfen, Punkte) ---------- */
+const LJR={af:'Afrika',as:'Asien',eu:'Europa',na:'Nordamerika',ma:'Mittelamerika',sa:'Südamerika',oz:'Ozeanien'};
+const LJRO=['af','as','eu','na','ma','sa','oz'];
+const LJG={welt:['🌍','Ganze Welt',null],eu:['🏰','Europa',['eu']],af:['🦁','Afrika',['af']],as:['🐉','Asien',['as']],am:['🌎','Amerika',['na','ma','sa']],oz:['🏝️','Ozeanien',['oz']]};
+const LJK={sam:['✍️','Länder sammeln','Tippt so viele Länder ein, wie euch einfallen.'],kon:['🧭','Kontinente','Auf welchem Kontinent liegt das Land?'],hs:['🏛️','Hauptstädte','Welche Stadt ist die Hauptstadt?'],fl:['🚩','Flaggen','Welche Flagge gehört zum Land?']};
+const LJNO={groenland:'Grönland gehört zu Dänemark.',schottland:'Schottland gehört zum Vereinigten Königreich.',wales:'Wales gehört zum Vereinigten Königreich.',nordirland:'Nordirland gehört zum Vereinigten Königreich.',hawaii:'Hawaii gehört zu den USA.',alaska:'Alaska gehört zu den USA.',puertorico:'Puerto Rico gehört zu den USA.',tibet:'Tibet gehört zu China.',hongkong:'Hongkong gehört zu China.',taiwan:'Taiwan zählt hier nicht mit (umstrittener Status).',palaestina:'Palästina zählt hier nicht mit (umstrittener Status).',westsahara:'Westsahara zählt hier nicht mit (umstrittener Status).',antarktis:'Die Antarktis ist kein Land.',antarktika:'Die Antarktis ist kein Land.',bayern:'Bayern ist ein Bundesland, kein Staat.',sibirien:'Sibirien gehört zu Russland.',korsika:'Korsika gehört zu Frankreich.',sizilien:'Sizilien gehört zu Italien.',sardinien:'Sardinien gehört zu Italien.',mallorca:'Mallorca gehört zu Spanien.',kanaren:'Die Kanaren gehören zu Spanien.',kanarischeinseln:'Die Kanaren gehören zu Spanien.',krim:'Die Krim gehört zur Ukraine.',kurdistan:'Kurdistan ist kein eigener Staat.',sowjetunion:'Die Sowjetunion gibt es seit 1991 nicht mehr.',udssr:'Die UdSSR gibt es seit 1991 nicht mehr.',jugoslawien:'Jugoslawien gibt es nicht mehr.',tschechoslowakei:'Die Tschechoslowakei gibt es seit 1993 nicht mehr.',ddr:'Die DDR gibt es seit 1990 nicht mehr.',europa:'Europa ist ein Kontinent.',afrika:'Afrika ist ein Kontinent.',asien:'Asien ist ein Kontinent.',ozeanien:'Ozeanien ist ein Kontinent.',suedamerika:'Südamerika ist ein Kontinent.',nordamerika:'Nordamerika ist ein Kontinent.',arktis:'Die Arktis ist kein Land.',bali:'Bali gehört zu Indonesien.',kreta:'Kreta gehört zu Griechenland.',madeira:'Madeira gehört zu Portugal.',tahiti:'Tahiti gehört zu Frankreich.',guadeloupe:'Guadeloupe gehört zu Frankreich.',martinique:'Martinique gehört zu Frankreich.',neukaledonien:'Neukaledonien gehört zu Frankreich.',faeroeer:'Die Färöer gehören zu Dänemark.',gibraltar:'Gibraltar gehört zum Vereinigten Königreich.',macau:'Macau gehört zu China.',aruba:'Aruba gehört zu den Niederlanden.',curacao:'Curaçao gehört zu den Niederlanden.'};
+let LJD=null;
+const ljI=n=>String(n).normalize('NFD').charAt(0).toUpperCase();
+async function ljData(){if(!LJD){const r=await fetch('lib/laender-jagd.json');const d=await r.json();d.forEach(x=>{x.i=ljI(x.n);x.keys=[x.n,...(x.al||[])].map(bxNorm)});LJD=d}return LJD}
+const ljBy=c=>LJD&&LJD.find(x=>x.c===c);
+function ljPool(reg){const g=(LJG[reg]||LJG.welt)[2];return LJD.filter(x=>!g||g.includes(x.k)||(x.k2&&g.includes(x.k2)))}
+// Eingabe prüfen: {x} = Land, {no} = Hinweis, {out} = Land außerhalb des Gebiets
+function ljMatch(t,pool){const v=bxNorm(t);if(v.length<3)return{no:'Zu kurz.'};if(LJNO[v])return{no:LJNO[v]};
+  let hit=LJD.find(x=>x.keys.includes(v));
+  if(!hit){let best=9,bx=[];LJD.forEach(x=>{let d=9;x.keys.forEach(k=>{const tol=k.length>=9?2:k.length>=5?1:0;if(Math.abs(k.length-v.length)>tol)return;const e=bxLev(v,k);if(e<=tol)d=Math.min(d,e)});if(d<best){best=d;bx=[x]}else if(d===best&&d<9)bx.push(x)});if(bx.length===1)hit=bx[0]}
+  if(!hit)return{no:''};return pool.includes(hit)?{x:hit}:{out:hit}}
+// Punkte Runde 1: 1 pro Land + Boni (B = {kon, buch, komp})
+function ljScore(codes,pool,reg,B){const S=new Set(codes),my=pool.filter(x=>S.has(x.c)),per={};pool.forEach(x=>{(per[x.i]=per[x.i]||[0,0])[1]++});my.forEach(x=>per[x.i][0]++);
+  const lets=Object.keys(per).sort(),have=new Set();my.forEach(x=>{have.add(x.k);if(x.k2)have.add(x.k2)});
+  const allReg=reg==='welt'&&LJRO.every(r=>have.has(r)),nLet=lets.filter(l=>per[l][0]>0).length,allLet=nLet===lets.length&&my.length>0,komp=lets.filter(l=>per[l][0]===per[l][1]);
+  const bon=(allReg?B.kon:0)+(allLet?B.buch:0)+komp.length*B.komp;return{n:my.length,pts:my.length+bon,bon,per,lets,have,allReg,nLet,allLet,komp}}
+// Länderliste für Runde 2–4: eigene Länder + bekannte Bonusländer bis N
+function ljList(found,pool,N){const S=new Set(found),own=shuffle(pool.filter(x=>S.has(x.c))).slice(0,N);const need=N-own.length;
+  const bo=shuffle(pool.filter(x=>!S.has(x.c))).sort((a,b)=>a.b-b.b).slice(0,Math.max(0,need));return shuffle([...own.map(x=>[x.c,0]),...bo.map(x=>[x.c,1])])}
+function ljOpts(kind,x,pool,reg){if(kind==='kon'){const g=(LJG[reg]||LJG.welt)[2]||LJRO;return g.map(k=>({v:k,l:LJR[k],ok:k===x.k||k===x.k2}))}
+  const near=shuffle(pool.filter(y=>y!==x&&y.k===x.k)),far=shuffle(pool.filter(y=>y!==x&&y.k!==x.k)),o=[x];
+  for(const y of [...near,...far]){if(o.length>=4)break;if(kind==='hs'&&o.some(z=>z.h===y.h))continue;o.push(y)}
+  return shuffle(o).map(y=>({v:y.c,l:kind==='hs'?y.h:y.n,ok:y===x}))}
+const ljFlag=(c,cls)=>`<img class="ljflag ${cls||''}" src="img/flaggen/${String(c).replace(/[^a-z]/g,'')}.svg" alt="">`;
+const ljTime=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+// „Das hättest du noch wissen können“: fehlende Länder, bekannte zuerst
+function ljMiss(found,pool){const S=new Set(found);return pool.filter(x=>!S.has(x.c)).sort((a,b)=>a.b-b.b||a.n.localeCompare(b.n,'de'))}
+function ljMissHtml(found,pool,reg){const m=ljMiss(found,pool);if(!m.length)return '<p style="font-weight:800;color:var(--ok)">🤯 Du hattest wirklich ALLE Länder!</p>';
+  const top=m.filter(x=>x.b===1).slice(0,24),g=(LJG[reg]||LJG.welt)[2]||LJRO;
+  return `${top.length?`<h3 class="ljh">🧠 Das hättest du noch wissen können</h3><div class="ljchips">${top.map(x=>`<span class="ljchip">${ljFlag(x.c)}${esc(x.n)}</span>`).join('')}</div>`:''}
+  <details class="ljdet"><summary>Alle ${m.length} fehlenden Länder nach Kontinenten</summary>${g.map(k=>{const L=m.filter(x=>(g.includes(x.k)?x.k:x.k2)===k);return L.length?`<h4>${LJR[k]} (${L.length})</h4><div class="ljchips sm">${L.map(x=>`<span class="ljchip">${ljFlag(x.c)}${esc(x.n)}</span>`).join('')}</div>`:''}).join('')}</details>`}
 /* ---- reine Hilfsfunktionen (Lehrer + Üben allein) ---- */
   const ONCE=['frz','dreh']; // Freeze und Karte drehen: nur 1× pro Spiel, kommen auch über Glücksrad/Serie nicht zurück
   const ZC=['#ff8a1f','#16b3a4','#e83d6b','#3b78e7','#a35cf0','#f2c230'];
@@ -1149,7 +1221,7 @@ function host(){
     if(/welt/.test(t))return sv('<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-6 6-6 28 0 34M24 7c6 6 6 28 0 34M10 15h28M10 33h28"/>');
     if(/europa|topo|geo/.test(t))return sv('<path d="M3 38l12-18 7 9 7-12 16 21z"/><path d="M12 25l3-5 3 4M26 22l3-5 3 4"/>');
     return sv('<circle cx="24" cy="24" r="6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="12"/>')}
-  function setup(msg){scene(true,true);H.chat={};H.hands=new Set();H.unr=0;H.inOpen=false;setTimeout(inbox);if(H.sav){Object.assign(H,H.sav);H.sav=null}H.blitzW=false;if(H.area==='bs')return bsSetup(msg);if(H.area==='ea')return eaSetup(msg);if(H.area==='sp')return spSetup(msg);if(H.area==='vid')return vidEdit(TABS);
+  function setup(msg){scene(true,true);H.chat={};H.hands=new Set();H.unr=0;H.inOpen=false;setTimeout(inbox);if(H.sav){Object.assign(H,H.sav);H.sav=null}H.blitzW=false;if(H.area==='bs')return bsSetup(msg);if(H.area==='ea')return eaSetup(msg);if(H.area==='sp')return spSetup(msg);if(H.area==='lj')return ljSetup(msg);if(H.area==='vid')return vidEdit(TABS);
     const L=H.list||[];const sel=L.find(x=>x.id===H.qid);const sub=sel&&sel.fach?sel.fach.split('·')[0].trim()+' Quiz':'Live-Quiz';
     const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';
     app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">${esc(sub)}</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
@@ -1190,7 +1262,7 @@ function host(){
         c.subscribe(topic(H.pin)+'/p');
         c.on('message',(t,m)=>{try{onMsg(JSON.parse(m.toString()))}catch(e){}});
         c.on('connect',()=>c.subscribe(topic(H.pin)+'/p'));
-        H.rk=rid().slice(0,6);H.rid=null;H.beat=setInterval(()=>{bcast();awChk()},2000);setTimeout(inbox,50);if(H.area==='ea'&&H.eak!=='blitz'){H.ph='ea';eaInit();eaHost();bcast();return}if(H.area==='sp'){H.ph='sp';spInit();spHost();bcast();return}if(H.area==='bs'){H.ph='bs';H.bs={t:(H.bsT||'').trim()||'Unser Thema',m:H.bsm||'frei',ph:'write',pend:[],ideas:[],votes:{},k:0};bsHost();bcast();return}H.ph='lobby';lobby();return;
+        H.rk=rid().slice(0,6);H.rid=null;H.beat=setInterval(()=>{bcast();awChk()},2000);setTimeout(inbox,50);if(H.area==='ea'&&H.eak!=='blitz'){H.ph='ea';eaInit();eaHost();bcast();return}if(H.area==='lj'){H.ph='lj';ljInit();ljHost();bcast();return}if(H.area==='sp'){H.ph='sp';spInit();spHost();bcast();return}if(H.area==='bs'){H.ph='bs';H.bs={t:(H.bsT||'').trim()||'Unser Thema',m:H.bsm||'frei',ph:'write',pend:[],ideas:[],votes:{},k:0};bsHost();bcast();return}H.ph='lobby';lobby();return;
       }
       c.end(true);
     }
@@ -1210,6 +1282,7 @@ function host(){
     if(H.ph==='po'&&(m.t==='poa'||m.t==='cheer'))return poMsg(m);
     if(H.ph==='land'&&m.t==='ln')return lnMsg(m);
     if(H.ph==='sp'&&m.t==='sp')return spMsg(m);
+    if(H.ph==='lj'&&m.t==='lj')return ljMsg(m);
     if(H.ph==='gold'&&m.t==='gch'){if(H.V&&H.V.G&&H.players[m.id])goldPick(m.id,+m.c);return}
     if(m.t==='hsb'&&H.ph==='hsin'&&H.players[m.id])return hsBetMsg(m);
     if(m.t==='sab'&&H.ph==='q'&&vrOn('br')&&typeof m.to==='string')return brSab(m);
@@ -1220,7 +1293,7 @@ function host(){
         const used=new Set(Object.values(H.players).map(p=>p.n.toLowerCase()));let base=n,k=2;while(used.has(n.toLowerCase()))n=base.slice(0,12)+' '+k++;
         let crew=-1;if(H.mode){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});crew=c.indexOf(Math.min(...c))}
         H.players[m.id]={n,s:0,last:0,pr:0,av:pickAv(m.av),crew,used:''};SFX('pop');
-        if(H.ph==='lobby')lobby();if(H.ph==='tm'){if(H.pf==='ter'&&H.players[m.id].crew<0){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});H.players[m.id].crew=c.indexOf(Math.min(...c))}tmAdd(m.id);tmHost()}if(H.ph==='bs')bsHost();if(H.ph==='pw')pwHost();if(H.ph==='ea')eaHost();if(H.ph==='tp'){tpJoin(m.id);tpHost();bcast()}if(H.ph==='golf')golfHost();if(H.ph==='so')soHost();if(H.ph==='sp')spHost();
+        if(H.ph==='lobby')lobby();if(H.ph==='tm'){if(H.pf==='ter'&&H.players[m.id].crew<0){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});H.players[m.id].crew=c.indexOf(Math.min(...c))}tmAdd(m.id);tmHost()}if(H.ph==='bs')bsHost();if(H.ph==='pw')pwHost();if(H.ph==='ea')eaHost();if(H.ph==='tp'){tpJoin(m.id);tpHost();bcast()}if(H.ph==='golf')golfHost();if(H.ph==='so')soHost();if(H.ph==='sp')spHost();if(H.ph==='lj'&&H.J){if(H.J.ph==='lobby')ljHost();else H.J.dirty=1}
       }
       bcast();
     }else if(m.t==='funk'&&H.mode&&H.ph==='q'&&H.players[m.id]&&typeof m.x==='string'&&m.x.length<=20&&FUNK.includes(m.x)){
@@ -1314,6 +1387,7 @@ function host(){
     if(H.ph==='gold'&&H.V&&H.V.G){const G=H.V.G;s.i=H.i+'g'+Object.keys(G.pick).length+(G.done?'d':'');s.gd={left:Math.max(0,Math.round((G.end-Date.now())/1000)),done:G.done?1:0,can:Object.keys(G.ch),res:{},vic:{}};Object.entries(G.res).forEach(([id,r])=>{s.gd.res[id]=[r[0],r[1],r[2],G.ch[id].map(x=>x[0])];if(r[3]&&r[4])s.gd.vic[r[3]]=[(H.players[id]||{}).n||'?',r[4]]})}
     if(H.hs&&H.hs.i===H.i&&['hsin','q','rev','hsres'].includes(H.ph)){const S=H.hs,p=H.players[S.id]||{};s.hs={id:S.id,n:p.n||'?',av:p.av};if(H.ph==='hsin'){s.i=H.i;s.hs.left=Math.max(0,Math.round((S.end-Date.now())/1000))}if(H.ph==='hsres')s.i=H.i;if(S.res&&H.ph!=='q'){s.hs.ok=S.res.ok?1:0;s.hs.x2=S.res.x2|0;s.hs.d={};Object.entries(H.players).forEach(([id,x])=>{if(x.hsd)s.hs.d[id]=x.hsd})}}
     if(H.ph==='sp'&&H.S){s.sp=spPub();s.i=H.S.r+H.S.ph}
+    if(H.ph==='lj'&&H.J)s.lj=ljPub();
     if(['lxin','q','rev'].includes(H.ph)){const R=lxCur();if(R){const pi=id=>{const p=H.players[id];return p?[id,p.n,p.av]:null};s.lx={blz:R.blz?1:0,sec:R.sec|0,auf:R.auf.map(pi).filter(Boolean),eis:R.eis?pi(R.eis):null,eisSh:R.eisSh?pi(R.eisSh):null,sp:R.sp?pi(R.sp):null,spOk:R.spOk==null?null:R.spOk?1:0};if(H.ph==='lxin')s.i=H.i}}
     return s;
   }
@@ -1376,7 +1450,7 @@ function host(){
     d.innerHTML=`<div class="hdr"><h3 class="sp">💬 Meldungen & Fragen</h3>${H.ph!=='bs'?`<button type="button" class="ghost sm" data-askoff aria-pressed="${H.askOn}">${H.askOn?'An':'Aus'}</button>`:''}<button type="button" class="ghost sm" data-inx>✕</button></div><p class="dim small" style="margin:0">Nur du siehst das hier. Antworten gehen nur an den jeweiligen Schüler.${!H.askOn&&H.ph!=='bs'?' <b>Fragen sind gerade ausgeschaltet.</b>':''}</p>`+
       (ids.map(id=>{const p=H.players[id],hd=H.hands.has(id);return`<div class="st${hd?' hd':''}"><div class="hdr">${av(p.av,30)}<span class="sp">${esc(p.n)}${hd?' ✋':''}</span>${hd?`<button type="button" class="ghost sm" data-down="${id}">Hand runter</button>`:''}</div>${(H.chat[id]||[]).slice(-8).map(([f,x])=>`<div class="m${f?' t':''}">${f?'Du: ':''}${esc(x)}</div>`).join('')}<form data-to="${id}"><input class="f" maxlength="200" placeholder="Antwort an ${esc(p.n)} …" autocomplete="off"><button class="btn sm">Senden</button></form></div>`}).join('')||'<p class="dim small">Noch keine Meldungen. Schüler tippen auf ihrem iPad unten links auf „✋ Frage“.</p>');
     if(keep&&keep[0]){const n=d.querySelector(`form[data-to="${keep[0]}"] input`);if(n){n.value=keep[1];n.focus()}}}
-  function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="sp" aria-pressed="${a==='sp'}">😂 Spruch-Battle</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button><button type="button" class="ghost" data-area="vid" aria-pressed="${a==='vid'}">🎬 Video</button></div>`}
+  function TABS(){const a=H.area||'quiz';return `<div class="mtabs"><button type="button" class="ghost" data-area="quiz" aria-pressed="${a==='quiz'}">🎮 Quiz</button><button type="button" class="ghost" data-area="bs" aria-pressed="${a==='bs'}">💡 Brainstorming</button><button type="button" class="ghost" data-area="sp" aria-pressed="${a==='sp'}">😂 Spruch-Battle</button><button type="button" class="ghost" data-area="lj" aria-pressed="${a==='lj'}">🌍 Länderjagd</button><button type="button" class="ghost" data-area="ea" aria-pressed="${a==='ea'}">⚡ Einstieg & Abschluss</button><button type="button" class="ghost" data-area="vid" aria-pressed="${a==='vid'}">🎬 Video</button></div>`}
   const EAK={blitz:['🔁','Blitz-Wiederholung','5 Fragen zur letzten Stunde, ohne Rangliste'],wolke:['☁️','Wortwolke','Was weißt du schon? 1–3 Begriffe'],exit:['🚪','Exit-Ticket','Bildwelten, Lernziel, Selbsteinschätzung'],ampel:['🚦','Verstanden-Ampel','🟢 🟡 🔴, anonym am Beamer'],fb:['🎯',FBN,'Präsentationen bewerten: Zielscheibe oder Profil'],karte:['🗂','Kartenabfrage','2–3 Zettel pro Kopf, am Beamer ordnen'],entry:['🎟','Entry-Ticket','Frage zum Stundenstart, verdeckt sammeln, aufdecken'],raeume:['👥','Räume','Erst allein, dann Gruppenräume, dann alle zusammen']};
   const EAD={wolke:'Was fällt dir zum Thema ein?',ampel:'Wie gut hast du das heute verstanden?',q1:'Das habe ich heute gelernt:',q2:'Das ist mir noch unklar:',mq:'Wie sicher fühlst du dich beim Thema?',mo:'😀 sicher\n🙂 geht so\n😕 unsicher',r1:'Heute habe ich gelernt, dass …',r2:'Besonders interessant fand ich …',r3:'Noch nicht verstanden habe ich …',o1:'Was hast du heute gelernt?',o2:'Welche Frage hast du noch?',v1:'Was war heute noch schwierig?',fbt:'Gruppe 1',karte:'Was gehört alles zu unserem Thema?',raeume:'Was wisst ihr schon über das Thema?',kh:'',wq:'',wo:'',ziel:''};
   function eaSetup(msg){const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>',L=H.list||[],k=H.eak;
@@ -2394,6 +2468,115 @@ function host(){
     if(S.ph==='res'||S.ph==='end'){o.g=S.gain||{};o.pts=S.pts;o.top=S.ph==='res'?S.ord.slice(0,3).map(id=>{const x=S.subs[id],p=H.players[id]||{};return[x.x,x.img,(S.cnt||{})[id]|0,S.names?p.n||'?':'',S.names?p.av:-1]}):[];o.cnt={};S.ord.forEach(id=>o.cnt[id]=(S.cnt||{})[id]|0);if(S.inq){o.pts={};Object.entries(H.players).forEach(([id,p])=>o.pts[id]=p.s|0)}const r=Object.keys(H.players).sort((a,b)=>(o.pts[b]|0)-(o.pts[a]|0));o.rk={};r.forEach((id,k)=>o.rk[id]=k+1);o.n=r.length}
     return o}
 
+  /* ---------- 🌍 Länderjagd (Host) ---------- */
+  function ljCfg(){return{reg:H.ljReg||'welt',team:!!H.ljTeam,T1:H.ljT1||8,T2:H.ljT2||3,N:H.ljN||30,on:H.ljOn||{kon:1,hs:1,fl:1},bon:H.ljBon!==false}}
+  const ljKonOk=reg=>reg==='welt'||reg==='am';
+  function ljRounds(c){const r=[['sam',c.T1]];['kon','hs','fl'].forEach(k=>{if(c.on[k]&&(k!=='kon'||ljKonOk(c.reg)))r.push([k,c.T2])});return r}
+  function ljInit(){const c=ljCfg();H.J={gid:rid().slice(0,6),...c,R:ljRounds(c),ri:-1,ph:'lobby',end:0,f:{},rp:{},prog:{},ev:[],prevT:{},pool:[],B:c.bon?{kon:5,buch:10,komp:3}:{kon:0,buch:0,komp:0}};
+    ljData().then(()=>{if(!H.J)return;H.J.pool=ljPool(H.J.reg);if(H.ph==='lj')ljHost()})}
+  const ljKind=()=>{const J=H.J;return J&&J.ri>=0&&J.R[J.ri]?J.R[J.ri][0]:''};
+  function ljSam(id){const J=H.J;return ljScore(J.f[id]||[],J.pool,J.reg,J.B)}
+  function ljCur(id){const J=H.J,k=ljKind();if(J.ph!=='r')return 0;if(k==='sam')return ljSam(id).pts;const g=J.prog[id];return g?g.ok*2:0}
+  function ljTot(id,live){const J=H.J;return (J.rp[id]||[]).reduce((a,b)=>a+(b|0),0)+(live?ljCur(id):0)}
+  function ljRank(live){return Object.keys(H.players).sort((a,b)=>ljTot(b,live)-ljTot(a,live)||(H.players[a].n||'').localeCompare(H.players[b].n||'','de'))}
+  function ljEv(t){const J=H.J;J.ev.unshift([t,Date.now()]);J.ev=J.ev.slice(0,7);J.dirty=1}
+  function ljMsg(m){const J=H.J,p=H.players[m.id];if(!J||!p||J.ph!=='r'||Date.now()>J.end+1500)return;const k=ljKind();
+    if(m.a==='add'&&k==='sam'&&typeof m.c==='string'){if(!J.pool.some(x=>x.c===m.c))return;const f=J.f[m.id]=J.f[m.id]||[];if(f.includes(m.c))return;
+      const b=ljScore(f,J.pool,J.reg,J.B);f.push(m.c);const a=ljScore(f,J.pool,J.reg,J.B);J.dirty=1;
+      if(a.allReg&&!b.allReg){ljEv(`🌍 ${p.n}: aus jedem Kontinent eins! +${J.B.kon}`);SFX('bonus')}
+      if(a.allLet&&!b.allLet){ljEv(`🔠 ${p.n}: jeder Buchstabe dabei! +${J.B.buch}`);SFX('bonus')}
+      a.komp.filter(l=>!b.komp.includes(l)).forEach(l=>{ljEv(`🏁 ${p.n}: Buchstabe ${l} komplett! +${J.B.komp}`);SFX('pop')});
+      if(f.length%10===0)ljEv(`🔥 ${p.n} hat schon ${f.length} Länder!`);return}
+    if(m.a==='ans'&&k!=='sam'&&m.r===J.ri&&Number.isInteger(m.i)){const g=J.prog[m.id]=J.prog[m.id]||{n:0,ok:0,done:0};if(m.i!==g.n||g.done)return;g.n++;if(m.ok){g.ok++;g.st=(g.st|0)+1;if(g.st===5||g.st===10||g.st===20)ljEv(`🔥 ${p.n}: ${g.st} richtig in Folge!`)}else g.st=0;if(m.fin){g.done=1;ljEv(`✅ ${p.n} ist fertig: ${g.ok} von ${g.n} richtig`)}J.dirty=1;ljAllDone();return}
+    if(m.a==='fin'&&m.r===J.ri){const g=J.prog[m.id]=J.prog[m.id]||{n:0,ok:0,done:0};g.done=1;J.dirty=1;ljAllDone()}}
+  function ljAllDone(){const J=H.J,on=Object.keys(H.players).filter(id=>online(id));if(on.length&&on.every(id=>J.prog[id]&&J.prog[id].done)&&J.end-Date.now()>3000){J.end=Date.now()+2500;toast('✅ Alle sind fertig!');bcast()}}
+  function ljStart(){const J=H.J;if(J.ri+1>=J.R.length)return;J.ri++;J.ph='r';J.prog={};J.ev=[];J.prevT={};Object.keys(H.players).forEach(id=>J.prevT[id]=ljTot(id));J.end=Date.now()+J.R[J.ri][1]*60000;SFX('go');ljHost();bcast();ljTimer()}
+  function ljTimer(){clearInterval(H.timer);let t=0;H.timer=setInterval(()=>{const J=H.J;if(!J||H.ph!=='lj'||J.ph!=='r'){clearInterval(H.timer);return}const l=(J.end-Date.now())/1000,e=document.getElementById('ljclk');
+      if(e){const x=ljTime(l);if(e.textContent!==x){e.textContent=x;if(l<=10&&l>0)SFX('tick')}e.classList.toggle('hot',l<=30)}
+      if(++t%2===0||J.dirty){J.dirty=0;ljLive()}if(l<=0)ljStop()},250)}
+  function ljStop(){const J=H.J;if(J.ph!=='r')return;clearInterval(H.timer);Object.keys(H.players).forEach(id=>{const r=J.rp[id]=J.rp[id]||[];r[J.ri]=ljCur(id)});J.ph='zw';
+    if(ljKind()==='sam'){const cnt={};Object.values(J.f).forEach(f=>f.forEach(c=>cnt[c]=(cnt[c]|0)+1));J.cnt=cnt}SFX('whoosh');ljHost();bcast()}
+  function ljEnd(){const J=H.J;J.ph='end';clearInterval(H.timer);ljHost();bcast();SFX('drum');[3,2,1].forEach((pl,j)=>setTimeout(()=>{const c=app.querySelector(`.col[data-p="${pl}"]`);if(c)c.classList.add('up');SFX(pl===1?'fanfare':'rankUp');if(pl===1)confetti()},900+j*1300))}
+  function ljAct(d){const J=H.J;if(!J)return false;
+    if('ljgo' in d){if(J.ph==='lobby'||J.ph==='zw')ljStart();return true}
+    if('ljstop' in d){if(J.ph==='r')ljStop();return true}
+    if('ljfin' in d){ljEnd();return true}
+    if('ljkick' in d){H.kicked.add(d.ljkick);delete H.players[d.ljkick];ljHost();bcast();return true}
+    if('ljnew' in d){clearInterval(H.timer);ljInit();H.J.pool=LJD?ljPool(H.J.reg):[];ljHost();bcast();return true}
+    if('ljend' in d){clearInterval(H.beat);clearInterval(H.timer);H.ph='setup';try{H.c.end(true)}catch(e){}H.players={};H.J=null;setup();return true}
+    return false}
+  function ljSet(d){const o=H.ljOn||{kon:1,hs:1,fl:1};
+    if('ljreg' in d){H.ljReg=d.ljreg;H.tip=null}else if('ljteam' in d)H.ljTeam=d.ljteam==='1';else if('ljt1' in d)H.ljT1=+d.ljt1;else if('ljt2' in d)H.ljT2=+d.ljt2;else if('ljn' in d)H.ljN=+d.ljn;
+    else if('ljon' in d){o[d.ljon]=o[d.ljon]?0:1;H.ljOn=o}else if('ljbon' in d)H.ljBon=H.ljBon===false;else if('ljopen' in d){window.fsEnter&&window.fsEnter();open();return true}else return false;setup();return true}
+  function ljSetup(msg){const c=ljCfg(),bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';
+    const b=(k,v,l,cur,tip)=>`<button type="button" class="ghost" data-${k}="${v}" ${tip?`data-tip="${esc(tip)}"`:''} aria-pressed="${String(cur)===String(v)}">${l}</button>`,R=ljRounds(c);
+    app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">Länderjagd</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
+    <div class="center" style="place-items:start center"><div class="card setup neon">
+    <p class="small" style="margin:0;text-align:center;font-weight:700">Erst sammelt jeder am iPad so viele Länder wie möglich, dann geht es um Kontinente, Hauptstädte und Flaggen. Am Beamer läuft live das Rennen, nach jeder Runde gibt es den Zwischenstand.</p>
+    ${TABS()}
+    <div class="st-sep big"><span>Gebiet</span></div><div class="opts">${Object.entries(LJG).map(([k,g])=>b('ljreg',k,g[0]+' '+g[1],c.reg)).join('')}</div>
+    <div class="st-sep big"><span>Wer spielt?</span></div><div class="opts">${b('ljteam','0','👤 Jeder für sich',c.team?'1':'0','Jeder Schüler spielt an seinem eigenen iPad.')}${b('ljteam','1','👥 Teams an einem iPad',c.team?'1':'0','2 bis 4 Schüler teilen sich ein iPad und geben einen Teamnamen ein. Gut, wenn nicht genug iPads da sind.')}</div>
+    <div class="st-sep big"><span>Runde 1: Länder sammeln</span></div><div class="opts">${[3,5,8,10].map(n=>b('ljt1',n,n+' Min',c.T1)).join('')}</div>
+    <div class="st-sep big"><span>Weitere Runden</span></div><div class="opts">${['kon','hs','fl'].map(k=>`<button type="button" class="ghost" data-ljon="${k}" ${k==='kon'&&!ljKonOk(c.reg)?'disabled data-tip="Kontinente gibt es nur bei Ganze Welt oder Amerika."':''} aria-pressed="${!!(c.on[k]&&(k!=='kon'||ljKonOk(c.reg)))}">${LJK[k][0]} ${LJK[k][1]}</button>`).join('')}</div>
+    ${R.length>1?`<div class="opts">${[2,3,4].map(n=>b('ljt2',n,n+' Min pro Runde',c.T2)).join('')}</div><div class="opts">${[15,20,30,40].map(n=>b('ljn',n,n+' Länder',c.N,'So viele Länder bekommt jeder ab Runde 2: eigene Länder aus Runde 1, aufgefüllt mit bekannten Bonusländern, die er nicht hatte. So haben alle gleich viele.')).join('')}</div>`:''}
+    <div class="st-sep big"><span>Punkte</span></div><div class="opts"><button type="button" class="ghost" data-ljbon data-tip="Boni in Runde 1: aus jedem Kontinent ein Land +5 (nur Ganze Welt), von jedem Anfangsbuchstaben eins +10, jeder komplette Buchstabe +3." aria-pressed="${c.bon}">🎁 Boni in Runde 1</button></div>
+    <p class="small" style="text-align:center;margin:0;font-weight:700">Runde 1: jedes Land 1 Punkt${c.bon?`, Boni: ${c.reg==='welt'?'alle Kontinente +5, ':''}jeder Buchstabe +10, Buchstabe komplett je +3`:''}. Ab Runde 2: jede richtige Antwort 2 Punkte. Ablauf: ${R.map(r=>LJK[r[0]][0]+' '+LJK[r[0]][1]+' ('+r[1]+' Min)').join(' → ')}.</p>
+    <p class="tipbar" id="tipbar">ℹ️ ${esc(H.tip||'Fahr mit der Maus über einen Knopf (oder tippe ihn an), dann steht hier, was er macht.')}</p>
+    <p class="err">${msg?esc(msg):''}</p>
+    <div class="st-go">${bolt}<button type="button" class="btn st-open" data-ljopen><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Länderjagd starten</button>${bolt.replace('class="bolt"','class="bolt fl"')}</div></div></div>`}
+  function ljPub(){const J=H.J,o={gid:J.gid,ph:J.ph,ri:J.ri,R:J.R.map(r=>r[0]+':'+r[1]),reg:J.reg,N:J.N,team:J.team?1:0,B:J.B,left:J.ph==='r'?Math.max(0,Math.round((J.end-Date.now())/1000)):0,tot:{},rk:{},rp:{}};
+    const r=ljRank(false);r.forEach((id,k)=>{o.tot[id]=ljTot(id);o.rk[id]=k+1;o.rp[id]=(J.rp[id]||[])[J.ri]|0});o.n=r.length;
+    if(J.ph!=='r'||ljKind()!=='sam'){o.f={};Object.entries(J.f).forEach(([id,f])=>o.f[id]=f.join(''))}
+    if(J.ph==='end')o.none=J.pool.filter(x=>!(J.cnt||{})[x.c]).length;return o}
+  function ljTop(x){const J=H.J,np=Object.keys(H.players).length,k=ljKind();
+    return `<div class="top"><span class="chip">🌍 Länderjagd · ${(LJG[J.reg]||LJG.welt)[1]}</span>${J.ri>=0?`<span class="chip">Runde <b>${J.ri+1}</b> / ${J.R.length}: ${LJK[k][1]}</span>`:''}<span class="chip">PIN <b>${H.pin}</b></span><span class="chip"><b>${np}</b> ${J.team?'Teams':'dabei'}</span><span class="sp"></span>${x||''}<button type="button" class="ghost" data-ljend>Beenden</button></div>`}
+  function ljHost(){if(H.ph!=='lj')return;scene(true);const J=H.J,np=Object.keys(H.players).length,k=ljKind(),nm=id=>esc((H.players[id]||{}).n||'?');let h='';
+    if(!J.pool.length){app.innerHTML=ljTop()+'<div class="center"><p class="dim">Länder werden geladen …</p></div>';return}
+    if(J.ph==='lobby'){const url=site+'#'+H.pin,qr=qrcode(0,'M');qr.addData(url);qr.make();
+      h=ljTop()+`<div class="lobby"><div class="card" style="text-align:center"><div class="dim">Spiel-PIN</div><div class="pin">${H.pin}</div><div class="qr">${qr.createSvgTag({scalable:true,margin:0})}</div><div class="url small">${esc(site)}</div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:36px">Länder<em>jagd</em></h2>
+        <p style="margin:0;font-weight:700">${J.team?'Je ein iPad pro Team: QR-Code scannen und den <b>Teamnamen</b> als Spitznamen eingeben.':'QR-Code scannen, Spitzname eingeben, fertig.'} Gespielt wird in ${J.R.length} Runden:</p>
+        <div class="ljrounds">${J.R.map((r,i)=>`<div><b>${i+1}</b><span>${LJK[r[0]][0]}</span><div><b>${LJK[r[0]][1]}</b><small>${LJK[r[0]][2]} ${r[1]} Min.</small></div></div>`).join('')}</div>
+        <div class="names">${Object.entries(H.players).map(([id,p])=>`<button type="button" data-ljkick="${esc(id)}" title="Antippen zum Entfernen">${av(p.av,34)}${esc(p.n)}</button>`).join('')||'<p class="dim">Warte auf Spieler …</p>'}</div>
+        <button type="button" class="btn" data-ljgo ${np?'':'disabled'}>Runde 1 starten</button></div></div>`}
+    if(J.ph==='r'){const sam=k==='sam';
+      h=ljTop(`<span class="chip ljclkc">⏱ <b id="ljclk">${ljTime((J.end-Date.now())/1000)}</b></span><button type="button" class="ghost" data-ljstop>⏹ Runde beenden</button>`)+
+      `<div class="ljstage"><div class="card ljrace"><h2 class="ljrh">${sam?'🏁 Live-Rennen: Wer kennt die meisten Länder?':`${LJK[k][0]} ${LJK[k][1]}: richtige Antworten`}</h2><div class="ljrows" id="ljrows"></div></div>
+        <div class="ljside"><div class="card ljbig"><div class="dim">${sam?'Die Klasse kennt zusammen':'Fertig'}</div><div class="ljnum" id="ljcl">0</div><div class="dim" id="ljcl2"></div></div>
+        ${sam?'<div class="card"><div class="ljlet ljletb" id="ljlet"></div></div>':''}<div class="card ljfeed" id="ljfeed"></div></div></div>`;
+      app.innerHTML=h;ljLive();return}
+    if(J.ph==='zw'){const last=J.ri+1>=J.R.length,r=ljRank(false),old=Object.keys(H.players).sort((a,b)=>(J.prevT[b]|0)-(J.prevT[a]|0)),rp=id=>(J.rp[id]||[])[J.ri]|0;
+      const best=r.slice().sort((a,b)=>rp(b)-rp(a))[0],up=r.map((id,i)=>[id,old.indexOf(id)-i]).sort((a,b)=>b[1]-a[1])[0];
+      let facts='';if(k==='sam'){const c=J.cnt||{},S=J.pool.filter(x=>c[x.c]),top=S.slice().sort((a,b)=>c[b.c]-c[a.c]).slice(0,3),one=S.filter(x=>c[x.c]===1&&x.b>1).slice(0,6);
+        facts=`<div class="card ljfact"><b>🌍 Zusammen ${S.length} von ${J.pool.length} Ländern</b>${top.length?`<span>Am häufigsten: ${top.map(x=>`${ljFlag(x.c,'sm')} ${esc(x.n)} (${c[x.c]}×)`).join(', ')}</span>`:''}${one.length?`<span>Nur einer kannte: ${one.map(x=>`${ljFlag(x.c,'sm')} ${esc(x.n)}`).join(', ')}</span>`:''}<span>Niemand hatte ${J.pool.length-S.length} Länder. Wer sie lernt, holt sich ab Runde 2 die Bonusländer!</span></div>`}
+      h=ljTop(last?'<button type="button" class="btn" data-ljfin style="padding:8px 18px">🏆 Siegerehrung</button>':`<button type="button" class="btn" data-ljgo style="padding:8px 18px">▶ Runde ${J.ri+2}: ${LJK[J.R[J.ri+1][0]][1]}</button>`)+
+      `<h1 class="bh" style="text-align:center;margin:6px 0">Zwischen<em>stand</em> nach Runde ${J.ri+1}</h1><div class="ljstage"><div class="card ljrace"><div class="ljrows zw" id="ljrows">${r.map(id=>`<div class="ljrow" data-id="${esc(id)}"><span class="ljrk"></span>${av((H.players[id]||{}).av,40)}<span class="ljnm">${nm(id)}</span><span class="ljplus">+${rp(id)}</span><span class="ljpt" data-t="${ljTot(id)}">${J.prevT[id]|0}</span></div>`).join('')}</div></div>
+        <div class="ljside">${best&&rp(best)?`<div class="card ljfact"><b>⭐ Beste Runde</b><span>${av((H.players[best]||{}).av,34)} ${nm(best)}: +${rp(best)} Punkte</span></div>`:''}${up&&up[1]>0&&J.ri>0?`<div class="card ljfact"><b>🚀 Aufsteiger</b><span>${nm(up[0])}: ${up[1]} ${up[1]===1?'Platz':'Plätze'} nach vorn</span></div>`:''}${facts}
+        ${last?'':`<div class="card ljfact"><b>Als Nächstes: ${LJK[J.R[J.ri+1][0]][0]} ${LJK[J.R[J.ri+1][0]][1]}</b><span>${LJK[J.R[J.ri+1][0]][2]} Jeder bekommt ${J.N} Länder: eigene aus Runde 1, dazu Bonusländer. ${J.R[J.ri+1][1]} Min., jede richtige Antwort 2 Punkte.</span></div>`}</div></div>`;
+      app.innerHTML=h;const rows=[...app.querySelectorAll('#ljrows .ljrow')],H0=46;app.querySelector('#ljrows').style.height=rows.length*H0+'px';
+      rows.forEach(e=>{const i=old.indexOf(e.dataset.id);e.style.top=(i<0?rows.length:i)*H0+'px';e.querySelector('.ljrk').textContent=(i<0?rows.length:i)+1});SFX('reveal');
+      setTimeout(()=>{if(H.J!==J||J.ph!=='zw')return;rows.forEach((e,i)=>{e.style.top=i*H0+'px';e.querySelector('.ljrk').textContent=i+1;const p=e.querySelector('.ljpt');p.textContent=p.dataset.t;e.classList.add('go')});SFX('rankUp')},1400);return}
+    if(J.ph==='end'){const r=ljRank(false),top3=[r[1],r[0],r[2]],hts=[36,50,26],cls=['p2','p1','p3'],plc=[2,1,3],c=J.cnt||{},none=J.pool.filter(x=>!c[x.c]).sort((a,b)=>a.b-b.b||a.n.localeCompare(b.n,'de')),nTop=none.slice(0,60);
+      h=ljTop()+`<canvas id="cf" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas><div class="center"><div style="width:100%"><h1 class="logo" style="font-size:clamp(44px,7vw,96px)">Sieger<em>ehrung</em></h1>
+      <div class="pod">${top3.map((id,k)=>id?`<div class="col ${cls[k]}" data-p="${plc[k]}"><div class="who">${av((H.players[id]||{}).av,k===1?110:84)}<div class="nm">${nm(id)}</div><div class="pt">${ljTot(id)} Punkte</div></div><div class="blk" style="height:${hts[k]}%"><span>${plc[k]}</span></div></div>`:'<div class="col"></div>').join('')}</div>
+      ${none.length?`<div class="card ljnone"><b>🕵️ Diese ${none.length} Länder hat niemand gefunden:</b><div class="ljchips sm">${nTop.map(x=>`<span class="ljchip">${ljFlag(x.c)}${esc(x.n)}</span>`).join('')}${none.length>nTop.length?`<span class="ljchip">… und ${none.length-nTop.length} weitere</span>`:''}</div></div>`:'<p class="big" style="font-size:32px">🤯 Die Klasse hat ALLE Länder gefunden!</p>'}
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button type="button" class="ghost" data-ljnew>Neues Spiel</button></div></div></div>`}
+    app.innerHTML=h}
+  function ljLive(){const J=H.J,box=document.getElementById('ljrows');if(!box||J.ph!=='r')return;const k=ljKind(),sam=k==='sam',ids=Object.keys(H.players);
+    const val=id=>sam?ljSam(id):null,data=ids.map(id=>{if(sam){const s=val(id);return[id,s.pts,s.n,s.bon]}const g=J.prog[id]||{n:0,ok:0,done:0};return[id,g.ok*2,g.n,g.ok,g.done]});
+    data.sort((a,b)=>b[1]-a[1]||b[2]-a[2]);const mx=Math.max(sam?10:J.N,...data.map(d=>sam?d[1]:0)),Hh=Math.max(30,Math.min(54,Math.floor((innerHeight-240)/Math.max(1,data.length))));box.style.height=data.length*Hh+'px';box.style.setProperty('--rh',Hh+'px');
+    const seen=new Set();data.forEach((d,i)=>{const[id]=d;seen.add(id);let e=box.querySelector(`[data-id="${CSS.escape(id)}"]`);
+      if(!e){e=document.createElement('div');e.className='ljrow';e.dataset.id=id;e.innerHTML=`<span class="ljrk"></span>${av((H.players[id]||{}).av,Math.round(Hh*.8))}<span class="ljnm"></span><span class="ljbar"><i class="b1"></i><i class="b2"></i></span><span class="ljv"></span>`;e.style.top=data.length*Hh+'px';box.appendChild(e)}
+      e.style.top=i*Hh+'px';e.querySelector('.ljrk').textContent=i+1;e.querySelector('.ljnm').textContent=(H.players[id]||{}).n||'?';
+      if(sam){e.querySelector('.b1').style.width=Math.min(100,d[1]/mx*100)+'%';e.querySelector('.b2').style.width=Math.min(100,(d[1]-d[3])/mx*100)+'%';e.querySelector('.ljv').innerHTML=`<b>${d[2]}</b> ${d[3]?`<small>+${d[3]} Bonus</small>`:''}`}
+      else{e.querySelector('.b1').style.width=Math.min(100,d[2]/J.N*100)+'%';e.querySelector('.b2').style.width=Math.min(100,d[3]/J.N*100)+'%';e.querySelector('.ljv').innerHTML=d[4]?`<b>${d[3]}</b> <small>✅ fertig</small>`:`<b>${d[3]}</b> <small>${d[2]}/${J.N}</small>`}});
+    box.querySelectorAll('.ljrow').forEach(e=>{if(!seen.has(e.dataset.id))e.remove()});
+    const cl=document.getElementById('ljcl'),cl2=document.getElementById('ljcl2');
+    if(sam){const all=new Set();Object.values(J.f).forEach(f=>f.forEach(c=>all.add(c)));if(cl)cl.textContent=all.size;if(cl2)cl2.textContent=`von ${J.pool.length} Ländern`;
+      const lt=document.getElementById('ljlet');if(lt){const s=ljScore([...all],J.pool,J.reg,J.B);lt.innerHTML=s.lets.map(l=>{const[a,b]=s.per[l];return `<div class="${a===b?'full':a?'some':''}" style="--p:${a/b*100}%"><b>${l}</b><small>${a}/${b}</small></div>`}).join('')}}
+    else{const dn=ids.filter(id=>(J.prog[id]||{}).done).length;if(cl)cl.textContent=dn;if(cl2)cl2.textContent=`von ${ids.length} ${J.team?'Teams':'Spielern'}`}
+    const fd=document.getElementById('ljfeed');if(fd)fd.innerHTML=J.ev.length?J.ev.map(e=>`<div>${esc(e[0])}</div>`).join(''):`<div class="dim">${sam?'Hier erscheinen Boni, sobald jemand einen holt. Ländernamen bleiben geheim!':'Wer fertig ist, wartet auf die anderen.'}</div>`}
+
   // ✨ Lehrer-Extras: Aufholrunde, Blitzrunde, Platz 1 einfrieren, Scheinwerfer, Glücksrad (für die nächste Frage)
   const LXK=[['auf','🐢','Aufholrunde','Das letzte Drittel der Rangliste bekommt 3× Punkte.'],['blz','⚡','Blitzrunde','Nur 5 Sekunden Zeit (Eintippen, Karte, Sortieren: 10 Sekunden).'],['eis','🧊','Platz 1 einfrieren','Wer vorne liegt, setzt eine Frage aus. Ein Schild wehrt das ab.'],['spot','🔦','Scheinwerfer','Ein zufälliger Schüler steht groß vorne und muss antworten. Richtig = +100.'],['wh','🎡','Glücksrad','Vor der Frage dreht ein zufälliger Schüler am Glücksrad.']];
   function lxAny(X){return !!X&&!!(X.auf||X.blz||X.eis||X.spot)}
@@ -2721,6 +2904,7 @@ function host(){
     if('bsopen' in d){H.bsT=(document.getElementById('bst')||{}).value||H.bsT;open();return}
     if(H.ph==='bs'){if(bsAct(d))return}
     if(H.ph==='sp'){if(spAct(d))return}
+    if(H.ph==='lj'){if(ljAct(d))return}else if(H.area==='lj'&&ljSet(d))return;
     if('spr' in d){H.spR=+d.spr;setup();return}if('spt' in d){H.spT=+d.spt;setup();return}if('spset' in d){H.spSet=d.spset;setup();return}if('spm' in d){H.spM=d.spm;H.tip=null;setup();return}if('spmod' in d){H.spMod=H.spMod===false;setup();return}if('spnam' in d){H.spNam=H.spNam===false;setup();return}if('spopen' in d){open();return}
     if('vr' in d){H.vr=d.vr;if(['br','gold','bombe'].includes(H.vr)&&H.mode){H.mode=0;H.lnMap=''}H.tip=null;setup();return}if('brl' in d){H.brL=+d.brl;setup();return}if('mmn' in d){H.mmN=+d.mmn;setup();return}
     if('qz' in d){H.pickOpen=false;pick(d.qz)}else if('fa' in d){H.fach=d.fa;H.kl=null;setup()}else if('fb' in d){H.fach=null;setup()}else if('kl' in d){H.kl=d.kl||null;setup()}else if('qch' in d){H.pickOpen=true;setup()}else if('md' in d){H.mode=+d.md;if(H.mode&&['br','gold','bombe'].includes(H.vr))H.vr='';H.terAuto=false;if(!H.mode)H.lnMap='';setup()}else if('lnm' in d){H.lnMap=d.lnm;if(H.lnMap&&!H.mode)H.mode=4;if(H.lnMap&&['br','gold','bombe'].includes(H.vr))H.vr='';if(H.lnMap)lnLoad(H.lnMap);setup()}else if('tg' in d){H[d.tg]=!H[d.tg];setup()}else if('pf' in d){if(d.pf==='ter'){if(!H.mode){H.mode=4;H.terAuto=true}twLoad()}else if(H.pf==='ter'&&H.terAuto){H.mode=0;H.terAuto=false}H.pf=d.pf;H.tip=null;setup()}else if('tw' in d){H.terW=+d.tw;setup()}else if('bwf' in d){H.bwF=+d.bwf;setup()}else if('bwk' in d){H.bwK=d.bwk;setup()}else if('tnext' in d){terNext(+d.tnext)}else if('tfin' in d){terFinal()}else if('glv' in d){H.glv=+d.glv;setup()}else if('gn' in d){H.gn=+d.gn;setup()}else if('gend' in d){golfEnd()}else if('solo' in d){soloLink()}else if('pvw' in d){window.open(site+'#vorschau-'+encodeURIComponent(H.qid),'_blank')}else if('tpend' in d){tpEnd()}else if('tpnext' in d){tpNextRound()}else if('tps' in d){H.tpSize=+d.tps;setup()}else if('tpg' in d){H.tpGoal=+d.tpg;setup()}else if('tpr' in d){H.tpRounds=+d.tpr;setup()}else if('send' in d){soEnd()}else if('eak' in d){H.eak=d.eak;setup()}else if('eafr' in d){H.eaFr=!H.eaFr;setup()}else if('eatpl' in d){H.ea_tpl=d.eatpl;setup()}else if('eawelt' in d){H.ea_welt=d.eawelt;setup()}else if('eaown' in d){H.ea_own=!H.ea_own;setup()}else if('earn' in d){H.ea_rn=+d.earn;setup()}else if('eakn' in d){H.ea_kn=+d.eakn;setup()}else if(H.eak==='entry'&&H.ph!=='ea'&&enSetClick(d)){}else if(H.ph!=='ea'&&H.eak==='fb'&&('eafbadd' in d?(fbAdd(),1):fbClick(d))){}else if('eago' in d){eaGo()}else if(H.ph==='ea'&&eaAct(d)){}else if('pwend' in d){pwEnd()}else if('pwadd' in d){pwPair(true);pwHost();bcast()}else if('cn' in d){H.cnt=+d.cn;setup()}else if('tt' in d){H.t=+d.tt;setup()}else if('mx' in d){H.mix=!H.mix;setup()}
@@ -3095,7 +3279,7 @@ function player(){
     if(!me&&s.ph!=='end'){ if(P.joined){P.joined=false;send(P.c,topic(P.pin)+'/p',{t:'join',id:P.id,n:P.n,av:P.av})} else send(P.c,topic(P.pin)+'/p',{t:'join',id:P.id,n:P.n,av:P.av}); return wait('Moment …','Du wirst angemeldet.') }
     P.joined=true;const name=me?me[1]:P.n;
     if(s.ph==='pw')return pwPl(s);P.pw=false;
-    if(s.ph==='sp'&&s.sp)return spPl(s,me);P.spk='';
+    if(s.ph==='sp'&&s.sp)return spPl(s,me);P.spk='';if(s.ph==='lj'&&s.lj)return ljPl(s,me);P.ljk='';
     if(s.ph==='tp'||s.ph==='tpend')return tpPl(s);
     if(s.ph==='land'&&s.ln)return lnPl(s,me);
     if(s.ph==='tm'){const t=(s.tm||[]).find(t=>t.ids.some(x=>x[0]===P.id)),k='tm:'+JSON.stringify(t||0);if(P.key===k)return;P.key=k;if(!t)return wait('⏳ Gleich geht es los','Du wirst einem Team zugeteilt.');SFX('pop');scene(true);
@@ -3257,6 +3441,72 @@ function player(){
     if(can&&!G.done){P.gfx=s.i;app.innerHTML=`<div class="center"><div class="card" style="width:min(560px,100%);text-align:center"><h1 class="logo" style="font-size:44px">Wähle eine <em>Kiste!</em></h1><p style="font-weight:800">Gold, Jackpot, Dieb, Falle oder Schild? Schnell, noch ${G.left|0} s!</p><div class="gch">${[0,1,2].map(k=>`<button type="button" class="gcb" data-gch="${k}"><span>🎁</span></button>`).join('')}</div></div></div>`;
       app.querySelectorAll('[data-gch]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.gcb[disabled]'))return;send(P.c,topic(P.pin)+'/p',{t:'gch',id:P.id,c:+b.dataset.gch});SFX('tap');app.querySelectorAll('.gcb').forEach(x=>{x.disabled=true;if(x!==b)x.classList.add('off')});b.classList.add('on')}));return}
     const v=G.vic&&G.vic[P.id];if(v&&P.gvic!==P.qi){P.gvic=P.qi;SFX('wrong')}return wait(v?'🦹 Beklaut!':'💰 Schatzkisten',v?`${esc(v[0])} hat dir ${v[1]|0} Gold geklaut!`:'Diesmal keine Kiste für dich. Nächste Frage richtig = Kiste! Schau zum Beamer, wer was findet.')}
+  // 🌍 Länderjagd (Schüler-iPad)
+  const ljSk=J=>'lj-'+J.gid+'-'+P.id;
+  const ljLoad=J=>{try{return JSON.parse(sessionStorage.getItem(ljSk(J))||'{}')}catch(e){return{}}};
+  const ljSave=(J,o)=>{try{sessionStorage.setItem(ljSk(J),JSON.stringify(o))}catch(e){}};
+  const ljRk=J=>J.ri>=0&&J.R[J.ri]?J.R[J.ri].split(':')[0]:'';
+  function ljPl(s,me){const J=s.lj||{},k='lj:'+J.gid+':'+J.ph+':'+J.ri;P.ljS=J;P.ljEnd=Date.now()+(J.left|0)*1000;
+    if(!LJD){if(!P.ljLd){P.ljLd=1;ljData().then(()=>{P.ljLd=0;P.ljk='';if(P.ljS)ljPl({lj:P.ljS},me)}).catch(()=>{P.ljLd=0})}return wait('🌍 Länderjagd','Länder werden geladen …')}
+    P.pool=ljPool(J.reg);const st=ljLoad(J);
+    if(J.f&&J.f[P.id]!=null){const hf=(J.f[P.id].match(/../g)||[]);if(!st.f||hf.length>st.f.length){st.f=hf;ljSave(J,st)}}
+    if(P.ljk===k)return;P.ljk=k;P.key='';scene(true);clearInterval(P.ljT);const kind=ljRk(J);
+    if(J.ph==='lobby')return wait('🌍 Länderjagd!',`${J.team?'Ihr spielt als Team an diesem iPad. ':''}Gleich geht es los: Erst tippst du so viele Länder ein, wie dir einfallen. Danach ${J.R.slice(1).map(r=>LJK[r.split(':')[0]][1]).join(', ')||'ist Schluss'}. Schau zum Beamer!`);
+    if(J.ph==='r'){SFX('go');return kind==='sam'?ljSamP(J):ljQzP(J,kind)}
+    if(J.ph==='zw'){SFX('reveal');return ljZwP(J,kind)}
+    if(J.ph==='end'){const rk=(J.rk||{})[P.id]|0;SFX(rk<=3?'fanfare':'right');return ljEndP(J,me)}}
+  function ljClock(){clearInterval(P.ljT);P.ljT=setInterval(()=>{const e=document.getElementById('ljl');if(!e){clearInterval(P.ljT);return}const l=(P.ljEnd-Date.now())/1000;e.textContent=ljTime(l);e.parentNode.classList.toggle('hot',l<=30);if(l<=0){clearInterval(P.ljT);const f=document.getElementById('ljf')||document.getElementById('ljq');if(f){f.classList.add('ljoff');f.querySelectorAll('input,button').forEach(b=>b.disabled=true)}}},250)}
+  function ljHead(J,x){return `<div class="top"><span class="chip">${LJK[ljRk(J)][0]} Runde <b>${J.ri+1}</b> / ${J.R.length}</span>${x||''}<span class="sp"></span><span class="chip ljclkc">⏱ <b id="ljl">${ljTime(J.left|0)}</b></span></div>`}
+  // Runde 1: Länder sammeln
+  function ljSamP(J){const st=ljLoad(J);st.f=st.f||[];ljSave(J,st);
+    app.innerHTML=`<div class="ljpl">${ljHead(J,`<span class="chip">✅ <b id="ljn">${st.f.length}</b> Länder</span>`)}
+      <form id="ljf" class="card ljin" autocomplete="off"><h2>Welche Länder kennst du?</h2><div class="ljrowin"><input class="f" id="ljt" maxlength="40" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Land eintippen …" aria-label="Land eintippen"><button class="btn">OK</button></div><p id="ljmsg" class="ljmsg">&nbsp;</p>
+      <p class="dim small" style="margin:0">So viele Länder fehlen dir noch pro Anfangsbuchstabe (Ä zählt als A, Ö als O, Ü als U):</p></form>
+      <div class="ljlet" id="ljlet"></div><div id="ljbon"></div>
+      <details class="ljdet card"><summary>Meine Länder (<span id="ljn2">${st.f.length}</span>)</summary><div class="ljchips sm" id="ljmy"></div></details>
+      <button type="button" class="ghost" id="ljdone" style="width:100%;margin-top:10px">🙋 Mir fällt nichts mehr ein</button></div>`;
+    const t=document.getElementById('ljt'),msg=document.getElementById('ljmsg');
+    document.getElementById('ljf').addEventListener('submit',e=>{e.preventDefault();if(Date.now()>P.ljEnd)return;const v=t.value.trim();if(!v)return;const r=ljMatch(v,P.pool),s=ljLoad(J);s.f=s.f||[];t.value='';
+      const say=(h,c)=>{msg.innerHTML=h;msg.className='ljmsg '+c;msg.classList.remove('pop');void msg.offsetWidth;msg.classList.add('pop')};
+      if(r.x){if(s.f.includes(r.x.c)){say(`🔁 ${esc(r.x.n)} hast du schon.`,'warn');SFX('tap')}else{s.f.push(r.x.c);ljSave(J,s);send(P.c,topic(P.pin)+'/p',{t:'lj',a:'add',id:P.id,c:r.x.c});say(`✓ ${ljFlag(r.x.c,'sm')} ${esc(r.x.n)}`,'ok');
+        const b=ljScore(s.f.slice(0,-1),P.pool,J.reg,J.B),a=ljScore(s.f,P.pool,J.reg,J.B);SFX(a.bon>b.bon?'bonus':'right');if(a.bon>b.bon)ptoast(a.allReg&&!b.allReg?`🌍 Aus jedem Kontinent eins! +${J.B.kon}`:a.allLet&&!b.allLet?`🔠 Jeder Buchstabe dabei! +${J.B.buch}`:`🏁 Buchstabe ${r.x.i} komplett! +${J.B.komp}`);ljSamUpd(J,r.x.i)}}
+      else if(r.out){say(`🧭 ${esc(r.out.n)} liegt nicht in ${(LJG[J.reg]||LJG.welt)[1]}.`,'warn');SFX('wrong')}
+      else{say(r.no?`💡 ${esc(r.no)}`:`❓ „${esc(v)}“ kenne ich nicht. Tippfehler?`,'bad');SFX('wrong')}
+      t.focus()});
+    document.getElementById('ljdone').addEventListener('click',()=>{send(P.c,topic(P.pin)+'/p',{t:'lj',a:'fin',id:P.id,r:J.ri});ptoast('👍 Okay! Bis die Zeit um ist, darfst du trotzdem weiter tippen.')});
+    ljSamUpd(J);ljClock();setTimeout(()=>t.focus(),50)}
+  function ljSamUpd(J,flash){const s=ljLoad(J),f=s.f||[],S=ljScore(f,P.pool,J.reg,J.B),B=J.B;
+    const n1=document.getElementById('ljn'),n2=document.getElementById('ljn2');if(n1)n1.textContent=f.length;if(n2)n2.textContent=f.length;
+    const lt=document.getElementById('ljlet');if(lt)lt.innerHTML=S.lets.map(l=>{const[a,b]=S.per[l];return `<div class="${a===b?'full':a?'some':''} ${l===flash?'flash':''}"><b>${l}</b><small>${a===b?'✓ komplett':'noch '+(b-a)}</small></div>`}).join('');
+    const bo=document.getElementById('ljbon');if(bo)bo.innerHTML=`<div class="ljbonus"><div class="ljbsum">Deine Punkte: <b>${S.pts}</b>${S.bon?` <small>(davon ${S.bon} Bonus)</small>`:''}</div>
+      ${J.reg==='welt'&&B.kon?`<div class="ljbx ${S.allReg?'on':''}"><div><b>🌍 Aus jedem Kontinent eins</b><span>+${B.kon}</span></div><div class="ljchips">${LJRO.map(k=>`<span class="ljchip ${S.have.has(k)?'on':''}">${LJR[k]}</span>`).join('')}</div></div>`:''}
+      ${B.buch?`<div class="ljbx ${S.allLet?'on':''}"><div><b>🔠 Von jedem Buchstaben eins</b><span>+${B.buch}</span></div><div class="ljprog"><i style="width:${S.nLet/S.lets.length*100}%"></i></div><small>${S.nLet} von ${S.lets.length} Buchstaben</small></div>`:''}
+      ${B.komp?`<div class="ljbx ${S.komp.length?'on':''}"><div><b>🏁 Buchstabe komplett</b><span>je +${B.komp}</span></div><small>${S.komp.length?'Geschafft: '+S.komp.join(', '):'Noch keiner. Tipp: Buchstaben mit wenigen Ländern wie '+S.lets.filter(l=>S.per[l][1]<=3).slice(0,3).join(', ')+' gehen schnell!'}</small></div>`:''}</div>`;
+    const my=document.getElementById('ljmy');if(my)my.innerHTML=f.map(c=>ljBy(c)).filter(Boolean).sort((a,b)=>a.n.localeCompare(b.n,'de')).map(x=>`<span class="ljchip">${ljFlag(x.c)}${esc(x.n)}</span>`).join('')||'<span class="dim">Noch keins.</span>'}
+  // Runde 2–4: Kontinente, Hauptstädte, Flaggen
+  function ljQzP(J,kind){const st=ljLoad(J);if(!st.q||st.q.ri!==J.ri){st.q={ri:J.ri,L:ljList(st.f||[],P.pool,J.N),i:0,ok:0,wr:[]};ljSave(J,st)}ljQ(J,kind);ljClock()}
+  function ljQ(J,kind){const st=ljLoad(J),Q=st.q,N=Q.L.length;
+    if(Q.i>=N){app.innerHTML=`<div class="ljpl">${ljHead(J)}<div class="center"><div class="card"><div class="big" style="font-size:52px">✅ Fertig!</div><p style="font-weight:800;font-size:22px">${Q.ok} von ${N} richtig · +${Q.ok*2} Punkte</p><p class="dim">Warte, bis die Runde vorbei ist. Schau zum Beamer!</p></div></div></div>`;return}
+    const [c,bo]=Q.L[Q.i],x=ljBy(c),o=ljOpts(kind,x,P.pool,J.reg);
+    app.innerHTML=`<div class="ljpl">${ljHead(J,`<span class="chip"><b>${Q.i+1}</b> / ${N}</span><span class="chip">✅ ${Q.ok}</span>`)}
+      <div class="card ljq" id="ljq"><div class="ljqp"><i style="width:${Q.i/N*100}%"></i></div><p class="dim ljqq">${kind==='kon'?'Auf welchem Kontinent liegt …':kind==='hs'?'Was ist die Hauptstadt von …':'Welche Flagge gehört zu …'}</p>
+      <h2 class="ljqn">${esc(x.n)}</h2>${bo?'<span class="ljbo">⭐ Bonusland</span>':''}
+      <div class="ljopts ${kind} n${o.length}">${o.map((y,i)=>`<button type="button" class="ljo" data-o="${i}">${kind==='fl'?ljFlag(y.v,'big'):esc(y.l)}</button>`).join('')}</div></div></div>`;
+    app.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{if(app.querySelector('.ljo.pick')||Date.now()>P.ljEnd)return;const y=o[+b.dataset.o],s=ljLoad(J),q=s.q;if(q.i!==Q.i)return;
+      b.classList.add('pick',y.ok?'right':'wrong');if(!y.ok){app.querySelectorAll('[data-o]').forEach((e,i)=>{if(o[i].ok)e.classList.add('right')});q.wr.push([c,y.v])}
+      if(y.ok)q.ok++;q.i++;ljSave(J,s);send(P.c,topic(P.pin)+'/p',{t:'lj',a:'ans',id:P.id,r:J.ri,i:q.i-1,ok:!!y.ok,fin:q.i>=N});SFX(y.ok?'right':'wrong');
+      setTimeout(()=>{if(P.ljk==='lj:'+J.gid+':r:'+J.ri)ljQ(J,kind)},y.ok?650:1500)}))}
+  // Zwischenstand und Ende
+  function ljWrong(kind,wr){if(!wr||!wr.length)return '<p style="font-weight:800;color:var(--ok)">🎯 Alles richtig!</p>';
+    return `<h3 class="ljh">🧠 Das merkst du dir jetzt</h3><div class="ljwr">${wr.map(([c,v])=>{const x=ljBy(c);if(!x)return '';const ok=kind==='kon'?LJR[x.k]+(x.k2?' / '+LJR[x.k2]:''):kind==='hs'?x.h:'';
+      return kind==='fl'?`<div>${ljFlag(c)}<b>${esc(x.n)}</b><span class="dim small">nicht ${ljFlag(v,'sm')}</span></div>`:`<div>${ljFlag(c,'sm')}<b>${esc(x.n)}</b> → ${esc(ok)}</div>`}).join('')}</div>`}
+  function ljZwP(J,kind){const st=ljLoad(J),rk=(J.rk||{})[P.id]|0,nx=J.R[J.ri+1];
+    app.innerHTML=`<div class="ljpl"><div class="card ljres"><h1 class="logo" style="font-size:44px">Runde ${J.ri+1}: <em>${LJK[kind][1]}</em></h1>
+      <p class="ljbigp">+${(J.rp||{})[P.id]|0} Punkte</p><p style="font-weight:800">Platz ${rk} von ${J.n|0} · ${(J.tot||{})[P.id]|0} Punkte gesamt</p>
+      ${kind==='sam'?`<p style="font-weight:800">Du hattest ${(st.f||[]).length} Länder.${nx?` Ab Runde 2 bekommst du ${J.N} Länder: deine eigenen und bekannte Bonusländer, die dir gefehlt haben.`:''}</p>${ljMissHtml(st.f||[],P.pool,J.reg)}`:ljWrong(kind,st.q&&st.q.wr)}
+      ${nx?`<p class="dim" style="margin-top:14px">Als Nächstes: ${LJK[nx.split(':')[0]][0]} ${LJK[nx.split(':')[0]][1]}. Deine Lehrkraft startet gleich.</p>`:''}</div></div>`}
+  function ljEndP(J,me){const st=ljLoad(J),rk=(J.rk||{})[P.id]|0;
+    app.innerHTML=`<div class="ljpl"><div class="card ljres"><div class="big">${av(me&&me[2],90)}<br>Platz ${rk}</div><p style="font-weight:800;font-size:22px">von ${J.n|0} · ${(J.tot||{})[P.id]|0} Punkte</p>${ljMissHtml(st.f||[],P.pool,J.reg)}<p class="dim">Danke fürs Mitspielen!</p></div></div>`}
   // 😂 Spruch-Battle
   function spPl(s,me){const S=s.sp||{},k='sp:'+S.r+S.ph,st=S.st&&S.st[P.id];P.spEnd=Date.now()+(S.left|0)*1000;
     if(P.spk===k)return spUpd(S);P.spk=k;P.key='';scene(true);clearInterval(P.spT);

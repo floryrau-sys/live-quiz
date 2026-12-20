@@ -204,3 +204,13 @@ Sicherheit gegen Chaoten:
 
 ## 😂 Meme-Pause (im Klassen-Quiz)
 Einstellung „😂 Meme-Pause“: Aus / alle 3 / alle 5 / alle 7 Fragen. Nach jeder X-ten Frage (nicht nach der letzten) kommt vor dem Zwischenstand eine kurze Spruch-Runde: ein Bild + Situation, 50 s schreiben, Lehrkraft prüft (wie im Spruch-Battle), Klasse stimmt ab. Die Punkte (50 + 100 pro Stimme + 200 für den Sieger + 25 fürs Abstimmen) zählen fürs Quiz und erscheinen im Zwischenstand. „Überspringen“ bzw. „▶ Weiter im Quiz“ führt zurück, auch über die Fernbedienung. Nicht bei Solo, Wettrennen, Territorium usw. und nicht bei Battle Royale.
+
+## 🌍 Länderjagd (eigener Bereich)
+
+Reiter **🌍 Länderjagd** auf der Startseite. Gebiet (ganze Welt, Europa, Afrika, Asien, Amerika, Ozeanien), einzeln oder Teams an einem iPad, Minuten pro Runde, Länder ab Runde 2 und Boni einstellen.
+
+1. **✍️ Länder sammeln:** Jeder tippt so viele Länder ein wie möglich (Groß/klein, Umlaute und kleine Tippfehler egal). Am iPad: „noch X“ pro Anfangsbuchstabe und Boni (aus jedem Kontinent eins +5, von jedem Buchstaben eins +10, Buchstabe komplett je +3). Am Beamer: Live-Rennen, Klassenzähler, A–Z-Raster, Bonus-Meldungen; Ländernamen bleiben geheim.
+2. **🧭 Kontinente, 🏛️ Hauptstädte, 🚩 Flaggen:** Jeder bekommt gleich viele Länder: eigene aus Runde 1, aufgefüllt mit bekannten Bonusländern. Jede richtige Antwort 2 Punkte. Kontinente nur bei Ganze Welt/Amerika.
+3. Nach jeder Runde Zwischenstand (Plätze rutschen), am iPad „Das hättest du noch wissen können“ bzw. die Fehler mit Lösung. Am Ende Podest und „Diese Länder hat niemand gefunden“.
+
+Daten: `lib/laender-jagd.json` (195 Staaten: 193 UN + Vatikanstadt + Kosovo; Name, Aliasse, Kontinent, Hauptstadt, Bekanntheit 1–3). Flaggen: `img/flaggen/*.svg` (flag-icons, MIT).
