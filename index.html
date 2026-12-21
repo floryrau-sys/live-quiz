@@ -822,7 +822,7 @@ const lnTx=(c,G)=>{const w=G&&G.id==='welt',f=Math.round(w?Math.max(8,Math.min(2
 const lnLoad=async m=>{if(!LNG[m]){try{LNG[m]=await (await fetch('lib/laender-'+m+'.json')).json()}catch(e){return null}}return LNG[m]};
 const CREWS=[['Crew Orange','#ff8a1f'],['Crew Türkis','#16b3a4'],['Crew Pink','#e83d6b'],['Crew Blau','#3b78e7']];
 const RCC=['pink','cyan','gelb','orange','lila','gruen','blau','rot'],RCH=['#ff2d95','#19d3ff','#ffd21a','#ff7a1a','#9b5cff','#2dff7a','#3b6bff','#ff3344'];const AVN=48;const av=(i,sz=40)=>Number.isInteger(i)&&i>=0&&i<AVN?`<img class="av" src="img/av/${i}.jpg?v=2" alt="" width="${sz}" height="${sz}" style="width:${sz}px;height:${sz}px">`:'';
-const MEMEN=40;
+const MEMEN=67;
 function spMeme(img,pr,x,cls,extra){return `<div class="mm ${cls||''}">${extra||''}${pr?`<div class="mmp">${esc(pr)}</div>`:''}<div class="mmi"><img src="img/meme/${img|0}.webp" alt="">${x?`<b>${esc(x)}</b>`:''}</div></div>`}
 const APP=['GO','!','ETHE','!'];const LOGO=APP[0]+'<em>'+APP[1]+'</em>'+APP[2]+'<em>'+APP[3]+'</em>';document.title=APP.join('');
 const MUS=(()=>{let ac=null,master=null,on=ss.get('nq-mus')!=='0',mood='lobby',timer=null,step=0,next=0,intro=false;
