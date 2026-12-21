@@ -214,3 +214,13 @@ Reiter **🌍 Länderjagd** auf der Startseite. Gebiet (ganze Welt, Europa, Afri
 3. Nach jeder Runde Zwischenstand (Plätze rutschen), am iPad „Das hättest du noch wissen können“ bzw. die Fehler mit Lösung. Am Ende Podest und „Diese Länder hat niemand gefunden“.
 
 Daten: `lib/laender-jagd.json` (195 Staaten: 193 UN + Vatikanstadt + Kosovo; Name, Aliasse, Kontinent, Hauptstadt, Bekanntheit 1–3). Flaggen: `img/flaggen/*.svg` (flag-icons, MIT).
+
+## 🎵 Wer hört das? (eigener Bereich)
+
+Song-Raten: Reiter **🎵 Wer hört das?** wählen, Ausschnittlänge (20–60 s), Startpunkt (wenn der Schüler keinen angibt) und Anzahl Lieder einstellen, starten.
+
+1. **Sammeln:** Schüler suchen ihr Lieblingslied in der YouTube-App, tippen *Teilen → Link kopieren* und fügen den Link am iPad ein (optional Startzeit, z. B. `1:05` für den Refrain; `?t=65` im Link wird übernommen). Der Verlassen-Alarm ist in dieser Phase aus, weil alle kurz in die YouTube-App wechseln.
+2. **Prüfen:** Rechts am Beamer stehen alle Lieder **ohne Namen und verschwommen** (Vorschaubild, Titel, Kanal). 👁 zeigt eins, 🔗 öffnet es auf YouTube, ✓ gibt frei, ✕ lehnt ab, dann wählt der Schüler neu. Schimpfwörter im Titel werden markiert, Videos ohne Einbett-Erlaubnis und doppelte Lieder werden automatisch zurückgeschickt. Mit 📱 Fernbedienung prüft man am Handy (dort mit Namen).
+3. **Raten:** Der Beamer spielt die freigegebenen Lieder in zufälliger Reihenfolge über einen eingebetteten YouTube-Player ab. Alle tippen am iPad, wer das Lied ausgesucht hat (eigener Name und schon aufgelöste Namen sind gesperrt). Richtig +100, schneller bis +150; wer sein Lied versteckt, bekommt +10 je falscher Tipp (max. +100). Auflösung mit Rangliste, am Ende Podest und Playlist.
+
+Die Musik des Quiz pausiert, solange ein Lied läuft. Werbung vor Videos kann YouTube trotzdem einblenden.
