@@ -202,6 +202,13 @@ Sicherheit gegen Chaoten:
 - **Wortfilter:** Schimpfwörter und Links werden sofort blockiert (der Schüler muss neu schreiben), harmlose Grenzfälle bekommen eine ⚠️ Warnung.
 - **Namen von Mitschülern:** Spitznamen der Mitspieler und eigene Tabu-Wörter (z. B. echte Vornamen der Klasse, nur in diesem Browser gespeichert) werden markiert, damit keiner bloßgestellt wird. Nur freigegebene Sprüche kommen in die Abstimmung.
 
+Start und Tempo:
+- **Drei Karten:** Namen (würfeln oder selbst tippen), „Schnelles Spiel“ (3 Runden, 45 s, gemischt, Freigabe immer an) und „Eigenes Spiel“ (alle Einstellungen).
+- **Profil-Karte am iPad:** Im Warteraum Avatar wechseln und (bei Zufallsnamen) bis zu 3× neu würfeln.
+- **Schneller freigeben:** Auf der Fernbedienung geht ✓/✕ schon während des Schreibens. Ist alles entschieden, folgt direkt die Abstimmung. Bei ✕ darf der Schüler neu schreiben, solange die Zeit läuft (mindestens 20 s).
+- **⏩ Automatisch weiter:** Abstimmung 4 s nach der letzten Freigabe, nächste Runde 15 s nach dem Ergebnis, mit „⏸ Anhalten“. Abschaltbar im eigenen Spiel.
+- Bunter Strahlen-Look, vom 1.12. bis 6.1. mit Schnee.
+
 ## 😂 Meme-Pause (im Klassen-Quiz)
 Einstellung „😂 Meme-Pause“: Aus / alle 3 / alle 5 / alle 7 Fragen. Nach jeder X-ten Frage (nicht nach der letzten) kommt vor dem Zwischenstand eine kurze Spruch-Runde: ein Bild + Situation, 50 s schreiben, Lehrkraft prüft (wie im Spruch-Battle), Klasse stimmt ab. Die Punkte (50 + 100 pro Stimme + 200 für den Sieger + 25 fürs Abstimmen) zählen fürs Quiz und erscheinen im Zwischenstand. „Überspringen“ bzw. „▶ Weiter im Quiz“ führt zurück, auch über die Fernbedienung. Nicht bei Solo, Wettrennen, Territorium usw. und nicht bei Battle Royale.
 
