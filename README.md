@@ -154,6 +154,8 @@ Spielform **🏫 Schulweg (Brettspiel)** im „Goethe Quest“-Look (Brett img/s
 - **Jeder für sich** oder **2/3/4 Teams** (mit Teamphase; Teamkollegen kegeln sich nicht raus; Sieger = zuerst komplett in der Schule).
 - Gehen die Fragen aus, kommen sie gemischt nochmal.
 - Die ersten 15 s sieht man rechts die gemalten Spielregeln, dann erscheinen darüber Rangliste bzw. Teamwertung und Ticker.
+- **🧊 3D mit Figuren** (Standard) oder **🖼️ Gemaltes Brett**, wählbar unter „Brett“. In 3D ist jeder der 48 Avatare eine eigene Spielfigur, der Hoodie hat die Spieler- bzw. Teamfarbe. Figuren hüpfen Feld für Feld, der Würfel dreht sich über dem Kopf, auf Roller-Feldern fahren sie Roller, Rausgekegelte fliegen im Bogen zurück; bei großen Momenten zoomt die Kamera kurz hin. Kann ein Gerät kein WebGL, kommt automatisch das gemalte Brett; auf langsamen Geräten wird die Auflösung gesenkt.
+- 3D-Dateien: `lib/brett3d.js` (Brett, Kamera, Animation), `lib/brett3d-figuren.js` (Figuren, Liste `TIERE` in Avatar-Reihenfolge; neuer Avatar = neuer Eintrag), `lib/three/` (three.js 0.170, MIT, liegt lokal). Die Regeln stecken weiter in `bwMove` (index.html). Das 3D-Raster `CELL` muss gleich viele Felder haben wie `BWT`.
 - Feldpositionen stehen in `BWT` (index.html, Koordinaten im 2000×1125-Bild, Typ s/h/r). Neues Brett: Bild tauschen, Koordinaten neu messen.
 
 ## 🗺️ Territorium
