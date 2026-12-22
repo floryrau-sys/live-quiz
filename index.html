@@ -182,6 +182,10 @@ body.scene.title{--img:url(img/titel.jpg);background-position:center 35%}body.sc
 .logo{font-family:var(--h);font-weight:800;font-style:italic;text-transform:uppercase;line-height:.9;letter-spacing:.01em;color:#fff;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000,0 0 30px rgba(255,138,31,.45)}
 .logo em{color:var(--or);font-style:italic}
 @media(max-width:800px){.lobby{grid-template-columns:1fr}}
+.rnbox{background:rgba(255,210,31,.14);border:2px dashed #ffd21f;border-radius:14px;padding:12px 14px;text-align:center;margin-top:6px}
+.rnme{text-align:center;margin:6px 0 4px}.rnme #myn{display:block;font-family:var(--h);font-size:34px;color:#ffd21f;line-height:1.1;margin:2px 0 8px}.rnme button{font-size:16px;padding:6px 14px}.rnme button[disabled]{opacity:.5}
+.rnpop{animation:rnpop .45s ease}@keyframes rnpop{0%{transform:scale(.6) rotate(-6deg);opacity:.2}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+[hidden]{display:none!important}
 @media(max-width:560px){.host .ans{grid-template-columns:1fr}.pl .a{min-height:100px}}
 @media(prefers-reduced-motion:reduce){.bar i,.a{transition:none}}
 
@@ -729,6 +733,12 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const rid=()=>Math.random().toString(36).slice(2,10);
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 const topic=pin=>'nut7quiz/v1/'+pin;
+/* Zufallsnamen wie bei Kahoot: lustig, schulfreundlich, max. 15 Zeichen */
+const RN_A='Flinker Wilder Cooler Schlauer Mutiger Lässiger Fixer Frecher Netter Lustiger Starker Kluger Tapferer Witziger Schneller Großer Kleiner Goldener Fliegender Tanzender Singender Lachender Rasender Blauer Grüner Roter Bunter Müder Hungriger Geheimer'.split(' ');
+const RN_M='Fuchs Otter Pinguin Dachs Igel Luchs Biber Panda Koala Tiger Hamster Elch Wal Hai Adler Falke Uhu Gecko Drache Roboter Ninja Pirat Astronaut Wikinger Zauberer Keks Muffin Toast Kaktus Kürbis Blitz Komet Meteor Vulkan Tornado Pudding Waschbär Delfin Papagei Dino'.split(' ');
+const RN_P='Turbo Mega Super Disco Ninja Power Funky Space Hyper Rocket Pixel Laser Party Banane Brezel Bratwurst Kosmo Zebra Donner Glitzer'.split(' ');
+const RN_N='Pinguin Fuchs Otter Lama Alpaka Giraffe Faultier Krake Qualle Kröte Ente Möwe Eule Biene Hummel Schnecke Nudel Gurke Kartoffel Rakete Socke Wolke Banane Zebra Panda Koala Igel Tiger Keks Taco'.split(' ');
+function rndName(used){used=used||new Set();const pk=a=>a[Math.floor(Math.random()*a.length)];for(let i=0;i<80;i++){const n=Math.random()<.5?pk(RN_A)+' '+pk(RN_M):pk(RN_P)+'-'+pk(RN_N);if(n.length<=15&&!used.has(n.toLowerCase())&&!/^(\S+)-\1$/.test(n))return n}let n=pk(RN_N),k=2;while(used.has((n+' '+k).toLowerCase()))k++;return n+' '+k}
 function connect(i){
   const b=BROKERS[i];const [url,o]=Array.isArray(b)?b:[b,{}];
   return mqtt.connect(url,Object.assign({clientId:'nq'+rid(),clean:true,connectTimeout:6000,reconnectPeriod:2000,keepalive:30},o));
@@ -1196,7 +1206,7 @@ function host(){
    document.addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!/INPUT|TEXTAREA/.test(e.target.tagName))tg()});document.body.appendChild(mb);
    {const go=e=>{if(e.target&&e.target.closest&&e.target.closest('#mus'))return;MUS.resume();document.removeEventListener('pointerdown',go);document.removeEventListener('keydown',go)};document.addEventListener('pointerdown',go);document.addEventListener('keydown',go)}
    setInterval(()=>{const ph=H.ph;MUS.mood(ph==='q'||ph==='po'?'q':ph==='end'?'end':(ph==='rev'||ph==='board'||ph==='bet'||ph==='bonus'||ph==='land'||ph==='duin'||ph==='dures')?'calm':'lobby')},400)}
-  const H={lxOn:true,lx:{},lxR:null,lxDone:null,spUsed:new Set(),vr:'',brL:2,hsOn:true,hs:null,V:null,duOn:true,betRnd:false,du:null,betV:{},awOn:true,awL:[],flmOn:true,bxOn:true,poOn:true,strkOn:true,turbo:{},rw:{},eak:'',eaFr:true,pf:'',pwSeq:1000,rid:null,rk:'',askOn:true,chat:{},hands:new Set(),unr:0,mode:0,jkOn:true,tjOn:true,tjQ:new Set(),tjN:0,betOn:true,x3On:true,rkAll:false,autoOn:true,bossOn:false,atkOn:true,goalOn:false,wheelOn:false,bountyOn:false,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
+  const H={nm:(()=>{try{return localStorage.getItem('gq-nm')||'frei'}catch(e){return 'frei'}})(),lxOn:true,lx:{},lxR:null,lxDone:null,spUsed:new Set(),vr:'',brL:2,hsOn:true,hs:null,V:null,duOn:true,betRnd:false,du:null,betV:{},awOn:true,awL:[],flmOn:true,bxOn:true,poOn:true,strkOn:true,turbo:{},rw:{},eak:'',eaFr:true,pf:'',pwSeq:1000,rid:null,rk:'',askOn:true,chat:{},hands:new Set(),unr:0,mode:0,jkOn:true,tjOn:true,tjQ:new Set(),tjN:0,betOn:true,x3On:true,rkAll:false,autoOn:true,bossOn:false,atkOn:true,goalOn:false,wheelOn:false,bountyOn:false,hide:{},dbl:{},frz:null,bets:{},cnt:15,c:null,pin:'',ph:'setup',t:20,mix:true,order:[],i:0,players:{},kicked:new Set(),shown:[],start:0,ans:{},timer:null,beat:null,last:null};
   app.classList.add('host');document.body.classList.add('host');
   const site=location.href.split('#')[0];
   // ===== Brainstorming =====
@@ -1263,7 +1273,8 @@ function host(){
     const bolt='<svg class="bolt" viewBox="0 0 60 24" width="60" height="24"><path d="M2 14h20l-6 8 26-14H22l8-6z" fill="#ffd21f" stroke="#ff7a00" stroke-width="1.5"/></svg>';
     app.innerHTML=`<div class="st-hero"><div class="st-logo"><h1 class="logo">${LOGO}</h1><div class="st-sub">${esc(sub)}</div></div><img class="st-fox" src="img/fuchs.png" alt="" onerror="this.remove()"></div><img class="st-foxb" src="img/fuchs-ganz.webp" alt="" onerror="this.remove()">
     <div class="center" style="place-items:start center"><div class="card setup neon">
-    <p class="small" style="margin:0;text-align:center;font-weight:700">Die Klasse spielt am iPad mit: QR-Code scannen, Spitzname eingeben, fertig. Kein Konto, nichts wird gespeichert.</p>
+    <p class="small" style="margin:0;text-align:center;font-weight:700">Die Klasse spielt am iPad mit: QR-Code scannen, ${H.nm==='zufall'?'Zufallsnamen bekommen':'Spitzname eingeben'}, fertig. Kein Konto, nichts wird gespeichert.</p>
+    <div class="st-sep big"><span>Namen der Schüler</span></div><div class="opts"><button type="button" class="ghost" data-nmode="frei" data-tip="Eigener Spitzname: Jeder tippt am iPad selbst einen Spitznamen ein." aria-pressed="${H.nm!=='zufall'}">✏️ Spitzname selbst eintippen</button><button type="button" class="ghost" data-nmode="zufall" data-tip="Zufallsname wie bei Kahoot: Das Quiz gibt jedem einen lustigen Namen vor (z. B. Flinker Otter, Turbo-Pinguin). Im Warteraum darf jeder bis zu 3× neu würfeln. Keine echten Namen, keine Quatschnamen." aria-pressed="${H.nm==='zufall'}">🎲 Zufallsname vorgeben</button></div>
     ${TABS()}
     <div class="st-h"><span class="ln"></span><span class="st-badge"><span class="gl">${qIcon({titel:'welt'})}</span><b>Welches Quiz?</b></span><span class="ln r"></span></div>
     ${qzArea(L)}
@@ -1309,6 +1320,7 @@ function host(){
     if(!m||typeof m.id!=='string'||m.id.length>20)return;
     if(H.players[m.id]){const p0=H.players[m.id];p0.seen=Date.now();if(m.t==='away'){awGone(m.id);return}if(p0.aw)awBack(m.id);if(m.t==='hb'){H.players[m.id].hb=1;if(H.ph==='q'&&allIn())reveal();return}}else if(m.t==='hb'||m.t==='away')return;
     if(m.t==='rc')return rcMsg(m);
+    if(m.t==='rnr'){const p=H.players[m.id];if(!p||H.nm!=='zufall'||H.ph!=='lobby'||(p.rr|0)>=3)return;p.rr=(p.rr|0)+1;const used=new Set(Object.values(H.players).map(x=>x.n.toLowerCase()));p.n=rndName(used);SFX('pop');lobby();bcast();return}
     if(H.ph==='pw'&&(m.t==='pwpick'||m.t==='ans'))return pwMsg(m);
     if(H.ph==='ea'&&m.t==='ea')return eaMsg(m);
     if(H.ph==='tp'&&m.t==='tp')return tpMsg(m);
@@ -1326,9 +1338,9 @@ function host(){
     if(m.t==='sab'&&H.ph==='q'&&vrOn('br')&&typeof m.to==='string')return brSab(m);
     if(m.t==='join'){
       if(H.kicked.has(m.id))return;
-      let n=String(m.n||'').replace(/\s+/g,' ').trim().slice(0,15);if(!n)return;
+      let n=String(m.n||'').replace(/\s+/g,' ').trim().slice(0,15);if(!n&&H.nm!=='zufall')return;
       if(!H.players[m.id]){
-        const used=new Set(Object.values(H.players).map(p=>p.n.toLowerCase()));let base=n,k=2;while(used.has(n.toLowerCase()))n=base.slice(0,12)+' '+k++;
+        const used=new Set(Object.values(H.players).map(p=>p.n.toLowerCase()));if(H.nm==='zufall')n=rndName(used);let base=n,k=2;while(used.has(n.toLowerCase()))n=base.slice(0,12)+' '+k++;
         let crew=-1;if(H.mode){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});crew=c.indexOf(Math.min(...c))}
         H.players[m.id]={n,s:0,last:0,pr:0,av:pickAv(m.av),crew,used:''};SFX('pop');
         if(H.ph==='lobby')lobby();if(H.ph==='tm'){if(H.pf==='ter'&&H.players[m.id].crew<0){const c=Array(H.mode).fill(0);Object.values(H.players).forEach(p=>{if(p.crew>=0)c[p.crew]++});H.players[m.id].crew=c.indexOf(Math.min(...c))}tmAdd(m.id);tmHost()}if(H.ph==='bs')bsHost();if(H.ph==='pw')pwHost();if(H.ph==='ea')eaHost();if(H.ph==='tp'){tpJoin(m.id);tpHost();bcast()}if(H.ph==='golf')golfHost();if(H.ph==='so')soHost();if(H.ph==='sp')spHost();if(H.ph==='wh'&&H.W&&H.W.ph==='w')whHost();if(H.ph==='lj'&&H.J){if(H.J.ph==='lobby')ljHost();else H.J.dirty=1}
@@ -1390,7 +1402,7 @@ function host(){
   function hint(q){return{mc:'Eine Antwort ist richtig.',tf:'Richtig oder falsch?',multi:'Mehrere Antworten sind richtig. Alle richtigen antippen, dann abschicken.',zu:'Ordne am iPad jeden Begriff dem richtigen Kasten zu: erst Begriff antippen, dann Kasten. Jeder richtige gibt Punkte.',order:`Zieh am iPad die Karten in die richtige Reihenfolge${q.oben?' (oben: '+q.oben+')':''}. Jede richtige Stelle gibt Punkte.`,text:'Tippe deine Antwort am iPad ein.',map:'Setze am iPad einen Punkt auf die Karte. Wer am nächsten dran ist, bekommt die meisten Punkte.',calc:'Rechne und tippe das Ergebnis ein. Je schneller richtig, desto mehr Punkte!',kp:'Tippe am iPad den Punkt im Koordinatensystem an.',graph:'Stelle am iPad mit den Reglern den Graphen ein.',winkel:'Stelle am iPad den Winkel ein: Zeiger ziehen.',baum:'Trage am iPad die fehlenden Wahrscheinlichkeiten an den Ästen ein (z. B. 3/5 oder 0,6).',num:`Schätzfrage: Zahl zwischen ${de(q.min)} und ${de(q.max)} ${q.unit||''} einstellen.`}[q.t]}
   function ranking(){if(vrOn('br'))return Object.entries(H.players).sort((a,b)=>(brAl(b[1])-brAl(a[1]))||((b[1].out|0)-(a[1].out|0))||(b[1].s-a[1].s));const R=H.sm&&H.so&&H.so.race,BW=H.sm&&H.so&&H.so.brett;if(BW){const f=id=>{const i=BW.fin.indexOf(id);return i<0?1e9:i};return Object.entries(H.players).sort((a,b)=>f(a[0])-f(b[0])||(BW.pos[b[0]]|0)-(BW.pos[a[0]]|0)||b[1].s-a[1].s)}if(R){const f=id=>{const i=R.fin.indexOf(id);return i<0?1e9:i};return Object.entries(H.players).sort((a,b)=>f(a[0])-f(b[0])||(R.d[b[0]]||0)-(R.d[a[0]]||0)||b[1].s-a[1].s)}return Object.entries(H.players).sort((a,b)=>b[1].s-a[1].s)}
   function state(){
-    const s={ph:H.ph,tjn:H.tjN|0,title:TITLE,mode:H.mode,jk:H.jkOn,atk:H.atkOn,ask:(H.askOn||H.ph==='bs')?1:0,hd:[...H.hands],pl:Object.entries(H.players).map(([id,p])=>[id,p.n,p.av,p.crew,p.used,p.sh?1:0,H.flmOn?p.sk|0:0]),flm:H.flmOn?1:0,aw:H.awOn?1:0};
+    const s={ph:H.ph,tjn:H.tjN|0,title:TITLE,mode:H.mode,jk:H.jkOn,atk:H.atkOn,ask:(H.askOn||H.ph==='bs')?1:0,hd:[...H.hands],pl:Object.entries(H.players).map(([id,p])=>[id,p.n,p.av,p.crew,p.used,p.sh?1:0,H.flmOn?p.sk|0:0]),flm:H.flmOn?1:0,aw:H.awOn?1:0,rn:H.nm==='zufall'?1:0};
     if(H.ph==='q'){const now=Date.now();s.fx={};for(const[k,v]of Object.entries(H.fx||{}))if(v[1]>now)s.fx[k]=[v[0],v[1]-now,v[2]];s.zoom=H.zoom;s.hk=H.hk;s.retry=H.retry;s.funk=(H.funk||[]).filter(f=>f[3]>now).map(f=>[f[0],f[1],f[2],f[3]-now,f[4]])}
     if(H.ph==='end'&&H.bk)s.bk=[H.bk.id,H.bk.n,H.bk.v];
     if(H.ph==='po'&&H.po){const O=H.po,q=O.qs[O.k];s.i=O.k+(O.rev?'r':'')+(O.done?'d':'');s.po={pl:O.pl,k:O.k,n:O.qs.length,sum:O.sum,pts:O.rev?O.pts:{},rev:O.rev?1:0,done:O.done?1:0,win:O.win};if(q&&!O.done){s.po.q=q.q;s.po.a=q.a;s.po.left=Math.max(0,Math.round(PO_T-(Date.now()-O.t0)/1000));if(O.rev){s.po.ok=q.ok;s.po.info=q.info||''}}}
@@ -2092,8 +2104,8 @@ function host(){
       <div class="small dim">oder im Browser öffnen:</div><div class="url small">${esc(site)}</div></div>
       <div class="card" style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:36px">Wer ist <em>dabei?</em></h2>${H.pf==='wand'?'<p class="small" style="margin:0;font-weight:800">🧱 Punkte-Wand: je 2 Schüler an ein iPad, Teamname eingeben. Die Teams werden gleich paarweise gegeneinander gelost.</p>':H.pf==='race'?'<p class="small" style="margin:0;font-weight:800">🏎️ Wettrennen: Jeder bekommt gleich ein eigenes Auto auf der Rennstrecke.</p>':H.pf==='brett'?'<p class="small" style="margin:0;font-weight:800">🏫 Schulweg: Jeder bekommt gleich eine eigene Figur. Ab zur Goetheschule!</p>':H.pf==='ter'?'<p class="small" style="margin:0;font-weight:800">🗺️ Territorium: Die Teams werden automatisch gleich groß eingeteilt. Gleich geht es um die Insel!</p>':H.pf==='puzzle'?'<p class="small" style="margin:0;font-weight:800">🧩 Team-Puzzle: jeder an seinem iPad. Die Teams zu 3 werden beim Start gelost.</p>':''}
       ${H.mode?`<div class="crews">${[...Array(H.mode).keys()].map(k=>`<span class="chip" style="border-color:${CREWS[k][1]};color:${CREWS[k][1]}">${CREWS[k][0]}: <b>${ps.filter(([,p])=>p.crew===k).length}</b></span>`).join('')}</div>`:''}
-      <div class="names">${ps.length?ps.map(([id,p])=>`<button type="button" data-kick="${esc(id)}" title="Antippen zum Entfernen" style="${p.crew>=0?'border-color:'+CREWS[p.crew][1]+';border-width:3px':''}">${av(p.av,34)}${esc(p.n)}</button>`).join(''):'<p class="dim">Warte auf Spieler … Bitte nur Spitznamen, keine echten Namen.</p>'}</div>
-      <div class="sp"></div><p class="small dim">Unpassenden Namen antippen = entfernen.</p>
+      <div class="names">${ps.length?ps.map(([id,p])=>`<button type="button" data-kick="${esc(id)}" title="Antippen zum Entfernen" style="${p.crew>=0?'border-color:'+CREWS[p.crew][1]+';border-width:3px':''}">${av(p.av,34)}${esc(p.n)}</button>`).join(''):(H.nm==='zufall'?'<p class="dim">Warte auf Spieler … Jeder bekommt einen 🎲 Zufallsnamen.</p>':'<p class="dim">Warte auf Spieler … Bitte nur Spitznamen, keine echten Namen.</p>')}</div>
+      <div class="sp"></div><p class="small dim">${H.nm==='zufall'?'🎲 Zufallsnamen: Am iPad darf jeder bis zu 3× neu würfeln. ':''}Unpassenden Namen antippen = entfernen.</p>
       <button type="button" class="btn" data-go ${ps.length?'':'disabled'}>Los geht's</button></div></div>`;
   }
   function tmOn(){return !H.gm&&(H.pf==='ter'||H.pf==='puzzle'||((!H.pf||H.pf==='brett')&&H.mode>0))}
@@ -3094,6 +3106,7 @@ function host(){
   app.addEventListener('click',e=>{
     const b=e.target.closest('[data-eafbdel],button,[data-eafig]');if(!b)return;const d=b.dataset;
     if('area' in d){H.area=d.area;H.tip=null;setup();return}
+    if('nmode' in d){H.nm=d.nmode;try{localStorage.setItem('gq-nm',H.nm)}catch(e){}H.tip=null;setup();return}
     if('bsm' in d){H.bsm=d.bsm;H.tip=BSM[d.bsm][1];setup();return}if('bsn' in d){H.bsNames=!H.bsNames;if(H.ph==='bs')bsHost();else setup();return}
     if('bsopen' in d||'open' in d||'eago' in d||'spopen' in d)window.fsEnter&&window.fsEnter();
     if('bsopen' in d){H.bsT=(document.getElementById('bst')||{}).value||H.bsT;open();return}
@@ -3183,30 +3196,39 @@ function remote(){
 
 /* ============ SCHUELER ============ */
 function player(){
-  const P={c:null,pin:'',id:ss.get('nq-id')||rid(),n:ss.get('nq-n')||'',av:ss.get('nq-av')!=null?+ss.get('nq-av'):Math.floor(Math.random()*AVN),joined:false,s:null,picked:null,key:'',fz:0,fzq:-1};
+  const P={rr:+(ss.get('nq-rr')||0),c:null,pin:'',id:ss.get('nq-id')||rid(),n:ss.get('nq-n')||'',av:ss.get('nq-av')!=null?+ss.get('nq-av'):Math.floor(Math.random()*AVN),joined:false,s:null,picked:null,key:'',fz:0,fzq:-1};
   ss.set('nq-id',P.id);app.classList.add('pl');
   const hp=(location.hash.match(/^#(\d{6})$/)||[])[1]||ss.get('nq-pin')||'';
   function form(msg){scene(true,true);
     app.innerHTML=`<div class="center"><form class="card" id="jf" style="width:min(440px,100%)" autocomplete="off">
-    <h1 class="logo" style="font-size:64px;transform:rotate(-4deg)">${LOGO}</h1><p class="dim small">Bitte nur einen Spitznamen, keinen echten Namen.</p>
+    <h1 class="logo" style="font-size:64px;transform:rotate(-4deg)">${LOGO}</h1><p class="dim small" id="nmhint"${P.rn?' hidden':''}>Bitte nur einen Spitznamen, keinen echten Namen.</p>
     <input class="f" id="pin" inputmode="numeric" maxlength="6" placeholder="Spiel-PIN" value="${esc(hp)}" aria-label="Spiel-PIN">
-    <input class="f" id="nick" maxlength="15" placeholder="Spitzname" value="${esc(P.n)}" aria-label="Spitzname">
+    <input class="f" id="nick" maxlength="15" placeholder="Spitzname" value="${esc(P.n)}" aria-label="Spitzname"${P.rn?' hidden':''}>
+    <div class="rnbox" id="rnbox"${P.rn?'':' hidden'}>🎲 <b>Du bekommst gleich einen lustigen Zufallsnamen.</b><br><span class="small dim">Gefällt er dir nicht, darfst du im Warteraum neu würfeln.</span></div>
     <div class="dim small" style="text-align:left;margin-top:4px">Wähle deinen Avatar:</div>
     <div class="avs">${[...Array(AVN).keys()].map(i=>`<button type="button" data-avp="${i}" aria-pressed="${i===P.av}" aria-label="Avatar ${i+1}"><img src="img/av/${i}.jpg?v=2" alt=""></button>`).join('')}</div>
     <p class="err">${msg?esc(msg):''}</p><button class="btn" style="width:100%">Mitspielen</button></form></div>`;
     app.querySelectorAll('[data-avp]').forEach(b=>b.addEventListener('click',()=>{P.av=+b.dataset.avp;ss.set('nq-av',P.av);app.querySelectorAll('[data-avp]').forEach(x=>x.setAttribute('aria-pressed',x===b));SFX('tap')}));
     document.getElementById('jf').addEventListener('submit',e=>{e.preventDefault();join(document.getElementById('pin').value.trim(),document.getElementById('nick').value.trim())});
+    const pe=document.getElementById('pin');pe.addEventListener('input',()=>probe(pe.value.trim()));probe(pe.value.trim());
   }
+  /* Vorab nachsehen, ob die Lehrkraft Zufallsnamen eingestellt hat: dann kein Namensfeld */
+  function probe(pin){if(!/^[1-3]\d{5}$/.test(pin)||P.prb===pin)return;P.prb=pin;if(P.pc)P.pc.end(true);let c;try{c=connect(+pin[0]-1)}catch(e){return}P.pc=c;
+    const done=()=>{try{c.end(true)}catch(e){}if(P.pc===c)P.pc=null};setTimeout(done,10000);
+    c.on('connect',()=>c.subscribe(topic(pin)+'/h'));
+    c.on('message',(t,m)=>{let s;try{s=JSON.parse(m.toString())}catch(e){return}if(!s||typeof s.ph!=='string')return;done();if(P.prb!==pin)return;P.rn=!!s.rn;
+      const n=document.getElementById('nick'),b=document.getElementById('rnbox'),h=document.getElementById('nmhint');if(n){n.hidden=P.rn;b.hidden=!P.rn;h.hidden=P.rn}})}
   function wait(t,sub){scene(true);app.innerHTML=`<div class="center"><div class="card"><div class="big">${t}</div><p class="dim">${sub||''}</p></div></div>`}
   function game(name){
     scene(true);const mode=ss.get('nq-game')||'blocks';
     app.innerHTML=`<div class="center"><div class="card" style="width:min(460px,100%);padding:14px">
     <div style="font-family:var(--h);font-size:30px;font-weight:800;text-transform:uppercase">Du bist dabei!</div>
-    <p class="dim small" style="margin:2px 0 8px">Als <b>${esc(name)}</b>. Bis alle da sind, kannst du spielen. Das Quiz startet automatisch.</p>
+    ${P.rn?`<div class="rnme"><div class="dim small">Dein Name</div><b id="myn">${esc(name)}</b><button type="button" class="ghost" id="rnr" ${(P.rr|0)>=3?'disabled':''}>🎲 Neu würfeln (${3-(P.rr|0)}× übrig)</button></div><p class="dim small" style="margin:2px 0 8px">Bis alle da sind, kannst du spielen. Das Quiz startet automatisch.</p>`:`<p class="dim small" style="margin:2px 0 8px">Als <b id="myn">${esc(name)}</b>. Bis alle da sind, kannst du spielen. Das Quiz startet automatisch.</p>`}
     <div class="tabs gtabs"><button type="button" class="ghost" data-gm="blocks" aria-pressed="${mode==='blocks'}">Block-Coup</button><button type="button" class="ghost" data-gm="snake" aria-pressed="${mode==='snake'}">Akku-Jagd</button><button type="button" class="ghost" data-gm="sturz" aria-pressed="${mode==='sturz'}">Stein-Sturz</button><button type="button" class="ghost" data-gm="muehle" aria-pressed="${mode==='muehle'}">🧠 Mühle</button><button type="button" class="ghost" data-gm="vier" aria-pressed="${mode==='vier'}">🧠 Viererkette</button></div>
     <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px"><span>Punkte <span id="gs">0</span></span><span class="dim">Rekord <span id="gr">0</span></span></div>
     <div id="gw"></div></div></div>`;
-    app.querySelectorAll('[data-gm]').forEach(b=>b.addEventListener('click',()=>{ss.set('nq-game',b.dataset.gm);SFX('tap');game(name)}));
+    app.querySelectorAll('[data-gm]').forEach(b=>b.addEventListener('click',()=>{ss.set('nq-game',b.dataset.gm);SFX('tap');game((document.getElementById('myn')||{}).textContent||name)}));
+    const rb=document.getElementById('rnr');if(rb)rb.addEventListener('click',()=>{if((P.rr|0)>=3)return;P.rr=(P.rr|0)+1;ss.set('nq-rr',P.rr);send(P.c,topic(P.pin)+'/p',{t:'rnr',id:P.id});SFX('tap');rb.textContent=P.rr>=3?'🎲 Kein Würfeln mehr übrig':`🎲 Neu würfeln (${3-P.rr}× übrig)`;rb.disabled=P.rr>=3});
     ({snake,sturz,muehle,vier}[mode]||blocks)(document.getElementById('gw'));
   }
   const hiGet=k=>+(ss.get('nq-hi-'+k)||0),hiSet=(k,v)=>{if(v>hiGet(k)){ss.set('nq-hi-'+k,v);document.getElementById('gr').textContent=v}};
@@ -3463,8 +3485,10 @@ function player(){
   }
   function join(pin,n){
     if(!/^[1-3]\d{5}$/.test(pin))return form('Die PIN hat 6 Ziffern. Sie steht am Beamer.');
-    if(!n)return form('Gib einen Spitznamen ein.');
-    P.pin=pin;P.n=n.slice(0,15);ss.set('nq-n',P.n);ss.set('nq-pin',pin);
+    if(!n&&!P.rn)return form('Gib einen Spitznamen ein.');
+    if(P.pc){P.pc.end(true);P.pc=null}
+    if(ss.get('nq-pin')!==pin){P.rr=0;ss.set('nq-rr',0)}
+    P.pin=pin;if(!P.rn||n){P.n=n.slice(0,15);ss.set('nq-n',P.n)}ss.set('nq-pin',pin);
     wait('Verbinde …');
     if(P.c)P.c.end(true);
     const c=connect(+pin[0]-1);P.c=c;let seen=false;
@@ -3475,9 +3499,10 @@ function player(){
   }
   function onState(s){
     if(!s||typeof s.ph!=='string')return;P.awOn=!!s.aw;askUi(s);
-    const me=Array.isArray(s.pl)&&s.pl.find(p=>p[0]===P.id);
+    const me=Array.isArray(s.pl)&&s.pl.find(p=>p[0]===P.id);P.rn=!!s.rn;
+    if(!me&&!s.rn&&!P.n.trim()){if(P.c){P.c.end(true);P.c=null}clearInterval(P.hbI);P.hbI=null;return form('Gib einen Spitznamen ein.')}
     if(!me&&s.ph!=='end'){ if(P.joined){P.joined=false;send(P.c,topic(P.pin)+'/p',{t:'join',id:P.id,n:P.n,av:P.av})} else send(P.c,topic(P.pin)+'/p',{t:'join',id:P.id,n:P.n,av:P.av}); return wait('Moment …','Du wirst angemeldet.') }
-    P.joined=true;const name=me?me[1]:P.n;
+    P.joined=true;const name=me?me[1]:P.n;{const mn=document.getElementById('myn');if(mn&&mn.textContent!==name){mn.textContent=name;mn.classList.remove('rnpop');void mn.offsetWidth;mn.classList.add('rnpop')}}
     if(s.ph==='pw')return pwPl(s);P.pw=false;
     if(s.ph==='sp'&&s.sp)return spPl(s,me);P.spk='';if(s.ph==='lj'&&s.lj)return ljPl(s,me);P.ljk='';if(s.ph==='wh'&&s.wh)return whPl(s,me);P.whk='';
     if(s.ph==='tp'||s.ph==='tpend')return tpPl(s);
