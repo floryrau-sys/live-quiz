@@ -717,7 +717,7 @@ body.spk .mtabs{position:relative;z-index:3}body.spk .st-fox{bottom:0!important}
 .whyl{text-decoration:none;display:inline-grid;place-items:center;padding:6px 8px;border-radius:10px;border:1px solid var(--line);color:#fff}
 .whstage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px;flex:1;align-items:start}@media(max-width:900px){.whstage{grid-template-columns:1fr}}
 .whfr{position:relative;aspect-ratio:16/9;background:#000;border:5px solid #000;border-radius:18px;overflow:hidden;box-shadow:10px 10px 0 #000,0 0 60px rgba(255,211,77,.25)}.whfr iframe,#whyt{position:absolute;inset:0;width:100%;height:100%}
-.whvmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,10,24,.88);text-align:center;padding:20px;font-weight:800;z-index:2}.whvmsg[hidden]{display:none}.whvl{font-family:var(--h);font-size:clamp(22px,2.4vw,36px);text-transform:uppercase}
+.whvmsg.tip{inset:auto 12px auto 12px;top:12px;bottom:auto;padding:8px 14px;border-radius:12px;background:rgba(8,10,24,.8);font-size:clamp(14px,1.3vw,18px);pointer-events:none;display:block}.whvmsg.tip b{color:#ffd34d}.whvmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(8,10,24,.88);text-align:center;padding:20px;font-weight:800;z-index:2}.whvmsg[hidden]{display:none}.whvl{font-family:var(--h);font-size:clamp(22px,2.4vw,36px);text-transform:uppercase}
 .whnum{text-align:center;font-weight:900;font-size:20px;margin-top:12px;color:#ffd34d}
 .whp{display:flex;flex-direction:column;gap:6px}.whgd{display:flex;flex-wrap:wrap;gap:6px}.whgd .chip{font-size:14px;opacity:.55}.whgd .chip.on{opacity:1;border-color:var(--ok)}
 .whclk{font-weight:800;font-size:20px;margin:6px 0 0}.whclk b{font-family:var(--h);font-size:1.4em;color:#ffd34d}
@@ -1493,7 +1493,7 @@ function host(){
     const a=m.a;
     if(a==='bs'&&H.ph==='bs'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['bsok','bsno','bsall','bsmv','bsdel','bsph'])if(k in m.d)d[k]=String(m.d[k]);bsAct(d)}
     else if(a==='sp'&&H.ph==='sp'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['spok','spno','spall','spstop','spvote','spres','spround','spfin','spback'])if(k in m.d)d[k]=String(m.d[k]);spAct(d)}
-    else if(a==='wh'&&H.ph==='wh'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['whok','whno','whall','whgo','whres','whnext','whfin','whpp','whrep'])if(k in m.d)d[k]=String(m.d[k]);whAct(d)}
+    else if(a==='wh'&&H.ph==='wh'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['whok','whno','whall','whgo','whres','whnext','whfin','whpp','whrep','whad'])if(k in m.d)d[k]=String(m.d[k]);whAct(d)}
     else if(a==='ea'&&H.ph==='ea'&&m.d&&typeof m.d==='object'){const d={};for(const k of ['eaok','eano','eaall','eafbshow','eafblock','eafbnext','eaklock','eaenshow','eaenlock','eaenrand','earph','earback'])if(k in m.d)d[k]=String(m.d[k]);eaAct(d)}
     else if(a==='rep'&&typeof m.to==='string'&&typeof m.x==='string'&&H.players[m.to]){const x=m.x.trim().slice(0,200);if(x){(H.chat[m.to]=H.chat[m.to]||[]).push([1,x]);H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,x});inbox()}}
     else if(a==='down'&&typeof m.to==='string'){H.hands.delete(m.to);send(H.c,topic(H.pin)+'/h',{t:'rep',to:m.to,v:0});inbox()}
@@ -2597,11 +2597,11 @@ function host(){
     if(m.a==='sub'&&W.ph==='w'&&typeof m.u==='string'){const v=VID.id(m.u.slice(0,300));if(!v)return;let s=m.s!=null&&m.s!==''?VID.tm(String(m.s).slice(0,10)):null;if(s==null)s=whT(m.u);
       const dup=Object.entries(W.subs).some(([id,x])=>id!==m.id&&x.v===v&&x.st!=='no'&&x.st!=='x'&&x.st!=='d');
       W.subs[m.id]={v,s:s==null||isNaN(s)?null:Math.max(0,Math.min(36000,Math.round(s))),st:dup?'d':'p',why:dup?'Das Lied hat schon jemand gewählt':'',k:++W.k,t:'',c:'',meta:0,warn:''};SFX('pop');if(!dup)whMeta(m.id);whHost();bcast();return}
-    if(m.a==='g'&&W.ph==='play'&&m.si===W.si&&typeof m.to==='string'){const cur=W.ord[W.si];if(m.id===cur||W.g[m.id]||m.to===m.id||!W.ord.includes(m.to)||W.done.includes(m.to))return;W.g[m.id]=[m.to,Date.now()];SFX('tap');whAllIn();whPanel();bcast()}}
+    if(m.a==='g'&&W.ph==='play'&&m.si===W.si&&W.t0&&typeof m.to==='string'){const cur=W.ord[W.si];if(m.id===cur||W.g[m.id]||m.to===m.id||!W.ord.includes(m.to)||W.done.includes(m.to))return;W.g[m.id]=[m.to,Date.now()];SFX('tap');whAllIn();whPanel();bcast()}}
   function whAllIn(){const W=H.W,cur=W.ord[W.si],on=whOn().filter(id=>id!==cur);if(W.t0&&on.length&&on.every(id=>W.g[id])){const t=Date.now()+2000;if(!W.end||W.end>t)W.end=t}}
   function whStart(){const W=H.W;let L=Object.keys(W.subs).filter(id=>W.subs[id].st==='ok'&&H.players[id]);if(L.length<2){toast('🎵 Gib erst mindestens 2 Lieder frei.');return}
     Object.values(W.subs).forEach(x=>{if(x.st==='p')x.st='no'});L=shuffle(L);if(W.max&&L.length>W.max)L=L.slice(0,W.max);W.ord=L;W.si=-1;W.done=[];whNext()}
-  function whNext(){const W=H.W;whStopV();if(W.si+1>=W.ord.length)return whEnd();W.si++;W.ph='play';W.g={};W.t0=0;W.r0=Date.now();W.end=0;W.gain={};W.right=[];W.wr=0;W.cg=0;SFX('go');whHost();bcast();whTimer()}
+  function whNext(){const W=H.W;whStopV();if(W.si+1>=W.ord.length)return whEnd();W.si++;W.ph='play';W.g={};W.t0=0;W.adM=0;W.rdy=0;W.r0=Date.now();W.end=0;W.gain={};W.right=[];W.wr=0;W.cg=0;SFX('go');whHost();bcast();whTimer()}
   function whSkip(){const W=H.W;if(W.ph!=='play')return;W.ord.splice(W.si,1);W.si--;toast('⏭ Lied übersprungen');whNext()}
   function whTimer(){clearInterval(H.timer);H.timer=setInterval(()=>{const W=H.W;if(!W||H.ph!=='wh'||W.ph!=='play'){clearInterval(H.timer);return}
     const e=document.getElementById('whclk');if(e){const l=W.end?Math.max(0,Math.ceil((W.end-Date.now())/1000)):null,x=l==null?'…':String(l);if(e.textContent!==x){e.textContent=x;if(l!=null&&l<=5&&l>0)SFX('tick')}}
@@ -2616,15 +2616,16 @@ function host(){
   // YouTube-Player am Beamer
   function whStopV(){const W=H.W;if(W&&W.yt){try{W.yt.destroy()}catch(e){}W.yt=null}clearTimeout(W&&W.ytT)}
   function whPlayer(){const W=H.W,id=W.ord[W.si],x=W.subs[id],box=document.getElementById('whyt');if(!x||!box)return;const s=x.s!=null?x.s:W.s0,si=W.si;
-    const msg=(h)=>{const o=document.getElementById('whvmsg');if(o){o.innerHTML=h;o.hidden=!h}};
+    const msg=(h,tip)=>{const o=document.getElementById('whvmsg');if(o){o.innerHTML=h;o.hidden=!h;o.classList.toggle('tip',!!tip)}};
     msg('<div class="whvl">🎵 Lied lädt …</div>');
     VID.load().then(()=>{if(H.W!==W||W.si!==si||!document.getElementById('whyt'))return;
       W.yt=new YT.Player('whyt',{host:'https://www.youtube-nocookie.com',videoId:x.v,playerVars:{controls:1,rel:0,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,hl:'de',start:s,end:s+W.len,autoplay:1,origin:location.origin},
-        events:{onReady(e){msg('');try{e.target.setVolume(100);e.target.playVideo()}catch(_){}
-            W.ytT=setTimeout(()=>{try{const st=W.yt&&W.yt.getPlayerState();if(st!==1&&st!==3&&W.si===si&&!W.t0)msg('<div class="whvl">▶ Tippe aufs Video, damit es losgeht.</div>')}catch(_){}},3000)},
-          onStateChange(e){if(W.si!==si)return;if(e.data===1){msg('');if(!W.t0&&W.ph==='play'){W.t0=Date.now();W.end=W.t0+(W.len+6)*1000;whAllIn();whPanel()}}const b=document.getElementById('whpp');if(b)b.textContent=e.data===1?'⏸ Pause':'▶ Weiter'},
+        events:{onReady(e){msg('');W.rdy=Date.now();try{e.target.setVolume(100);e.target.mute();e.target.playVideo()}catch(_){}
+            const chk=()=>{try{if(H.W!==W||W.si!==si||W.t0)return;const st=W.yt&&W.yt.getPlayerState();if(st!==1)msg('📺 Läuft Werbung? Sie ist stumm geschaltet. Unten rechts im Video auf <b>„Überspringen“</b> tippen, sobald es geht. Sonst einmal aufs Video tippen. Die Klasse spielt solange am iPad, die Ratezeit startet erst mit dem Lied.',1);W.ytT=setTimeout(chk,2000)}catch(_){}};W.ytT=setTimeout(chk,2500)},
+          onStateChange(e){if(W.si!==si)return;if(e.data===1){msg('');if(!W.t0&&!W.adM&&W.ph==='play'){whSong()}}const b=document.getElementById('whpp');if(b)b.textContent=e.data===1?'⏸ Pause':'▶ Weiter'},
           onError(){if(W.si!==si)return;msg('<div class="whvl">😕 Dieses Lied lässt sich hier nicht abspielen.</div><p>YouTube erlaubt es nicht oder das Video ist weg.</p><button type="button" class="btn" data-whskip>⏭ Überspringen</button>')}}})
     }).catch(()=>msg('<div class="whvl">😕 YouTube ist gerade nicht erreichbar.</div><p>Vielleicht blockiert das Schulnetz YouTube.</p><button type="button" class="btn" data-whskip>⏭ Überspringen</button>'))}
+  function whSong(){const W=H.W;W.adM=0;W.t0=Date.now();W.end=W.t0+(W.len+6)*1000;try{W.yt&&W.yt.unMute()}catch(_){}const o=document.getElementById('whvmsg');if(o&&o.classList.contains('tip'))o.hidden=true;whAllIn();whHost();bcast()}
   function whAct(d){const W=H.W;if(!W)return false;const sub=k=>Object.values(W.subs).find(x=>x.k===+k);
     if('whok' in d){const x=sub(d.whok);if(x&&['p','no','ok'].includes(x.st)){x.st='ok';SFX('right')}}
     else if('whno' in d){const x=sub(d.whno);if(x&&['p','ok'].includes(x.st)){x.st='no';x.why='Deine Lehrkraft hat das Lied abgelehnt';SFX('tap')}}
@@ -2636,6 +2637,7 @@ function host(){
     else if('whnext' in d){if(W.ph==='res')whNext();return true}
     else if('whskip' in d){whSkip();return true}
     else if('whfin' in d){if(W.ph==='res'||W.ph==='play')whEnd();return true}
+    else if('whad' in d){if(W.ph!=='play')return true;if(W.adM||!W.t0){whSong()}else{W.adM=1;W.t0=0;W.end=0;try{W.yt&&W.yt.mute()}catch(_){}SFX('whoosh');whHost();bcast()}return true}
     else if('whpp' in d){try{const y=W.yt;if(y){y.getPlayerState()===1?y.pauseVideo():y.playVideo()}}catch(e){}return true}
     else if('whrep' in d){try{const x=W.subs[W.ord[W.si]];W.yt&&W.yt.seekTo(x.s!=null?x.s:W.s0,true);W.yt&&W.yt.playVideo()}catch(e){}return true}
     else if('whkick' in d){H.kicked.add(d.whkick);delete H.players[d.whkick];delete W.subs[d.whkick]}
@@ -2650,7 +2652,7 @@ function host(){
     if(W.ph==='play'){const el=Object.keys(H.players).filter(id=>id!==cur),n=Object.keys(W.g).length;
       e.innerHTML=`<h2 class="whq">Wer hat dieses Lied <em>ausgesucht?</em></h2><p class="whsub">Tippt am iPad auf den Namen!</p><div class="whbig"><b>${n}</b><span>von ${el.length} haben getippt</span></div>
         <div class="whgd">${el.map(id=>`<span class="chip ${W.g[id]?'on':''}">${av(pp(id),26)} ${nm(id)}${W.g[id]?' ✓':''}</span>`).join('')}</div>
-        ${W.t0?`<p class="whclk">⏱ Auflösung in <b id="whclk">${Math.max(0,Math.ceil((W.end-Date.now())/1000))}</b> s</p>`:'<p class="whclk">⏱ Die Zeit läuft, sobald das Lied spielt. <b id="whclk" hidden>…</b></p>'}`;return}
+        ${W.t0?`<p class="whclk">⏱ Auflösung in <b id="whclk">${Math.max(0,Math.ceil((W.end-Date.now())/1000))}</b> s</p>`:'<p class="whclk">📺 Erst die Werbung … die Klasse spielt solange am iPad. Die Ratezeit startet mit dem Lied. <b id="whclk" hidden>…</b></p>'}`;return}
     if(W.ph==='res'){const x=W.subs[cur]||{},r=whRank(),p=H.players[cur]||{},h=W.hist[W.hist.length-1]||{};
       e.innerHTML=`<div class="whwho"><div class="dim" style="font-weight:800">Ausgesucht hat es …</div>${av(p.av!=null?p.av:h.av,130)}<h2>${esc(p.n||h.n||'?')}</h2>${x.t?`<p class="whtt">🎵 ${esc(x.t)}</p>`:''}</div>
         <p class="whsum">${W.right.length?`✅ <b>${W.right.length}</b> von ${Object.keys(W.g).length} lagen richtig`:'😮 Niemand hat es erraten!'}${W.cg?` · 🤫 ${esc(p.n||h.n||'?')} +${W.cg} fürs Verstecken`:''}</p>
@@ -2659,7 +2661,7 @@ function host(){
   function whHost(){if(H.ph!=='wh')return;const W=H.W;MUS.hush(W.ph==='play'||W.ph==='res');
     const topEl=app.querySelector('.top');
     if((W.ph==='play'||W.ph==='res')&&document.getElementById('whv')&&document.getElementById('whv').dataset.si===String(W.si)){
-      topEl.innerHTML=whTop(W.ph==='play'?`<button type="button" class="ghost" data-whrep title="Ausschnitt nochmal von vorn">🔁 Nochmal</button><button type="button" class="ghost" id="whpp" data-whpp title="Pause / weiter">⏸ Pause</button><button type="button" class="btn" data-whres style="padding:8px 18px">✋ Auflösen</button>`:`<button type="button" class="ghost" data-whpp id="whpp" title="Pause / weiter">⏸ Pause</button>${W.si+1>=W.ord.length?'<button type="button" class="btn" data-whfin style="padding:8px 18px">🏆 Siegerehrung</button>':'<button type="button" class="btn" data-whnext style="padding:8px 18px">▶ Nächstes Lied</button>'}`);
+      topEl.innerHTML=whTop(W.ph==='play'?`<button type="button" class="ghost" data-whad title="Werbung stumm, Klasse spielt am iPad / Lied läuft, Ratezeit startet">${W.adM||!W.t0?'🎵 Lied läuft':'📺 Werbung'}</button><button type="button" class="ghost" data-whrep title="Ausschnitt nochmal von vorn">🔁 Nochmal</button><button type="button" class="ghost" id="whpp" data-whpp title="Pause / weiter">⏸ Pause</button><button type="button" class="btn" data-whres style="padding:8px 18px">✋ Auflösen</button>`:`<button type="button" class="ghost" data-whpp id="whpp" title="Pause / weiter">⏸ Pause</button>${W.si+1>=W.ord.length?'<button type="button" class="btn" data-whfin style="padding:8px 18px">🏆 Siegerehrung</button>':'<button type="button" class="btn" data-whnext style="padding:8px 18px">▶ Nächstes Lied</button>'}`);
       whPanel();return}
     scene(true);let h='';
     if(W.ph==='w'){const url=site+'#'+H.pin,qr=qrcode(0,'M');qr.addData(url);qr.make();const L=Object.entries(W.subs),okN=L.filter(([,x])=>x.st==='ok').length,pN=L.filter(([,x])=>x.st==='p').length,np=Object.keys(H.players).length;
@@ -2705,7 +2707,7 @@ function host(){
   function whSet(d){if('whl' in d){H.whL=+d.whl;setup();return true}if('whs' in d){H.whS=+d.whs;setup();return true}if('whn' in d){H.whN=+d.whn;setup();return true}if('whopen' in d){window.fsEnter&&window.fsEnter();open();return true}return false}
   function whPub(){const W=H.W,o={ph:W.ph,si:W.si,n:W.ord.length,len:W.len};const pi=id=>{const p=H.players[id];return[id,p?p.n:'?',p?p.av:0]};
     if(W.ph==='w'){o.st={};Object.entries(W.subs).forEach(([id,x])=>o.st[id]=[x.st,x.v,x.why||'',x.t||''])}
-    if(W.ph==='play'||W.ph==='res'){o.cand=W.ord.map(pi);o.done=W.done.slice(W.ph==='res'?0:0);o.ck=whH(W.ord[W.si]+':'+W.si)}
+    if(W.ph==='play'||W.ph==='res'){o.cand=W.ord.map(pi);o.done=W.done.slice(W.ph==='res'?0:0);o.ck=whH(W.ord[W.si]+':'+W.si);o.ad=W.ph==='play'&&(W.adM||(!W.t0&&W.rdy&&Date.now()-W.rdy>1500))?1:0}
     if(W.ph==='res'){o.cur=pi(W.ord[W.si]);o.t=(W.subs[W.ord[W.si]]||{}).t||'';o.right=W.right;o.gain=W.gain;o.wr=W.wr}
     if(W.ph==='res'||W.ph==='end'){o.pts=W.pts;const r=whRank();o.rk={};r.forEach((id,k)=>o.rk[id]=k+1);o.np=r.length}
     return o}
@@ -3207,7 +3209,7 @@ function remote(){
   function spRc(S){const L=S.pend||[],fl=x=>x[3]==='f'?`<span class="spfl bad">🚫 ${esc(x[4])}</span>`:x[3]==='n'||x[5]?`<span class="spfl warn">⚠️ ${esc(x[4])}</span>`:'';
     const btn=S.ph==='w'?'<button type="button" class="btn" data-rsp="spstop">⏹ Schreiben beenden</button>':S.ph==='c'?'<button type="button" class="btn" data-rsp="spvote">▶ Zur Abstimmung</button>':S.ph==='v'?'<button type="button" class="btn" data-rsp="spres">✋ Abstimmung beenden</button>':S.ph==='res'?(S.r>=S.R?`<button type="button" class="btn" data-rsp="spfin">${S.inq?'▶ Weiter im Quiz':'🏆 Siegerehrung'}</button>`:'<button type="button" class="btn" data-rsp="spround">▶ Nächste Runde</button>'):S.ph==='lobby'?'<button type="button" class="btn" data-rsp="spround">▶ Runde 1 starten</button>':'';
     return `<div class="card"><h2>😂 ${S.inq?'Meme-Pause':'Spruch-Battle'}${S.r&&!S.inq?` · Runde ${S.r}/${S.R}`:''}</h2><div class="row" style="flex-wrap:wrap;gap:8px">${btn}</div>${S.ph==='c'||S.ph==='w'?`<h2 style="margin-top:12px">🕵️ Sprüche (${L.length})</h2>${S.ph==='w'&&S.mod?'<p class="dim small" style="margin:4px 0">Du kannst schon jetzt freigeben. Dann geht es nach dem Schreiben direkt zur Abstimmung. Bei ✕ darf der Schüler neu schreiben.</p>':''}${S.ph==='c'||S.mod?'<button type="button" class="ghost" data-rsp="spall" style="width:100%;margin-top:6px">✓ Alle ohne Warnung freigeben</button>':''}${L.map(x=>`<div class="bsp" style="${x[3]==='ok'?'background:rgba(63,210,138,.15)':x[3]==='no'?'opacity:.5':''}"><div><div style="font-weight:800">${esc(x[2])}</div><div class="dim small">${esc(x[1])} ${fl(x)}</div></div>${S.ph==='c'||S.mod?`<button type="button" class="ok" data-rsp="spok:${x[0]}">✓</button><button type="button" class="no" data-rsp="spno:${x[0]}">✕</button>`:''}</div>`).join('')||'<p class="dim small">Noch keine Sprüche.</p>'}`:''}</div>`}
-  function whRc(S){const L=S.pend||[],btn=S.ph==='w'?`<button type="button" class="btn" data-rsw="whgo">▶ Raten starten (${S.okN|0})</button>`:S.ph==='play'?'<button type="button" class="btn" data-rsw="whres">✋ Auflösen</button><button type="button" class="ghost" data-rsw="whpp">⏯</button><button type="button" class="ghost" data-rsw="whrep">🔁</button>':S.ph==='res'?(S.last?'<button type="button" class="btn" data-rsw="whfin">🏆 Siegerehrung</button>':'<button type="button" class="btn" data-rsw="whnext">▶ Nächstes Lied</button>'):'';
+  function whRc(S){const L=S.pend||[],btn=S.ph==='w'?`<button type="button" class="btn" data-rsw="whgo">▶ Raten starten (${S.okN|0})</button>`:S.ph==='play'?'<button type="button" class="ghost" data-rsw="whad">📺/🎵 Werbung ↔ Lied</button><button type="button" class="btn" data-rsw="whres">✋ Auflösen</button><button type="button" class="ghost" data-rsw="whpp">⏯</button><button type="button" class="ghost" data-rsw="whrep">🔁</button>':S.ph==='res'?(S.last?'<button type="button" class="btn" data-rsw="whfin">🏆 Siegerehrung</button>':'<button type="button" class="btn" data-rsw="whnext">▶ Nächstes Lied</button>'):'';
     return `<div class="card"><h2>🎵 Wer hört das?${S.n?` · Lied ${S.si+1}/${S.n}`:''}</h2><div class="row" style="flex-wrap:wrap;gap:8px">${btn}</div>${S.ph==='play'&&S.cur?`<p style="font-weight:800;margin:10px 0 0">🤫 Gewählt hat: ${esc(S.cur)}</p>`:''}
     ${S.ph==='w'?`<h2 style="margin-top:12px">🕵️ Lieder (${L.length})</h2><button type="button" class="ghost" data-rsw="whall" style="width:100%;margin-top:6px">✓ Alle ohne Warnung freigeben</button>${L.map(x=>`<div class="bsp whrcr" style="${x[5]==='ok'?'background:rgba(63,210,138,.15)':['no','x','d'].includes(x[5])?'opacity:.5':''}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(x[4])}/mqdefault.jpg" alt=""><div style="flex:1;min-width:0"><div style="font-weight:800">${esc(x[2]||'Titel lädt …')}</div><div class="dim small">${esc(x[3]||'')} · <b>${esc(x[1])}</b>${x[6]?` <span class="spfl ${x[6][0]==='🚫'?'bad':'warn'}">${esc(x[6])}</span>`:''}${['x','d'].includes(x[5])?' · '+esc(x[7]||''):''}</div><a href="https://www.youtube.com/watch?v=${encodeURIComponent(x[4])}" target="_blank" rel="noopener" class="small">🔗 Anhören</a></div>${['p','ok','no'].includes(x[5])?`<button type="button" class="ok" data-rsw="whok:${x[0]}">✓</button><button type="button" class="no" data-rsw="whno:${x[0]}">✕</button>`:''}</div>`).join('')||'<p class="dim small">Noch keine Lieder.</p>'}`:''}</div>`}
   function draw(){const s=R.s,a=document.activeElement,keep=a&&a.tagName==='INPUT'?[a.closest('form')?.dataset.to,a.value]:null;
@@ -3812,7 +3814,7 @@ function player(){
   /* ---------- 🎵 Wer hört das? (iPad) ---------- */
   function whPl(s,me){const W=s.wh||{},st=W.st&&W.st[P.id];let k='wh:'+W.ph+':'+W.si;
     if(W.ph==='w'){if(st&&st[0]!=='p'&&st[0]!=='ok')P.whEd=false;k+=':'+JSON.stringify(st||0)+(P.whEd?'e':'')}
-    if(W.ph==='play')k+=':'+(P.whg&&P.whg[0]===W.si?P.whg[1]:'')+':'+(W.done||[]).length;
+    if(W.ph==='play')k+=':'+(P.whg&&P.whg[0]===W.si?P.whg[1]:'')+':'+(W.done||[]).length+':'+(W.ad?'ad':'');
     if(P.whk===k)return;P.whk=k;P.key='';scene(true);const vid=VID.id;
     const card=(v,t)=>`<div class="whmine"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v)}/mqdefault.jpg" alt=""><b>${esc(t||'Dein Lied')}</b></div>`;
     if(W.ph==='w'){if(st&&!P.whEd&&(st[0]==='p'||st[0]==='ok')){P.whv=st[1];
@@ -3836,6 +3838,7 @@ function player(){
         const sv=sI.value.trim();if(sv&&VID.tm(sv)==null){msg.style.color='#ff6b6b';msg.textContent='Die Startzeit bitte so schreiben: 1:05';return}
         P.whv=v;P.whEd=false;send(P.c,topic(P.pin)+'/p',{t:'wh',a:'sub',id:P.id,u:u.value.trim().slice(0,300),s:sv});SFX('tap');msg.style.color='#3fd28a';msg.textContent='✅ Abgeschickt!'});return}
     if(W.ph==='play'){const hh=x=>{let h=5381;for(const c of String(x))h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};if(W.ck&&W.ck===hh(P.id+':'+W.si)){SFX('bonus');return wait('🤫 Das ist DEIN Lied!','Lass dir nichts anmerken! Für jeden, der falsch rät, bekommst du +10 Punkte (höchstens +100).')}
+      if(W.ad){game(me?me[1]:P.n);const c=app.querySelector('.card');if(c){const h=c.firstElementChild;if(h)h.textContent='📺 Kurz Werbung …';c.querySelectorAll(':scope > p.dim.small').forEach(p=>p.textContent='Spiel solange! Sobald das Lied läuft, kommt hier die Frage.')}return}
       const g=P.whg&&P.whg[0]===W.si?P.whg[1]:null,done=new Set(W.done||[]),C=(W.cand||[]).filter(c=>c[0]!==P.id);
       if(g){const c=C.find(x=>x[0]===g)||[g,'?',0];return wait(`${av(c[2],80)}<br>Getippt: ${esc(c[1])}`,'Warte auf die Auflösung … Hör weiter zu! 🎶')}
       SFX('go');app.innerHTML=`<div class="whpl"><div class="top"><span class="chip">🎵 Lied ${(W.si|0)+1} / ${W.n|0}</span></div><h2 class="whq" style="text-align:center;margin:6px 0">Wer hat dieses Lied <em>ausgesucht?</em></h2><p class="dim small" style="text-align:center;margin:0 0 8px">Hör zu und tipp auf den Namen. Je schneller, desto mehr Punkte. Du hast nur einen Versuch!</p>
